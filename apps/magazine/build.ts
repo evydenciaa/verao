@@ -1,0 +1,448 @@
+import { chromium } from 'playwright'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, readFileSync, existsSync, copyFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { icons } from 'lucide'
+import sharp from 'sharp'
+import { put, sha, json, browserOptions } from '../../packages/cli/io.ts'
+import {
+  edition,
+  ed,
+  type Place,
+  link,
+  type Photo,
+  categories,
+  gps,
+} from '../../packages/schemas/catalog.ts'
+import { source } from '../../packages/media/photos.ts'
+const icon = (k: keyof typeof icons) =>
+  '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" width="17" height="17">' +
+  icons[k]
+    .map(
+      ([tag, a]) =>
+        '<' +
+        tag +
+        ' ' +
+        Object.entries(a)
+          .map(([k, v]) => k + '="' + v + '"')
+          .join(' ') +
+        '/>',
+    )
+    .join('') +
+  '</svg>'
+const pad = (n: number) => String(n).padStart(2, '0')
+const escape = (s: string) =>
+  s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+const host = 'https://veraosc.com.br'
+const trim = (x: Place) => x.name.replace('Parque Aquático ', '').replace('Hotel Fazenda ', '')
+const logo = readFileSync('packages/design-system/mark.svg', 'utf8').replace('#007882', '#fff')
+const columns = [
+  ['Crianças', 'Para os pequenos', 'Castelo ou ilha para brincar.'],
+  ['Adrenalina', 'Para quem gosta de altura', 'Rampas e curvas para a turma mais radical.'],
+  ['Descanso', 'Para desacelerar', 'Trilha na mata ou piscina aquecida.'],
+  ['Hospedagem', 'Para ficar mais um dia', 'Confira o que a diária inclui.'],
+  ['Economia', 'Para organizar os gastos', 'Consulte as opções de quiosque para dividir o lanche.'],
+]
+export const pdfSlug = (kind: string) => (kind === 'geral' ? 'verao-sc' : 'parques-aquaticos')
+export async function pdf(kind: string) {
+  if (!['parques', 'geral'].includes(kind)) throw Error('Escolha geral ou parques.')
+  const park = kind === 'parques',
+    special = park ? json('content/editions/perfis.json', {}) : {}
+  const data = edition(kind).map((d) => {
+      const s = special[d.id]
+      return s ? { ...d, title: s.title, story: s.story, tip: s.tip, note: s.note } : d
+    }),
+    conf = ed(kind),
+    out = resolve('.cache/web/guias', pdfSlug(kind)),
+    folder = resolve('.cache/books/', kind)
+  mkdirSync(folder, { recursive: true })
+  mkdirSync(resolve('.cache/web/guias'), { recursive: true })
+  const css = readFileSync('apps/magazine/edition.css', 'utf8')
+  const printData = data.map(
+    ({ id, category, name, city, address, story, tip, note, title, photos, tags, video }) => ({
+      id,
+      category,
+      name,
+      city,
+      address,
+      story,
+      tip,
+      note,
+      title,
+      photos: photos.slice(0, 3),
+      tags,
+      video,
+    }),
+  )
+  const signature = sha(
+    JSON.stringify([
+      printData,
+      conf,
+      process.env.PRINT_ENGINE || 'vivliostyle',
+      css,
+      readFileSync('apps/magazine/build.ts', 'utf8'),
+      logo,
+    ]),
+  )
+  if (
+    json(folder + '/manifest.json', {}).signature === signature &&
+    existsSync(out + '.pdf') &&
+    existsSync(out + '.webp') &&
+    sha(readFileSync(out + '.pdf')) === json(folder + '/manifest.json').digest
+  )
+    return json(folder + '/manifest.json')
+  for (const font of ['jakarta', 'serif'])
+    copyFileSync('.cache/web/fonts/' + font + '.woff2', folder + '/' + font + '.woff2')
+  for (const d of data)
+    for (const p of d.photos.slice(0, 3)) {
+      const f = folder + '/' + p.hash + '.jpg'
+      if (!existsSync(f))
+        await sharp(await source(p))
+          .rotate()
+          .resize({ width: 870, height: 1050, fit: 'inside', withoutEnlargement: true })
+          .jpeg({ quality: 85, mozjpeg: true })
+          .toFile(f)
+    }
+  const image = (p?: Photo, cls = '') =>
+    p ? '<img alt="' + escape(p.alt) + '" class="' + cls + '" src="' + p.hash + '.jpg"/>' : ''
+  const pages: string[] = []
+  function add(cls: string, id: string, html: string, nav = true) {
+    const bot =
+      '<div class="bottom"><a href="#indice">' +
+      icon('LayoutList') +
+      ' Sumário</a><span>VERÃO SC &nbsp; / &nbsp; ' +
+      pad(pages.length + 1) +
+      '</span></div>'
+    pages.push(
+      '<section class="page ' + cls + '" id="' + id + '">' + html + (nav ? bot : '') + '</section>',
+    )
+  }
+  const top = (s: string) =>
+    '<div class="topline"><b>verãosc.</b><span class="eyebrow">' + s + '</span></div>'
+  const cover = park
+    ? data.find((x) => x.id === 'arco-iris') || data[0]
+    : data.find((x) => x.id === 'cascata-carolina') || data[0]
+  const coverPhoto = cover.photos[park ? 1 : 0] || cover.photos[0]
+  const title = park ? 'Parques aquáticos' : 'Verão em família'
+  const coverName = coverPhoto ? escape(trim(cover)) : 'Verão SC'
+  add(
+    'cover',
+    'capa',
+    image(coverPhoto, 'full') +
+      '<div class="bg"></div><div class="brandline"><div class="brand"><span class="sun">' +
+      logo +
+      '</span>verãosc<i>.</i></div><span class="strap">O guia da família no verão de Santa Catarina</span></div><div class="call"><span class="pill">' +
+      (park ? 'Especial' : 'Guia geral') +
+      ' &nbsp; / &nbsp; Edição ' +
+      pad(conf.number) +
+      '</span><h1>' +
+      (park ? 'Parques<br>aquáticos' : 'Férias em<br>família') +
+      '</h1><p>' +
+      (park
+        ? data.length + ' parques para escolher entre a calmaria da piscina e o frio na barriga.'
+        : data.length + ' passeios para descobrir entre a praia, o campo e os parques.') +
+      '</p><a class="toclink" href="#indice">Abrir o sumário ' +
+      icon('ArrowRight') +
+      '</a></div>',
+    false,
+  )
+  const tocPages = Math.ceil(data.length / 6)
+  const start = 2 + tocPages + (park ? 1 : 0)
+  const per = Math.ceil(data.length / tocPages)
+  for (let n = 0; n < tocPages; n++) {
+    add(
+      'toc',
+      n ? 'indice' + n : 'indice',
+      top('Edição ' + pad(conf.number) + ' · ' + conf.date.slice(0, 4)) +
+        '<span class="eyebrow">Sumário &nbsp; / &nbsp; ' +
+        (n + 1) +
+        ' de ' +
+        tocPages +
+        '</span><h1>' +
+        (n ? 'Mais passeios' : 'Por onde ir?') +
+        '</h1>' +
+        data
+          .slice(n * per, n * per + per)
+          .map(
+            (d, j) =>
+              '<a class="item" href="#' +
+              d.id +
+              '">' +
+              image(d.photos[0]) +
+              '<div>' +
+              escape(trim(d)) +
+              '<small>' +
+              escape(d.city) +
+              '</small></div><b>' +
+              pad(start + (n * per + j) * 2) +
+              '</b></a>',
+          )
+          .join('') +
+        '<p>Toque no nome para abrir a matéria. O botão Sumário traz você de volta.</p><div class="nextline"><a class="button" href="#' +
+        (n + 1 < tocPages ? 'indice' + (n + 1) : park ? 'perfis' : data[0].id) +
+        '">' +
+        (n + 1 < tocPages
+          ? 'Continuar o sumário'
+          : park
+            ? 'Escolher pelo perfil'
+            : 'Começar a leitura') +
+        ' ' +
+        icon('ArrowRight') +
+        '</a></div>',
+    )
+  }
+  if (park)
+    add(
+      'profiles',
+      'perfis',
+      top('Especial de parques') +
+        '<h2>Qual é o ritmo<br>da sua turma?</h2>' +
+        columns
+          .map(([tag, title, body]) => {
+            const group = data
+              .filter((x) => x.tags.includes(tag))
+              .sort((a, b) =>
+                tag === 'Crianças'
+                  ? Number(b.id === 'arco-iris') - Number(a.id === 'arco-iris')
+                  : tag === 'Descanso'
+                    ? Number(b.id === 'cascata-carolina') - Number(a.id === 'cascata-carolina')
+                    : 0,
+              )
+              .slice(0, 2)
+            return group.length
+              ? '<a class="profile" href="#' +
+                  group[0].id +
+                  '"><strong>' +
+                  title +
+                  ' ↗</strong><p>' +
+                  group.map((x) => escape(trim(x))).join(' ou ') +
+                  '. ' +
+                  body +
+                  '</p></a>'
+              : ''
+          })
+          .join(''),
+    )
+  for (const [i, d] of data.entries()) {
+    const place = escape(trim(d)),
+      main = park ? d.photos[1] || d.photos[0] : d.photos[0]
+    const first = d.story
+    const head = d.title
+    const uri = host + link(d)
+    add(
+      'intro',
+      d.id,
+      '<div class="bleed">' +
+        image(main, 'full') +
+        '<span class="pill">' +
+        pad(i + 1) +
+        ' / ' +
+        escape(d.city) +
+        '</span>' +
+        (main ? '<span class="credit">Foto · ' + escape(main.credit) + '</span>' : '<strong class="plain">'+place+'</strong>') +
+        '</div><div class="body"><div class="eyebrow">' +
+        escape(categories[d.category][0]) +
+        ' · SC</div><h2>' +
+        place +
+        '</h2><p>' +
+        escape(first) +
+        '</p></div><div class="nextline"><a class="button" href="#pratico-' +
+        d.id +
+        '">Guia prático ' +
+        icon('ArrowRight') +
+        '</a>' +
+        (d.video
+          ? '<a class="button light" href="https://www.youtube.com/watch?v=' +
+            d.video +
+            '">' +
+            icon('Play') +
+            ' Vídeo</a>'
+          : '') +
+        '</div>',
+    )
+    add(
+      'practical',
+      'pratico-' + d.id,
+      top('Guia prático &nbsp; / &nbsp; ' + pad(i + 1)) +
+        '<div class="duo">' +
+        image(d.photos[park ? 0 : 1]) +
+        image(d.photos[2]) +
+        '</div><div class="body"><div class="eyebrow">' +
+        place +
+        ' · ' +
+        escape(d.city) +
+        '</div><h2>' +
+        escape(head) +
+        '</h2><p>' +
+        escape(d.tip) +
+        '</p><div class="note"><strong>Planeje a visita</strong><p>' +
+        escape(d.note) +
+        '</p></div></div><div class="nextline"><a class="button" href="' +
+        uri +
+        '#planejar">Preços e horários ' +
+        icon('ArrowUpRight') +
+        '</a><a class="button light" href="' +
+        escape(gps(d)) +
+        '">' +
+        icon('Navigation') +
+        ' Rota</a></div>',
+    )
+  }
+  add(
+    'end',
+    'fim',
+    top('Estúdio Evidência') +
+      '<h2>Da nossa família para a sua.</h2><p>Somos Anderson e Elaine, fotógrafos e pais de dois filhos. Entre um passeio e outro, aprendemos que uma boa viagem começa com uma escolha que funciona para todos.</p><p>Este roteiro nasceu de pesquisa nos canais dos destinos. Consulte a ficha de cada destino para conferir as fontes e os canais oficiais.</p><a class="button" href="' +
+      host +
+      '/">Explorar no celular ' +
+      icon('ArrowUpRight') +
+      '</a><a class="button" href="' +
+      host +
+      '/guias/' +
+      (park ? 'verao-sc' : 'parques-aquaticos') +
+      '.pdf">Baixar ' +
+      (park ? 'o guia geral' : 'o especial de parques') +
+      ' ' +
+      icon('Download') +
+      '</a><p class="small">Capa · ' +
+      coverName +
+      '<br>Pesquisa editorial · ' +
+      conf.date.split('-').reverse().join('/') +
+      '<br>veraosc.com.br</p>',
+  )
+  const html =
+    '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Verão SC · ' +
+    title +
+    '</title><style>@font-face{font-family:Jakarta;src:url(jakarta.woff2);font-weight:200 800}@font-face{font-family:Serif;src:url(serif.woff2)}' +
+    css +
+    '</style><body class="' +
+    (park ? 'park' : 'general') +
+    '">' +
+    pages.join('') +
+    '</body></html>'
+  if (/R\$|\b\d{1,2}h\d*\b|\b\d{1,2}:\d\d\b/i.test(html.replace(/<[^>]*>/g, '')))
+    throw Error('Valor ou horário no PDF')
+  const file = folder + '/index.html'
+  put(file, html)
+  let pageCount = pages.length
+  const browser = await chromium.launch(browserOptions())
+  try {
+    const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 })
+    await page.goto(pathToFileURL(file).href)
+    await page.evaluate(() => document.fonts.ready)
+    const conflicts = await page.evaluate(() => {
+      const bad: string[] = []
+      // Redistribuir textos por altura medida e atualizar os destinos do sumário.
+      for (const original of document.querySelectorAll<HTMLElement>('.intro,.practical')) {
+        let sheet = original,
+          pass = 0
+        while (pass < 30) {
+          const area = sheet.querySelector<HTMLElement>('.body')!
+          const actions = sheet.querySelector<HTMLElement>('.nextline')!
+          if (!(area.getBoundingClientRect().bottom + 8 > actions.getBoundingClientRect().top)) break
+          const paragraphs = Array.from(area.querySelectorAll('p'))
+          const overflow: HTMLElement[] = []
+          for (const p of paragraphs.reverse()) {
+            if (!(area.getBoundingClientRect().bottom + 8 > actions.getBoundingClientRect().top)) break
+            const parent = p.closest<HTMLElement>('.note') || p
+            if (parent !== p) {
+              parent.remove()
+              overflow.unshift(parent)
+              continue
+            }
+            const words = (p.textContent || '').split(' ')
+            const removed: string[] = []
+            while (words.length > 0 && (area.getBoundingClientRect().bottom + 8 > actions.getBoundingClientRect().top)) {
+              removed.unshift(words.pop()!)
+              p.textContent = words.join(' ')
+            }
+            if (removed.length) {
+              const next = p.cloneNode(false) as HTMLElement
+              next.textContent = removed.join(' ')
+              overflow.unshift(next)
+            }
+          }
+          if ((area.getBoundingClientRect().bottom + 8 > actions.getBoundingClientRect().top) || !overflow.length) {
+            bad.push(original.id + ' sem espaço para o título')
+            break
+          }
+          const extra = sheet.cloneNode(true) as HTMLElement
+          extra.id = original.id + '-mais-' + ++pass
+          extra.querySelector('.bleed,.duo')?.remove()
+          extra.classList.remove('intro')
+          extra.classList.add('practical')
+          const body = extra.querySelector<HTMLElement>('.body')!
+          const head = body.querySelector('h2')!
+          body.replaceChildren(head, ...overflow)
+          head.textContent = original.querySelector('h2')!.textContent
+          const more = document.createElement('a')
+          more.className = 'button'
+          more.href = '#' + extra.id
+          more.textContent = 'Continuar a leitura →'
+          actions.replaceChildren(more)
+          sheet.after(extra)
+          sheet = extra
+        }
+      }
+      const sheets = Array.from(document.querySelectorAll<HTMLElement>('.page'))
+      for (const [n, sheet] of sheets.entries()) {
+        const folio = sheet.querySelector('.bottom span')
+        if (folio) folio.textContent = 'VERÃO SC   /   ' + String(n + 1).padStart(2, '0')
+      }
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a.item')) {
+        const go = sheets.findIndex((s) => s.id === a.hash.slice(1))
+        if (go < 0) bad.push(a.href)
+        else a.querySelector('b')!.innerText = String(go + 1).padStart(2, '0')
+      }
+      for (const sheet of document.querySelectorAll<HTMLElement>('.page')) {
+        const block = sheet.querySelector<HTMLElement>('.body')
+        const max = sheet.querySelector<HTMLElement>('.nextline,.bottom')
+        if (block && max && block.getBoundingClientRect().bottom + 6 > max.getBoundingClientRect().top)
+          sheet.classList.add('sizesmall')
+        const el = block || sheet.querySelector<HTMLElement>('.profile:last-of-type,.small,.toc p')
+        if (el && max && el.getBoundingClientRect().bottom + 4 > max.getBoundingClientRect().top)
+          bad.push(sheet.id)
+        if (sheet.scrollWidth > 361 || sheet.scrollHeight > 641) bad.push(sheet.id + ' overflow')
+      }
+      return bad
+    })
+    if (conflicts.length) throw Error('Revisar diagramação ' + conflicts)
+    await sharp(await page.screenshot())
+      .webp({ quality: 85 })
+      .toFile(out + '.webp')
+    pageCount = await page.locator('.page').count()
+    put(file, await page.content())
+    if (process.env.PRINT_ENGINE !== 'chromium') {
+      const executable =
+        process.env.CHROME_PATH ||
+        (existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')
+          ? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+          : chromium.executablePath())
+      const bin = resolve('node_modules/@vivliostyle/cli/dist/cli.js')
+      execFileSync(
+        process.execPath,
+        [bin, 'build', file, '-o', out + '.pdf', '--executable-browser', executable],
+        { stdio: 'inherit' },
+      )
+    } else
+      await page.pdf({
+        path: out + '.pdf',
+        preferCSSPageSize: true,
+        printBackground: true,
+        tagged: true,
+        outline: true,
+      })
+  } finally {
+    await browser.close()
+  }
+  const manifest = {
+    signature,
+    kind,
+    pages: pageCount,
+    digest: sha(readFileSync(out + '.pdf')),
+    bytes: readFileSync(out + '.pdf').length,
+  }
+  put(folder + '/manifest.json', manifest)
+  return manifest
+}

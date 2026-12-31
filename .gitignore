@@ -1,0 +1,16 @@
+node_modules/
+.astro/
+dist/
+.cache/
+.env*
+!.env.example
+.review/
+.private/
+*.log
+*.tsbuildinfo
+artifacts/
+.DS_Store
+Thumbs.db
+.pnpm-store/
+*.local
+.vscode/

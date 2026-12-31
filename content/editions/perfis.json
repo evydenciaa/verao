@@ -1,0 +1,32 @@
+{
+  "zacarias": {
+    "title": "Uma base para a turma",
+    "story": "A Ilha das Crianças e a piscina aquecida facilitam o reencontro de quem vai às rampas com quem fica na água. Os quiosques ajudam a organizar o almoço em grupo.",
+    "tip": "Faça a primeira volta em família e escolha uma referência para os reencontros. Depois, tente as curvas do Caracol ou combine uma descida na Rampa da Boia.",
+    "note": "Antes de montar o cardápio, verifique a política de alimentos. O parque restringe recipientes de vidro e diferencia as áreas de consumo."
+  },
+  "cavera-country": {
+    "title": "Parque com pernoite",
+    "story": "O Caverá combina piscinas e toboáguas com alternativas de hospedagem no próprio complexo. Vale olhar com atenção se a viagem até Araranguá já ocupar boa parte do dia.",
+    "tip": "Use o castelo como referência para conhecer o complexo. Reserve um intervalo entre as piscinas para decidir se a família prefere voltar à água ou descansar.",
+    "note": "Compare as acomodações no canal de reservas. Confirme por escrito em quais dias o acesso ao parque está previsto no pacote."
+  },
+  "cascata-carolina": {
+    "title": "Entre a mata e a piscina",
+    "story": "A trilha ecológica dá à Cascata Carolina um ritmo diferente. É uma escolha para quem quer sair da piscina, caminhar um pouco e voltar para os toboáguas.",
+    "tip": "Procure no contorno da piscina as curvas do mapa catarinense. A área infantil e a ponte são outras opções para alternar brincadeiras sem repetir o percurso.",
+    "note": "Leve em conta as condições do caminho. Pergunte à equipe quais trechos e atrações estão disponíveis no dia."
+  },
+  "cascaneia": {
+    "title": "Do Tornado à Ilha Pirata",
+    "story": "Um grupo com crianças e adolescentes encontra dois roteiros possíveis. Enquanto parte da turma explora a Ilha Pirata, outra pode conhecer as descidas do Tornado e do Abismo.",
+    "tip": "Comece pelo mapa e marque uma atração de cada perfil. A piscina principal aquecida é uma referência para reagrupar a turma antes da próxima rodada.",
+    "note": "Verifique os critérios de acesso por brinquedo. Para esticar o passeio, veja as opções de hotel e confirme as condições da reserva."
+  },
+  "arco-iris": {
+    "title": "Uma descida em dupla",
+    "story": "O Tsunami coloca duas pessoas na mesma boia. Para os pequenos, o Castelo Tibum muda a escala da brincadeira com chafariz e toboágua individual.",
+    "tip": "Compare a descida do ToboÁguia com a do Tapete Mágico. O intervalo entre elas pode ser uma passagem pela piscina infantil ou uma pausa junto às mesas.",
+    "note": "Antes de comprar, confira as regras das boias e as condições das churrasqueiras. A reserva do espaço pode ser separada da entrada."
+  }
+}

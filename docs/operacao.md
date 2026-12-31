@@ -1,0 +1,60 @@
+# Operação editorial
+
+## Da URL até a prévia
+
+Cada ação parte da raiz com Node 24. Os exemplos a seguir usam o Zacarias, cuja ficha fica em [content/destinations/zacarias](../content/destinations/zacarias/index.json). As fontes brutas não entram nos arquivos publicados.
+
+```sh
+pnpm guide add https://www.parqueaquaticozacarias.com.br/ https://www.instagram.com/parqueazacarias/ https://www.facebook.com/parqueazacarias/
+pnpm guide discover zacarias
+pnpm guide inventory zacarias
+pnpm guide media zacarias
+pnpm guide verify zacarias
+pnpm guide editorial zacarias
+pnpm guide check-videos
+```
+
+O agente pode usar `pnpm guide prepare <links>` no lugar da entrada separada. Links do mesmo local são reunidos. Quando houver fonte nova, divergência ou conteúdo insuficiente, a CLI grava uma tarefa privada. O Codex ou Antigravity lê os dados e faz a interpretação editorial durante a sessão. A geração não chama serviço de IA pago. Para conhecer outra unidade, faça uma segunda entrada. Identifique explicitamente uma unidade existente com `--id <id>` quando a URL nova não puder ser associada.
+
+Os arquivos privados ficam em `~/.verao-sc/destinations/<id>/`. O parâmetro de ambiente `VERAO_PRIVATE` permite outro diretório fora do Git. O arquivo `inventory.json` relaciona os trechos, fontes, links e candidatos de mídia. Os registros de coleta mantêm datas e versões anteriores quando a fonte muda. Use `pnpm guide refresh --all` para comparar o catálogo completo, ou `refresh <id> --browser` para uma página que exija JavaScript. Verifique os dados decisivos na página real. Ao encontrar bloqueio, use fontes disponíveis e registre a lacuna. Uma falha isolada não apaga a pesquisa anterior.
+
+### Preparar nova ficha
+
+Crie `draft.json` na pasta privada da unidade usando o [schema](../packages/schemas/catalog.ts). O título e o relato de divulgação devem ser redação original. Aponte os campos `sources` e `site` para as fontes efetivamente conferidas, com a URL cadastrada como principal. Guarde um mapa com fonte, data e validade por campo sensível em `evidence.json`. Mantenha preço e horário só em `service`. Comprove a modalidade, datas e exceções. Se estiverem incertos, informe como consultar a bilheteria. A página omite dados vencidos e preserva a orientação de consulta.
+
+Para organizar fotos use `pnpm guide photo <id> <url-do-inventário> "Legenda da cena" "Crédito do titular"`. A seleção fica em `selection.json`. Omita o campo `photos` no rascunho para importar a seleção nessa ordem. A primeira é a abertura da web, a segunda pode abrir o especial. Compare enquadramento, ponto de interesse, diversidade e direitos. A pontuação automática em `media.json` é auxiliar. A foto original permanece privada. Para falhas de rede, selecione outra foto verificável ou empregue o tratamento tipográfico. Não atribua o material do local ao Estúdio.
+
+```sh
+pnpm guide import <id> geral parques
+pnpm guide prepare
+```
+
+O comando inclui a unidade no site. Passe `geral` para entrar na revista geral e `parques` para entrar no especial. O especial aceita apenas parques aquáticos. As listas em `content/editions` determinam a ordem. Uma inclusão nova incrementa a respectiva versão. Para alterações em matérias já incluídas, ajuste o número e a data da revista afetada. Para inserir texto exclusivo de comparação, use `perfis.json`. Um destino sem fontes suficientes fica no material de pesquisa até a conferência.
+
+### Direitos e selos
+
+O estado `review` permite apenas prova interna. `withdrawn` exclui a peça. Para `web`, `pdf` ou `both`, anote no arquivo privado `evidence.json` a comprovação do respectivo canal em `media[hash]` com `proof`, `channel` e `until` em formato AAAA-MM-DD. Registre a referência ao documento de autorização, o titular e eventuais restrições. Licença vencida pede revisão. Guarde os comprovantes fora do Git e confira se o uso abrange os recortes, a distribuição e a prévia compartilhada.
+
+O selo de pesquisa indica consulta editorial. Cada selo adicional requer registro próprio na chave do selo com `proof`. As chaves são `verificado`, `visita`, `autoral`, `avaliacao` e `parceiro`. O fato de conhecer uma unidade não valida as demais. Não publique nomes ou idades de menores como metadados de visita.
+
+### Mídia e vídeos
+
+O site oferece incorporação do YouTube sob demanda com link de saída. Os PDFs apontam ao vídeo. Confirme título, autoria e relação com a unidade. Links de redes sociais são pistas para pesquisa nos canais públicos ou nos ambientes autorizados. Não contorne restrições de plataforma. Para material próprio ou licenciado, coloque no arquivo privado `video-rights.json` as chaves `file` com caminho absoluto, `permission` verdadeira, `proof` e `until`. Use `pnpm guide video <id>` para amostragem de cenas e extração de voz com FFmpeg. Com `WHISPER_BIN` e `WHISPER_MODEL` locais, o comando também produz legendas de trabalho. Revise falas e minutagem. Não publique transcrições ou trilhas de terceiros.
+
+### Provas e distribuição
+
+```sh
+pnpm guide build:pdf --edition geral
+pnpm guide build:pdf --edition parques
+pnpm guide build:web
+pnpm guide prepare
+pnpm guide preview
+```
+
+A prova de referência tem páginas de 360 × 640 CSS px. O gerador calcula os atalhos do sumário novamente após inserir uma continuação. Conferir texto em todas as fotos e ler as páginas no tamanho de destino. HTML e arquivos auxiliares ficam em `.cache/books/`. A impressão padrão usa Vivliostyle. O motor alternativo do Chromium é selecionável com `PRINT_ENGINE=chromium`. Uma revisão local preserva os arquivos e as capturas por tamanho. Consulte o [manual da VPS](../infra/contabo.md) quando houver pedido de publicação.
+
+### Marketing e parcerias
+
+`pnpm guide contacts <id>` retorna canais, estado de marketing, histórico e permutas. As sugestões em `pendingReview` podem incluir prestadores ou outras filiais. Valide cada canal e confirme o destinatário antes de enviar. Nenhum comando faz disparos. Registre um evento com `pnpm guide contacts <id> --record '<JSON>'`, passando `channel`, `state`, observação e próximo passo. Estados disponíveis incluem rascunho, enviado, automática, resposta, encaminhado, sem retorno, marketing confirmado, permuta e recusado. Para permutas, inclua contrapartida, prazos, entregas e direitos de mídia.
+
+Mantenha uma cópia privada com controle de acesso da pasta de operação e do histórico aprovado. Para testar a restauração, aponte `VERAO_PRIVATE` para uma cópia externa, compare o manifesto da revisão e abra a prévia. Uma conversa comercial jamais muda uma recomendação automaticamente.

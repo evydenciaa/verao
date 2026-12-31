@@ -1,0 +1,93 @@
+{
+  "id": "arco-iris",
+  "category": "parques-aquaticos",
+  "name": "Parque Aquático Arco-Íris",
+  "city": "Antônio Carlos",
+  "address": "Rua Matias Petry Junior, 1600 · Guiomar",
+  "brand": "arco-iris",
+  "site": "https://www.parqueaquaticoarcoiris.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://www.parqueaquaticoarcoiris.com.br/ingressos"
+    }
+  ],
+  "instagram": "parqueaquaticoarcoiris",
+  "whatsapp": "5548984469813",
+  "facebook": "arcoirisparque",
+  "video": "vlZX_qgjr_Q",
+  "caption": "Arrepius em movimento",
+  "story": "Uma boia, dois lugares e um caminho cheio de curvas. O Tsunami é uma das opções para brincar em dupla na Grande Florianópolis. Os menores têm o Castelo Tibum para explorar.",
+  "title": "Curvas em boa companhia",
+  "tip": "Combine quem vai na boia antes de entrar na fila e confira as restrições. Para uma pausa, procure a área de mesas ou volte aos chafarizes com os pequenos.",
+  "note": "O parque oferece churrasqueiras. Verifique a disponibilidade e o que pode entrar no local antes de preparar a bolsa térmica.",
+  "tags": [
+    "Crianças",
+    "Adrenalina",
+    "Economia"
+  ],
+  "attractions": [
+    "Tsunami",
+    "ToboÁguia",
+    "Tapete Mágico",
+    "Castelo Tibum",
+    "Piscina infantil"
+  ],
+  "service": {
+    "hours": "O site indica atendimento diário das 9h às 18h na temporada. Confirme no calendário.",
+    "pricing": "Selecione a data para consultar as condições de compra antecipada.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.parqueaquaticoarcoiris.com.br/",
+    "https://www.parqueaquaticoarcoiris.com.br/contato",
+    "https://www.parqueaquaticoarcoiris.com.br/ingressos"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "4_15",
+      "alt": "ToboÁguia",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/6xffh1jx9ick4k88/file/toboaguia.webp?h=1a4bc11069bb0e84f2a6217f6219db8996c78b73&nmf=20251009181830",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "e2a7edd709f4f6fd010ab3263a746197e62ed73c2842dcf09ec41bb79573db5d"
+    },
+    {
+      "key": "4_12",
+      "alt": "Tsunami",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/3yln6dn5j4mcgsso/file/tsunami.webp?h=5364dd039e630a4088ef51a802bee89d8ed4ee61&nmf=20261224125414",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "d655d137e720be49c77d656eb81afb44bd426ca4b0f622724da8bd979589d373"
+    },
+    {
+      "key": "4_21",
+      "alt": "Piscina infantil",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/38ot3taia9k4okck/file/piscina-infantil.webp?h=d7907a0fef376a27f34bbf8c79cb5f2085ea0e1b&nmf=20251009181525",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "16ee4c676c481e96d5849dc9f64344cba679b67769d6ef4e54f8c898cfcc6b7b"
+    },
+    {
+      "key": "4_24",
+      "alt": "Papa Fila",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/37y72pe3izeoow0k/file/papa-fila.webp?h=50bde654e12b989abacda81a186a5804cca4482b&nmf=20251009181440",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "12c2a0b2355a590097d2651e89ed35481abac1b158b6dd959dd839c635c6b1df"
+    },
+    {
+      "key": "4_18",
+      "alt": "Tapete Mágico",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/1tf80aaehbj4o00c/file/tapete-magico.webp?h=a1be2d581045bb0f5cb38e3ac0cc952e5f8a60d5&nmf=20251009181650",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "7f60e56030b78e603b9738e12077eafd38715fedf557b802c15f7ab61ec4e2ba"
+    }
+  ],
+  "videoAuthor": "Parque Aquático Arco-íris"
+}

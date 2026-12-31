@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cadastro de um destino"
+  short_description: "Receber um ou vários links da mesma unidade, cadastrar"
+  default_prompt: "Use $destination-intake para receber um ou vários links da mesma unidade, cadastrar fontes e evitar duplicatas no Verão SC."

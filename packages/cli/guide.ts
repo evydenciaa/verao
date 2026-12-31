@@ -1,0 +1,145 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, copyFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { json, put, secret, dest, vault, safe } from './io.ts'
+import { intake, discover } from './intake.ts'
+import { catalog, ed, verify, schema, link } from '../schemas/catalog.ts'
+import { inventory, rank, contacts, analyzeVideo } from './research.ts'
+import { draftPhoto, importDraft } from './editor.ts'
+import { videoCheck } from './video-check.ts'
+import { assets } from './assets.ts'
+import { pdf } from '../../apps/magazine/build.ts'
+import { audit } from './audit.ts'
+import { serve } from './server.ts'
+import { rev, snapshot, approve, deploy } from '../publishing/release.ts'
+const [op = 'doctor', ...args] = process.argv.slice(2)
+const flag = (k: string) => args.includes(k)
+const get = (k: string) => args[args.indexOf(k) + 1]
+const urls = args.filter((x) => x.startsWith('https://'))
+const id = args[0]
+const out = (x: any) => console.log(JSON.stringify(x, null, 2))
+if (flag('--public')) process.env.VERAO_RELEASE = '1'
+const ids = flag('--all') ? ed('site').ids : [id]
+const dynamic = (s: string) => flag('--browser') || s === 'beto-carrero-world'
+function validate() {
+  for (const k of ['site', 'geral', 'parques']) catalog(k)
+}
+async function buildWeb() {
+  for (const k of ['geral', 'parques']) await pdf(k)
+  const links = ['/', '/explorar/', '/guias/', '/parques-aquaticos/', ...catalog().map(link)]
+  put(
+    '.cache/web/sitemap.xml',
+    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      links.map((k) => '<url><loc>https://veraosc.com.br' + k + '</loc></url>').join('') +
+      '</urlset>',
+  )
+  put(
+    '.cache/web/robots.txt',
+    process.env.VERAO_RELEASE === '1'
+      ? 'User-agent: *\nAllow: /\nSitemap: https://veraosc.com.br/sitemap.xml\n'
+      : 'User-agent: *\nDisallow: /\n',
+  )
+  for (const [folder, slug] of [
+    ['@fontsource-variable/plus-jakarta-sans', 'jakarta'],
+    ['@fontsource/dm-serif-display', 'serif'],
+  ])
+    copyFileSync('node_modules/' + folder + '/LICENSE', '.cache/web/fonts/' + slug + '-license.txt')
+  execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--root', 'apps/web'], {
+    env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
+    stdio: 'inherit',
+  })
+}
+async function run() {
+  mkdirSync(vault, { recursive: true })
+  if (op === 'doctor') {
+    validate()
+    return {
+      node: process.version,
+      private: vault,
+      counts: ['site', 'geral', 'parques'].map((k) => [k, ed(k).ids.length]),
+      tools: ['git', 'ffmpeg', 'pnpm'].map((c) => {
+        try {
+          execFileSync(
+            c === 'pnpm' && process.platform === 'win32' ? 'where' : c,
+            c === 'pnpm' && process.platform === 'win32'
+              ? ['pnpm']
+              : [c === 'ffmpeg' ? '-version' : '--version'],
+            { stdio: 'ignore' },
+          )
+          return [c, true]
+        } catch {
+          return [c, false]
+        }
+      }),
+      whisper: !!process.env.WHISPER_BIN,
+    }
+  }
+  if (op === 'add' || (op === 'prepare' && urls.length)) {
+    const key = intake(urls, flag('--id') ? get('--id') : undefined)
+    const fresh = await discover(key, dynamic(key))
+    out(fresh)
+    const result = inventory(key)
+    if (
+      !existsSync(dest(key) + 'index.json') ||
+      op === 'add' ||
+      fresh.results.some((x) => x.changed || x.erro)
+    ) {
+      put(secret(key) + '/task.json', {
+        ...result,
+        step: 'Conferir evidências, mídias e cadastro. Depois executar prepare sem links.',
+      })
+      return { task: secret(key) + '/task.json', ...result }
+    }
+  }
+  if (['inventory', 'discover', 'verify', 'editorial', 'media', 'refresh', 'video'].includes(op)) {
+    const report = []
+    for (const key of ids) {
+      safe(key)
+      if (op === 'discover' || op === 'refresh') report.push(await discover(key, dynamic(key)))
+      if (op === 'inventory' || op === 'refresh') report.push(inventory(key))
+      if (op === 'media') report.push({ id: key, ranking: await rank(key) })
+      if (op === 'video') report.push(analyzeVideo(key))
+      if (op === 'verify' || op === 'editorial') {
+        const d = verify(schema.parse(json(dest(key) + 'index.json')))
+        report.push({
+          id: key,
+          photos: d.photos.length,
+          editions: ['site', 'geral', 'parques'].filter((k) => ed(k).ids.includes(key)),
+          ...(op === 'editorial' ? { story: d.story, title: d.title, tip: d.tip, note: d.note } : {}),
+        })
+      }
+    }
+    return report
+  }
+  if (op === 'photo') return draftPhoto(id, args[1], args[2], args[3])
+  if (op === 'import') return importDraft(id, args.slice(1))
+  if (op === 'check-videos') return videoCheck()
+  if (op === 'contacts') return contacts(id, flag('--record') ? get('--record') : undefined)
+  if (['build:web', 'build:pdf', 'prepare'].includes(op)) {
+    validate()
+    await assets()
+    if (op === 'build:pdf') return pdf(flag('--edition') ? get('--edition') : 'geral')
+    await buildWeb()
+    if (op === 'prepare') return snapshot()
+    return { dir: resolve('dist') }
+  }
+  if (op === 'audit') {
+    const r = id ? rev(id) : null
+    return audit(r?.files || 'dist', r?.folder || '.review')
+  }
+  if (op === 'preview') {
+    const r = rev(id)
+    const server = await serve(r.files, Number(process.env.PORT || 4321))
+    console.log(server.url + ' · ' + r.id)
+    return json(r.folder + '/audit.json')
+  }
+  if (op === 'approve') return approve(id, args[1])
+  if (op === 'publish' || op === 'rollback') return deploy(id, op === 'rollback')
+  throw Error('Comando desconhecido. Consulte o README.')
+}
+run()
+  .then(out)
+  .catch((e) => {
+    console.error(e)
+    process.exitCode = 1
+  })

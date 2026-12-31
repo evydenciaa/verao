@@ -1,0 +1,91 @@
+{
+  "id": "tamar-florianopolis",
+  "category": "natureza",
+  "name": "Projeto TAMAR",
+  "city": "Florianópolis",
+  "address": "Rua Professor Ademir Francisco, s/n · Barra da Lagoa",
+  "brand": "tamar-florianopolis",
+  "site": "https://www.tamar.org.br/centros_visitantes.php?cod=8",
+  "links": [
+    {
+      "label": "Planejar visita",
+      "url": "https://ingressosfloripa.tamar.org.br/"
+    }
+  ],
+  "instagram": "",
+  "whatsapp": "",
+  "facebook": "",
+  "video": "iliTfvgadMQ",
+  "caption": "O centro de visitantes de Florianópolis",
+  "story": "Na Barra da Lagoa, uma visita aos tanques transforma a curiosidade sobre o fundo do mar em conversa sobre conservação. Há aquários com animais da região e espaços de educação ambiental.",
+  "title": "Olho no olho com as tartarugas",
+  "tip": "Proponha um desafio de observação. Cada pessoa escolhe um detalhe do casco ou das nadadeiras para perguntar à equipe no fim da visita.",
+  "note": "A programação das atividades pode mudar. Verifique no centro de visitantes os encontros previstos e os documentos para meia-entrada.",
+  "tags": [
+    "Natureza",
+    "Cultura",
+    "Crianças"
+  ],
+  "attractions": [
+    "Tanques de tartarugas",
+    "Aquários",
+    "Exposições",
+    "Atividades educativas"
+  ],
+  "service": {
+    "hours": "Todos os dias, 9h30 às 18h. Há horários especiais no Natal e no Ano Novo.",
+    "pricing": "Inteira R$ 44 e meia R$ 22. Confira documentação, isenções e possíveis alterações.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.tamar.org.br/centros_visitantes.php?cod=8",
+    "https://ingressosfloripa.tamar.org.br/"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "9_18",
+      "alt": "Tartarugas no tanque",
+      "source": "https://www.tamar.org.br/fotos/DN09_C_1636.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "4e47d8b70643fbd4cd2d6e9da5924174d479f07f3af9fdfaf053c5343a4556a4"
+    },
+    {
+      "key": "9_14",
+      "alt": "Observação pela janela",
+      "source": "https://www.tamar.org.br/fotos/Carretel6_.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "4acc2a0d4b3916f288342899177f2d98bbfb2ab17cb6c2eb7d187f33d811393f"
+    },
+    {
+      "key": "9_23",
+      "alt": "Tanques do centro",
+      "source": "https://www.tamar.org.br/fotos_news/images/Tanques%20e%20aquarios.JPG",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "76246d2c1dcec2bb7cdefe24189d1dd52e6628b86db472987005a453c2506733"
+    },
+    {
+      "key": "9_28",
+      "alt": "Atividade educativa",
+      "source": "https://www.tamar.org.br/fotos_news/images/Atividades_interativas_.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "667848b9e124bc93269178e7a17583896d6728e484d195dc2bf52483b4431881"
+    },
+    {
+      "key": "9_15",
+      "alt": "Área externa",
+      "source": "https://www.tamar.org.br/fotos/Carretel5_.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "f5ec4cb1873d9bbebfd15ba7f004d2fbcd7b8abc3425d7d1ca10eeb5ba4ca1b8"
+    }
+  ],
+  "videoAuthor": "Rolê Aleatório"
+}

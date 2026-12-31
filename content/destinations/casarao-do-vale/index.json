@@ -1,0 +1,97 @@
+{
+  "id": "casarao-do-vale",
+  "category": "fazendas",
+  "name": "Hotel Fazenda Casarão do Vale",
+  "city": "Massaranduba",
+  "address": "Rua Rio Bonito, 222",
+  "brand": "casarao-do-vale",
+  "site": "https://www.casaraodovale.com.br/",
+  "links": [
+    {
+      "label": "Passar o dia",
+      "url": "https://www.casaraodovale.com.br/pacotes/day-use"
+    },
+    {
+      "label": "Reservar estadia",
+      "url": "https://wa.me/554733801717"
+    }
+  ],
+  "instagram": "hotelfazendacasaraodovale",
+  "whatsapp": "554733801717",
+  "facebook": "hotelfazendacasaraodovale",
+  "video": "j6uuSeJrzec",
+  "caption": "O hotel fazenda em vídeo",
+  "story": "A paisagem muda nos últimos quilômetros de estrada de chão. No Casarão, dá para conhecer a fazendinha, olhar o lago de perto e trocar o movimento da piscina pelo balanço de um pedalinho.",
+  "title": "Um dia com gosto de campo",
+  "tip": "Escolha o passeio de um dia se a ideia é voltar para casa depois das atividades. Para esticar a viagem, consulte a programação da hospedagem.",
+  "note": "O trecho final tem cerca de cinco quilômetros sem pavimentação. Confira refeições, atividades disponíveis e condições de acesso na modalidade escolhida.",
+  "tags": [
+    "Natureza",
+    "Crianças",
+    "Hospedagem",
+    "Descanso"
+  ],
+  "attractions": [
+    "Fazendinha",
+    "Piscinas",
+    "Pedalinho",
+    "Passeio a cavalo"
+  ],
+  "service": {
+    "hours": "Confira a programação do day use ou os horários da estadia.",
+    "pricing": "Datas, refeições e número de hóspedes mudam a cotação.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.casaraodovale.com.br/",
+    "https://www.casaraodovale.com.br/faq/",
+    "https://www.casaraodovale.com.br/pacotes/day-use"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "5_17",
+      "alt": "Fachada do hotel fazenda",
+      "source": "https://www.casaraodovale.com.br/img/fachada-recepcao-jardim-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "7e0c111316afd370b867c966161a52ff98d091530239d35a04ac1df921ccc174"
+    },
+    {
+      "key": "5_18",
+      "alt": "Passeio a cavalo",
+      "source": "https://www.casaraodovale.com.br/img/passeio-a-cavalo-trilha-lagoa-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "9163a8e8e261cae2716984403eb79806d128a20a7b5b61a055f0f2dec67b0683"
+    },
+    {
+      "key": "5_20",
+      "alt": "Animais da fazendinha",
+      "source": "https://www.casaraodovale.com.br/img/fazendinha-criancas-ovelha-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "06e4238ec1ecf3daa5ce5d026f197c812d91ba8bae363c109e22195b5e97eb22"
+    },
+    {
+      "key": "5_19",
+      "alt": "Pedalinho",
+      "source": "https://www.casaraodovale.com.br/img/pedalinho-lago-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "33f4b6acb8d7620f3226c4a25bf5254a1bc6e5d8662d635379bf74f2bc3a9ad7"
+    },
+    {
+      "key": "5_3",
+      "alt": "Recreação na água",
+      "source": "https://www.casaraodovale.com.br/img/piscina-externa-pai-filha-diversao-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/detail.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "fdb35fbca141f947e6cd6f50a128d3cead5ab985dec6ed1db15bcf096f809342"
+    }
+  ],
+  "videoAuthor": "Hotel Fazenda Casarão do Vale"
+}

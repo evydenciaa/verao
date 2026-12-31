@@ -1,0 +1,74 @@
+{
+  "id": "wow-joinville",
+  "category": "coberto",
+  "name": "WoW Park · Garten Shopping",
+  "city": "Joinville",
+  "address": "Av. Rolf Wiest, 333 · Loja 146 · Bom Retiro",
+  "brand": "wow",
+  "site": "https://wowpark.com.br/unidade/joinville-sc-garten-shopping",
+  "links": [
+    {
+      "label": "Consultar unidade",
+      "url": "https://wa.me/558001455000"
+    }
+  ],
+  "instagram": "wow.park",
+  "whatsapp": "558001455000",
+  "facebook": "wowpark.oficial",
+  "video": "",
+  "caption": "",
+  "story": "Em Joinville, teste a pontaria entre uma sequência de saltos e outra. A unidade do Garten também reúne escalada e uma piscina de espumas.",
+  "title": "Basquete com impulso",
+  "tip": "Escolha a duração da sessão conforme o ritmo da turma. Consulte as regras de acompanhamento para crianças antes de selecionar os ingressos.",
+  "note": "Confira as exigências para meias antiderrapantes e a disponibilidade de cada atividade na unidade.",
+  "tags": [
+    "Coberto",
+    "Adrenalina",
+    "Crianças"
+  ],
+  "attractions": [
+    "Camas elásticas",
+    "Piscina de espumas",
+    "Parede de escalada",
+    "Basquete"
+  ],
+  "service": {
+    "hours": "Segunda a sexta, 13h às 22h. Sábado, 10h às 22h. Domingos e feriados, 11h às 20h.",
+    "pricing": "Confirme o valor pela duração da sessão.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://wowpark.com.br/unidade/joinville-sc-garten-shopping",
+    "https://www.wowpark.com.br/duvidas-frequentes"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "12_29",
+      "alt": "Recepção do Garten",
+      "source": "https://wowpark.com.br/admin/image/unidade/12/335md.jpeg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "e8f104467958516702175a46470194799ee13fb3bd2682f0343359998fb75b56"
+    },
+    {
+      "key": "12_28",
+      "alt": "Fachada do parque",
+      "source": "https://wowpark.com.br/admin/image/unidade/12/336md.jpeg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "ff67d56397b92785f231405bac2e9257f9c613aeba146709a1d5cb78bafa0b76"
+    },
+    {
+      "key": "12_30",
+      "alt": "Área de atendimento",
+      "source": "https://wowpark.com.br/admin/image/unidade/12/334md.jpeg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "481bb900fa6d05eddd953697d12d2a11f4ef03cf059708ead84e37a758cbe5be"
+    }
+  ]
+}

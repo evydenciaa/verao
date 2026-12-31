@@ -1,0 +1,77 @@
+{
+  "id": "herois-da-pizza-bc",
+  "category": "gastronomia",
+  "name": "Heróis da Pizza",
+  "city": "Balneário Camboriú",
+  "address": "Terceira Avenida, 1120 · Rodízio",
+  "brand": "herois-da-pizza-bc",
+  "site": "https://heroisdapizza.com.br/balneario-camboriu",
+  "links": [
+    {
+      "label": "Reservar jantar",
+      "url": "https://bc.heroisdapizza.com.br/"
+    }
+  ],
+  "instagram": "heroisdapizza",
+  "whatsapp": "",
+  "facebook": "heroisdapizza",
+  "video": "cosArbo0ED8",
+  "caption": "O rodízio em Balneário Camboriú",
+  "story": "Entre a pizza salgada e a doce, a atenção pode ir toda para o palco. A proposta da casa em Balneário Camboriú combina rodízio e apresentações temáticas.",
+  "title": "Quando o jantar vira espetáculo",
+  "tip": "Pergunte sobre a programação da noite ao reservar. Se houver restrição alimentar, converse com o restaurante sobre ingredientes e preparo antes de comprar.",
+  "note": "O atendimento de rodízio e o delivery têm endereços diferentes. Para o jantar, use o número 1120 da Terceira Avenida. As bebidas são cobradas à parte.",
+  "tags": [
+    "Coberto",
+    "Crianças",
+    "Espetáculos"
+  ],
+  "attractions": [
+    "Pizzas salgadas e doces",
+    "Shows temáticos",
+    "Massas",
+    "Mini churros"
+  ],
+  "service": {
+    "hours": "Rodízio diariamente das 18h às 23h. Confirme sua sessão na reserva.",
+    "pricing": "Confira as modalidades de rodízio e os extras no canal de reserva.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://heroisdapizza.com.br/balneario-camboriu",
+    "https://heroisdapizza.com.br/balneario-camboriu/duvidas-frequentes",
+    "https://bc.heroisdapizza.com.br/",
+    "https://heroisdapizza.com.br/balneario-camboriu/lojas"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "8_d21",
+      "alt": "Mesas do rodízio",
+      "source": "https://www.heroisdapizza.com.br/storage/uploaded_files/2019/12/loja-balneario-camboriu-02.png",
+      "credit": "Heróis da Pizza",
+      "rights": "review",
+      "hash": "9c958b39a9db0a7793e9b6add7b66d827b4148dd35bea62b4e30c94e64b4f864"
+    },
+    {
+      "key": "8_d20",
+      "alt": "Interior do salão",
+      "source": "https://www.heroisdapizza.com.br/storage/uploaded_files/2019/12/loja-balneario-camboriu-01.png",
+      "credit": "Heróis da Pizza",
+      "rights": "review",
+      "hash": "9c5b623ba535f68eeaf4bced78e35b74a55fe90581b696a37b8b2d4309190ad2"
+    },
+    {
+      "key": "8_d14",
+      "alt": "Fachada da unidade",
+      "source": "https://www.heroisdapizza.com.br/storage/uploaded_files/2024/01/whatsapp-image-2024-01-04-at-163121.jpeg",
+      "credit": "Heróis da Pizza",
+      "rights": "review",
+      "hash": "430fed2d9b55e0036de8ad993dbd83591651ad9e19812ec5f1eb11fd4b8c4966"
+    }
+  ],
+  "videoAuthor": "TV Bom Dia SC"
+}

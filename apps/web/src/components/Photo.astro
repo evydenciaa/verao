@@ -1,0 +1,29 @@
+---
+import { media } from '../../../../packages/schemas/catalog.ts'
+const { p, eager = false, sizes = '(max-width:680px) 90vw, 430px' } = Astro.props
+---
+
+{p ? (
+  <img
+    src={media(p)}
+    srcset={
+      media(p, 240) +
+      ' 240w, ' +
+      media(p, 480) +
+      ' 480w, ' +
+      media(p, 720) +
+      ' 720w, ' +
+      media(p) +
+      ' 960w'
+    }
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    alt={p.alt}
+    width="960"
+    height="660"
+  />
+) : (
+  <span class="blank" aria-label="Verão SC"></span>
+)}

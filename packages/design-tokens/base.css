@@ -1,0 +1,102 @@
+@font-face {
+  font-family: Jakarta;
+  src: url(/fonts/jakarta.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Serif;
+  src: url(/fonts/serif.woff2);
+  font-display: swap;
+}
+:root {
+  --ink: #102e35;
+  --teal: #006d77;
+  --amber: #ffb454;
+  --sea: #e8f3f2;
+  --sand: #fafaf7;
+  --rule: #dce7e6;
+  --muted: #52696d;
+  --r: 20px;
+  font:
+    16px Jakarta,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--sand);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+  margin: 0;
+}
+a,
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+a {
+  text-decoration: none;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+img,
+svg {
+  display: block;
+}
+svg {
+  flex: none;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  font-weight: 800;
+}
+p {
+  line-height: 1.6;
+}
+strong,
+b {
+  font-weight: 800;
+}
+small {
+  font-size: 12px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--teal);
+  letter-spacing: -1.7px;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+}
+.brand svg {
+  width: 43px;
+}
+.brand span {
+  color: #d86124;
+}
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.4;
+}

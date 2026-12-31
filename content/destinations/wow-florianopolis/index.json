@@ -1,0 +1,82 @@
+{
+  "id": "wow-florianopolis",
+  "category": "coberto",
+  "name": "WoW Park · Square SC",
+  "city": "Florianópolis",
+  "address": "Rodovia José Carlos Daux, 5500 · Sala 29C",
+  "brand": "wow",
+  "site": "https://wowpark.com.br/unidade/florianopolis-sc-square-sc-401",
+  "links": [
+    {
+      "label": "Consultar unidade",
+      "url": "https://wa.me/5548992094283"
+    }
+  ],
+  "instagram": "wow.park",
+  "whatsapp": "5548992094283",
+  "facebook": "wowpark.oficial",
+  "video": "",
+  "caption": "",
+  "story": "Na SC-401, o circuito do Square SC mistura trampolins, obstáculos e escalada. Uma opção coberta para encaixar no roteiro pela ilha.",
+  "title": "Do salto ao parkour",
+  "tip": "Escolha a duração da sessão conforme o ritmo da turma. Consulte as regras de acompanhamento para crianças antes de selecionar os ingressos.",
+  "note": "Confira as exigências para meias antiderrapantes e a disponibilidade de cada atividade na unidade.",
+  "tags": [
+    "Coberto",
+    "Adrenalina",
+    "Crianças"
+  ],
+  "attractions": [
+    "Camas elásticas",
+    "Piscina de espumas",
+    "Parede de escalada",
+    "Percurso Parkour"
+  ],
+  "service": {
+    "hours": "Segunda a sexta, 14h às 22h. Fins de semana e feriados, 12h às 21h.",
+    "pricing": "Confirme o valor pela duração da sessão.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://wowpark.com.br/unidade/florianopolis-sc-square-sc-401",
+    "https://www.wowpark.com.br/duvidas-frequentes"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "11_34",
+      "alt": "Trampolins",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/245md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "bcc97d96ecec95d62b2ce696a4bf2b71ec5191eb1e9e9995a096d883a5f709fa"
+    },
+    {
+      "key": "11_41",
+      "alt": "Escorregador",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/242md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "edcff7297e618bcb43918806b16200ce26cea46a6ca2df4b2913843dd9e95a04"
+    },
+    {
+      "key": "11_29",
+      "alt": "Entrada",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/238md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "7d9c394ffcf4b08f64064136f214d74be91ea3825450bd10ab0dadea007a72b1"
+    },
+    {
+      "key": "11_39",
+      "alt": "Circuito de obstáculos",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/237md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "c3513fd8e6b8c774cdb7daedfc59e94d950be4334fb754168a328466be8aa951"
+    }
+  ]
+}

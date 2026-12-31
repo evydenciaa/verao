@@ -1,0 +1,60 @@
+---
+import Photo from './Photo.astro'
+import Icon from './Icon.astro'
+import { link, categories } from '../../../../packages/schemas/catalog.ts'
+import type { Place } from '../../../../packages/schemas/catalog.ts'
+const { d, wide = false, eager = false } = Astro.props as { d: Place; wide?: boolean; eager?: boolean }
+const cat = categories[d.category]
+const aliases: Record<string, string> = {
+  'tamar-florianopolis': 'tartaruga tartarugas floripa',
+  'herois-da-pizza-bc': 'BC jantar pizzaria restaurante',
+  'casarao-do-vale': 'hotel fazenda fazendinha day use diária hospedagem',
+  'wow-florianopolis': 'floripa',
+}
+---
+
+<article
+  class:list={['card', { wide }]}
+  data-city={d.city}
+  data-brand={d.brand}
+  data-type={d.category}
+  data-id={d.id}
+  data-tags={d.tags.join('|')}
+  data-q={[
+    d.name,
+    d.city,
+    ...cat,
+    ...d.attractions,
+    d.title,
+    d.story,
+    d.address,
+    ...d.tags,
+    aliases[d.id],
+    d.brand === 'wow' ? 'trampolim cama elástica indoor chuva' : '',
+  ].join(' ')}
+>
+  <a href={link(d)}>
+    <figure>
+      <Photo
+        p={d.photos[0]}
+        eager={eager}
+        sizes={wide ? '(max-width:650px) 90vw, 390px' : '(max-width:650px) 62vw, 285px'}
+      />
+      {d.video && (
+        <span class="play">
+          <Icon name="play" size="14" />
+          Vídeo
+        </span>
+      )}
+    </figure>
+    <div class="meta">
+      <Icon name={cat[2]} size="16" />
+      {d.city}
+    </div>
+    <h3>{d.name}</h3>
+    <p>{d.title}</p>
+  </a>
+  <button class="round fav" data-save={d.id} aria-label={'Salvar ' + d.name} aria-pressed="false">
+    <Icon name="heart" />
+  </button>
+</article>

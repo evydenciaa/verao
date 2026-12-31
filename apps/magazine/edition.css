@@ -1,0 +1,385 @@
+@page {
+  size: 360px 640px;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Jakarta, Arial, sans-serif;
+  color: #102e35;
+  background: #fafaf7;
+  font-size: 16px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page {
+  break-after: page;
+  width: 360px;
+  height: 640px;
+  position: relative;
+  overflow: hidden;
+  background: #fafaf7;
+  padding: 22px;
+}
+.page:last-child {
+  break-after: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+p,
+h3 {
+  margin: 0;
+}
+h1,
+h2,
+.serif {
+  font-family: Serif, Georgia, serif;
+  line-height: 1.01;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+h1 {
+  font-size: 38px;
+}
+h2 {
+  font-size: 33px;
+}
+h3 {
+  font-size: 19px;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+}
+p {
+  font-size: 16px;
+  line-height: 1.44;
+}
+strong {
+  font-weight: 800;
+}
+.full {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #022f3ac7, transparent 45%, #01272d40 55%, #02212bf7 96%);
+}
+.cover {
+  color: white;
+  background: #006d77;
+}
+.cover .brand {
+  display: flex;
+  align-items: center;
+  color: white;
+  letter-spacing: -4px;
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 800;
+}
+.cover .brand i {
+  color: #ffb454;
+  font-style: normal;
+}
+.brandline {
+  position: relative;
+  border-bottom: 1px solid #ffffff91;
+  padding-bottom: 16px;
+}
+.sun {
+  width: 45px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  margin-right: 6px;
+}
+.eyebrow,
+.strap {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.135em;
+  line-height: 1.45;
+}
+.cover .strap {
+  margin-top: 13px;
+  display: block;
+  letter-spacing: 0.1em;
+}
+.call {
+  position: absolute;
+  bottom: 26px;
+  left: 22px;
+  right: 22px;
+}
+.call h1 {
+  font-size: 50px;
+  margin: 13px 0 12px;
+}
+.call p {
+  font-size: 16px;
+  line-height: 1.35;
+  max-width: 311px;
+}
+.pill {
+  display: inline-block;
+  background: #ffbe5d;
+  color: #102e35;
+  padding: 7px 11px;
+  border-radius: 24px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.toclink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ffffff70;
+  padding-top: 13px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 20px;
+}
+.topline,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #006d77;
+  font-weight: 800;
+  font-size: 12px;
+}
+.topline {
+  height: 20px;
+  margin-bottom: 19px;
+}
+.topline b {
+  font-size: 21px;
+  letter-spacing: -1px;
+}
+.bottom {
+  position: absolute;
+  bottom: 15px;
+  left: 22px;
+  right: 22px;
+  border-top: 1px solid #b5cecc;
+  padding-top: 10px;
+  height: 30px;
+}
+.bottom a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.bottom span {
+  letter-spacing: 0.09em;
+}
+.toc h1 {
+  margin: 8px 0 12px;
+}
+.toc .item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #cddee0;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+  min-height: 62px;
+  line-height: 1.2;
+}
+.item img {
+  object-fit: cover;
+  width: 59px;
+  height: 46px;
+  border-radius: 9px;
+}
+.item div {
+  flex: 1;
+}
+.item small {
+  display: block;
+  font-size: 12px;
+  color: #52696d;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.item b {
+  font-weight: 800;
+  color: #006d77;
+}
+.toc p {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #425e62;
+}
+.bleed {
+  position: relative;
+  margin: -22px -22px 19px;
+  height: 286px;
+  background: #006d77;
+}
+.bleed .plain { display: block; color: white; font: 38px Serif; padding: 42px 22px; }
+.duo:empty { height: 0; }
+.bleed .pill {
+  position: absolute;
+  left: 22px;
+  bottom: 16px;
+  font-size: 10.5px;
+}
+.credit {
+  font-size: 9px;
+  color: white;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 3px 6px;
+  background: #06232cda;
+}
+.intro .eyebrow,
+.practical .eyebrow {
+  color: #006d77;
+}
+.intro h2 {
+  margin: 8px 0 12px;
+}
+.intro p {
+  font-size: 16px;
+}
+.nextline {
+  position: absolute;
+  left: 22px;
+  bottom: 61px;
+  right: 22px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.button {
+  font-weight: 800;
+  font-size: 13px;
+  padding: 11px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: white;
+  background: #006d77;
+  border-radius: 11px;
+}
+.button.light {
+  background: #e1efed;
+  color: #005962;
+}
+.nextline .button {
+  flex: auto;
+}
+.duo {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  height: 116px;
+}
+.duo img {
+  width: calc(50% - 4px);
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13px;
+}
+.duo img:only-child {
+  width: 100%;
+}
+.practical h2 {
+  margin: 8px 0 10px;
+  font-size: 28px;
+}
+.practical p {
+  font-size: 15.5px;
+  line-height: 1.38;
+}
+.note {
+  padding: 12px;
+  border-radius: 14px;
+  background: #ffeed2;
+  margin: 14px 0;
+}
+.note strong {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 5px;
+}
+.practical .note p {
+  font-size: 14.5px;
+}
+.end {
+  background: #00616b;
+  color: white;
+}
+.end h2 {
+  font-size: 42px;
+  margin: 24px 0;
+}
+.end .topline,
+.end .bottom {
+  color: white;
+}
+.end p {
+  margin: 12px 0;
+}
+.end .small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.end .button {
+  background: #ffbf62;
+  color: #103036;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+.park .note {
+  background: #daf1ed;
+}
+.park .bleed {
+  height: 274px;
+}
+.profiles h2 {
+  margin: 8px 0 12px;
+}
+.profile {
+  display: block;
+  border-bottom: 1px solid #c4dbd9;
+  padding: 8px 0;
+}
+.profile strong {
+  font-size: 17px;
+  color: #006d77;
+}
+.profile p {
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 1.36;
+}
+.sizesmall h2 {
+  font-size: 26px;
+}
+.sizesmall p {
+  font-size: 15px;
+}

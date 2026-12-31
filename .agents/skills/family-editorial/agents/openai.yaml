@@ -1,0 +1,4 @@
+interface:
+  display_name: "Matéria para a família"
+  short_description: "Escrever ou revisar a matéria de um destino em português do"
+  default_prompt: "Use $family-editorial para escrever ou revisar a matéria de um destino em português do Brasil para o site e as revistas Verão SC."

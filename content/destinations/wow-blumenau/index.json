@@ -1,0 +1,82 @@
+{
+  "id": "wow-blumenau",
+  "category": "coberto",
+  "name": "WoW Park · Norte Shopping",
+  "city": "Blumenau",
+  "address": "BR-470, 3000 · Salto do Norte",
+  "brand": "wow",
+  "site": "https://wowpark.com.br/unidade/blumenau-sc-norte-shopping",
+  "links": [
+    {
+      "label": "Consultar unidade",
+      "url": "https://wa.me/5547992468926"
+    }
+  ],
+  "instagram": "wow.park",
+  "whatsapp": "5547992468926",
+  "facebook": "wowpark.oficial",
+  "video": "",
+  "caption": "",
+  "story": "No Norte Shopping, troque as vitrines pelo circuito de camas elásticas. A unidade também apresenta o Swing Ball e o Desafio Ninja.",
+  "title": "Uma pausa para pular",
+  "tip": "Escolha a duração da sessão conforme o ritmo da turma. Consulte as regras de acompanhamento para crianças antes de selecionar os ingressos.",
+  "note": "Confira as exigências para meias antiderrapantes e a disponibilidade de cada atividade na unidade.",
+  "tags": [
+    "Coberto",
+    "Adrenalina",
+    "Crianças"
+  ],
+  "attractions": [
+    "Camas elásticas",
+    "Piscina de espumas",
+    "Parede de escalada",
+    "Swing Ball"
+  ],
+  "service": {
+    "hours": "Segunda a sexta, 12h às 22h. Sábado, 10h às 22h. Domingos e feriados, 11h às 21h.",
+    "pricing": "Confirme o valor pela duração da sessão.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://wowpark.com.br/unidade/blumenau-sc-norte-shopping",
+    "https://www.wowpark.com.br/duvidas-frequentes"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "10_28",
+      "alt": "Piscina de espumas",
+      "source": "https://wowpark.com.br/admin/image/unidade/2/213md.jpg",
+      "credit": "WoW Park · Norte Shopping",
+      "rights": "review",
+      "hash": "c2a9a4f5b1c8182c38c47a4cbec2cb2e825c5fccd305f2a95f7de66b29eb829b"
+    },
+    {
+      "key": "10_24",
+      "alt": "Trampolins",
+      "source": "https://wowpark.com.br/admin/image/unidade/2/212md.jpg",
+      "credit": "WoW Park · Norte Shopping",
+      "rights": "review",
+      "hash": "bcd319c13e1fde66aaa1e4a3bd5e6ddc9ffa5ffae925f66d045c78d7bea38e3a"
+    },
+    {
+      "key": "10_26",
+      "alt": "Circuito de obstáculos",
+      "source": "https://wowpark.com.br/admin/image/unidade/2/211md.jpg",
+      "credit": "WoW Park · Norte Shopping",
+      "rights": "review",
+      "hash": "a8123b910ed11c0f5e1b506ee12cbd000f3f27d5ca0e463c4bd3083ddc131a98"
+    },
+    {
+      "key": "10_23",
+      "alt": "Entrada",
+      "source": "https://wowpark.com.br/admin/image/unidade/2/214md.jpg",
+      "credit": "WoW Park · Norte Shopping",
+      "rights": "review",
+      "hash": "048f91b6a19aacb79f2491787ce412d36511d67601bb8758f5f81a9435972d33"
+    }
+  ]
+}

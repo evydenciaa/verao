@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revistas para celular"
+  short_description: "Diagramar e repaginar os dois PDFs verticais Verão SC com"
+  default_prompt: "Use $magazine-layout para diagramar e repaginar os dois PDFs verticais Verão SC com perfis, fontes e links clicáveis."

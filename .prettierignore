@@ -1,0 +1,6 @@
+pnpm-lock.yaml
+dist
+.cache
+.review
+.astro
+node_modules

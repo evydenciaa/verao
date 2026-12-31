@@ -1,0 +1,724 @@
+---
+import { readFileSync, statSync, existsSync } from 'node:fs'
+import {
+  edition,
+  link,
+  media,
+  categories,
+  seals,
+  gps,
+  waze,
+  social,
+  ed,
+  type Place,
+} from '../../../../packages/schemas/catalog.ts'
+import Card from '../components/Card.astro'
+import Icon from '../components/Icon.astro'
+import Photo from '../components/Photo.astro'
+import '../style.css'
+export function getStaticPaths() {
+  const all = edition()
+  return [
+    undefined,
+    'explorar',
+    'salvos',
+    'guias',
+    'parques-aquaticos',
+    ...Object.keys(categories)
+      .filter((x) => x !== 'parques-aquaticos')
+      .map((c) => 'categorias/' + c),
+    ...all.map((d) => 'destinos/' + d.id),
+  ].map((path) => ({ params: { path } }))
+}
+const all = edition(),
+  path = Astro.params.path || '',
+  part = path.split('/').pop()!,
+  d = all.find((x) => x.id === part)
+const home = !path,
+  saved = path === 'salvos',
+  guide = path === 'guias',
+  park = path === 'parques-aquaticos',
+  explore = path === 'explorar',
+  catKey = park || path.startsWith('categorias/') ? (part as keyof typeof categories) : undefined
+const listing = explore || !!catKey || saved,
+  menu = [
+    ['', 'house', 'Início'],
+    ['explorar', 'compass', 'Explorar'],
+    ['salvos', 'heart', 'Salvos'],
+    ['guias', 'book-open', 'Guia'],
+  ]
+const title = d
+  ? d.name
+  : saved
+    ? 'Seus salvos'
+    : guide
+      ? 'Guias de verão'
+      : catKey
+        ? categories[catKey][0]
+        : explore
+          ? 'Explorar'
+          : 'O guia da família no verão de Santa Catarina'
+const catURL = (k: string) =>
+  k === 'parques-aquaticos' ? '/parques-aquaticos/' : '/categorias/' + k + '/'
+const hero = all[0],
+  mainPic = (d || hero).photos[0],
+  group = catKey ? all.filter((x) => x.category === catKey) : all
+const cities = [...new Set(group.map((x) => x.city))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+const profiles = [...new Set(group.flatMap((x) => x.tags))]
+const mark = readFileSync(process.cwd() + '/packages/design-system/mark.svg', 'utf8')
+const books = [
+  [
+    'geral',
+    'verao-sc',
+    'Verão em família',
+    ed('geral').ids.length + ' passeios entre água, serra e litoral.',
+  ],
+  [
+    'parques',
+    'parques-aquaticos',
+    'Parques aquáticos',
+    ed('parques').ids.length + ' parques para escolher pelo estilo da turma.',
+  ],
+]
+const fileSize = (s: string) => {
+  let path = process.cwd() + '/.cache/web/guias/' + s + '.pdf'
+  return existsSync(path) ? (statSync(path).size / 1e6).toFixed(1).replace('.', ',') + ' MB' : ''
+}
+const fresh =
+  d &&
+  d.service.until >=
+    new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date())
+const more = d
+  ? all
+      .filter((x) => x.id !== d.id && x.brand !== d.brand)
+      .sort(
+        (a, b) =>
+          Number(b.city === d.city) - Number(a.city === d.city) ||
+          Number(b.category === d.category) - Number(a.category === d.category),
+      )
+      .slice(0, 4)
+  : []
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const desc =
+  d?.story ||
+  'Descubra Santa Catarina em família. Escolha o passeio, salve a rota e baixe os guias de verão para levar no celular.'
+const short = (x: Place) => x.name.replace('Parque Aquático ', '').replace('Hotel Fazenda ', '')
+const preferred = (items: Place[], ids: string[]) =>
+  [...items].sort((a, b) => (ids.indexOf(a.id) + 1 || 100) - (ids.indexOf(b.id) + 1 || 100))
+const showcase = [
+  hero,
+  ...preferred(
+    all.filter((x) => x.id !== hero.id),
+    ['tamar-florianopolis', 'casarao-do-vale', 'beto-carrero-world'],
+  ).slice(0, 3),
+]
+const collections: [string, string, Place[]][] = [
+  [
+    'Parques aquáticos',
+    '/parques-aquaticos/',
+    preferred(
+      all.filter((x) => x.category === 'parques-aquaticos'),
+      ['cascaneia', 'arco-iris', 'cascata-carolina', 'cavera-country', 'zacarias'],
+    ),
+  ],
+  [
+    'Férias em família',
+    '/explorar/',
+    preferred(
+      all.filter((x) => x.category !== 'parques-aquaticos' && x.category !== 'coberto'),
+      [
+        'casarao-do-vale',
+        'tamar-florianopolis',
+        'beto-carrero-world',
+        'herois-da-pizza-bc',
+        'bravura-park',
+      ],
+    ),
+  ],
+  ['Para um dia de chuva', '/categorias/coberto/', all.filter((x) => x.category === 'coberto')],
+]
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fafaf7" />
+    <link rel="icon" href="/sol.svg" />
+    <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{title} · Verão SC</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title + ' · Verão SC'} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    {mainPic && <meta property="og:image" content={new URL(media(mainPic), Astro.site)} />}
+  </head>
+  <body data-screen={saved ? 'saved' : listing ? 'list' : d ? 'place' : 'home'}>
+    <a href="#principal" class="skip">
+      Ir para o conteúdo
+    </a>
+    {!d && (
+      <header class="top wrap">
+        <a href="/" class="brand" aria-label="Verão SC, início">
+          <Fragment set:html={mark} />
+          verãosc<span>.</span>
+        </a>
+        <div class="desktop">
+          {menu.map(([url, icon, label]) => (
+            <a href={'/' + url + (url ? '/' : '')} aria-current={path === url ? 'page' : undefined}>
+              <Icon name={icon} size={18} />
+              {label}
+            </a>
+          ))}
+        </div>
+        <a class="pill" href="/guias/">
+          <Icon name="book-open" size={17} />
+          Guias PDF
+        </a>
+      </header>
+    )}
+    <main id="principal" class="wrap">
+      {home && (
+        <>
+          <h1 class="sr">{title}</h1>
+          <form class="search" action="/explorar/">
+            <Icon name="search" />
+            <input
+              name="q"
+              aria-label="Buscar cidade ou passeio"
+              placeholder="O que vamos fazer hoje?"
+              type="search"
+            />
+            <button aria-label="Pesquisar">
+              <Icon name="arrow-right" />
+            </button>
+          </form>
+          <nav class="categories rail" aria-label="Categorias">
+            <a href="/explorar/">
+              <Icon name="layout-grid" size={26} />
+              Tudo
+            </a>
+            {Object.entries(categories).map(([k, [label, short, ic]]) => (
+              <a href={catURL(k)} aria-label={label}>
+                <Icon name={ic} size={26} />
+                {short}
+              </a>
+            ))}
+          </nav>
+          <section class="lead">
+            <a class="hero" href={link(hero)}>
+              <Photo p={hero.photos[0]} eager={true} sizes="(max-width:790px) 96vw, 800px" />
+              <div>
+                <span class="eyebrow">
+                  <Icon name="sun" size={17} />
+                  Verão em família
+                </span>
+                <h2>
+                  Um mergulho
+                  <br />
+                  em Santa Catarina
+                </h2>
+                <span class="place">
+                  <Icon name="map-pin" size={17} />
+                  {short(hero)} · {hero.city}
+                </span>
+              </div>
+              <span class="go">
+                <Icon name="arrow-up-right" size={25} />
+              </span>
+            </a>
+            <div class="aside">
+              <span class="kicker">Escolhas da edição</span>
+              {showcase.slice(1).map((item) => (
+                <a href={link(item)}>
+                  <Photo p={item.photos[0]} />
+                  <div>
+                    <small>{item.city}</small>
+                    <b>{short(item)}</b>
+                  </div>
+                  <Icon name="chevron-right" size="18" />
+                </a>
+              ))}
+            </div>
+          </section>
+          {collections
+            .filter(([, , rows]) => rows.length)
+            .map(([label, url, order]) => (
+              <section class="strip">
+                <div class="row">
+                  <h2>{label}</h2>
+                  <a class="see" href={url}>
+                    Ver todos <Icon name="arrow-up-right" size={16} />
+                  </a>
+                </div>
+                <div class="rail">
+                  {order.map((item, i) => (
+                    <Card d={item} eager={label === 'Parques aquáticos' && i < 2} />
+                  ))}
+                </div>
+              </section>
+            ))}
+          <a class="promo" href="/guias/">
+            <div>
+              <span class="kicker">Leve no celular</span>
+              <h2>
+                Duas revistas
+                <br />
+                para as férias
+              </h2>
+              <strong>Conhecer os guias →</strong>
+            </div>
+            <img
+              width="100"
+              height="178"
+              loading="lazy"
+              src="/guias/verao-sc.webp"
+              alt="Revista Verão SC"
+            />
+          </a>
+        </>
+      )}
+      {listing && (
+        <>
+          <h1>{title}</h1>
+          {park && (
+            <a class="feature" href="/guias/#parques">
+              <Icon name="book-open" />
+              Especial de parques em PDF <Icon name="arrow-up-right" />
+            </a>
+          )}
+          {!saved && (
+            <>
+              <form class="search" action="/explorar/" id="finder">
+                <Icon name="search" />
+                <input
+                  type="search"
+                  name="q"
+                  id="q"
+                  placeholder="Cidade, passeio ou atração"
+                  aria-label="Filtrar destinos"
+                />
+                <button aria-label="Aplicar busca">
+                  <Icon name="arrow-right" />
+                </button>
+              </form>
+              <div class="tools">
+                <button data-panel>
+                  <Icon name="sliders-horizontal" size={19} />
+                  Filtros <span id="n"></span>
+                </button>
+                <button id="mapbtn" aria-expanded="false">
+                  <Icon name="map" size={19} />
+                  Mapa
+                </button>
+                <button id="clear">Limpar</button>
+              </div>
+              <dialog id="filters" aria-labelledby="f-title">
+                <div class="row">
+                  <h2 id="f-title">Filtrar passeios</h2>
+                  <button class="round" data-close aria-label="Cancelar">
+                    <Icon name="x" />
+                  </button>
+                </div>
+                <label for="city">Município</label>
+                <select id="city">
+                  <option value="">Todas as cidades</option>
+                  {cities.map((c) => (
+                    <option>{c}</option>
+                  ))}
+                </select>
+                {!catKey && (
+                  <fieldset>
+                    <legend>Categorias</legend>
+                    {Object.entries(categories).map(([k, [v]]) => (
+                      <label>
+                        <input type="checkbox" name="categoria" value={k} />
+                        {v}
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                <fieldset>
+                  <legend>Perfil do passeio</legend>
+                  {profiles.map((v) => (
+                    <label>
+                      <input type="checkbox" name="perfil" value={v} />
+                      {v}
+                    </label>
+                  ))}
+                </fieldset>
+                <button class="btn" id="apply">
+                  Ver resultados
+                </button>
+              </dialog>
+              <section id="maparea" hidden>
+                <div id="map"></div>
+                <small>
+                  Posições aproximadas por cidade. Para a rota de cada destino, abra a ficha.
+                </small>
+              </section>
+            </>
+          )}
+          {saved && <p class="sub">Os favoritos ficam neste navegador, sem cadastro.</p>}
+          {explore && (
+            <div class="tags">
+              {Object.entries(categories).map(([k, [v]]) => (
+                <a href={catURL(k)}>{v}</a>
+              ))}
+            </div>
+          )}
+          {park && (
+            <details class="criteria">
+              <summary>Qual parque combina com a família?</summary>
+              {[
+                [
+                  'Adrenalina',
+                  'Cascanéia e Zacarias têm descidas radicais. Consulte altura e restrições.',
+                ],
+                ['Crianças', 'O Castelo Tibum fica no Arco-Íris. A Ilha das Crianças, no Zacarias.'],
+                ['Descanso', 'A Cascata Carolina tem trilha. O Zacarias oferece piscina aquecida.'],
+                ['Hospedagem', 'Caverá e Cascanéia têm opções para passar a noite.'],
+                [
+                  'Economia',
+                  'Compare a compra antecipada e as condições para dividir o lanche em um quiosque.',
+                ],
+              ].map(([k, v]) => (
+                <a href={'?perfil=' + encodeURIComponent(k)}>
+                  <b>{k} ↗</b>
+                  <p>{v}</p>
+                </a>
+              ))}
+            </details>
+          )}
+          {(explore || catKey === 'coberto') && (
+            <details class="criteria">
+              <summary>WoW Park · Escolher unidade</summary>
+              <div class="links">
+                {all
+                  .filter((x) => x.brand === 'wow')
+                  .map((x) => (
+                    <a href={link(x)}>
+                      {x.city} · {x.name.split(' · ')[1]} ↗
+                    </a>
+                  ))}
+              </div>
+            </details>
+          )}
+          <div class="row count">
+            <b aria-live="polite" id="count"></b>
+            <a href="/explorar/">Todas as categorias</a>
+          </div>
+          <div class="grid" id="results">
+            {group.map((x, i) => (
+              <Card d={x} wide eager={i === 0} />
+            ))}
+          </div>
+          <div class="empty" hidden>
+            <Icon name={saved ? 'heart' : 'search'} size={36} />
+            <h2>{saved ? 'Seu roteiro começa aqui' : 'Nenhum passeio encontrado'}</h2>
+            <p>
+              {saved
+                ? 'Toque no coração para guardar os passeios preferidos.'
+                : 'Retire um filtro ou procure outra cidade.'}
+            </p>
+            <a href="/explorar/" class="btn">
+              Explorar passeios
+            </a>
+          </div>
+        </>
+      )}
+      {guide && (
+        <>
+          <h1>Guias de verão</h1>
+          <p class="sub">Escolha uma revista e guarde no celular para a viagem.</p>
+          <div class="books">
+            {books.map(([kind, slug, name, txt]) => (
+              <article id={kind} class="book">
+                <a href={'/guias/' + slug + '.pdf'}>
+                  <img
+                    src={'/guias/' + slug + '.webp'}
+                    alt={'Capa de ' + name}
+                    width="180"
+                    height="320"
+                  />
+                </a>
+                <div>
+                  <span class="kicker">
+                    Edição {ed(kind).number} · {fileSize(slug)}
+                  </span>
+                  <h2>{name}</h2>
+                  <p>{txt}</p>
+                  <a class="btn" href={'/guias/' + slug + '.pdf'} download>
+                    <Icon name="download" size="18" />
+                    Baixar PDF
+                  </a>
+                  <div class="actions">
+                    <a href={'/guias/' + slug + '.pdf'}>Abrir</a>
+                    <button data-share={'/guias/' + slug + '.pdf'} aria-label="Compartilhar PDF">
+                      <Icon name="share-2" size="19" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <section class="by">
+            <h2>De uma família para outra</h2>
+            <p>
+              Somos Anderson e Elaine, do Estúdio Evidência. Depois de mais de uma década fotografando,
+              criamos este guia para facilitar os passeios de quem viaja em família. Indicamos quando há
+              uma visita nossa e quando a matéria se baseia em pesquisa.
+            </p>
+          </section>
+        </>
+      )}
+      {d && (
+        <article class="detail">
+          <div>
+            <div class="stage">
+              {d.photos.length ? (
+                <button class="opener" data-show="0" aria-label="Ampliar fotografia">
+                  <Photo p={d.photos[0]} eager={true} />
+                </button>
+              ) : (
+                <div class="fallback">
+                  <Icon name={categories[d.category][2]} size={60} />
+                  {d.city}
+                </div>
+              )}
+              <a class="round back" href="/explorar/" aria-label="Voltar">
+                <Icon name="arrow-left" />
+              </a>
+              <button class="round share" data-share={link(d)} aria-label="Compartilhar">
+                <Icon name="share-2" />
+              </button>
+              <button
+                class="round fav"
+                data-save={d.id}
+                aria-label={'Salvar ' + d.name}
+                aria-pressed="false"
+              >
+                <Icon name="heart" />
+              </button>
+              {d.video && (
+                <button class="video" data-video={d.video}>
+                  <Icon name="play" size={18} />
+                  Ver vídeo
+                </button>
+              )}
+              {d.photos.length > 0 && (
+                <button class="total" data-show="0">
+                  <Icon name="images" size={17} />
+                  {d.photos.length} fotos
+                </button>
+              )}
+            </div>
+            <div class="photos">
+              {d.photos.map((p, i) => (
+                <button data-show={i} title={p.alt}>
+                  <Photo p={p} sizes="130px" />
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="intro">
+            <a href={catURL(d.category)} class="meta">
+              <Icon name={categories[d.category][2]} size={19} />
+              {categories[d.category][0]}
+            </a>
+            <h1>{d.name}</h1>
+            <a class="place" href="#rota">
+              <Icon name="map-pin" size={19} />
+              {d.city}, SC
+            </a>
+            <div class="cta">
+              {d.links.map((a) => (
+                <a href={a.url} class="btn">
+                  {a.label}
+                  <Icon name="arrow-up-right" size={17} />
+                </a>
+              ))}
+            </div>
+            <div class="utility">
+              <a href={gps(d)}>
+                <Icon name="navigation" size={18} />
+                Como chegar
+              </a>
+              <a href="#planejar">
+                <Icon name="calendar-days" size={18} />
+                Preços e horários
+              </a>
+            </div>
+            <section>
+              <h2>{d.title}</h2>
+              <div class="tags">
+                {d.tags.map((t) => (
+                  <a href={`/explorar/?perfil=${encodeURIComponent(t)}`}>{t}</a>
+                ))}
+              </div>
+              <p>{d.story}</p>
+            </section>
+            <section>
+              <h2>O que fazer</h2>
+              <ul class="list">
+                {d.attractions.map((a) => (
+                  <li>
+                    <Icon name="circle-check" size={19} />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+              <p>{d.tip}</p>
+            </section>
+            <aside class="tip">
+              <span class="kicker">
+                <Icon name="lightbulb" />
+                Antes de sair
+              </span>
+              <p>{d.note}</p>
+            </aside>
+            <section id="planejar">
+              <h2>Planeje sua visita</h2>
+              <div data-until={d.service.until}>
+                {fresh && (
+                  <>
+                    <h3>
+                      <Icon name="clock" />
+                      Funcionamento
+                    </h3>
+                    <p>{d.service.hours}</p>
+                    <h3>
+                      <Icon name="ticket" />
+                      Valores e condições
+                    </h3>
+                    <p>{d.service.pricing}</p>
+                  </>
+                )}
+              </div>
+              <p>
+                Confirme valores e horários para a data da visita no{' '}
+                <a class="text" href={d.links[0].url}>
+                  canal de atendimento
+                </a>
+                .
+              </p>
+              <small>Consulta em {d.checked.split('-').reverse().join('/')}</small>
+            </section>
+            <section id="rota">
+              <h2>Como chegar</h2>
+              <p>
+                {d.address} · {d.city}, SC
+              </p>
+              <div class="cta">
+                <a class="btn" href={gps(d)}>
+                  Google Maps
+                </a>
+                <a class="btn" href={waze(d)}>
+                  Waze
+                </a>
+              </div>
+            </section>
+            <section>
+              <h2>Canais do destino</h2>
+              <div class="links">
+                {[['Site oficial', d.site], ...social(d)]
+                  .filter(([, u]) => !d.links.some((l) => l.url === u))
+                  .map(([name, url]) => (
+                    <a href={url}>
+                      {name}
+                      <Icon name="arrow-up-right" size={17} />
+                    </a>
+                  ))}
+              </div>
+            </section>
+            <details>
+              <summary>Fontes, créditos e selos</summary>
+              <p>
+                {d.badges.map((s) => seals[s]).join(' · ')}. Conteúdo preparado a partir dos canais do
+                destino.{' '}
+                {d.photos.length > 0 &&
+                  'Fotos de divulgação de ' +
+                    [...new Set(d.photos.map((p) => p.credit))].join(', ') +
+                    '.'}
+              </p>
+              {d.sources.map((s, i) => (
+                <a class="text" href={s}>
+                  Fonte {i + 1} · {new URL(s).hostname}
+                </a>
+              ))}
+              {d.video && (
+                <a class="text" href={'https://www.youtube.com/watch?v=' + d.video}>
+                  {d.videoAuthor || 'YouTube'} · {d.caption}
+                </a>
+              )}
+            </details>
+          </div>
+          <dialog id="gallery" aria-label="Galeria">
+            <button class="round" data-close aria-label="Fechar">
+              <Icon name="x" />
+            </button>
+            <div id="viewer"></div>
+            <div class="row">
+              <button id="prev" aria-label="Anterior">
+                <Icon name="arrow-left" />
+              </button>
+              <p id="credit" aria-live="polite"></p>
+              <button id="next" aria-label="Próxima">
+                <Icon name="arrow-right" />
+              </button>
+            </div>
+          </dialog>
+          {d.video && (
+            <dialog id="player" aria-label="Vídeo">
+              <button class="round" data-close aria-label="Fechar">
+                <Icon name="x" />
+              </button>
+              <div id="frame"></div>
+              <p>
+                {d.caption} · {d.videoAuthor || 'Vídeo externo'}
+              </p>
+              <a href={'https://www.youtube.com/watch?v=' + d.video} target="_blank" rel="noopener">
+                Assistir no YouTube ↗
+              </a>
+            </dialog>
+          )}
+        </article>
+      )}
+      {d && (
+        <section class="strip">
+          <h2>Mais passeios</h2>
+          <div class="rail">
+            {more.map((x) => (
+              <Card d={x} />
+            ))}
+          </div>
+        </section>
+      )}
+    </main>
+    <footer class="wrap">
+      <a href="/" class="brand">
+        <Fragment set:html={mark} />
+        verãosc<span>.</span>
+      </a>
+      <p>O guia da família no verão de Santa Catarina</p>
+      <small>© Estúdio Evidência · Edição {ed('geral').number}</small>
+    </footer>
+    <nav class="bar" aria-label="Principal">
+      {menu.map(([url, icon, label]) => (
+        <a
+          href={'/' + url + (url ? '/' : '')}
+          aria-current={path === url || (url === 'explorar' && (d || catKey)) ? 'page' : undefined}
+        >
+          <Icon name={icon} size={23} />
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      import '../client.ts'
+    </script>
+  </body>
+</html>

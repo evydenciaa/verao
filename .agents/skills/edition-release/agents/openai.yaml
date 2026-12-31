@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publicação de arquivos conferidos"
+  short_description: "Publicar ou restaurar uma revisão"
+  default_prompt: "Use $edition-release para publicar ou restaurar uma revisão identificada do Verão SC na Contabo quando Anderson solicitar a operação."

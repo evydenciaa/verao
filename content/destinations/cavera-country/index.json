@@ -1,0 +1,97 @@
+{
+  "id": "cavera-country",
+  "category": "parques-aquaticos",
+  "name": "Caverá Country Park",
+  "city": "Araranguá",
+  "address": "Rodovia ARA-227, km 5 · Lagoa da Serra",
+  "brand": "cavera-country",
+  "site": "https://www.caveracountry.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://lojacaverapark.com.br/ingresso"
+    },
+    {
+      "label": "Consultar hospedagem",
+      "url": "https://reserva.nucleodeturismo.com.br/index.php?hotel_id=e369853df766fa44e1ed0ff613f563bd"
+    }
+  ],
+  "instagram": "",
+  "whatsapp": "5548996132019",
+  "facebook": "",
+  "video": "WcxwxwkutNo",
+  "caption": "Caverá em Araranguá",
+  "story": "Um castelo colorido se destaca entre os toboáguas do Caverá. Para quem chega de longe, a possibilidade de dormir no complexo muda a conta do percurso de ida e volta.",
+  "title": "Uma pausa no sul do estado",
+  "tip": "Intercale as descidas com uma volta pelas áreas externas. Se o grupo pretende ficar na região, compare as modalidades de hospedagem antes de montar o roteiro.",
+  "note": "Ao reservar uma diária, confirme quais acessos ao parque estão incluídos. O canal de hospedagem é diferente da bilheteria.",
+  "tags": [
+    "Hospedagem",
+    "Crianças",
+    "Descanso"
+  ],
+  "attractions": [
+    "Piscinas",
+    "Toboáguas",
+    "Castelo",
+    "Hotel e pousada"
+  ],
+  "service": {
+    "hours": "Confirme o calendário do parque com a recepção.",
+    "pricing": "A loja informa os lotes disponíveis. A hospedagem tem cotação própria.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.caveracountry.com.br/",
+    "https://ticket.nucleodeturismo.com.br/index.php?acao=detalhes-produto&categoria=21&grupo=26&ticket_id=208e43f0e45c4c78cafadb83d2888cb6",
+    "https://lojacaverapark.com.br/ingresso",
+    "https://reserva.nucleodeturismo.com.br/index.php?hotel_id=e369853df766fa44e1ed0ff613f563bd"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "1_15",
+      "alt": "Vista aérea do complexo",
+      "source": "https://www.caveracountry.com.br/images//foto-caver-park-rgb-8441534922-846121110.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "aa12e240936adc64c6b0eb3027521851fa82f6e61e9da8c7d478fb81a75bfe14"
+    },
+    {
+      "key": "1_30",
+      "alt": "Toboáguas coloridos",
+      "source": "https://www.caveracountry.com.br/images//fotos-atualizadas-caver-2--5122200637.png",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "94a58883bb971a503571e87bdc045ca31479cabebfb7f2d0ee69b3efcfa6153e"
+    },
+    {
+      "key": "1_26",
+      "alt": "Piscina e fachada",
+      "source": "https://www.caveracountry.com.br/images//165927202407111648807344027-7598508424.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "ce36a2501197424057e9ab94a1e2903af29aa1fd58e891b39e0a930e941b38b6"
+    },
+    {
+      "key": "1_8",
+      "alt": "Piscina do parque",
+      "source": "https://www.caveracountry.com.br/images//cavera8-2--3471166994-2132942760.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "1855dac0dde1d06ca8e13c8692e52258469dc3a3bf01433d8f7e5db593e1d427"
+    },
+    {
+      "key": "1_29",
+      "alt": "Entrada do complexo",
+      "source": "https://www.caveracountry.com.br/images//entrada-7201275029.png",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "767a05b7852cfa852cb5b5e971a3a9bc447848d9e842f839d1200d09351b7e26"
+    }
+  ],
+  "videoAuthor": "Lucas Lemos"
+}

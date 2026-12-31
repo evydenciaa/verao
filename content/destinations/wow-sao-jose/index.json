@@ -1,0 +1,82 @@
+{
+  "id": "wow-sao-jose",
+  "category": "coberto",
+  "name": "WoW Park · Continente Shopping",
+  "city": "São José",
+  "address": "BR-101, km 211 · ML06 · Distrito Industrial",
+  "brand": "wow",
+  "site": "https://wowpark.com.br/unidade/sao-jose-sc-continente-shopping",
+  "links": [
+    {
+      "label": "Consultar unidade",
+      "url": "https://wa.me/5548991174131"
+    }
+  ],
+  "instagram": "wow.park",
+  "whatsapp": "5548991174131",
+  "facebook": "wowpark.oficial",
+  "video": "",
+  "caption": "",
+  "story": "No Continente Shopping, o passeio pode começar nos trampolins e terminar no circuito de obstáculos. A unidade fica em São José.",
+  "title": "Diversão no continente",
+  "tip": "Escolha a duração da sessão conforme o ritmo da turma. Consulte as regras de acompanhamento para crianças antes de selecionar os ingressos.",
+  "note": "Confira as exigências para meias antiderrapantes e a disponibilidade de cada atividade na unidade.",
+  "tags": [
+    "Coberto",
+    "Adrenalina",
+    "Crianças"
+  ],
+  "attractions": [
+    "Camas elásticas",
+    "Piscina de espumas",
+    "Parede de escalada",
+    "Desafio Ninja"
+  ],
+  "service": {
+    "hours": "Segunda a sexta, 12h às 22h. Sábado, 10h às 22h. Domingos e feriados, 11h às 21h.",
+    "pricing": "Confirme o valor pela duração da sessão.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://wowpark.com.br/unidade/sao-jose-sc-continente-shopping",
+    "https://www.wowpark.com.br/duvidas-frequentes"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "13_31",
+      "alt": "Trampolins",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/225md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "44cbb0406d0f387ec1743f24807a3d010f6113879c9e27784c4932663b47788c"
+    },
+    {
+      "key": "13_37",
+      "alt": "Área de espumas",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/221md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "2801e367161a02fdf166883969b1a00ce479f7a6575611f1e7adb5a7133c119d"
+    },
+    {
+      "key": "13_28",
+      "alt": "Recepção",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/232md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "960ed86f6ed4c98f9222905e79069df170d887e508a02d8a6dbe33b51361e162"
+    },
+    {
+      "key": "13_34",
+      "alt": "Circuito de saltos",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/228md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "dc3042ceeabbd4ab211b9113169a60fc4a4f9cce686244faf1ebfb5842f39bad"
+    }
+  ]
+}

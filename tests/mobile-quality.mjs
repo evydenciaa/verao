@@ -1,0 +1,73 @@
+import { serve } from '../packages/cli/server.ts'
+import { browserOptions, put } from '../packages/cli/io.ts'
+import { chromium } from 'playwright'
+import { AxeBuilder } from '@axe-core/playwright'
+
+import { readFileSync, mkdirSync } from 'node:fs'
+const { url, server } = await serve('dist')
+const dest = '.review/quality'
+mkdirSync(dest, { recursive: true })
+const { spawn } = await import('node:child_process')
+const results = []
+try {
+  const b = await chromium.launch(browserOptions())
+  for (const slug of ['', 'explorar/', 'destinos/zacarias/', 'guias/']) {
+    const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
+    const p = await c.newPage()
+    await p.goto(url + '/' + slug)
+    await p.waitForTimeout(500)
+    const a = await new AxeBuilder({ page: p })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+      .analyze()
+    const violations = a.violations.map((v) => ({
+      id: v.id,
+      example: v.nodes[0].target,
+      problem: v.nodes[0].failureSummary,
+    }))
+    console.log(slug, violations)
+    results.push({ slug, violations, scores: [] })
+    await c.close()
+  }
+  await b.close()
+  if (!process.argv.includes('--axe'))
+    for (const test of results.slice(0, 3)) {
+      for (let n = 0; n < 3; n++) {
+        const file = dest + '/' + (test.slug.replaceAll('/', '-') || 'inicio') + n + '.json'
+        await new Promise((ok, no) => {
+          const proc = spawn(
+            process.execPath,
+            [
+              'node_modules/lighthouse/cli/index.js',
+              url + '/' + test.slug,
+              '--quiet',
+              '--only-categories=performance',
+              '--output=json',
+              '--output-path=' + file,
+              '--chrome-flags=--headless',
+            ],
+            {
+              stdio: 'inherit',
+              env: {
+                ...process.env,
+                ...(process.platform === 'win32'
+                  ? {
+                      CHROME_PATH:
+                        process.env.CHROME_PATH ||
+                        'C:/Program Files/Google/Chrome/Application/chrome.exe',
+                    }
+                  : {}),
+              },
+            },
+          )
+          proc.on('exit', (code) => (code ? no(Error('Lighthouse ' + code)) : ok()))
+        })
+        const r = JSON.parse(readFileSync(file))
+        test.scores.push(Math.round(r.categories.performance.score * 100))
+        put(dest + '/result.json', results)
+      }
+      console.log(test.slug, test.scores)
+    }
+  put(dest + '/result.json', results)
+} finally {
+  server.close()
+}

@@ -1,0 +1,100 @@
+{
+  "id": "cascaneia",
+  "category": "parques-aquaticos",
+  "name": "Parque Aquático Cascanéia",
+  "city": "Gaspar",
+  "address": "Rua José Patrocínio Santos, 2355",
+  "brand": "cascaneia",
+  "site": "https://www.cascaneia.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://ingressos.cascaneia.com.br/produto/vitrine/ingressos"
+    },
+    {
+      "label": "Conhecer o hotel",
+      "url": "https://www.cascaneia.com.br/hotel"
+    }
+  ],
+  "instagram": "cascaneia",
+  "whatsapp": "",
+  "facebook": "parqueaquaticocascaneia",
+  "video": "zUIMJpwyEOQ",
+  "caption": "Os toboáguas da Cascanéia",
+  "story": "Na Cascanéia, os nomes já dão assunto para o caminho. Entre Tornado, Desatino e Abismo, qual vai ser o primeiro? O lado mais tranquilo do parque passa pelo Jardim das Águas.",
+  "title": "Para quem coleciona descidas",
+  "tip": "Com crianças de idades diferentes, vale separar o percurso em dois trechos. Escolha uma atração infantil e um toboágua antes de marcar o reencontro na piscina principal.",
+  "note": "Confira altura e regras de cada brinquedo. Quem pretende se hospedar deve verificar quais períodos de parque estão cobertos pela reserva.",
+  "tags": [
+    "Adrenalina",
+    "Crianças",
+    "Hospedagem"
+  ],
+  "attractions": [
+    "Tornado",
+    "Desatino",
+    "Abismo",
+    "Ilha Pirata",
+    "Acqua Kids",
+    "Jardim das Águas"
+  ],
+  "service": {
+    "hours": "Em dias de abertura, das 9h às 18h. Toboáguas das 10h às 17h. Consulte as exceções.",
+    "pricing": "Confira data e elegibilidade para as modalidades locais na bilheteria.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.cascaneia.com.br/",
+    "https://ingressos.cascaneia.com.br/duvida",
+    "https://ingressos.cascaneia.com.br/produto/vitrine/ingressos",
+    "https://www.cascaneia.com.br/hotel",
+    "https://www.cascaneia.com.br/atracoes"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "3_x140",
+      "alt": "Tornado",
+      "source": "https://www.cascaneia.com.br/img/tornado-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "9b8f08f2b2a64c221f30d5cba5776b7b57a76668cec08ce0f582aa9793f5ee5d"
+    },
+    {
+      "key": "3_x143",
+      "alt": "Karacol",
+      "source": "https://www.cascaneia.com.br/img/karacol-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "21db6cbf9a8042837cea47ce280eec141699c661db30394ff709bccad36f2bbd"
+    },
+    {
+      "key": "3_x148",
+      "alt": "Ilha Pirata",
+      "source": "https://www.cascaneia.com.br/img/ilha-pirata-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "27aeccbac55229d640768d9ad46a4b25ae1a59ee358faa2398222f0199f5b5cd"
+    },
+    {
+      "key": "3_x152",
+      "alt": "Zuum",
+      "source": "https://www.cascaneia.com.br/img/zuum-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "79723495b6bd3fd2704f77eb73deb188252adf4504baeb39d8490c23e5b7a865"
+    },
+    {
+      "key": "3_x145",
+      "alt": "Abismo",
+      "source": "https://www.cascaneia.com.br/img/abismo-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "7ce071c454e886e60b9fb09fd246fdec6f381de5a21005a97afe942c70a3f2ec"
+    }
+  ],
+  "videoAuthor": "Gezen Adam"
+}

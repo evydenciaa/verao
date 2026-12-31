@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guia no celular"
+  short_description: "Construir e verificar as telas, navegação, galeria,"
+  default_prompt: "Use $mobile-guide para construir e verificar as telas, navegação, galeria, filtros, favoritos, rotas e downloads do Verão SC."

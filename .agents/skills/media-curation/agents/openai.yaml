@@ -1,0 +1,4 @@
+interface:
+  display_name: "Curadoria de fotos e vídeo"
+  short_description: "Selecionar fotos reais por"
+  default_prompt: "Use $media-curation para selecionar fotos reais por unidade do Verão SC e conferir canais de vídeo, créditos e autorização."

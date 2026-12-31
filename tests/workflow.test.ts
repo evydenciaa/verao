@@ -1,0 +1,49 @@
+import test from 'node:test'
+import { mkdtempSync, cpSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { resolve } from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { pathToFileURL } from 'node:url'
+
+// Um repositório de teste separado mantém qualquer alteração longe do catálogo e do histórico reais.
+test('entrada, revisão, contatos e importação de uma unidade em diretório isolado', () => {
+  const folder = mkdtempSync(resolve(tmpdir(), 'verao-teste-'))
+  const cli = pathToFileURL(resolve('packages/cli')).href
+  const publisher = pathToFileURL(resolve('packages/publishing/release.ts')).href
+  cpSync('content', resolve(folder, 'content'), { recursive: true })
+  cpSync('packages/design-system', resolve(folder, 'packages/design-system'), { recursive: true })
+  const code = `
+    import assert from 'node:assert/strict'
+    import {intake} from '${cli}/intake.ts'
+    import {importDraft} from '${cli}/editor.ts'
+    import {inventory,contacts} from '${cli}/research.ts'
+    import {json,put,secret} from '${cli}/io.ts'
+    import {approve} from '${publisher}'
+    let id=intake(['https://www.parqueaquaticozacarias.com.br/','https://www.instagram.com/parqueazacarias/','https://www.facebook.com/parqueazacarias/'])
+    assert.equal(id,'zacarias')
+    assert.equal(intake(['https://www.instagram.com/parqueazacarias/?utm_source=test']),'zacarias')
+    assert.throws(()=>intake(['https://www.parqueaquaticozacarias.com.br/','https://www.cascaneia.com.br/']))
+    assert.throws(()=>approve('1234567890abcdef','APROVAR-1234567890abcdef'))
+    const url='https://example.org/unidade'
+    id=intake([url])
+    inventory(id)
+    assert.equal(contacts(id).last,'sem tentativa')
+    contacts(id,JSON.stringify({channel:'interno',state:'rascunho'}))
+    assert.equal(contacts(id).last,'rascunho')
+    const fixture={...json('content/destinations/tamar-florianopolis/index.json'),id,site:url,name:'Exemplo local',sources:[url],photos:[]}
+    put(secret(id)+'/draft.json',fixture)
+    await assert.rejects(importDraft(id,['parques']))
+    const edition=k=>json('content/editions/'+k+'.json')
+    const [initial,general,special]=['site','geral','parques'].map(edition)
+    await importDraft(id,['geral'])
+    await importDraft(id,['geral'])
+    assert.equal(edition('site').ids.length,initial.ids.length+1)
+    assert.equal(edition('geral').ids.length,general.ids.length+1)
+    assert.deepEqual(edition('parques'),special)
+  `
+  execFileSync(
+    process.execPath,
+    ['--import', import.meta.resolve('tsx'), '--input-type=module', '-e', code],
+    { cwd: folder, env: { ...process.env, VERAO_PRIVATE: folder + '-dados' }, stdio: 'inherit' },
+  )
+})

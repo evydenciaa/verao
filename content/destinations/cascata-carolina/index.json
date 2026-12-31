@@ -1,0 +1,99 @@
+{
+  "id": "cascata-carolina",
+  "category": "parques-aquaticos",
+  "name": "Cascata Carolina",
+  "city": "Gaspar",
+  "address": "Rua Antônio Schmitz, 3000 · Belchior Alto",
+  "brand": "cascata-carolina",
+  "site": "https://cascatacarolina.com.br/",
+  "links": [
+    {
+      "label": "Acessar parque",
+      "url": "https://cascatacarolina.com.br/"
+    },
+    {
+      "label": "Falar com a equipe",
+      "url": "https://wa.me/554733978000"
+    }
+  ],
+  "instagram": "cascatacarolina",
+  "whatsapp": "554733978000",
+  "facebook": "cascatacarolina",
+  "video": "xxsaeL9Io0U",
+  "caption": "Um passeio pela Cascata Carolina",
+  "story": "Já imaginou ver o desenho de Santa Catarina de dentro de uma piscina? Essa é uma das pistas para explorar o parque de Gaspar, que também reserva uma trilha entre as árvores.",
+  "title": "Um mergulho no verde",
+  "tip": "Escolha uma parte do passeio fora da água. A trilha muda o ritmo do dia e abre espaço para observar a mata. Na volta, a piscina infantil reúne os pequenos.",
+  "note": "Veja as regras da trilha e das atrações antes da visita. Quem vai em grupo pode consultar a disponibilidade de quiosques pelo canal do parque.",
+  "tags": [
+    "Crianças",
+    "Natureza",
+    "Descanso"
+  ],
+  "attractions": [
+    "Piscina Santa Catarina",
+    "Trilha ecológica",
+    "Toboáguas",
+    "Ponte do Rio que Cai",
+    "Espaço infantil"
+  ],
+  "service": {
+    "hours": "A página da piscina Santa Catarina indica 9h às 17h30 para a atração. Consulte os dias de abertura.",
+    "pricing": "Use “Compre seu ingresso” no site do parque ou consulte a equipe pelo WhatsApp.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://cascatacarolina.com.br/",
+    "https://cascatacarolina.com.br/atracoes/piscina-santa-catarina/",
+    "https://loja.multiclubes.com.br/cascatacarolina/ingressos/site",
+    "https://loja.multiclubes.com.br/cascatacarolina/ingressos/quiosques",
+    "https://cascatacarolina.com.br/atracoes/"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "2_z20",
+      "alt": "Vista das piscinas entre as árvores",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00030-1-768x512.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "c4d4493d37a8ac1c9c41b3ae689dc12bc619d404b9912cda73d618394f5ea55d"
+    },
+    {
+      "key": "2_z1",
+      "alt": "Curvas dos toboáguas",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00035-1-768x512.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "abc10ac08a555daae22e30523ec0e0002f4112631a64d5e15cd5f24ffbf2446f"
+    },
+    {
+      "key": "2_z19",
+      "alt": "Área infantil",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00069-1-768x512.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "ef5e14810f5a13a55fd80f6e1c70747fb6ddea6dfb7150c1fe010a68465feca6"
+    },
+    {
+      "key": "2_z22",
+      "alt": "Trilha na mata",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00099-768x512.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "5e06d3a3bfcd03675aef569e2eb11e04baeb81485d460b67eeaa8ce0a7602d28"
+    },
+    {
+      "key": "2_z16",
+      "alt": "Piscina vista do alto",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00118-768x512.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "047334bf25d3748f68acd54e83efce81918d107ff9641634ae8e5a4e9b9196a4"
+    }
+  ],
+  "videoAuthor": "TV GASPAR"
+}

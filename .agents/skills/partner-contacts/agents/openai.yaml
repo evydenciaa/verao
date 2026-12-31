@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contatos e permutas"
+  short_description: "Consultar o histórico de contatos, preparar uma abordagem"
+  default_prompt: "Use $partner-contacts para consultar o histórico de contatos, preparar uma abordagem ou registrar retorno do marketing de um destino do Verão SC."

@@ -1,0 +1,202 @@
+import { chromium } from 'playwright'
+import { load } from 'cheerio'
+import { existsSync, readFileSync, readdirSync, mkdirSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
+import { join } from 'node:path'
+import assert from 'node:assert/strict'
+import { browserOptions, put, sha } from './io.ts'
+import { serve } from './server.ts'
+import { edition, ed, link } from '../schemas/catalog.ts'
+import { pdfSlug } from '../../apps/magazine/build.ts'
+export function tree(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((x) =>
+    x.isDirectory() ? tree(join(dir, x.name)) : join(dir, x.name),
+  )
+}
+export function digest(dir: string) {
+  const files = tree(dir)
+    .map((f) => [f.slice(dir.length + 1).replaceAll('\\', '/'), sha(readFileSync(f))])
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+  return { id: sha(JSON.stringify(files)).slice(0, 16), files }
+}
+export async function inspectPdf(folder: string, kind: string) {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
+  const bytes = readFileSync(folder + '/guias/' + pdfSlug(kind) + '.pdf')
+  const task = pdfjs.getDocument({ data: new Uint8Array(bytes), useSystemFonts: true })
+  const doc = await task.promise
+  const list = ed(kind).ids
+  let clicks = 0
+  const web = new Set<string>()
+  for (let i = 1; i <= doc.numPages; i++) {
+    const pg = await doc.getPage(i),
+      txt = (await pg.getTextContent()).items.map((x: any) => x.str).join(' ')
+    assert(
+      !/R\s*\$|\b\d{1,2}(h|:)\d{0,2}\b|mailto:|\.verao-sc|file:\/\//i.test(txt),
+      'Texto indevido em ' + i,
+    )
+    assert(txt.trim().length > 5 && Math.abs(pg.view[2] / pg.view[3] - 9 / 16) < 0.005)
+    const links = (await pg.getAnnotations()).filter((a) => a.subtype === 'Link')
+    assert(links.length > 0, 'Página sem navegação ' + i)
+    for (const a of links) {
+      if (a.dest) {
+        const target = typeof a.dest === 'string' ? await doc.getDestination(a.dest) : a.dest
+        assert(target && (await doc.getPageIndex(target[0])) < doc.numPages)
+      } else {
+        assert(a.url?.startsWith('https://'), 'Link local ou quebrado em ' + i)
+        web.add(a.url)
+      }
+      clicks++
+    }
+  }
+  for (const id of list)
+    assert(web.has('https://veraosc.com.br/destinos/' + id + '/#planejar'), 'Atalho ausente ' + id)
+  const result = { kind, bytes: bytes.length, pages: doc.numPages, clicks }
+  await task.destroy()
+  return result
+}
+export async function audit(folder: string, report: string) {
+  const pages = tree(folder).filter((f) => f.endsWith('.html')),
+    errors: string[] = []
+  for (const f of pages) {
+    const html = readFileSync(f, 'utf8'),
+      $ = load(html)
+    assert(!/\.verao-sc|crm\.json|file:\/\/|localhost:\d|127\.0\.0\.1/.test(html), f)
+    for (const el of $('a[href],img[src],script[src],link[href]')) {
+      const path = $(el).attr('href') || $(el).attr('src') || ''
+      if (path.startsWith('#') && !$('#' + path.slice(1)).length) errors.push(f + ' ' + path)
+      if (!path.startsWith('/')) continue
+      const clean = decodeURIComponent(path.split(/[?#]/)[0])
+      if (!existsSync(join(folder, clean, clean.endsWith('/') ? 'index.html' : ''))) errors.push(clean)
+    }
+  }
+  assert.equal(errors.length, 0, errors.join(', '))
+  const pdfs = [await inspectPdf(folder, 'geral'), await inspectPdf(folder, 'parques')]
+  const { server, url } = await serve(folder)
+  const browser = await chromium.launch(browserOptions()),
+    screens = report + '/screens'
+  mkdirSync(screens, { recursive: true })
+  let js = 0
+  try {
+    for (const w of [320, 360, 390, 430, 1280]) {
+      const page = await browser.newPage({
+        viewport: { width: w, height: w > 800 ? 940 : 844 },
+        hasTouch: w <= 430,
+      })
+      page.on('pageerror', (e) => errors.push(e.message))
+      const requests: string[] = []
+      await page.route('**/*', (route) => {
+        const u = route.request().url()
+        requests.push(u)
+        if (!u.startsWith(url)) return route.abort()
+        return route.continue()
+      })
+      const paths = [
+        '/',
+        '/explorar/',
+        '/destinos/zacarias/',
+        '/guias/',
+        '/salvos/',
+        '/parques-aquaticos/',
+        ...(w === 390 ? edition().slice(1).map(link) : []),
+      ]
+      for (const path of paths) {
+        await page.goto(url + path)
+        await page.evaluate(async () => {
+          await document.fonts.ready
+          await Promise.all(
+            [...document.images]
+              .filter(
+                (i) =>
+                  i.getBoundingClientRect().top < innerHeight &&
+                  i.getBoundingClientRect().left < innerWidth &&
+                  i.offsetWidth > 0,
+              )
+              .map((i) => {
+                i.loading = 'eager'
+                return i.decode()
+              }),
+          )
+        })
+        const issue = await page.evaluate(() => ({
+          wide: document.documentElement.scrollWidth > innerWidth + 1,
+          broken: [...document.images].filter((x) => x.complete && !x.naturalWidth).map((x) => x.src),
+        }))
+        if (issue.wide || issue.broken.length) errors.push(path + ' ' + w + ' ' + JSON.stringify(issue))
+        const name = path.replaceAll('/', '-') || 'home'
+        await page.screenshot({
+          path: screens + '/' + w + name + '.png',
+          fullPage: w === 390 && path === '/destinos/zacarias/',
+        })
+      }
+      assert(
+        !requests.some((u) => /youtube|tile\.openstreetmap|\.pdf$/.test(u)),
+        'Carregamento antecipado',
+      )
+      js = Math.max(
+        js,
+        [...new Set(requests.filter((u) => u.endsWith('.js')))].reduce(
+          (n, u) => n + gzipSync(readFileSync(folder + new URL(u).pathname)).length,
+          0,
+        ),
+      )
+      if (w === 390) {
+        page.setDefaultTimeout(5000)
+        await page.goto(url + '/explorar/')
+        await page.fill('#q', 'zacarias')
+        await page.locator('#results article:visible').first().waitFor()
+        assert.equal(await page.locator('#results article:visible').count(), 1)
+        await page.click('[data-save="zacarias"]')
+        await page.click('#results article:visible a')
+        if ((await page.locator('.photos button').count()) >= 3) {
+          await page.click('[data-show="1"]')
+          await page.click('#next')
+          assert.match(await page.innerText('#credit'), /^3 /)
+          await page.goBack()
+          await page.waitForSelector('#gallery', { state: 'hidden' })
+        }
+        if (await page.locator('[data-video]').count()) {
+          await page.click('[data-video]')
+          await page.waitForSelector('#frame iframe')
+          await page.keyboard.press('Escape')
+          await page.waitForTimeout(150)
+        }
+        await page.click('.back')
+        await page.waitForURL('**/explorar/**')
+        assert.equal(await page.inputValue('#q'), 'zacarias')
+        await page.goto(url + '/salvos/')
+        assert.equal(await page.locator('#results article:visible').count(), 1)
+        await page.goto(url + '/explorar/')
+        await page.click('[data-panel]')
+        await page.selectOption('#city', { label: 'Gaspar' })
+        await page.click('#apply')
+        await page.waitForTimeout(200)
+        assert.equal(await page.locator('#results article:visible').count(), 2)
+        await page.click('#clear')
+        await page.fill('#q', 'tartarugas')
+        assert(await page.locator('[data-id="tamar-florianopolis"]').isVisible())
+        await page.fill('#q', 'abcxyz')
+        assert(await page.locator('.empty').isVisible())
+        await page.click('#clear')
+        await page.click('#mapbtn')
+        await page.waitForSelector('.leaflet-container')
+      }
+      await page.close()
+    }
+  } finally {
+    await browser.close()
+    server.close()
+  }
+  assert.equal(errors.length, 0, errors.join(', '))
+  assert(js < 80000)
+  const result = {
+    revision: digest(folder).id,
+    pages: pages.length,
+    js,
+    pdfs,
+    reviewPhotos: edition()
+      .flatMap((x) => x.photos)
+      .filter((x) => x.rights === 'review').length,
+  }
+  put(report + '/audit.json', result)
+  return result
+}

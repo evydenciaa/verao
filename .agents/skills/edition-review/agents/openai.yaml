@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conferência da edição"
+  short_description: "Preparar e auditar uma revisão local do guia Verão SC antes"
+  default_prompt: "Use $edition-review para preparar e auditar uma revisão local do guia Verão SC antes do aceite editorial."

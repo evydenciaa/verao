@@ -1,0 +1,108 @@
+{
+  "id": "zacarias",
+  "category": "parques-aquaticos",
+  "name": "Parque Aquático Zacarias",
+  "city": "Itajaí",
+  "address": "Rua Zacarias Francisco Bernardes, 460 · Rio do Meio",
+  "brand": "zacarias",
+  "site": "https://www.parqueaquaticozacarias.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://www.parqueaquaticozacarias.com.br/ingressos"
+    },
+    {
+      "label": "Reservar quiosque",
+      "url": "https://www.parqueaquaticozacarias.com.br/quiosques"
+    }
+  ],
+  "instagram": "parqueazacarias",
+  "whatsapp": "554733465034",
+  "facebook": "parqueazacarias",
+  "video": "9yH6Y8aNNwU",
+  "caption": "Tobogã Gêmeos",
+  "story": "Entre a Ilha das Crianças e as curvas do Caracol, o Zacarias dá espaço para cada um encontrar seu ritmo. A piscina aquecida é uma boa parada para reunir a turma depois das descidas.",
+  "title": "Dia de parque, sem pressa",
+  "tip": "Quem gosta de velocidade pode começar pelas rampas. Para aproveitar com os pequenos, dê prioridade à ilha e reserve um intervalo para o lanche.",
+  "note": "O ingresso e o quiosque têm escolhas separadas. Confira a capacidade da mesa e as regras para alimentos antes de levar o churrasco.",
+  "tags": [
+    "Crianças",
+    "Adrenalina",
+    "Descanso",
+    "Economia"
+  ],
+  "attractions": [
+    "Ilha das Crianças",
+    "Piscina aquecida",
+    "Toboágua Caracol",
+    "Rampa da Boia",
+    "Tirolesa",
+    "Tobogã Gêmeos"
+  ],
+  "service": {
+    "hours": "Consulte o dia da visita no calendário da bilheteria.",
+    "pricing": "Selecione a data na loja. Ingresso PCD anunciado a R$ 55 na bilheteria. Confirme a documentação pelo WhatsApp.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.parqueaquaticozacarias.com.br/",
+    "https://www.parqueaquaticozacarias.com.br/perguntas-frequentes",
+    "https://www.parqueaquaticozacarias.com.br/ingressos",
+    "https://www.parqueaquaticozacarias.com.br/quiosques"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "0_13",
+      "alt": "Cascatas da piscina",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/7ja5ht1mjukg8sw8/file/2024-10-12-imagens-ticket-banner-pool.webp?h=60d93e8e174433c5adca3731ef4c39f9e71689be&nmf=20251022163830",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "2221fffcb60931454b97045a2247a8b0ce9175a1cc550fb578e0ae509bc73205"
+    },
+    {
+      "key": "0_4",
+      "alt": "Ilha das Crianças vista do alto",
+      "source": "https://cdn.parquezacarias.com.br/Venue-Ride-RideImage/6wcxrwtcd0w8cgks/file/ilha-das-criancas.webp?h=2964f4e36e5617ae646801d535156ae011529d2f&nmf=20250331143033",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "52485d7c845477d2cdeb28adc8f340c1b3fd1fe0b4458a1f9e9343de35ec9f59"
+    },
+    {
+      "key": "0_1",
+      "alt": "Tirolesa",
+      "source": "https://cdn.parquezacarias.com.br/Venue-Ride-RideImage/3a1331kgob8kow8c/file/tirolesa.webp?h=eef2decee2e38038a30dcab8e19382eefb5e37b5&nmf=20250305024110",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "6bbd3a25010cbcb2c103a96d71ad5f4e65950e283b3133fe90e8dd9a7f986a16"
+    },
+    {
+      "key": "0_23",
+      "alt": "Descida em boia",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/5xbg8t0doukoc8ks/file/2024-10-12-imagens-gallery-galeria-05.webp?h=b49b2139b11dc03b000bd70b54e31416437301a3&nmf=20251022163739",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "a8fd1f7c00d5416349ee0ecdafefc137ff1df8394ccdb5aa52f0d224cae1cf36"
+    },
+    {
+      "key": "0_17",
+      "alt": "Área dos quiosques",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/65hhzpqeircwksck/file/2024-10-12-imagens-quiosques-01.webp?h=f94694c5d7a44c644efb1a02266e44bd07864fe4&nmf=20251022163806",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "158b7a1fc86144bf7687beda4ab52d63a3d869621c8855cd1e2a633b0900e426"
+    },
+    {
+      "key": "0_21",
+      "alt": "Entrada do Zacarias",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/4n8utvv7guqsoswc/file/2024-10-12-imagens-gallery-galeria-03.webp?h=7f8bf6eada5f9cab75ca18cedb73c8429c76b05e&nmf=20251022163734",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "1468a0d5ac7fd0f105431aefc33193a3a43b840514a7cdaf59033ada3e0d8309"
+    }
+  ],
+  "videoAuthor": "Sonhos Planos e Ação"
+}

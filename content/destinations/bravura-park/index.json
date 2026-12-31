@@ -1,0 +1,91 @@
+{
+  "id": "bravura-park",
+  "category": "tematicos",
+  "name": "Bravura Park",
+  "city": "Tijucas",
+  "address": "BR-101, km 171 · acesso pela marginal",
+  "brand": "bravura-park",
+  "site": "https://bravurapark.com.br/",
+  "links": [
+    {
+      "label": "Ver passaportes",
+      "url": "https://bravurapark.com.br/ingressos"
+    }
+  ],
+  "instagram": "bravurapark",
+  "whatsapp": "554830363777",
+  "facebook": "bravurapark",
+  "video": "xVlklcAGQrs",
+  "caption": "Conheça o Bravura Park",
+  "story": "O tamanho dos veículos chama atenção logo de perto. Em Tijucas, o acervo militar divide o passeio com atividades de aventura como tirolesa e arvorismo.",
+  "title": "Aventura sobre rodas",
+  "tip": "Antes de escolher o passaporte, faça uma lista das atividades que cada pessoa quer experimentar. A visita ao museu pode ser o ponto de encontro entre uma aventura e outra.",
+  "note": "Compare os pacotes e as atividades que têm limite de idade ou estatura. Confirme as regras para crianças pequenas e o custo do estacionamento.",
+  "tags": [
+    "Adrenalina",
+    "Cultura",
+    "Crianças"
+  ],
+  "attractions": [
+    "Museu militar",
+    "Comboio",
+    "Tirolesa",
+    "Arvorismo"
+  ],
+  "service": {
+    "hours": "Em dias de abertura, 10h às 18h durante a semana e até 19h no fim de semana. Atenção às exceções no calendário de férias, inclusive 31/12 e 01/01.",
+    "pricing": "Referência online da Missão Recruta, R$ 58 adulto e R$ 29 infantil. Verifique regras e data.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://bravurapark.com.br/",
+    "https://bravurapark.com.br/ingressos"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "7_1",
+      "alt": "Veículo do acervo",
+      "source": "https://bravurapark.com.br/assets/img/capa-tanque.webp?v=20261205a",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "a415c8b08e8929a2b59f34b67f9d8f55e7a707aea891820d186bf4547d4a678d"
+    },
+    {
+      "key": "7_3",
+      "alt": "Tirolesa",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/tirolesa-1-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "294b6fc4657fc4da9f46fd816ee5c0528bd205157894d2b3034f1aeeecd115c9"
+    },
+    {
+      "key": "7_4",
+      "alt": "Museu",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/acervo-4-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "931567a43e20f412c2e0fe9744a85c1b59501401d7da939400f0a37e3a4b6ee5"
+    },
+    {
+      "key": "7_5",
+      "alt": "Arvorismo",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/dudinha-arvorismo-1-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "027e99f5324b9e86f8d62e05bbc7256e5992b7b07e57acd9eaeba043f65afc6f"
+    },
+    {
+      "key": "7_6",
+      "alt": "Entrada do Rancho",
+      "source": "https://bravurapark.com.br/assets/img/gastronomia-rancho-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "49292f10dc3854014f445350d35a823e1034d982074d1489e99478e3f54e37bb"
+    }
+  ],
+  "videoAuthor": "Novos Horizontes por Peterson e Amanda"
+}

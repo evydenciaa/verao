@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conferência editorial"
+  short_description: "Conferir o inventário turístico, links de ingresso,"
+  default_prompt: "Use $fact-check-provenance para conferir o inventário turístico, links de ingresso, calendário e divergências entre fontes do Verão SC."

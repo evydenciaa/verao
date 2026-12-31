@@ -1,0 +1,81 @@
+{
+  "id": "beto-carrero-world",
+  "category": "tematicos",
+  "name": "Beto Carrero World",
+  "city": "Penha",
+  "address": "Praia de Armação · acesso ao parque",
+  "brand": "beto-carrero-world",
+  "site": "https://www2.betocarrero.com.br/",
+  "links": [
+    {
+      "label": "Ver passaportes",
+      "url": "https://www2.betocarrero.com.br/passaportes"
+    },
+    {
+      "label": "Consultar atrações",
+      "url": "https://www2.betocarrero.com.br/atracoes"
+    }
+  ],
+  "instagram": "betocarrero",
+  "whatsapp": "554732612222",
+  "facebook": "",
+  "video": "cPX67_QMWHc",
+  "caption": "FireWhip em primeira pessoa",
+  "story": "Quem chega a Penha com uma lista comprida pode começar com uma pergunta simples. Qual é o espetáculo que ninguém quer perder? Use a resposta para organizar as voltas pelo parque.",
+  "title": "Entre palcos e montanhas-russas",
+  "tip": "Deixe cada pessoa escolher uma prioridade. Consulte o mapa e agrupe as atrações próximas, intercalando as filas com as apresentações do dia.",
+  "note": "Nem toda experiência faz parte do passaporte. Verifique os opcionais, a programação dos shows e a altura exigida para os brinquedos.",
+  "tags": [
+    "Adrenalina",
+    "Crianças",
+    "Espetáculos"
+  ],
+  "attractions": [
+    "FireWhip",
+    "Castelo das Nações",
+    "Espetáculos",
+    "Áreas temáticas"
+  ],
+  "service": {
+    "hours": "O portal indica 10h às 20h. Confirme o calendário e os horários das atrações.",
+    "pricing": "Os passaportes e opcionais dependem da data selecionada.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www2.betocarrero.com.br/",
+    "https://destino.betocarrero.com.br/como-chegar-ao-beto-carrero-world/",
+    "https://www2.betocarrero.com.br/passaportes",
+    "https://www2.betocarrero.com.br/atracoes"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "6_17",
+      "alt": "Montanha-russa",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-destaque-atracoes.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "467f2157ffe606e95c9bd7cc8ec820309fac531e5278ad42b1cd0774943afdc4"
+    },
+    {
+      "key": "6_9",
+      "alt": "Castelo das Nações",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-pass-anual-mob.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "9257d3397e2719def0aa4996f5bba1a4678ad97f444956b35069792eeb59a608"
+    },
+    {
+      "key": "6_8",
+      "alt": "Visitantes na atração",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-pass-1ou2dias-mob.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "94344140bcc0a1e3e92c8b729b29be1372f904d2cf32faf948cfd017f9e7e07b"
+    }
+  ],
+  "videoAuthor": "Beto Carrero World"
+}

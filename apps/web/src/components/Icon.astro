@@ -1,0 +1,23 @@
+---
+import { icons } from 'lucide'
+const { name, size = 22 } = Astro.props
+const key = name.replace(/(^|-)(\w)/g, (_: string, _s: string, l: string) => l.toUpperCase())
+const nodes = icons[key as keyof typeof icons]
+if (!nodes) throw Error('Ícone não encontrado ' + key)
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.9"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {nodes.map(([Node, attrs]) => (
+    <Node {...attrs} />
+  ))}
+</svg>
