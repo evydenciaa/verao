@@ -169,6 +169,9 @@ importers:
       '@axe-core/playwright':
         specifier: latest
         version: 4.14.1(playwright-core@1.66.1)
+      '@fontsource-variable/bricolage-grotesque':
+        specifier: ^6.0.3
+        version: 6.0.3
       '@fontsource-variable/plus-jakarta-sans':
         specifier: latest
         version: 6.0.2
@@ -199,6 +202,9 @@ importers:
       sharp:
         specifier: latest
         version: 0.35.6(@types/node@24.19.5)
+      simple-icons:
+        specifier: ^16.42.0
+        version: 16.42.0
       zod:
         specifier: latest
         version: 4.6.7
@@ -718,6 +724,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/bricolage-grotesque@6.0.3':
+    resolution: {integrity: sha512-vaPBb1TRsju5c9G6yrDN/ALR3qn3TTZYCl7SqBS0Z8kxi4Fok8N8UQWs6kPwExitAiYR+T6Mjz7RzxmQ2nUntg==}
 
   '@fontsource-variable/plus-jakarta-sans@6.0.2':
     resolution: {integrity: sha512-psErxGd+AJbpvIx4vwTETBtnIwp9XsqpMeZrfj1WN518yVzt6IBdsCuEiDZFxr18jlFhdxjj9W3G1X0Yd5x5ow==}
@@ -3660,6 +3669,10 @@ packages:
     resolution: {integrity: sha512-endqECJkfhozrXMK5ngu/UAA0xVcVEFdnHJCElGaExypjW+HK5i6zu3NteLoaX/iFbRUbC3+DjttQs0GARr+5w==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
+  simple-icons@16.42.0:
+    resolution: {integrity: sha512-GhPr3w9sJV0Wi8zf/AKqy3or4MD1JB5V1q3EppENndNs642JYj04eqGXTFDziFTGmcJUVNQ/ylszEjbjceFn5w==}
+    engines: {node: '>=0.12.18'}
+
   sirv@3.0.1:
     resolution: {integrity: sha512-FoqMu0NCGBLCcAkS1qA+XJIQTR6/JHfQXl+uGteNCQ76T91DMUjPa9xfmeqMY3z80nLSg9yQmNjK0Px6RWsH/A==}
     engines: {node: '>=18'}
@@ -4837,6 +4850,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource-variable/bricolage-grotesque@6.0.3': {}
 
   '@fontsource-variable/plus-jakarta-sans@6.0.2': {}
 
@@ -8045,6 +8060,8 @@ snapshots:
       '@sigstore/verify': 3.1.1
     transitivePeerDependencies:
       - supports-color
+
+  simple-icons@16.42.0: {}
 
   sirv@3.0.1:
     dependencies:

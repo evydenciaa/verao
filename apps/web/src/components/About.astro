@@ -1,0 +1,41 @@
+---
+import { json, vault } from '../../../../packages/cli/io.ts'
+import Icon from './Icon.astro'
+const family =
+  import.meta.env.VERAO_RELEASE === '1' || process.env.VERAO_RELEASE === '1'
+    ? ''
+    : json(vault + '/sobre-local.json', {}).familia
+---
+
+<article class="story">
+  <div class="story-heading">
+    <span class="kicker">
+      <Icon name="camera" /> Estúdio Evydência · Tijucas, SC
+    </span>
+    <h1>
+      Desde 2012, registrando <em>histórias reais.</em>
+    </h1>
+  </div>
+  <section>
+    <p>
+      Somos <strong>Anderson e Elaine</strong>, o casal de fotógrafos que fundou o Estúdio Evydência. Há
+      mais de uma década, recebemos centenas de famílias por ano em nosso espaço próprio em Tijucas.
+    </p>
+    <p>
+      {family || 'Também somos pais de dois filhos.'} Quando planejamos as férias, procuramos um passeio
+      que divirta os dois, mesmo em idades diferentes. Foi dessa procura que nasceu o Verão SC.
+    </p>
+    <h2>Como escolhemos os passeios</h2>
+    <p>
+      O que os pequenos vão aproveitar? Tem aventura para os adolescentes? Onde dá para descansar?
+      Reunimos as atrações e os detalhes práticos para ajudar sua família a escolher.
+    </p>
+    <p>
+      Consultamos os canais oficiais dos destinos. Em cada perfil, os créditos e os selos indicam o que
+      foi pesquisado, o que visitamos e quando as fotos são do nosso estúdio.
+    </p>
+    <a href="/explorar/" class="btn">
+      Encontrar um passeio <Icon name="arrow-right" />
+    </a>
+  </section>
+</article>

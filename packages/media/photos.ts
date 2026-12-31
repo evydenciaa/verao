@@ -25,13 +25,14 @@ export async function photos() {
   for (const d of edition())
     for (const p of d.photos) {
       const path = await source(p)
-      for (const w of [240, 480, 720, 960]) {
+      for (const w of [240, 480, 720, 960, 1440]) {
         let f = dir + media(p, w)
         if (!existsSync(f))
           await sharp(path)
             .rotate()
+            .toColourspace('srgb')
             .resize({ width: w, withoutEnlargement: true })
-            .webp({ quality: w <= 480 ? 74 : 79 })
+            .webp({ quality: w <= 480 ? 76 : 86 })
             .toFile(f)
       }
     }

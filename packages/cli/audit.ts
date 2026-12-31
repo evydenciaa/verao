@@ -77,6 +77,11 @@ export async function audit(folder: string, report: string) {
     const html = readFileSync(f, 'utf8'),
       $ = load(html)
     assert(!/\.verao-sc|crm\.json|file:\/\/|localhost:\d|127\.0\.0\.1/.test(html), f)
+    for (const button of $('a[href^="https://wa.me/"]')) {
+      const address = new URL($(button).attr('href')!)
+      const msg = address.searchParams.get('text')
+      assert(msg?.includes('https://veraosc.com.br/'), 'Indicação do Verão SC ausente em ' + f)
+    }
     for (const el of $('a[href],img[src],script[src],link[href]')) {
       const path = $(el).attr('href') || $(el).attr('src') || ''
       if (path.startsWith('#') && !$('#' + path.slice(1)).length) errors.push(f + ' ' + path)
@@ -114,6 +119,7 @@ export async function audit(folder: string, report: string) {
         '/explorar/',
         '/destinos/zacarias/',
         '/guias/',
+        '/sobre/',
         '/salvos/',
         '/parques-aquaticos/',
         ...(w === 390 ? edition().map(link) : ['/agua-show-park/', '/recanto-da-natureza/']),
@@ -170,8 +176,23 @@ export async function audit(folder: string, report: string) {
       )
       if (w === 390) {
         page.setDefaultTimeout(5000)
+        await page.goto(url + '/')
+        if (await page.locator('[data-feature="1"]').count()) {
+          await page.tap('[data-feature="1"]')
+          await page.waitForSelector('[data-feature="1"][aria-pressed="true"]')
+        }
         if (edition().some((d) => d.id === 'agua-show-park')) {
           await page.goto(url + '/agua-show-park/')
+          if (await page.locator('[data-pick="video"]').count()) {
+            await page.tap('[data-pick="video"]')
+            await page.waitForSelector('[data-pick="video"][aria-pressed="true"]')
+            assert.equal(await page.locator('iframe').count(), 0)
+            await page.tap('[data-preview]')
+            await page.waitForSelector('#frame iframe')
+            await page.keyboard.press('Escape')
+            await page.waitForSelector('#frame iframe', { state: 'detached' })
+            await page.waitForTimeout(180)
+          }
           if (await page.locator('[data-pick="1"]').count()) {
             await page.tap('[data-pick="1"]')
             await page.waitForSelector('[data-pick="1"][aria-pressed="true"]')

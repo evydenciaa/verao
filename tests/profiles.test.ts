@@ -1,9 +1,45 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { trace, profileAnchors, outgoing } from '../packages/cli/bio.ts'
-import { cleanLink } from '../packages/cli/intake.ts'
+import { loadBuffer } from 'cheerio'
+import { cleanLink, gallerySources } from '../packages/cli/intake.ts'
 import { issue, variants } from '../packages/schemas/issues.ts'
-import { catalog, ed } from '../packages/schemas/catalog.ts'
+import { catalog, ed, visitorChannels, social, link } from '../packages/schemas/catalog.ts'
+test('galeria conserva a miniatura de referência e a maior foto indicada no HTML', () => {
+  const $ = loadBuffer(
+    Buffer.from(
+      '<a href="/fotos/barco-lg.jpg"><picture><source srcset="s.webp 350w, g.webp 1200w"><img alt="Barco" src="p.jpg" data-srcset="a.jpg 2x, b.jpg 1x"></picture></a><a href="/compra"><img src="logo.png" data-full="javascript:void(0)"></a>',
+    ),
+  )
+  const rows = gallerySources($, 'https://example.org/sc/')
+  assert.deepEqual(
+    rows.map((r) => r.url),
+    [
+      'https://example.org/fotos/barco-lg.jpg',
+      'https://example.org/sc/a.jpg',
+      'https://example.org/sc/g.webp',
+    ],
+  )
+  assert(
+    rows.every(
+      (r) =>
+        r.thumbnail === 'https://example.org/sc/p.jpg' && r.rights === 'pendente' && r.alt === 'Barco',
+    ),
+  )
+})
+test('mensagem ao visitante identifica o perfil sem mudar o cadastro comercial', () => {
+  for (const d of catalog()) {
+    const wa = visitorChannels(d).find(([k]) => k === 'WhatsApp')?.[1]
+    if (!d.whatsapp) {
+      assert.equal(wa, undefined)
+      continue
+    }
+    assert.equal(social(d).find(([k]) => k === 'WhatsApp')?.[1], 'https://wa.me/' + d.whatsapp)
+    const url = new URL(wa!)
+    assert.equal(url.pathname, '/' + d.whatsapp)
+    assert(url.searchParams.get('text')?.includes('https://veraosc.com.br' + link(d)))
+  }
+})
 test('links compartilhados, bio e agregadores', async () => {
   const profile = 'https://www.instagram.com/aguashowpark/'
   assert.equal(

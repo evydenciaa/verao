@@ -147,46 +147,68 @@ if (player) {
   }
   player.addEventListener('close', () => $('#frame').replaceChildren())
 }
-const reel = $('.reel')
-if (reel) {
-  const strip = $('.photos'),
-    thumbs = many('.photos [data-pick]')
-  const total = $('.stage .total')
-  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+const preview = $('[data-preview]')
+if (preview) preview.onclick = () => $('[data-video]').click()
+// O navegador faz o gesto e o encaixe. A mesma posição comanda a faixa de miniaturas e os indicadores.
+function carousel(track: HTMLElement, buttons: HTMLElement[], update?: (n: number) => void) {
+  if (!track) return
   let active = 0
-  const move = (n: number) => reel.scrollTo({ left: n * reel.clientWidth, behavior })
-  thumbs.forEach((b, i) => (b.onclick = () => move(i)))
-  reel.onkeydown = (e) => {
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  const move = (n: number) => track.scrollTo({ left: n * track.clientWidth, behavior })
+  buttons.forEach((b, i) => (b.onclick = () => move(i)))
+  track.onkeydown = (e) => {
     if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return
     e.preventDefault()
     move(active + (e.key === 'ArrowRight' ? 1 : -1))
   }
-  reel.addEventListener(
+  track.addEventListener(
     'scroll',
     () => {
-      const n = Math.round(reel.scrollLeft / reel.clientWidth)
-      if (n === active || !thumbs[n]) return
+      const n = Math.round(track.scrollLeft / track.clientWidth)
+      if (n === active || !buttons[n]) return
       active = n
-      total.dataset.show = String(n)
-      $('[data-counter]').innerText = n + 1 + ' / ' + thumbs.length
-      thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)))
-      const item = thumbs[n].getBoundingClientRect()
-      const rail = strip.getBoundingClientRect()
-      strip.scrollBy({ left: item.left - rail.left + (item.width - rail.width) / 2, behavior })
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(n === i)))
+      update?.(n)
     },
     { passive: true },
   )
 }
+carousel($('.features'), many('[data-feature]'))
+const reel = $('.reel')
+const thumbs = many('.photos [data-pick]')
+carousel(reel, thumbs, (n) => {
+  const total = $('.stage .total')
+  const key = thumbs[n].dataset.pick!
+  total.dataset.show = key
+  total.setAttribute('aria-label', key === 'video' ? 'Assistir ao vídeo' : 'Abrir galeria de fotos')
+  const direct = $('.stage .video')
+  if (direct) direct.hidden = key === 'video'
+  $('[data-counter]').innerText = n + 1 + ' / ' + thumbs.length
+  const strip = $('.photos')
+  const item = thumbs[n].getBoundingClientRect(),
+    rail = strip.getBoundingClientRect()
+  strip.scrollBy({ left: item.left - rail.left + (item.width - rail.width) / 2, behavior: 'instant' })
+})
 const gal = $<HTMLDialogElement>('#gallery')
 if (gal) {
-  const pics = Array.from(document.querySelectorAll<HTMLImageElement>('.photos img'))
+  const pics = Array.from(document.querySelectorAll<HTMLImageElement>('.reel [data-show] img'))
+  gal.addEventListener('close', () => {
+    if (reel && reel.getBoundingClientRect().bottom > 0 && thumbs.length) {
+      const i = thumbs.findIndex((b) => b.dataset.pick === String(index))
+      if (i >= 0) reel.scrollTo({ left: i * reel.clientWidth, behavior: 'instant' })
+    }
+  })
   let index = 0,
-    start = 0
+    start = 0,
+    startY = 0,
+    single = false
   function slide(n: number) {
     if (!pics.length) return
     index = (n + pics.length) % pics.length
     const p = pics[index],
       img = new Image()
+    img.sizes = '100vw'
+    img.srcset = p.srcset
     img.src = p.src
     img.alt = p.alt
     $('#viewer').replaceChildren(img)
@@ -195,6 +217,10 @@ if (gal) {
   many('[data-show]').forEach(
     (b) =>
       (b.onclick = () => {
+        if (b.dataset.show === 'video') {
+          preview.click()
+          return
+        }
         if (pics.length) {
           slide(+b.dataset.show!)
           openDialog(gal)
@@ -207,10 +233,15 @@ if (gal) {
     if (e.key === 'ArrowLeft') slide(index - 1)
     if (e.key === 'ArrowRight') slide(index + 1)
   }
-  gal.ontouchstart = (e) => (start = e.changedTouches[0].clientX)
+  gal.ontouchstart = (e) => {
+    single = e.touches.length === 1
+    start = e.changedTouches[0].clientX
+    startY = e.changedTouches[0].clientY
+  }
   gal.ontouchend = (e) => {
     let dx = e.changedTouches[0].clientX - start
-    if (Math.abs(dx) > 52) slide(index - Math.sign(dx))
+    if (single && Math.abs(dx) > Math.max(48, Math.abs(e.changedTouches[0].clientY - startY) * 1.4))
+      slide(index - Math.sign(dx))
   }
 }
 const filters = $<HTMLDialogElement>('#filters')

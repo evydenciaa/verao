@@ -1,4 +1,6 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
+import { pipeline } from 'node:stream/promises'
+import { homedir } from 'node:os'
 import { existsSync, cpSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { vault, put, json, safe, sha } from '../cli/io.ts'
@@ -66,48 +68,78 @@ export function approve(id: string, confirm: string) {
   put(r.folder + '/approval.json', { id, at: new Date().toISOString() })
   return r.id
 }
-export function deploy(id: string, rollback = false) {
+function connection() {
+  const host = process.env.VERAO_SSH || json(vault + '/origin.json', {}).host
+  if (typeof host !== 'string' || !/^verao-deploy@[a-zA-Z0-9][\w.-]*$/.test(host))
+    throw Error('Confira VERAO_SSH no manual')
+  const key = process.env.VERAO_KEY || resolve(homedir(), '.ssh', 'verao_sc_ed25519')
+  return [
+    '-T',
+    '-i',
+    key,
+    '-o',
+    'IdentitiesOnly=yes',
+    '-o',
+    'StrictHostKeyChecking=yes',
+    '-o',
+    'BatchMode=yes',
+    '-o',
+    'ConnectTimeout=12',
+    host,
+  ]
+}
+function remote(command: string) {
+  return execFileSync('ssh', [...connection(), command], { encoding: 'utf8', timeout: 120000 }).trim()
+}
+export function originStatus() {
+  return remote('status')
+}
+export async function* pack(folder: string) {
+  const { files } = digest(folder)
+  for (const [name, hash] of files) {
+    const data = readFileSync(resolve(folder, name))
+    if (sha(data) !== hash) throw Error('Arquivo alterado durante o envio')
+    yield Buffer.from(data.length + ' ' + name + '\n')
+    yield data
+  }
+  yield Buffer.from('END\n')
+}
+async function upload(r: ReturnType<typeof rev>) {
+  const p = spawn('ssh', [...connection(), 'put ' + r.id], {
+    stdio: ['pipe', 'pipe', 'inherit'],
+    windowsHide: true,
+    timeout: 900000,
+  })
+  let out = ''
+  p.stdout.on('data', (chunk) => (out += chunk))
+  const sent = new Promise<void>((ok, no) => {
+    p.on('error', no)
+    p.on('close', (code) =>
+      code === 0 && out.trim() === r.id
+        ? ok()
+        : no(Error('A origem não confirmou a transferência da revisão')),
+    )
+  })
+  await Promise.all([sent, pipeline(pack(r.files), p.stdin)])
+}
+export async function deploy(id: string, rollback = false) {
   const r = checkRelease(id, rollback)
   if (rollback && !existsSync(r.folder + '/deployment.json'))
     throw Error('A revisão não possui histórico de publicação')
   if (json(r.folder + '/approval.json', {}).id !== id) throw Error('Aprovação da edição ausente')
-  const host = process.env.VERAO_SSH
-  if (!host || host.startsWith('root@') || !/^[a-zA-Z0-9][\w.-]*@[a-zA-Z0-9][\w.-]*$/.test(host))
-    throw Error('Configure VERAO_SSH conforme o manual')
-  const dir = '/srv/verao-sc',
-    remote = dir + '/releases/' + r.id
-  const ssh = (cmd: string) =>
-    execFileSync('ssh', ['-o', 'BatchMode=yes', host, cmd], { encoding: 'utf8' }).trim()
-  const manifest =
-    digest(r.files)
-      .files.map(([name, hash]) => hash + '  ' + name)
-      .join('\n') + '\n'
-  put(r.folder + '/SHA256SUMS', manifest)
-  if (!rollback) {
-    ssh('set -e; mkdir -p ' + dir + '/releases; test ! -e ' + remote + '; mkdir ' + remote)
-    execFileSync('scp', ['-o', 'BatchMode=yes', '-r', r.files + '/.', host + ':' + remote + '/'])
-    execFileSync('scp', [
-      '-o',
-      'BatchMode=yes',
-      r.folder + '/SHA256SUMS',
-      host + ':' + remote + '.checks',
-    ])
+  const last = remote('status')
+  if (!/^(none|[a-f0-9]{16})$/.test(last)) throw Error('Resposta inválida da origem')
+  if (last === id) throw Error('Esta revisão já está no ar')
+  if (rollback) remote('verify ' + id)
+  else {
+    // Uma transferência suspensa pode ser retomada sem reescrever uma versão já validada.
+    if (json(r.folder + '/uploaded.json', {}).id === id) remote('verify ' + id)
+    else {
+      await upload(r)
+      put(r.folder + '/uploaded.json', { id, at: new Date().toISOString() })
+    }
   }
-  const check =
-    'cd ' +
-    remote +
-    " && echo '" +
-    sha(manifest) +
-    '  ' +
-    remote +
-    ".checks' | sha256sum -c - >/dev/null && sha256sum --strict -c " +
-    remote +
-    '.checks >/dev/null'
-  ssh(check)
-  const last = ssh('readlink -f ' + dir + '/current || true')
-  const swap = (to: string) =>
-    ssh('set -e; cd ' + dir + '; ln -s ' + to + ' next-' + id + '; mv -Tf next-' + id + ' current')
-  swap(remote)
+  remote('activate ' + id + ' ' + last)
   try {
     for (const p of ['index.html', 'guias/verao-sc.pdf', 'guias/parques-aquaticos.pdf']) {
       const bytes = execFileSync(
@@ -124,8 +156,7 @@ export function deploy(id: string, rollback = false) {
         throw Error('Arquivo publicado difere da prova')
     }
   } catch (e) {
-    if (last.startsWith(dir + '/releases/') && /^[a-f0-9]{16}$/.test(last.split('/').pop()!)) swap(last)
-    else ssh('cd ' + dir + ' && test "$(readlink current)" = ' + remote + ' && unlink current')
+    remote('activate ' + last + ' ' + id)
     throw e
   }
   put(r.folder + '/deployment.json', { id, previous: last, rollback, at: new Date().toISOString() })

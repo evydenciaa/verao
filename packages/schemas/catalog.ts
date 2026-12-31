@@ -113,10 +113,23 @@ export const waze = (d: Place) =>
     ? 'll=' + d.coordinates.join(',')
     : 'q=' + encodeURIComponent(d.name + ' ' + d.address + ' ' + d.city + ' SC')) +
   '&navigate=yes'
-export const media = (p: Photo, w = 960) => '/fotos/' + p.hash.slice(0, 18) + '-v2-' + w + '.webp'
+export const media = (p: Photo, w = 960) => '/fotos/' + p.hash.slice(0, 18) + '-v3-' + w + '.webp'
 export const social = (d: Place) =>
   [
     d.instagram && ['Instagram', 'https://www.instagram.com/' + d.instagram + '/'],
     d.facebook && ['Facebook', 'https://www.facebook.com/' + d.facebook + '/'],
     d.whatsapp && ['WhatsApp', 'https://wa.me/' + d.whatsapp],
   ].filter(Boolean) as string[][]
+
+// A mensagem é uma sugestão para o visitante. O cadastro comercial conserva o número sem texto.
+export const visitorChannels = (d: Place) =>
+  social(d).map(([name, url]) => {
+    if (name !== 'WhatsApp') return [name, url]
+    const message =
+      'Olá! Conheci ' +
+      d.name +
+      ' pelo guia Verão SC (https://veraosc.com.br' +
+      link(d) +
+      '). Poderiam me ajudar a planejar uma visita em família?'
+    return [name, url + '?text=' + encodeURIComponent(message)]
+  })

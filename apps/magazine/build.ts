@@ -28,7 +28,9 @@ const escape = (s: string) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const host = 'https://veraosc.com.br'
 const trim = (x: Place) => x.name.replace('Parque Aquático ', '').replace('Hotel Fazenda ', '')
-const logo = readFileSync('packages/design-system/mark.svg', 'utf8').replace('#007882', '#fff')
+import { portrait, position } from '../../packages/media/direction.ts'
+const logo = readFileSync('packages/design-system/verao-sc.svg', 'utf8')
+const reverse = logo.replace('#003957', '#ffffff').replaceAll('#ffbc05', '#ffdb35')
 const columns = [
   ['Crianças', 'Para os pequenos', 'Castelo ou ilha para brincar.', 'arco-iris', 'multiparque'],
   [
@@ -92,7 +94,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       tip,
       note,
       title,
-      photos: photos.slice(0, 3),
+      photos,
       tags,
       video,
     }),
@@ -105,6 +107,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       process.env.PRINT_ENGINE || 'vivliostyle',
       css,
       readFileSync('apps/magazine/build.ts', 'utf8'),
+      readFileSync('packages/media/direction.ts', 'utf8'),
       logo,
     ]),
   )
@@ -115,20 +118,39 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     sha(readFileSync(out + '.pdf')) === json(meta).digest
   )
     return json(meta)
-  for (const font of ['jakarta', 'serif'])
+  for (const font of ['jakarta', 'serif', 'display', 'italic'])
     copyFileSync('.cache/web/fonts/' + font + '.woff2', folder + '/' + font + '.woff2')
-  for (const d of data)
-    for (const p of d.photos.slice(0, 3)) {
-      const f = folder + '/' + p.hash + '.jpg'
-      if (!existsSync(f))
-        await sharp(await source(p))
-          .rotate()
-          .resize({ width: 870, height: 1050, fit: 'inside', withoutEnlargement: true })
-          .jpeg({ quality: 85, mozjpeg: true })
-          .toFile(f)
-    }
+  const cover = featured
+    ? data[0]
+    : data.find((x) => x.id === (park ? 'multiparque' : 'agua-show-park') && x.photos.length) ||
+      data.find((x) => x.photos.length) ||
+      data[0]
+  const coverPhoto = portrait(cover, park)
+  const fileName = (p: Photo) => p.hash + (p === coverPhoto ? '-srgb3.jpg' : '-inner4.jpg')
+  async function printImage(p: Photo) {
+    const f = folder + '/' + fileName(p)
+    if (!existsSync(f))
+      await sharp(await source(p))
+        .rotate()
+        .toColourspace('srgb')
+        .resize({
+          width: p === coverPhoto ? 1920 : 1080,
+          height: p === coverPhoto ? 1920 : 1200,
+          fit: 'inside',
+          withoutEnlargement: true,
+        })
+        .jpeg({
+          quality: p === coverPhoto ? 89 : 84,
+          mozjpeg: true,
+          chromaSubsampling: p === coverPhoto ? '4:4:4' : '4:2:0',
+        })
+        .toFile(f)
+  }
+  for (const d of data) for (const p of d.photos.slice(0, 3)) await printImage(p)
   const image = (p?: Photo, cls = '') =>
-    p ? '<img alt="' + escape(p.alt) + '" class="' + cls + '" src="' + p.hash + '.jpg"/>' : ''
+    p
+      ? `<img alt="${escape(p.alt)}" class="${cls}" style="object-position:${position(p)}" src="${fileName(p)}"/>`
+      : ''
   const pages: string[] = []
   function add(cls: string, id: string, html: string, nav = true) {
     const bot =
@@ -141,69 +163,59 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       '<section class="page ' + cls + '" id="' + id + '">' + html + (nav ? bot : '') + '</section>',
     )
   }
-  const top = (s: string) =>
-    '<div class="topline"><b>verãosc.</b><span class="eyebrow">' + s + '</span></div>'
-  const cover = featured
-    ? data[0]
-    : data.find((x) => x.id === (park ? 'multiparque' : 'arco-iris') && x.photos.length) ||
-      data.find((x) => x.photos.length) ||
-      data[0]
-  const focus: Record<string, number[]> = {
-    'agua-show-park': [2, 0],
-    'arco-iris': [1, 0],
-    multiparque: [0, 1],
-    'recanto-da-natureza': [0, 1],
-    'recanto-do-sol': [1, 0],
-    zacarias: [0, 1],
-    'beto-carrero-world': [1],
-    'casarao-do-vale': [1],
-    'bravura-park': [1],
-  }
-  const coverPhoto = cover.photos[focus[cover.id]?.[+park] ?? +park] || cover.photos[0]
+  const top = (s: string, inverted = false) =>
+    '<div class="topline"><b>' +
+    (inverted ? reverse : logo) +
+    '</b><span class="eyebrow">' +
+    s +
+    '</span></div>'
+  if (coverPhoto) await printImage(coverPhoto)
   const title =
     (park ? 'Parques aquáticos' : 'Verão em família') + (featured ? ' · ' + escape(cover.name) : '')
   const coverName = coverPhoto ? escape(trim(cover)) : 'Verão SC'
-  const heading = featured ? escape(trim(cover)) : park ? 'Parques<br>aquáticos' : 'Férias em<br>família'
-  const strap = park ? 'Especial · Parques aquáticos' : 'Guia de férias em família'
+  const heading = featured
+    ? escape(trim(cover)).replace(' · ', '<br><i>· ') + (cover.name.includes(' · ') ? '</i>' : '')
+    : park
+      ? 'Parques<br><i>aquáticos</i>'
+      : 'Férias<br><i>em família</i>'
+  const strap = park ? 'Especial parques aquáticos' : 'Guia de férias em família'
   const issueLine = data.length + (park ? ' parques' : ' passeios') + ' em Santa Catarina'
   const city = escape(cover.city)
-  const swells =
-    '<svg class="crest" width="360" height="300" viewBox="0 0 360 300" aria-hidden="true"><path d="M0 24Q68 62 169 23T360 21V65H0Z" fill="#ffcf36"/><path d="M0 22Q108 2 198 31T360 7V65H0Z" fill="#20ded4"/><path d="M0 11Q79 4 185 35T360 17V300H0Z" fill="currentColor"/></svg>'
+  const surf = `<svg class="surf" preserveAspectRatio="none" viewBox="0 0 360 48" width="360" height="48" aria-hidden="true">
+    <path d="M0 13C92 68 222-26 360 19V48H0Z" fill="#03bbb9"/>
+    <path d="M0 26C125 56 248-42 360 26V49H0Z" fill="#1bd9ce"/>
+    <path d="M0 37C150 67 235-22 360 27V49H0Z" fill="#008dba"/>
+    <path d="M0 13C111 64 260-44 360 22M0 20C94 68 257-30 360 26" fill="none" stroke="#ffffff" stroke-width="1.1"/>
+  </svg>`
   add(
-    'cover' + (featured ? ' custom' : ''),
+    'cover' +
+      (featured ? ' custom' : '') +
+      (coverPhoto &&
+      [
+        'd476df',
+        '21db6c',
+        '797234',
+        '60bf62',
+        'a8fd1f',
+        'ce36a2',
+        '5e06d3',
+        '9163a8',
+        '027e99',
+        'd655d1',
+        '25be76',
+      ].includes(coverPhoto.hash.slice(0, 6))
+        ? ' people'
+        : ''),
     'capa',
     image(coverPhoto, 'full') +
-      '<div class="sky"></div>' +
-      '<div class="mast"><div class="issue"><span>' +
-      strap +
-      '</span><span>Nº ' +
-      pad(conf.number) +
-      '</span></div>' +
-      '<div class="wordmark"><span>' +
-      logo.replace('#FA9B28', '#FFD32F') +
-      '</span>verãosc<i>.</i></div>' +
-      '<div class="strap">O guia da família no verão de Santa Catarina</div></div>' +
-      '<div class="wave">' +
-      swells +
-      '</div>' +
-      '<div class="call"><div class="byline">' +
-      (featured ? icon('MapPin') + ' ' + city + ' · SC' : icon('Sun') + ' ' + issueLine) +
-      '</div>' +
-      '<h1>' +
-      heading +
-      '</h1>' +
-      '<p>' +
-      (featured ? issueLine : coverPhoto ? 'Na capa · ' + coverName : strap) +
-      '</p>' +
-      '<div class="jump"><a href="#' +
-      cover.id +
-      '">' +
-      (featured ? 'Conhecer o destino' : 'Ler a matéria') +
-      icon('ArrowUpRight') +
-      '</a>' +
-      '<a href="#indice">' +
-      icon('LayoutList') +
-      ' Sumário</a></div></div>',
+      `<div class="sky"></div>
+    <div class="mast"><div class="issue"><span>${strap}</span><span>Nº ${pad(conf.number)} &nbsp;/&nbsp; ${conf.date.slice(0, 4)}</span></div>
+    <div class="wordmark">${reverse}</div></div>
+    <div class="call"><div class="byline">${featured ? icon('MapPin') + city + ' · SC' : issueLine}</div>
+    <h1>${heading}</h1>
+    <p>${featured ? issueLine : coverPhoto ? 'Na capa &nbsp; / &nbsp; ' + coverName + ' · ' + city : strap}</p>
+    <div class="jump"><a href="#${cover.id}">${featured ? 'Conhecer o destino' : 'Ler a matéria'} ${icon('ArrowUpRight')}</a>
+    <a href="#indice">${icon('LayoutList')} Sumário</a></div></div>${surf}`,
     false,
   )
   const tocPages = Math.ceil(data.length / 6)
@@ -346,8 +358,8 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
   add(
     'end',
     'fim',
-    top('Estúdio Evidência') +
-      '<h2>Da nossa família para a sua.</h2><p>Somos Anderson e Elaine, fotógrafos e pais de dois filhos. Entre um passeio e outro, aprendemos que uma boa viagem começa com uma escolha que funciona para todos.</p><p>Este roteiro nasceu de pesquisa nos canais dos destinos. Consulte a ficha de cada destino para conferir as fontes e os canais oficiais.</p><a class="button" href="' +
+    top('Estúdio Evydência', true) +
+      '<h2>Desde 2012, registrando histórias reais.</h2><p>Somos Anderson e Elaine, fotógrafos e pais de dois filhos. Há mais de uma década, recebemos centenas de famílias por ano em nosso estúdio em Tijucas.</p><p>Para criar este guia, pesquisamos os canais oficiais de cada destino. Veja as fontes e os detalhes de cada passeio no site.</p><a class="button" href="' +
       host +
       '/">Explorar no celular ' +
       icon('ArrowUpRight') +
@@ -371,7 +383,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
   const html =
     '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Verão SC · ' +
     title +
-    '</title><style>@font-face{font-family:Jakarta;src:url(jakarta.woff2);font-weight:200 800}@font-face{font-family:Serif;src:url(serif.woff2)}' +
+    '</title><style>@font-face{font-family:Jakarta;src:url(jakarta.woff2);font-weight:200 800}@font-face{font-family:Serif;src:url(serif.woff2)}@font-face{font-family:Display;src:url(display.woff2);font-weight:200 800}@font-face{font-family:Swash;src:url(italic.woff2);font-style:italic}' +
     css +
     '</style><body class="' +
     (park ? 'park' : 'general') +
@@ -392,16 +404,17 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       const bad: string[] = []
       const headline = document.querySelector<HTMLElement>('.call h1')!
       const deck = document.querySelector<HTMLElement>('.call p')!
-      let font = 51
+      let font = parseFloat(getComputedStyle(headline).fontSize)
       while (
-        (headline.scrollWidth > headline.clientWidth + 1 ||
-          headline.offsetHeight > 101 ||
-          deck.getBoundingClientRect().bottom > 574) &&
-        font > 27
+        (headline.scrollWidth > headline.clientWidth + 1 || headline.offsetHeight > 117) &&
+        font > 30
       )
         headline.style.fontSize = --font + 'px'
-      if (headline.offsetHeight < 62) headline.parentElement!.classList.add('one-line')
-      if (headline.scrollWidth > headline.clientWidth + 2 || deck.getBoundingClientRect().bottom > 576)
+      if (
+        headline.scrollWidth > headline.clientWidth + 2 ||
+        deck.getBoundingClientRect().bottom > 547 ||
+        headline.getBoundingClientRect().top < 340
+      )
         bad.push('texto da capa')
       // Redistribuir textos por altura medida e atualizar os destinos do sumário.
       for (const original of document.querySelectorAll<HTMLElement>('.intro,.practical')) {

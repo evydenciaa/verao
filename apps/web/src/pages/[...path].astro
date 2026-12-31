@@ -8,7 +8,7 @@ import {
   seals,
   gps,
   waze,
-  social,
+  visitorChannels,
   ed,
   type Place,
 } from '../../../../packages/schemas/catalog.ts'
@@ -16,6 +16,9 @@ import { issuePath } from '../../../../packages/schemas/issues.ts'
 import Card from '../components/Card.astro'
 import Icon from '../components/Icon.astro'
 import Photo from '../components/Photo.astro'
+import { portrait } from '../../../../packages/media/direction.ts'
+import About from '../components/About.astro'
+import Channel from '../components/Channel.astro'
 import '../style.css'
 import '../summer.css'
 export function getStaticPaths() {
@@ -24,6 +27,7 @@ export function getStaticPaths() {
     undefined,
     'explorar',
     'salvos',
+    'sobre',
     'guias',
     'parques-aquaticos',
     ...Object.keys(categories)
@@ -50,17 +54,20 @@ const listing = explore || !!catKey || saved,
     ['salvos', 'heart', 'Salvos'],
     ['guias', 'book-open', 'Guia'],
   ]
-const title = d
-  ? d.name
-  : saved
-    ? 'Seus salvos'
-    : guide
-      ? 'Guias de verão'
-      : catKey
-        ? categories[catKey][0]
-        : explore
-          ? 'Explorar'
-          : 'O guia da família no verão de Santa Catarina'
+const title =
+  path === 'sobre'
+    ? 'Sobre a família do Verão SC'
+    : d
+      ? d.name
+      : saved
+        ? 'Seus salvos'
+        : guide
+          ? 'Guias de verão'
+          : catKey
+            ? categories[catKey][0]
+            : explore
+              ? 'Explorar'
+              : 'O guia da família no verão de Santa Catarina'
 const catURL = (k: string) =>
   k === 'parques-aquaticos' ? '/parques-aquaticos/' : '/categorias/' + k + '/'
 const hero = all.find((x) => x.id === 'agua-show-park') || all[0],
@@ -68,7 +75,13 @@ const hero = all.find((x) => x.id === 'agua-show-park') || all[0],
   group = catKey ? all.filter((x) => x.category === catKey) : all
 const cities = [...new Set(group.map((x) => x.city))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 const profiles = [...new Set(group.flatMap((x) => x.tags))]
-const mark = readFileSync(process.cwd() + '/packages/design-system/mark.svg', 'utf8')
+const mark = readFileSync(process.cwd() + '/packages/design-system/verao-sc.svg', 'utf8')
+const channels = d ? visitorChannels(d) : []
+const whatsapp = channels.find(([k]) => k === 'WhatsApp')?.[1]
+const actions =
+  d?.links.filter(
+    (l) => !whatsapp || !['wa.me', 'api.whatsapp.com'].includes(new URL(l.url).hostname),
+  ) || []
 const books = [
   [
     'geral',
@@ -176,7 +189,6 @@ const collections: [string, string, Place[]][] = [
       <header class="top wrap">
         <a href="/" class="brand" aria-label="Verão SC, início">
           <Fragment set:html={mark} />
-          verãosc<span>.</span>
         </a>
         <div class="desktop">
           {menu.map(([url, icon, label]) => (
@@ -193,15 +205,18 @@ const collections: [string, string, Place[]][] = [
       </header>
     )}
     <main id="principal" class="wrap">
+      {path === 'sobre' && <About />}
       {home && (
         <>
-          <h1 class="sr">{title}</h1>
+          <h1 class="welcome">
+            Onde vamos <em>hoje?</em>
+          </h1>
           <form class="search" action="/explorar/">
             <Icon name="search" />
             <input
               name="q"
               aria-label="Buscar cidade ou passeio"
-              placeholder="O que vamos fazer hoje?"
+              placeholder="Passeio ou cidade"
               type="search"
             />
             <button aria-label="Pesquisar">
@@ -221,27 +236,42 @@ const collections: [string, string, Place[]][] = [
             ))}
           </nav>
           <section class="lead">
-            <a class="hero" href={link(hero)}>
-              <Photo p={mainPic} eager={true} sizes="(max-width:790px) 96vw, 800px" />
-              <div>
-                <span class="eyebrow">
-                  <Icon name="sun" size={17} />
-                  Verão em família
-                </span>
-                <h2>
-                  Um mergulho
-                  <br />
-                  em Santa Catarina
-                </h2>
-                <span class="place">
-                  <Icon name="map-pin" size={17} />
-                  {short(hero)} · {hero.city}
-                </span>
+            <div class="carousel">
+              <div class="features" role="region" aria-label="Escolhas da edição" tabindex="0">
+                {showcase.map((item, i) => (
+                  <a class="hero" href={link(item)}>
+                    <Photo
+                      p={i === 0 ? mainPic : portrait(item)}
+                      eager={i === 0}
+                      sizes="(max-width:790px) 96vw, 800px"
+                    />
+                    <div>
+                      <span class="eyebrow">
+                        <Icon name={categories[item.category][2]} size={18} />
+                        {categories[item.category][0]}
+                      </span>
+                      <h2>{short(item)}</h2>
+                      <span class="place">
+                        <Icon name="map-pin" size={17} />
+                        {item.city} · SC
+                      </span>
+                    </div>
+                    <span class="go">
+                      <Icon name="arrow-up-right" size={25} />
+                    </span>
+                  </a>
+                ))}
               </div>
-              <span class="go">
-                <Icon name="arrow-up-right" size={25} />
-              </span>
-            </a>
+              <div class="progress">
+                {showcase.map((item, i) => (
+                  <button
+                    data-feature={i}
+                    aria-label={'Mostrar ' + item.name}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                  ></button>
+                ))}
+              </div>
+            </div>
             <div class="aside">
               <span class="kicker">Escolhas da edição</span>
               {showcase.slice(1).map((item) => (
@@ -501,12 +531,15 @@ const collections: [string, string, Place[]][] = [
             ))}
           </div>
           <section class="by">
-            <h2>De uma família para outra</h2>
+            <h2>Desde 2012, registrando histórias reais</h2>
             <p>
-              Somos Anderson e Elaine, do Estúdio Evidência. Depois de mais de uma década fotografando,
+              Somos Anderson e Elaine, do Estúdio Evydência. Depois de mais de uma década fotografando,
               criamos este guia para facilitar os passeios de quem viaja em família. Indicamos quando há
               uma visita nossa e quando a matéria se baseia em pesquisa.
             </p>
+            <a class="about-link" href="/sobre/">
+              Conheça nossa família <Icon name="arrow-right" size={18} />
+            </a>
           </section>
         </>
       )}
@@ -515,15 +548,36 @@ const collections: [string, string, Place[]][] = [
           <div>
             <div class="stage">
               {d.photos.length ? (
-                <div class="reel" role="region" aria-label="Fotos do destino" tabindex="0">
+                <div
+                  class="reel"
+                  role="region"
+                  aria-roledescription="carrossel"
+                  aria-label="Fotos e vídeo do destino"
+                  tabindex="0"
+                >
                   {d.photos.map((p, i) => (
-                    <button
-                      class="opener"
-                      data-show={i}
-                      aria-label={'Ampliar foto ' + (i + 1) + ' de ' + d.photos.length + ' · ' + p.alt}
-                    >
-                      <Photo p={p} eager={i === 0} sizes="(min-width:900px) 550px, 100vw" />
-                    </button>
+                    <>
+                      <button
+                        class="opener"
+                        data-show={i}
+                        aria-label={'Ampliar foto ' + (i + 1) + ' de ' + d.photos.length + ' · ' + p.alt}
+                      >
+                        <Photo p={p} eager={i === 0} sizes="(min-width:900px) 550px, 100vw" />
+                      </button>
+                      {i === 0 && d.video && (
+                        <button
+                          class="opener trailer"
+                          data-preview
+                          aria-label="Assistir ao vídeo do destino"
+                        >
+                          <Photo p={portrait(d)} sizes="(min-width:900px) 550px, 100vw" />
+                          <span>
+                            <Icon name="play" size={32} />
+                          </span>
+                          <b>Assistir no YouTube</b>
+                        </button>
+                      )}
+                    </>
                   ))}
                 </div>
               ) : (
@@ -533,8 +587,7 @@ const collections: [string, string, Place[]][] = [
                 </div>
               )}
               <a href="/" class="signature" aria-label="Verão SC, início">
-                <Fragment set:html={mark} />
-                verãosc.
+                <Fragment set:html={mark.replace('#003957', '#fff').replaceAll('#ffbc05', '#ffda35')} />
               </a>
               <a class="round back" href="/explorar/" aria-label="Voltar">
                 <Icon name="arrow-left" />
@@ -559,15 +612,30 @@ const collections: [string, string, Place[]][] = [
               {d.photos.length > 0 && (
                 <button class="total" data-show="0" aria-label="Abrir galeria de fotos">
                   <Icon name="images" size={17} />
-                  <span data-counter>1 / {d.photos.length}</span>
+                  <span data-counter aria-live="polite">
+                    1 / {d.photos.length + (d.video ? 1 : 0)}
+                  </span>
                 </button>
               )}
             </div>
             <div class="photos">
               {d.photos.map((p, i) => (
-                <button data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'} title={p.alt}>
-                  <Photo p={p} sizes="130px" />
-                </button>
+                <>
+                  <button
+                    data-pick={i}
+                    aria-label={'Mostrar foto ' + (i + 1) + ' · ' + p.alt}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                    title={p.alt}
+                  >
+                    <Photo p={p} sizes="95px" />
+                  </button>
+                  {i === 0 && d.video && (
+                    <button data-pick="video" aria-label="Mostrar vídeo" aria-pressed="false">
+                      <Photo p={portrait(d)} sizes="95px" />
+                      <Icon name="play" size={24} />
+                    </button>
+                  )}
+                </>
               ))}
             </div>
           </div>
@@ -581,13 +649,23 @@ const collections: [string, string, Place[]][] = [
               <Icon name="map-pin" size={19} />
               {d.city}, SC
             </a>
-            <div class="cta">
-              {d.links.map((a) => (
-                <a href={a.url} class="btn">
-                  {a.label}
-                  <Icon name="arrow-up-right" size={17} />
+            <div class="cta primary">
+              {actions[0] && (
+                <a href={actions[0].url} class="btn">
+                  <Icon name="ticket" size={20} />
+                  {actions[0].label}
                 </a>
-              ))}
+              )}
+              {whatsapp && (
+                <a
+                  href={whatsapp}
+                  class="btn whats"
+                  aria-label={'Conversar com ' + d.name + ' no WhatsApp'}
+                >
+                  <Channel name="WhatsApp" />
+                  WhatsApp
+                </a>
+              )}
             </div>
             <div class="utility">
               <a href="#planejar" aria-label="Preços e horários">
@@ -606,12 +684,10 @@ const collections: [string, string, Place[]][] = [
                 <Icon name="book-open" />
                 PDF
               </a>
-              {d.whatsapp && (
-                <a href={'https://wa.me/' + d.whatsapp}>
-                  <Icon name="message-circle" />
-                  WhatsApp
-                </a>
-              )}
+              <a href="#canais">
+                <Icon name="at-sign" />
+                Canais
+              </a>
             </div>
             <section>
               <h2>{d.title}</h2>
@@ -623,12 +699,13 @@ const collections: [string, string, Place[]][] = [
               <p>{d.story}</p>
             </section>
             <section id="atracoes">
-              <h2>O que fazer</h2>
+              <span class="kicker">Atrações</span>
+              <h2>O que fazer por lá</h2>
               {d.photos.length > 1 && (
                 <div class="highlights rail">
                   {d.photos.slice(1, 5).map((p, i) => (
                     <button data-show={i + 1}>
-                      <Photo p={p} sizes="240px" />
+                      <Photo p={p} sizes="(max-width:430px) 74vw, 315px" />
                       <span>{p.alt}</span>
                       <Icon name="expand" size={18} />
                     </button>
@@ -672,11 +749,16 @@ const collections: [string, string, Place[]][] = [
               </div>
               <p>
                 Confirme valores e horários para a data da visita no{' '}
-                <a class="text" href={d.links[0].url}>
+                <a class="text" href={actions[0]?.url || whatsapp || d.site}>
                   canal de atendimento
                 </a>
                 .
               </p>
+              {actions.slice(1).map((a) => (
+                <a class="plan-link" href={a.url}>
+                  {a.label} <Icon name="arrow-up-right" size={19} />
+                </a>
+              ))}
               <small>Consulta em {d.checked.split('-').reverse().join('/')}</small>
             </section>
             <section id="revistas">
@@ -729,23 +811,26 @@ const collections: [string, string, Place[]][] = [
               <p>
                 {d.address} · {d.city}, SC
               </p>
-              <div class="cta">
+              <div class="cta route">
                 <a class="btn" href={gps(d)}>
+                  <Channel name="Google Maps" />
                   Google Maps
                 </a>
                 <a class="btn" href={waze(d)}>
+                  <Channel name="Waze" />
                   Waze
                 </a>
               </div>
             </section>
-            <section>
+            <section id="canais">
               <h2>Canais do destino</h2>
               <div class="links">
-                {[['Site oficial', d.site], ...social(d)]
+                {[['Site oficial', d.site], ...channels]
                   .filter(([, u]) => !d.links.some((l) => l.url === u))
                   .map(([name, url]) => (
-                    <a href={url}>
-                      {name}
+                    <a href={url} class:list={{ 'contact-wa': name === 'WhatsApp' }}>
+                      <Channel name={name} />
+                      <span>{name === 'WhatsApp' ? 'Conversar no WhatsApp' : name}</span>
                       <Icon name="arrow-up-right" size={17} />
                     </a>
                   ))}
@@ -821,12 +906,14 @@ const collections: [string, string, Place[]][] = [
       )}
     </main>
     <footer class="wrap">
-      <a href="/" class="brand">
+      <a href="/" aria-label="Verão SC, início" class="brand">
         <Fragment set:html={mark} />
-        verãosc<span>.</span>
       </a>
       <p>O guia da família no verão de Santa Catarina</p>
-      <small>© Estúdio Evidência · Edição {ed('geral').number}</small>
+      <a class="about-link" href="/sobre/">
+        Sobre o Verão SC <Icon name="arrow-up-right" size={18} />
+      </a>
+      <small>© Estúdio Evydência · Edição {ed('geral').number}</small>
     </footer>
     <nav class="bar" aria-label="Principal">
       {menu.map(([url, icon, label]) => (

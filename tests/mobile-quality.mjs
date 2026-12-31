@@ -16,6 +16,7 @@ try {
     'explorar/',
     'agua-show-park/',
     'guias/',
+    'sobre/',
     'parques-aquaticos/',
     'recanto-do-sol/',
     'multiparque/',

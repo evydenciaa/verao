@@ -15,5 +15,17 @@
 	header @revalidate Cache-Control "no-cache, must-revalidate"
 	@immutable path /fotos/* /_astro/*
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
+	@waiting {
+		path /
+		not file /index.html
+	}
+	handle @waiting {
+		header {
+			Content-Type "text/html; charset=utf-8"
+			X-Robots-Tag "noindex, nofollow"
+			Retry-After "3600"
+		}
+		respond `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verão SC · Em breve</title><style>body{margin:0;display:grid;place-items:center;text-align:center;min-height:100svh;background:linear-gradient(155deg,#003658,#008b9a);color:#fff;font:18px system-ui}h1{font:bold italic clamp(48px,14vw,100px)/1 system-ui;letter-spacing:-.07em;margin:0}span{color:#ffda35}p{margin:.8rem}small{display:block;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#ffeb85;margin-bottom:1.5rem}</style><main><small>Em breve</small><h1>Verão <span>SC</span></h1><p>Guia de férias em família</p></main></html>` 503
+	}
 	file_server
 }

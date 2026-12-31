@@ -1,3 +1,4 @@
+import { Resolver } from 'node:dns/promises'
 import { put, vault } from '../cli/io.ts'
 
 const domain = 'veraosc.com.br'
@@ -16,6 +17,38 @@ async function query(url: string) {
   })
   if (!response.ok) throw Error('HTTP ' + response.status)
   return response.json() as Promise<any>
+}
+async function zone(server: string) {
+  try {
+    const address = (await new Resolver({ timeout: 2500, tries: 1 }).resolve4(server))[0]
+    const resolver = new Resolver({ timeout: 3000, tries: 1 })
+    resolver.setServers([address])
+    const [root, alias] = await Promise.all([
+      resolver.resolve4(domain),
+      resolver.resolveCname('www.' + domain),
+    ])
+    return { server, root, alias }
+  } catch {
+    return { server, root: null, alias: null }
+  }
+}
+async function probe(www: boolean) {
+  const suffix = '/saude?via=verao'
+  const url = 'https://' + (www ? 'www.' : '') + domain + suffix
+  try {
+    const r = await fetch(url, {
+      signal: AbortSignal.timeout(8500),
+      redirect: 'manual',
+      cache: 'no-store',
+    })
+    const pass = www
+      ? r.status === 308 && r.headers.get('location') === 'https://' + domain + suffix
+      : r.status === 200 && (await r.text()).trim() === 'ok'
+    if (!r.bodyUsed) await r.body?.cancel()
+    return { url, status: r.status, pass, cloudflare: r.headers.has('cf-ray') }
+  } catch {
+    return { url, status: null, pass: false, cloudflare: null }
+  }
 }
 export async function hosting() {
   const observed = new Date().toISOString()
@@ -42,7 +75,11 @@ export async function hosting() {
       return { resolver: new URL(base).host, values }
     }),
   )
-  const summary = { observed, registry, providers }
+  const [authoritative, https] = await Promise.all([
+    Promise.all(['adel.ns.cloudflare.com', 'craig.ns.cloudflare.com'].map(zone)),
+    Promise.all([probe(false), probe(true)]),
+  ])
+  const summary = { observed, registry, providers, authoritative, https }
   put(vault + '/hosting.json', summary)
   return summary
 }

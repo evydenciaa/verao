@@ -95,6 +95,41 @@ export async function publicURL(url: string) {
     throw Error('Destino de rede local.')
   return u.href
 }
+export function gallerySources($: ReturnType<typeof loadBuffer>, base: string) {
+  const found = new Map<string, { url: string; alt: string; rights: string; thumbnail: string }>()
+  $('img').each((_, el) => {
+    const img = $(el)
+    const absolute = (value?: string) => {
+      if (!value || !value.trim() || value.startsWith('#')) return ''
+      try {
+        const u = new URL(value, base)
+        return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''
+      } catch {
+        return ''
+      }
+    }
+    const thumbnail = absolute(img.attr('data-src') || img.attr('src'))
+    const add = (src: string) => {
+      const url = absolute(src)
+      if (url && url !== thumbnail && !found.has(url))
+        found.set(url, { url, alt: img.attr('alt') || '', rights: 'pendente', thumbnail })
+    }
+    const full = img.closest('a[href]').attr('href') || ''
+    if (/\.(jpe?g|png|webp|avif)([?#]|$)/i.test(full)) add(full)
+    for (const k of ['data-full', 'data-large_image', 'data-zoom-image']) add(img.attr(k) || '')
+    for (const element of [el, ...img.closest('picture').find('source').toArray()]) {
+      const set = $(element).attr('data-srcset') || $(element).attr('srcset') || ''
+      if (/^data:/i.test(set)) continue
+      const best = set
+        .split(',')
+        .map((entry) => entry.trim().match(/^(\S+)\s+([0-9.]+)[wx]$/))
+        .filter((e) => !!e)
+        .sort((a, b) => Number(b[2]) - Number(a[2]))[0]
+      if (best) add(best[1])
+    }
+  })
+  return [...found.values()]
+}
 export async function extract(url: string, dynamic = false) {
   let link = url,
     r: Response | undefined
@@ -188,6 +223,11 @@ export async function extract(url: string, dynamic = false) {
     .filter((x) => x.url)
   // Galerias do WordPress costumam ligar a miniatura ao arquivo em alta.
   const seenImages = new Set(images.map((i) => i.url))
+  for (const item of gallerySources($, link))
+    if (!seenImages.has(item.url)) {
+      images.push(item)
+      seenImages.add(item.url)
+    }
   // A Wix oferece a mesma mídia em diferentes tamanhos na galeria pública.
   for (const { url, alt } of [...images]) {
     const original = url.match(

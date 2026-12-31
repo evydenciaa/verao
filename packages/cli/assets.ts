@@ -10,13 +10,18 @@ export async function assets() {
       '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',
       'jakarta',
     ],
+    [
+      '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2',
+      'display',
+    ],
+    ['@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2', 'italic'],
     ['@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2', 'serif'],
   ])
     copyFileSync('node_modules/' + f, dir + 'fonts/' + to + '.woff2')
   copyFileSync('packages/design-system/mark.svg', dir + 'sol.svg')
   const used = new Set(
     edition().flatMap((d) =>
-      d.photos.flatMap((p) => [240, 480, 720, 960].map((w) => media(p, w).split('/').pop())),
+      d.photos.flatMap((p) => [240, 480, 720, 960, 1440].map((w) => media(p, w).split('/').pop())),
     ),
   )
   if (existsSync(dir + 'fotos'))

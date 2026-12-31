@@ -1,0 +1,21 @@
+---
+import { siWhatsapp, siFacebook, siInstagram, siWaze, siGooglemaps } from 'simple-icons'
+import Icon from './Icon.astro'
+const { name } = Astro.props
+const options: Record<string, [typeof siWhatsapp, string]> = {
+  WhatsApp: [siWhatsapp, '#00794b'],
+  Facebook: [siFacebook, '#1167dc'],
+  Instagram: [siInstagram, '#ae2867'],
+  Waze: [siWaze, '#003d58'],
+  'Google Maps': [siGooglemaps, '#137749'],
+}
+const entry = options[name]
+---
+
+{entry ? (
+  <svg aria-hidden="true" class="channel" viewBox="0 0 24 24" width="23" height="23" fill={entry[1]}>
+    <path d={entry[0].path} />
+  </svg>
+) : (
+  <Icon name="globe" size="22" />
+)}

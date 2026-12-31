@@ -136,7 +136,7 @@ body:has(dialog[open]) {
   align-content: center;
 }
 .stage {
-  height: clamp(294px, 44svh, 484px);
+  height: clamp(290px, min(45svh, 103vw), 500px);
   border-radius: 0 0 26px 26px;
 }
 .stage:after {
@@ -188,13 +188,8 @@ body:has(dialog[open]) {
   text-shadow: 0 1px 6px #003050;
 }
 .signature svg {
-  width: 28px;
-}
-.signature svg path:last-child {
-  stroke: white;
-}
-.signature svg path:first-child {
-  stroke: #ffdc45;
+  width: 112px;
+  filter: drop-shadow(0 1px 5px #001e38aa);
 }
 .stage .round,
 .fav {
@@ -241,12 +236,12 @@ body:has(dialog[open]) {
   color: #006185;
 }
 .intro h1 {
-  font-family: Serif, Georgia, serif;
+  font-family: Display, Jakarta, sans-serif;
   font-size: clamp(34px, 9vw, 48px);
-  font-weight: 400;
+  font-weight: 800;
   line-height: 1.03;
   margin: 1px 0 2px;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.037em;
 }
 .intro .place {
   min-height: 44px;
@@ -260,7 +255,7 @@ body:has(dialog[open]) {
   min-height: 51px;
   background: #005889;
 }
-.intro > .cta .btn:first-child {
+.intro > .cta .btn:first-child:not(.whats) {
   background: #ffda39;
   color: #062d4a;
 }
@@ -431,7 +426,7 @@ body:has(dialog[open]) {
     left: 65px;
   }
   .signature svg {
-    width: 24px;
+    width: 97px;
   }
   .profile-book {
     gap: 10px;
@@ -455,5 +450,335 @@ body:has(dialog[open]) {
   }
   .moods {
     justify-content: start;
+  }
+}
+@font-face {
+  font-family: Display;
+  src: url(/fonts/display.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Holiday;
+  src: url(/fonts/italic.woff2) format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+body {
+  background: linear-gradient(160deg, #ddfaff, white 335px);
+}
+.brand svg {
+  width: 147px;
+}
+.brand {
+  min-height: 44px;
+}
+.top .pill {
+  background: #003957;
+  color: white;
+  border: 0;
+}
+h2,
+.welcome,
+.story h1 {
+  font-family: Display, Jakarta, sans-serif;
+  letter-spacing: -0.032em;
+}
+.welcome {
+  margin: 7px 0 15px;
+  font-size: clamp(28px, 8.2vw, 44px);
+}
+.welcome em,
+.story em {
+  font:
+    italic 1.03em/1 Holiday,
+    serif;
+  color: #007e83;
+}
+.carousel {
+  min-width: 0;
+  position: relative;
+}
+.features {
+  display: flex;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 24px;
+  overscroll-behavior-x: contain;
+}
+.features::-webkit-scrollbar {
+  display: none;
+}
+.features .hero {
+  flex: none;
+  width: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  border-radius: 0;
+  box-shadow: none;
+}
+.hero .eyebrow {
+  background: #ffdb35;
+  color: #00304d;
+  font-size: 12px;
+}
+.hero h2 {
+  font-family: Display, Jakarta, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(30px, 8.6vw, 51px);
+  margin: 9px 0 6px;
+  line-height: 1;
+}
+.hero > div {
+  max-width: 82%;
+}
+.hero .go {
+  background: #fff;
+  color: #003957;
+}
+.progress {
+  display: flex;
+  position: absolute;
+  inset: 0 10px auto;
+  z-index: 2;
+}
+.progress button {
+  flex: 1;
+  height: 45px;
+  padding: 4px;
+}
+.progress button::after {
+  content: '';
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: #ffffff88;
+  box-shadow: 0 1px 7px #00314770;
+}
+.progress button[aria-pressed='true']::after {
+  background: #fff;
+}
+.features .hero::before {
+  background: linear-gradient(#002c4c66, transparent 19%, transparent 42%, #001e36dd 97%);
+}
+.stage .opener {
+  width: 100%;
+  height: 100%;
+}
+.stage .round {
+  top: max(11px, env(safe-area-inset-top));
+}
+.stage:after {
+  background: linear-gradient(#00193294, transparent 34%, transparent 65%, #00254870);
+}
+.stage .video,
+.stage .total {
+  background: #001e39db;
+  font-weight: 750;
+  font-size: 13px;
+}
+.trailer {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: white;
+  background: #002447;
+}
+.trailer img {
+  opacity: 0.55;
+}
+.trailer span,
+.trailer b {
+  position: relative;
+  text-shadow: 0 2px 6px #001e37;
+}
+.trailer span {
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 22px #002a4670;
+  color: #003957;
+}
+.trailer span svg {
+  fill: #003957;
+  transform: translateX(2px);
+}
+.photos [data-pick='video'] svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  fill: white;
+  stroke: white;
+  background: #001b37c9;
+  border-radius: 50%;
+  padding: 7px;
+  box-sizing: content-box;
+}
+.intro .meta {
+  margin-top: 6px;
+  min-height: 44px;
+}
+.primary .btn,
+.route .btn {
+  padding: 11px 7px;
+  font-size: clamp(13px, 3.6vw, 16px);
+  min-height: 54px;
+  border-radius: 17px;
+}
+.primary .btn.whats,
+.contact-wa {
+  background: #007747;
+  color: #fff;
+  border: 0;
+}
+.whats .channel,
+.contact-wa .channel {
+  fill: white;
+}
+.route .btn,
+.route .btn + .btn {
+  color: #063550;
+  background: white;
+  border: 1px solid #c7ddea;
+  font-size: 14px;
+}
+.route .btn + .btn {
+  background: #dff7ff;
+  border-color: #dff7ff;
+}
+.links a {
+  min-height: 56px;
+  gap: 12px;
+}
+.links a span {
+  flex: 1;
+}
+.links .contact-wa {
+  color: #fff;
+  padding-inline: 16px;
+  border-radius: 16px;
+  margin-top: 9px;
+}
+.intro section .kicker {
+  color: #00647e;
+}
+#atracoes .kicker {
+  display: block;
+  margin-bottom: 7px;
+}
+.highlights button {
+  width: min(74vw, 315px);
+  height: 222px;
+}
+.highlights button span {
+  background: linear-gradient(transparent, #001e36da 53%, #001e36eb);
+}
+.highlights button svg {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  border-radius: 50%;
+  background: #001e36b0;
+}
+#planejar .plan-link,
+.about-link {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 800;
+  min-height: 46px;
+  color: #005d82;
+}
+#planejar small {
+  display: block;
+  margin-top: 7px;
+}
+footer .about-link {
+  justify-content: flex-start;
+}
+footer small {
+  display: block;
+}
+.story {
+  max-width: 740px;
+  margin: 16px auto 0;
+}
+.story-heading {
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(circle at 97% 0%, #ffda35 0 12%, transparent 12.25%),
+    linear-gradient(125deg, #003857, #006c83);
+  color: white;
+  padding: 32px 24px;
+}
+.story .kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffe256;
+  max-width: 76%;
+}
+.story h1 {
+  font-size: clamp(35px, 9vw, 65px);
+  line-height: 1.03;
+  margin-top: 32px;
+  text-wrap: balance;
+}
+.story em {
+  display: block;
+  color: #ffdc43;
+}
+.story section {
+  max-width: 640px;
+  margin: 25px auto;
+}
+.story p {
+  margin-bottom: 20px;
+  font-size: 17px;
+  line-height: 1.62;
+}
+.story h2 {
+  margin: 26px 0 12px;
+}
+@media (max-width: 355px) {
+  .signature svg {
+    width: 82px;
+  }
+  .route .btn,
+  .primary .btn {
+    font-size: 12px;
+  }
+  .primary .btn:not(.whats) svg {
+    display: none;
+  }
+  .welcome {
+    font-size: 27px;
+  }
+}
+@media (min-width: 900px) {
+  .features .hero {
+    height: 430px;
+  }
+  .features .go {
+    bottom: 36px;
+  }
+  .progress {
+    inset-inline: 22px;
+  }
+  .aside {
+    background: #eaf8fa;
+  }
+  .primary .btn {
+    font-size: 15px;
   }
 }

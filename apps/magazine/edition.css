@@ -43,19 +43,19 @@ h2,
 .serif {
   font-family: Serif, Georgia, serif;
   line-height: 1.01;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.024em;
   font-weight: 400;
 }
 h1 {
-  font-size: 38px;
+  font: 800 38px/1 Display;
 }
 h2 {
-  font-size: 33px;
+  font: 800 33px/1 Display;
 }
 h3 {
   font-size: 19px;
   line-height: 1.14;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.024em;
 }
 p {
   font-size: 16px;
@@ -73,138 +73,150 @@ strong {
   z-index: 0;
 }
 .cover {
-  --deep: #00449a;
-  background: #057bab;
+  background: linear-gradient(165deg, #006eac, #00b8c1 58%, #003456);
   padding: 0;
   color: white;
 }
-.park .cover {
-  --deep: #005668;
-}
-.cover .full {
-  height: 447px;
-  object-position: 50% 48%;
-}
 .sky {
   position: absolute;
-  inset: 0 0 auto;
-  height: 183px;
-  background: linear-gradient(#002952ec, #002c53bb 63%, transparent);
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 29, 65, 0.89),
+    rgba(0, 46, 89, 0.49) 14%,
+    transparent 30%,
+    transparent 44%,
+    rgba(0, 36, 63, 0.72) 59%,
+    rgba(0, 27, 54, 0.93) 83%,
+    #002548 100%
+  );
+}
+.cover.people .full {
+  height: 73%;
+}
+.people .sky {
+  background: linear-gradient(
+    180deg,
+    #001f43eb,
+    #002c5185 14%,
+    transparent 27%,
+    transparent 42%,
+    #002545ae 57%,
+    #002548 73%
+  );
 }
 .mast {
   position: relative;
-  margin: 17px 21px;
+  margin: 19px 19px 0;
 }
 .issue {
   display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #ffffff9c;
-  padding-bottom: 7px;
-  font-size: 10px;
-  font-weight: 800;
+  align-items: center;
+  gap: 10px;
+  font-size: 9.5px;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+.issue::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: #ffffffc7;
+}
+.issue span + span {
+  order: 3;
 }
 .wordmark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 66px;
-  letter-spacing: -5px;
-  font-weight: 800;
-  line-height: 1.07;
-  margin: 3px 0 9px;
+  margin-top: 3px;
 }
-.wordmark span {
-  width: 50px;
-  display: flex;
-  margin-right: 5px;
-}
-.wordmark i {
-  font-style: normal;
-  color: #ffda38;
+.wordmark svg {
+  display: block;
+  width: 100%;
+  height: 79px;
 }
 .eyebrow,
-.strap {
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
+.byline {
+  font: 800 10.5px/1.4 Jakarta;
   letter-spacing: 0.12em;
-  line-height: 1.45;
-}
-.strap {
-  font-size: 9.8px;
-  text-align: center;
-  letter-spacing: 0.095em;
-}
-.wave {
-  overflow: hidden;
-  position: absolute;
-  inset: 0;
-  color: var(--deep);
-}
-.crest {
-  position: absolute;
-  top: 348px;
-  left: 0;
+  text-transform: uppercase;
 }
 .call {
   position: absolute;
-  inset: 410px 21px 18px;
-  display: flex;
-  flex-direction: column;
+  bottom: 48px;
+  left: 20px;
+  right: 20px;
 }
 .byline {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  color: #ffdf43;
   font-size: 11px;
-  font-weight: 800;
-  color: #ffde47;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
-.call.one-line h1 {
-  margin: 14px 0 12px;
-  line-height: 1.03;
-}
-.call.one-line .byline {
-  margin-top: 12px;
+.cover:not(.custom) .byline::before {
+  content: '';
+  width: 27px;
+  height: 3px;
+  background: #ffdb35;
 }
 .call h1 {
-  margin: 6px 0 5px;
-  line-height: 0.93;
-  font-size: 51px;
-  letter-spacing: -0.045em;
+  font:
+    800 62px/0.91 Display,
+    Arial;
+  letter-spacing: -0.032em;
+  margin: 11px 0 12px;
+  text-wrap: balance;
+}
+.call h1 i {
+  font:
+    italic 1.01em/0.92 Swash,
+    serif;
+  letter-spacing: -0.042em;
+}
+.custom .call h1 {
+  font-size: 54px;
+  line-height: 1;
+}
+.custom .call h1 i {
+  font-size: 0.78em;
 }
 .call p {
-  font-size: 13px;
-  line-height: 1.32;
+  font-size: 12.5px;
+  line-height: 1.4;
   font-weight: 600;
 }
 .jump {
   display: flex;
   align-items: center;
-  gap: 13px;
-  margin-top: auto;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff73;
+  padding-top: 11px;
+  margin-top: 17px;
 }
 .jump a {
-  height: 40px;
   display: flex;
   align-items: center;
+  gap: 6px;
+  height: 39px;
   justify-content: center;
-  gap: 7px;
   font-size: 13px;
   font-weight: 800;
 }
 .jump a:first-child {
-  background: #ffda35;
-  color: #00315b;
-  flex: 1;
-  border-radius: 25px;
+  padding: 0 17px;
+  border-radius: 22px;
+  background: #ffdb35;
+  color: #002645;
 }
 .jump a:last-child {
-  width: 97px;
+  padding: 0 8px;
+}
+.surf {
+  position: absolute;
+  bottom: 0;
+  height: 36px;
+  left: 0;
 }
 .pill {
   display: inline-block;
@@ -230,9 +242,10 @@ strong {
   height: 20px;
   margin-bottom: 19px;
 }
-.topline b {
-  font-size: 21px;
-  letter-spacing: -1px;
+.topline b svg {
+  width: 95px;
+  height: 23px;
+  display: block;
 }
 .bottom {
   position: absolute;
@@ -267,9 +280,9 @@ strong {
 }
 .item img {
   object-fit: cover;
-  width: 59px;
+  width: 71px;
   height: 46px;
-  border-radius: 9px;
+  border-radius: 4px;
 }
 .item div {
   flex: 1;
@@ -295,7 +308,7 @@ strong {
   position: relative;
   margin: -22px -22px 19px;
   height: 286px;
-  background: #005b87;
+  background: #00476a;
 }
 .bleed .plain {
   display: block;
@@ -328,15 +341,6 @@ strong {
 .toc .item:first-of-type {
   border-top: 3px solid #ffca19;
 }
-.topline b::after {
-  content: '';
-  display: inline-block;
-  width: 16px;
-  height: 5px;
-  border-radius: 3px;
-  background: #ffca19;
-  margin-left: 4px;
-}
 .intro h2 {
   margin: 8px 0 12px;
 }
@@ -361,7 +365,7 @@ strong {
   justify-content: center;
   gap: 6px;
   color: white;
-  background: #005b87;
+  background: #00476a;
   border-radius: 11px;
 }
 .button.light {
@@ -381,7 +385,7 @@ strong {
   width: calc(50% - 4px);
   height: 100%;
   object-fit: cover;
-  border-radius: 13px;
+  border-radius: 4px;
 }
 .duo img:first-child:not(:only-child) {
   width: 59%;
@@ -393,6 +397,8 @@ strong {
   width: 100%;
 }
 .practical h2 {
+  font-family: Serif;
+  font-weight: 400;
   margin: 8px 0 10px;
   font-size: 28px;
 }
@@ -418,12 +424,12 @@ strong {
   font-size: 14.5px;
 }
 .end {
-  background: #00616b;
+  background: linear-gradient(145deg, #003553 13%, #006c88 100%);
   color: white;
 }
 .end h2 {
-  font-size: 42px;
-  margin: 24px 0;
+  font: 800 36px/0.98 Display;
+  margin: 22px 0;
 }
 .end .topline,
 .end .bottom {

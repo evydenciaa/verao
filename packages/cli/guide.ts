@@ -16,7 +16,7 @@ import { pdf } from '../../apps/magazine/build.ts'
 import { allIssues } from '../../apps/magazine/variants.ts'
 import { audit } from './audit.ts'
 import { serve } from './server.ts'
-import { rev, snapshot, approve, deploy } from '../publishing/release.ts'
+import { rev, snapshot, approve, deploy, originStatus } from '../publishing/release.ts'
 const [op = 'doctor', ...args] = process.argv.slice(2)
 const flag = (k: string) => args.includes(k)
 const get = (k: string) => args[args.indexOf(k) + 1]
@@ -31,7 +31,7 @@ function validate() {
 }
 async function buildWeb() {
   await allIssues()
-  const links = ['/', '/explorar/', '/guias/', '/parques-aquaticos/', ...catalog().map(link)]
+  const links = ['/', '/explorar/', '/guias/', '/sobre/', '/parques-aquaticos/', ...catalog().map(link)]
   put(
     '.cache/web/sitemap.xml',
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
@@ -47,6 +47,7 @@ async function buildWeb() {
   for (const [folder, slug] of [
     ['@fontsource-variable/plus-jakarta-sans', 'jakarta'],
     ['@fontsource/dm-serif-display', 'serif'],
+    ['@fontsource-variable/bricolage-grotesque', 'display'],
   ])
     copyFileSync('node_modules/' + folder + '/LICENSE', '.cache/web/fonts/' + slug + '-license.txt')
   execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--root', 'apps/web'], {
@@ -168,6 +169,7 @@ async function run() {
     console.log(server.url + ' · ' + r.id)
     return json(r.folder + '/audit.json')
   }
+  if (op === 'origin') return { active: originStatus() }
   if (op === 'approve') return approve(id, args[1])
   if (op === 'publish' || op === 'rollback') return deploy(id, op === 'rollback')
   throw Error('Comando desconhecido. Consulte o README.')

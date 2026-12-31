@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@axe-core/playwright": "latest",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
     "@fontsource-variable/plus-jakarta-sans": "latest",
     "@fontsource/dm-serif-display": "latest",
     "@napi-rs/canvas": "latest",
@@ -27,6 +28,7 @@
     "pdfjs-dist": "latest",
     "playwright": "1.66.1",
     "sharp": "latest",
+    "simple-icons": "^16.42.0",
     "zod": "latest"
   },
   "devDependencies": {

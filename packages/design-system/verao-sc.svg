@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 461 98" fill="#003957" aria-hidden="true">
+  <g transform="translate(11 0) skewX(-7)" fill-rule="evenodd">
+    <path d="M0 17H22L37 67 54 17H76L46 91H25Z"/>
+    <path transform="translate(12)" d="M120 67H79Q81 78 94 78Q103 78 110 71L120 81Q111 93 92 93C72 93 59 81 59 62S72 31 91 31Q124 31 120 67ZM79 55H101C100 42 81 41 79 55Z"/>
+    <path transform="translate(13)" d="M123 33H143V44Q148 30 163 32L162 51Q144 49 144 68V91H123Z"/>
+    <path transform="translate(18)" d="M224 33V91H204V85Q198 93 186 93C170 93 159 80 159 62S171 31 187 31Q199 31 204 40V33ZM205 62C205 43 180 43 180 62S205 81 205 62Z"/>
+    <path transform="translate(18)" d="M171 24C177-7 197 26 213 5C210 38 189 9 171 24Z"/>
+    <path transform="translate(19)" d="M259 31C302 31 302 93 259 93S216 31 259 31ZM259 48C243 48 243 76 259 76S275 48 259 48Z"/>
+    <g transform="translate(24)" fill="#ffbc05">
+      <path d="M302 68Q315 78 327 76Q337 75 335 70C333 63 296 67 296 43Q295 19 326 19Q344 19 356 29L346 43Q335 36 326 36C316 35 313 42 322 45C335 49 357 49 357 70C357 97 314 101 291 82Z"/>
+      <path transform="translate(4)" d="M426 34L411 46C400 30 379 37 379 56C379 76 400 81 412 65L427 76C407 107 357 94 357 56C357 19 404 6 426 34Z"/>
+    </g>
+  </g>
+  <path transform="translate(19)" d="M260 19L263 5M276 23L285 12M244 19L241 10" stroke="#ffbc05" stroke-width="7" stroke-linecap="round"/>
+</svg>
