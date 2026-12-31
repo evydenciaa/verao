@@ -1,24 +1,17 @@
 ---
 import { media } from '../../../../packages/schemas/catalog.ts'
 import { position } from '../../../../packages/media/direction.ts'
-const { p, eager = false, sizes = '(max-width:680px) 90vw, 430px' } = Astro.props
+const { p, eager = false, defer = false, sizes = '(max-width:680px) 90vw, 430px' } = Astro.props
+const sources = p
+  ? [240, 480, 720, 960, 1440].map((w) => media(p, w) + ' ' + w + 'w').join(', ')
+  : undefined
 ---
 
 {p ? (
   <img
-    src={media(p)}
-    srcset={
-      media(p, 240) +
-      ' 240w, ' +
-      media(p, 480) +
-      ' 480w, ' +
-      media(p, 720) +
-      ' 720w, ' +
-      media(p) +
-      ' 960w, ' +
-      media(p, 1440) +
-      ' 1440w'
-    }
+    src={media(p, defer ? 240 : 960)}
+    srcset={defer ? undefined : sources}
+    data-hires={defer ? sources : undefined}
     style={{ objectPosition: position(p) }}
     sizes={sizes}
     loading={eager ? 'eager' : 'lazy'}

@@ -14,6 +14,10 @@ export async function assets() {
       '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2',
       'display',
     ],
+    [
+      '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2',
+      'titulos',
+    ],
     ['@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2', 'italic'],
     ['@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2', 'serif'],
   ])

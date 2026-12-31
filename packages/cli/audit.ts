@@ -126,6 +126,24 @@ export async function audit(folder: string, report: string) {
       ]
       for (const path of paths) {
         await page.goto(url + path)
+        // Aguarde a troca da miniatura pela fonte responsiva antes de pedir decode().
+        await page.waitForFunction(
+          () =>
+            Array.from(document.querySelectorAll<HTMLImageElement>('img[data-hires]')).every((img) => {
+              const box = img.getBoundingClientRect()
+              const viewport = img.closest('.features,.reel,.rail')?.getBoundingClientRect()
+              return (
+                !box.width ||
+                box.right <= 0 ||
+                box.bottom <= 0 ||
+                box.top >= innerHeight ||
+                box.left >= innerWidth ||
+                (viewport && (box.left >= viewport.right - 1 || box.right <= viewport.left + 1))
+              )
+            }),
+          null,
+          { timeout: 5000 },
+        )
         await page.evaluate(async () => {
           await document.fonts.ready
           await Promise.all(
@@ -138,7 +156,11 @@ export async function audit(folder: string, report: string) {
               )
               .map((i) => {
                 i.loading = 'eager'
-                return i.decode()
+                return i.decode().catch(async (err) => {
+                  if (!i.srcset) throw err
+                  await new Promise(requestAnimationFrame)
+                  await i.decode()
+                })
               }),
           )
         })
@@ -152,6 +174,7 @@ export async function audit(folder: string, report: string) {
           await page.evaluate(async () =>
             Promise.all(
               Array.from(document.images, async (img) => {
+                if (img.dataset.hires) img.srcset = img.dataset.hires
                 img.loading = 'eager'
                 await img.decode()
               }),

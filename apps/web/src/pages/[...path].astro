@@ -172,6 +172,7 @@ const collections: [string, string, Place[]][] = [
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/sol.svg" />
+    <link rel="preload" href="/fonts/titulos.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title} · Verão SC</title>
     <meta name="description" content={desc} />
@@ -243,6 +244,7 @@ const collections: [string, string, Place[]][] = [
                     <Photo
                       p={i === 0 ? mainPic : portrait(item)}
                       eager={i === 0}
+                      defer={i > 0}
                       sizes="(max-width:790px) 96vw, 800px"
                     />
                     <div>
@@ -276,7 +278,7 @@ const collections: [string, string, Place[]][] = [
               <span class="kicker">Escolhas da edição</span>
               {showcase.slice(1).map((item) => (
                 <a href={link(item)}>
-                  <Photo p={item.photos[0]} />
+                  <Photo p={item.photos[0]} sizes="90px" />
                   <div>
                     <small>{item.city}</small>
                     <b>{short(item)}</b>
@@ -562,7 +564,12 @@ const collections: [string, string, Place[]][] = [
                         data-show={i}
                         aria-label={'Ampliar foto ' + (i + 1) + ' de ' + d.photos.length + ' · ' + p.alt}
                       >
-                        <Photo p={p} eager={i === 0} sizes="(min-width:900px) 550px, 100vw" />
+                        <Photo
+                          p={p}
+                          eager={i === 0}
+                          defer={i > 0}
+                          sizes="(min-width:900px) 550px, 100vw"
+                        />
                       </button>
                       {i === 0 && d.video && (
                         <button
@@ -570,7 +577,7 @@ const collections: [string, string, Place[]][] = [
                           data-preview
                           aria-label="Assistir ao vídeo do destino"
                         >
-                          <Photo p={portrait(d)} sizes="(min-width:900px) 550px, 100vw" />
+                          <Photo defer p={portrait(d)} sizes="(min-width:900px) 550px, 100vw" />
                           <span>
                             <Icon name="play" size={32} />
                           </span>
@@ -705,7 +712,7 @@ const collections: [string, string, Place[]][] = [
                 <div class="highlights rail">
                   {d.photos.slice(1, 5).map((p, i) => (
                     <button data-show={i + 1}>
-                      <Photo p={p} sizes="(max-width:430px) 74vw, 315px" />
+                      <Photo defer p={p} sizes="(max-width:430px) 74vw, 315px" />
                       <span>{p.alt}</span>
                       <Icon name="expand" size={18} />
                     </button>

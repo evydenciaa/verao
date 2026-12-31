@@ -454,7 +454,7 @@ body:has(dialog[open]) {
 }
 @font-face {
   font-family: Display;
-  src: url(/fonts/display.woff2) format('woff2');
+  src: url(/fonts/titulos.woff2) format('woff2');
   font-weight: 200 800;
   font-display: swap;
 }

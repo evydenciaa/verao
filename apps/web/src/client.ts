@@ -147,6 +147,24 @@ if (player) {
   }
   player.addEventListener('close', () => $('#frame').replaceChildren())
 }
+// As miniaturas permanecem visíveis mesmo sem JavaScript. A foto cheia só é solicitada perto da tela.
+if ('IntersectionObserver' in window) {
+  const photos = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        const img = e.target as HTMLImageElement
+        img.srcset = img.dataset.hires!
+        delete img.dataset.hires
+        photos.unobserve(img)
+      }
+    },
+    { rootMargin: '175px 140px' },
+  )
+  many('img[data-hires]').forEach((img) => photos.observe(img))
+} else
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-hires]'))
+    img.srcset = img.dataset.hires!
 const preview = $('[data-preview]')
 if (preview) preview.onclick = () => $('[data-video]').click()
 // O navegador faz o gesto e o encaixe. A mesma posição comanda a faixa de miniaturas e os indicadores.
@@ -208,7 +226,7 @@ if (gal) {
     const p = pics[index],
       img = new Image()
     img.sizes = '100vw'
-    img.srcset = p.srcset
+    img.srcset = p.dataset.hires || p.srcset
     img.src = p.src
     img.alt = p.alt
     $('#viewer').replaceChildren(img)
