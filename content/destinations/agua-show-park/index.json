@@ -1,0 +1,115 @@
+{
+  "id": "agua-show-park",
+  "brand": "agua-show-park",
+  "name": "Água Show Park",
+  "city": "Florianópolis",
+  "address": "Rodovia Armando Calil Bullos, 3868 · Ingleses",
+  "coordinates": [
+    -27.44373,
+    -48.41954
+  ],
+  "category": "parques-aquaticos",
+  "site": "https://www.aguashowpark.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://ingressos.aguashowpark.com.br/"
+    },
+    {
+      "label": "Regras do parque",
+      "url": "https://www.aguashowpark.com.br/informac%C3%B5es-do-parque"
+    }
+  ],
+  "instagram": "aguashowpark",
+  "facebook": "aguashowpark",
+  "whatsapp": "554833692354",
+  "video": "yJDcxwCQHRI",
+  "caption": "O parque nos Ingleses em 2023",
+  "videoAuthor": "Ideias Filmes - Produtora de Vídeos",
+  "story": "Nos Ingleses, um crocodilo de boca aberta marca a saída do Kamikaze. Quem prefere flutuar encontra um navio pirata no Rio Lento. A piscina de ondas muda o ritmo do passeio.",
+  "title": "Um safári nos Ingleses",
+  "tip": "Convide as crianças a procurar a iguana, as araras e a baleia pelo caminho. Façam uma pausa no Rio Lento antes da próxima descida.",
+  "note": "Na piscina de ondas, a profundidade chega a 1,60 m. Fique junto das crianças e respeite as indicações de altura de cada atração.",
+  "tags": [
+    "Crianças",
+    "Descanso",
+    "Adrenalina"
+  ],
+  "attractions": [
+    "Complexo do Rio Lento",
+    "Piscina de Ondas",
+    "Passarela da Baleia",
+    "Complexo da Iguana",
+    "Kamikaze do Crocodilo",
+    "Piscina aquecida",
+    "Rampa das Araras"
+  ],
+  "service": {
+    "hours": "O parque informa funcionamento das 10h às 18h. Consulte os dias de abertura no calendário de ingressos.",
+    "pricing": "Na temporada 2026/27, a bilheteria informa inteira de R$ 150 e meia infantil ou estudantil de R$ 75, com comprovante. Confira as condições por data. Estacionamento de carro e guarda-volumes custam R$ 30 cada.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.aguashowpark.com.br/",
+    "https://www.instagram.com/aguashowpark/",
+    "https://www.aguashowpark.com.br/informac%C3%B5es-do-parque",
+    "https://www.aguashowpark.com.br/atra%C3%A7%C3%B5es",
+    "https://www.aguashowpark.com.br/complexo-do-rio-lento",
+    "https://www.aguashowpark.com.br/piscina-de-ondas",
+    "https://ingressos.aguashowpark.com.br/"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "agua-show-park_25be76f9b0de47",
+      "alt": "Barco ao lado das boias azuis no Rio Lento",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/complexo+rio+lento-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "25be76f9b0de47d9590ead8fecfcedb40ed60706def903df5f215f95074dcab8"
+    },
+    {
+      "key": "agua-show-park_bbadd08f5760cf",
+      "alt": "Saída do toboágua na boca do crocodilo",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/kamikaze+crocodilo-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "bbadd08f5760cf429135d7a030be0552b3c3bc82cb8f70743b1423b27e34c4ba"
+    },
+    {
+      "key": "agua-show-park_60bf62855a1799",
+      "alt": "Família em uma boia na piscina",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/JSOM3028-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "60bf62855a17994098e61fde21fe628cfc91fda1d507f7ad82fc2b1cba130783"
+    },
+    {
+      "key": "agua-show-park_1bcc93139e8307",
+      "alt": "Polvo gigante na piscina de ondas",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/IMG_2304-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "1bcc93139e830760172b424a223eb498d1057a7e2be109e4093acc0acd720263"
+    },
+    {
+      "key": "agua-show-park_9309988126dc8e",
+      "alt": "Passarela com esqueleto de baleia sobre a água",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/ponte_baleia_0121-e1511526568291+%281%29-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "9309988126dc8e791c0aaf78938bfb886585973f3e517bdce875083c4c41c91b"
+    },
+    {
+      "key": "agua-show-park_fe154ee7bebd5f",
+      "alt": "Brinquedos na piscina coberta",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/DSC_2274-1920w.JPG",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "fe154ee7bebd5f2253a1396cb7e246634929ae9b5e69534677ae7270d66c9190"
+    }
+  ]
+}

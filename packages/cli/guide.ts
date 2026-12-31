@@ -2,20 +2,25 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, copyFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { json, put, secret, dest, vault, safe } from './io.ts'
-import { intake, discover } from './intake.ts'
+import { intake, discover, extract, cleanLink } from './intake.ts'
+import { bio } from './bio.ts'
+import { rows } from './research.ts'
 import { catalog, ed, verify, schema, link } from '../schemas/catalog.ts'
 import { inventory, rank, contacts, analyzeVideo } from './research.ts'
 import { draftPhoto, importDraft } from './editor.ts'
+import { portfolio } from './portfolio.ts'
+import { hosting } from '../publishing/hosting.ts'
 import { videoCheck } from './video-check.ts'
 import { assets } from './assets.ts'
 import { pdf } from '../../apps/magazine/build.ts'
+import { allIssues } from '../../apps/magazine/variants.ts'
 import { audit } from './audit.ts'
 import { serve } from './server.ts'
 import { rev, snapshot, approve, deploy } from '../publishing/release.ts'
 const [op = 'doctor', ...args] = process.argv.slice(2)
 const flag = (k: string) => args.includes(k)
 const get = (k: string) => args[args.indexOf(k) + 1]
-const urls = args.filter((x) => x.startsWith('https://'))
+const urls = args.filter((x) => /^https\\?:\/\//.test(x))
 const id = args[0]
 const out = (x: any) => console.log(JSON.stringify(x, null, 2))
 if (flag('--public')) process.env.VERAO_RELEASE = '1'
@@ -25,7 +30,7 @@ function validate() {
   for (const k of ['site', 'geral', 'parques']) catalog(k)
 }
 async function buildWeb() {
-  for (const k of ['geral', 'parques']) await pdf(k)
+  await allIssues()
   const links = ['/', '/explorar/', '/guias/', '/parques-aquaticos/', ...catalog().map(link)]
   put(
     '.cache/web/sitemap.xml',
@@ -51,6 +56,8 @@ async function buildWeb() {
 }
 async function run() {
   mkdirSync(vault, { recursive: true })
+  if (op === 'perfis') return portfolio(id)
+  if (op === 'hosting') return hosting()
   if (op === 'doctor') {
     validate()
     return {
@@ -74,10 +81,25 @@ async function run() {
       whisper: !!process.env.WHISPER_BIN,
     }
   }
+  const checkBio = (id: string, observed?: string[]) =>
+    bio(
+      id,
+      rows(id),
+      (url) => extract(url, dynamic(id)),
+      observed,
+      flag('--faltam') ? Number(get('--faltam')) : undefined,
+    )
+  if (op === 'bio') {
+    if (flag('--all') && urls.length) throw Error('Registre links observados por unidade.')
+    const result = []
+    for (const key of ids) result.push(await checkBio(safe(key), urls.map(cleanLink)))
+    return result
+  }
   if (op === 'add' || (op === 'prepare' && urls.length)) {
     const key = intake(urls, flag('--id') ? get('--id') : undefined)
     const fresh = await discover(key, dynamic(key))
     out(fresh)
+    const profile = await checkBio(key)
     const result = inventory(key)
     if (
       !existsSync(dest(key) + 'index.json') ||
@@ -86,6 +108,8 @@ async function run() {
     ) {
       put(secret(key) + '/task.json', {
         ...result,
+        bio: profile.entries,
+        pendencias: profile.issues,
         step: 'Conferir evidências, mídias e cadastro. Depois executar prepare sem links.',
       })
       return { task: secret(key) + '/task.json', ...result }
@@ -95,7 +119,10 @@ async function run() {
     const report = []
     for (const key of ids) {
       safe(key)
-      if (op === 'discover' || op === 'refresh') report.push(await discover(key, dynamic(key)))
+      if (op === 'discover' || op === 'refresh') {
+        report.push(await discover(key, dynamic(key)))
+        await checkBio(key)
+      }
       if (op === 'inventory' || op === 'refresh') report.push(inventory(key))
       if (op === 'media') report.push({ id: key, ranking: await rank(key) })
       if (op === 'video') report.push(analyzeVideo(key))
@@ -118,9 +145,17 @@ async function run() {
   if (['build:web', 'build:pdf', 'prepare'].includes(op)) {
     validate()
     await assets()
-    if (op === 'build:pdf') return pdf(flag('--edition') ? get('--edition') : 'geral')
+    if (op === 'build:pdf')
+      return pdf(
+        flag('--edition') ? get('--edition') : 'geral',
+        flag('--perfil') ? safe(get('--perfil')) : undefined,
+      )
     await buildWeb()
-    if (op === 'prepare') return snapshot()
+    if (op === 'prepare') {
+      const report = await snapshot()
+      if (process.env.VERAO_RELEASE !== '1') portfolio(report.review)
+      return report
+    }
     return { dir: resolve('dist') }
   }
   if (op === 'audit') {

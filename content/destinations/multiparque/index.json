@@ -1,0 +1,116 @@
+{
+  "id": "multiparque",
+  "brand": "multiparque",
+  "name": "Multiparque",
+  "city": "Balneário Camboriú",
+  "address": "Avenida Rodesindo Pavan, 11595 · Praia do Estaleirinho",
+  "coordinates": [
+    -27.0552475,
+    -48.5960232
+  ],
+  "category": "parques-aquaticos",
+  "site": "https://www.multiparquesc.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://ingressos.multiparquesc.com.br/produto/lista"
+    },
+    {
+      "label": "Ver programação",
+      "url": "https://www.multiparquesc.com.br/programacao"
+    }
+  ],
+  "instagram": "multiparquesc",
+  "facebook": "multiparquesc",
+  "whatsapp": "554732246900",
+  "video": "4b95xDlQf38",
+  "caption": "Um passeio pelas piscinas do Multiparque",
+  "videoAuthor": "Viaja Brito",
+  "story": "No Estaleirinho, a família pode ir da areia da praia artificial à correnteza do Rio Lento. Lá do alto, os cinco toboáguas da Torre Master dão uma pista de onde começa a aventura.",
+  "title": "Areia, boias e curvas",
+  "tip": "Conheça a Ilha Candy com os pequenos e procure o Espaço Baby. Para quem já pode encarar descidas rápidas, o Maverick tem percurso de boia.",
+  "note": "Mesmo com ingresso antecipado, a entrada passa pela catraca e pela retirada da pulseira. Leve documento das crianças.",
+  "tags": [
+    "Crianças",
+    "Adrenalina",
+    "Descanso"
+  ],
+  "attractions": [
+    "Praia artificial com ondas",
+    "Ilha Candy",
+    "Espaço Baby",
+    "Rio Lento",
+    "Torre Master",
+    "Maverick",
+    "Redário"
+  ],
+  "service": {
+    "hours": "Das 9h às 18h nos dias de abertura. A loja informa que os toboáguas funcionam até 17h30. Confira a programação do dia.",
+    "pricing": "Confira o ingresso por data na loja. Até 5 anos, entrada gratuita. De 6 a 11 anos, tarifa infantil mediante documento. Estacionamento informado de R$ 50 por carro e R$ 25 por moto.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.multiparquesc.com.br/",
+    "https://www.instagram.com/multiparquesc/",
+    "https://www.multiparquesc.com.br/faq",
+    "https://www.multiparquesc.com.br/atracoes",
+    "https://www.multiparquesc.com.br/contato",
+    "https://www.multiparquesc.com.br/gastronomia",
+    "https://ingressos.multiparquesc.com.br/produto/lista",
+    "https://www.multiparquesc.com.br/programacao"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "multiparque_d65ebd02488dc4",
+      "alt": "Praia artificial e toboáguas junto à mata",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/2hgxc0t03g004cs8/file/2026-08-26-imagens-attractions-torre-master-atracoes-torre-master-4.webp?h=3a050edc5f1f40b6f062f4a6846d1ddea8d1c37b&nmf=20260826134742",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "d65ebd02488dc41af269a3049bb3a500bf7b27c05368a5874917b00498e2c2e3"
+    },
+    {
+      "key": "multiparque_a391f25e3db294",
+      "alt": "Praia de ondas vista da areia, com a torre ao fundo",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/ao4zu0mdxog0g88c/file/2026-08-26-imagens-attractions-praia-artificial-atracoes-piscina-de-ondas-3.webp?h=874a289c9817efe99046d600b5f46bfe5158012c&nmf=20260826134649",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "a391f25e3db2942948f6c9d9161908da791df888d0493dfe111dc27ba999f232"
+    },
+    {
+      "key": "multiparque_69332a1082fd60",
+      "alt": "Arcos coloridos e jatos de água da área infantil",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/37jz8vrz6ew44k40/file/2026-08-26-imagens-attractions-ilha-candy-atracoes-espaco-baby-1.webp?h=68487fad37170231a6d52f89294c7818cb7fc1d5&nmf=20260826134602",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "69332a1082fd60cf04e37fbde5c82560465ab53dd70677138637f7bf51abca1f"
+    },
+    {
+      "key": "multiparque_de121fa221cb53",
+      "alt": "Torre com descidas coloridas entre árvores",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/2rwgw5vr7l2ccso0/file/2026-08-26-imagens-attractions-torre-master-atracoes-torre-master-2.webp?h=292489dee6a1a73556430c9b0ec5b135644cd679&nmf=20260826134737",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "de121fa221cb532fce547a8306306a008cc57c1c42799506e491990705822d90"
+    },
+    {
+      "key": "multiparque_ddad7985e810f9",
+      "alt": "Boias circulando pelo Rio Lento",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/53xprvox8d4wcg8k/file/2026-08-26-imagens-attractions-rio-lento-atracoes-rio-lento-7.webp?h=57ee2a5a653f6a6af84cc5b2361ac11bfdb9f893&nmf=20260826134730",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "ddad7985e810f93e40df0fe58d98977e90871fca4ab7cda9c237437ecb24ada6"
+    },
+    {
+      "key": "multiparque_72021b7acb0952",
+      "alt": "Redes na sombra das árvores",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/4lyiw43duwe8s40c/file/2026-08-26-imagens-attractions-redario-atracoes-redario-3.webp?h=c9114119c0c9b98a36b76b72f62c0e18012eee96&nmf=20260826134708",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "72021b7acb09521961e3676a925d0f77682a7e1c10cb64a9ca16912994c2ba61"
+    }
+  ]
+}

@@ -6,8 +6,8 @@ import { join } from 'node:path'
 import assert from 'node:assert/strict'
 import { browserOptions, put, sha } from './io.ts'
 import { serve } from './server.ts'
-import { edition, ed, link } from '../schemas/catalog.ts'
-import { pdfSlug } from '../../apps/magazine/build.ts'
+import { edition, link } from '../schemas/catalog.ts'
+import { issue, issuePath, variants } from '../schemas/issues.ts'
 export function tree(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((x) =>
     x.isDirectory() ? tree(join(dir, x.name)) : join(dir, x.name),
@@ -19,12 +19,16 @@ export function digest(dir: string) {
     .sort(([a], [b]) => (a < b ? -1 : 1))
   return { id: sha(JSON.stringify(files)).slice(0, 16), files }
 }
-export async function inspectPdf(folder: string, kind: string) {
+export async function inspectPdf(folder: string, kind: string, featured?: string) {
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
-  const bytes = readFileSync(folder + '/guias/' + pdfSlug(kind) + '.pdf')
+  const bytes = readFileSync(folder + '/guias/' + issuePath(kind, featured) + '.pdf')
   const task = pdfjs.getDocument({ data: new Uint8Array(bytes), useSystemFonts: true })
   const doc = await task.promise
-  const list = ed(kind).ids
+  const order = issue(kind, featured)
+  const list = order.map((d) => d.id)
+  const short = (s: string) =>
+    s.replace('Parque Aquático ', '').replace('Hotel Fazenda ', '').normalize('NFC').replace(/\s/g, '')
+  if (featured) assert.equal(list[0], featured)
   let clicks = 0
   const web = new Set<string>()
   for (let i = 1; i <= doc.numPages; i++) {
@@ -35,6 +39,18 @@ export async function inspectPdf(folder: string, kind: string) {
       'Texto indevido em ' + i,
     )
     assert(txt.trim().length > 5 && Math.abs(pg.view[2] / pg.view[3] - 9 / 16) < 0.005)
+    if (featured && (i === 1 || i === 2)) {
+      const name = short(order[0].name)
+      assert(
+        short(txt).includes(name),
+        'Capa ou sumário de ' + featured + ' não contém o nome na página ' + i,
+      )
+      if (i === 2)
+        for (const other of order.slice(1)) {
+          const at = short(txt).indexOf(short(other.name))
+          if (at >= 0) assert(at > short(txt).indexOf(name), 'Ordem de ' + featured)
+        }
+    }
     const links = (await pg.getAnnotations()).filter((a) => a.subtype === 'Link')
     assert(links.length > 0, 'Página sem navegação ' + i)
     for (const a of links) {
@@ -49,7 +65,7 @@ export async function inspectPdf(folder: string, kind: string) {
     }
   }
   for (const id of list)
-    assert(web.has('https://veraosc.com.br/destinos/' + id + '/#planejar'), 'Atalho ausente ' + id)
+    assert(web.has('https://veraosc.com.br/' + id + '/#planejar'), 'Atalho ausente ' + id)
   const result = { kind, bytes: bytes.length, pages: doc.numPages, clicks }
   await task.destroy()
   return result
@@ -71,6 +87,9 @@ export async function audit(folder: string, report: string) {
   }
   assert.equal(errors.length, 0, errors.join(', '))
   const pdfs = [await inspectPdf(folder, 'geral'), await inspectPdf(folder, 'parques')]
+  const personalizadas = []
+  for (const { kind, id } of variants())
+    personalizadas.push({ id, ...(await inspectPdf(folder, kind, id)) })
   const { server, url } = await serve(folder)
   const browser = await chromium.launch(browserOptions()),
     screens = report + '/screens'
@@ -97,7 +116,7 @@ export async function audit(folder: string, report: string) {
         '/guias/',
         '/salvos/',
         '/parques-aquaticos/',
-        ...(w === 390 ? edition().slice(1).map(link) : []),
+        ...(w === 390 ? edition().map(link) : ['/agua-show-park/', '/recanto-da-natureza/']),
       ]
       for (const path of paths) {
         await page.goto(url + path)
@@ -123,9 +142,19 @@ export async function audit(folder: string, report: string) {
         }))
         if (issue.wide || issue.broken.length) errors.push(path + ' ' + w + ' ' + JSON.stringify(issue))
         const name = path.replaceAll('/', '-') || 'home'
+        if (w === 390 && ['/agua-show-park/', '/destinos/zacarias/'].includes(path)) {
+          await page.evaluate(async () =>
+            Promise.all(
+              Array.from(document.images, async (img) => {
+                img.loading = 'eager'
+                await img.decode()
+              }),
+            ),
+          )
+        }
         await page.screenshot({
           path: screens + '/' + w + name + '.png',
-          fullPage: w === 390 && path === '/destinos/zacarias/',
+          fullPage: w === 390 && ['/destinos/zacarias/', '/agua-show-park/'].includes(path),
         })
       }
       assert(
@@ -141,7 +170,27 @@ export async function audit(folder: string, report: string) {
       )
       if (w === 390) {
         page.setDefaultTimeout(5000)
+        if (edition().some((d) => d.id === 'agua-show-park')) {
+          await page.goto(url + '/agua-show-park/')
+          if (await page.locator('[data-pick="1"]').count()) {
+            await page.tap('[data-pick="1"]')
+            await page.waitForSelector('[data-pick="1"][aria-pressed="true"]')
+            await page.tap('.stage .total')
+            assert.match(await page.innerText('#credit'), /^2 /)
+            await page.keyboard.press('Escape')
+            await page.waitForSelector('#gallery', { state: 'hidden' })
+          }
+          await page.tap('.utility a[href="#revistas"]')
+          await page.waitForURL('**/#revistas')
+          assert.equal(await page.locator('.profile-book a[download]').count(), 2)
+          for (const el of await page.locator('.profile-book img').all())
+            await el.evaluate((i: HTMLImageElement) => i.decode())
+          await page.screenshot({ path: screens + '/guias-perfil.png' })
+        }
         await page.goto(url + '/explorar/')
+        await page.fill('#q', 'multipark')
+        if (edition().some((d) => d.id === 'multiparque'))
+          assert.equal(await page.locator('#results article:visible').count(), 1)
         await page.fill('#q', 'zacarias')
         await page.locator('#results article:visible').first().waitFor()
         assert.equal(await page.locator('#results article:visible').count(), 1)
@@ -193,6 +242,7 @@ export async function audit(folder: string, report: string) {
     pages: pages.length,
     js,
     pdfs,
+    personalized: personalizadas.length,
     reviewPhotos: edition()
       .flatMap((x) => x.photos)
       .filter((x) => x.rights === 'review').length,

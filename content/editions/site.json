@@ -1,5 +1,5 @@
 {
-  "number": 1,
+  "number": 2,
   "date": "2026-12-31",
   "ids": [
     "zacarias",
@@ -15,6 +15,10 @@
     "wow-blumenau",
     "wow-florianopolis",
     "wow-joinville",
-    "wow-sao-jose"
+    "wow-sao-jose",
+    "multiparque",
+    "agua-show-park",
+    "recanto-do-sol",
+    "recanto-da-natureza"
   ]
 }

@@ -1,11 +1,15 @@
 {
-  "number": 1,
+  "number": 2,
   "date": "2026-12-31",
   "ids": [
+    "multiparque",
     "zacarias",
-    "cavera-country",
-    "cascata-carolina",
     "cascaneia",
-    "arco-iris"
+    "cascata-carolina",
+    "agua-show-park",
+    "arco-iris",
+    "recanto-do-sol",
+    "recanto-da-natureza",
+    "cavera-country"
   ]
 }

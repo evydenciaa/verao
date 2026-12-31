@@ -69,6 +69,25 @@ many('[data-share]').forEach(
       const url = new URL(b.dataset.share!, location.origin).href
       try {
         if (navigator.share) {
+          if (
+            b.dataset.file &&
+            navigator.canShare?.({
+              files: [new File([''], b.dataset.file, { type: 'application/pdf' })],
+            })
+          ) {
+            try {
+              const res = await fetch(url)
+              if (res.ok && res.headers.get('content-type')?.includes('application/pdf')) {
+                const file = new File([await res.blob()], b.dataset.file, { type: 'application/pdf' })
+                if (navigator.canShare({ files: [file] })) {
+                  await navigator.share({ title: document.title, files: [file] })
+                  return
+                }
+              }
+            } catch (e) {
+              if ((e as Error).name === 'AbortError') return
+            }
+          }
           await navigator.share({ title: document.title, url })
           return
         }
@@ -127,6 +146,36 @@ if (player) {
     openDialog(player)
   }
   player.addEventListener('close', () => $('#frame').replaceChildren())
+}
+const reel = $('.reel')
+if (reel) {
+  const strip = $('.photos'),
+    thumbs = many('.photos [data-pick]')
+  const total = $('.stage .total')
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  let active = 0
+  const move = (n: number) => reel.scrollTo({ left: n * reel.clientWidth, behavior })
+  thumbs.forEach((b, i) => (b.onclick = () => move(i)))
+  reel.onkeydown = (e) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return
+    e.preventDefault()
+    move(active + (e.key === 'ArrowRight' ? 1 : -1))
+  }
+  reel.addEventListener(
+    'scroll',
+    () => {
+      const n = Math.round(reel.scrollLeft / reel.clientWidth)
+      if (n === active || !thumbs[n]) return
+      active = n
+      total.dataset.show = String(n)
+      $('[data-counter]').innerText = n + 1 + ' / ' + thumbs.length
+      thumbs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)))
+      const item = thumbs[n].getBoundingClientRect()
+      const rail = strip.getBoundingClientRect()
+      strip.scrollBy({ left: item.left - rail.left + (item.width - rail.width) / 2, behavior })
+    },
+    { passive: true },
+  )
 }
 const gal = $<HTMLDialogElement>('#gallery')
 if (gal) {

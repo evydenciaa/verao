@@ -11,7 +11,7 @@ body {
   padding: 0;
   font-family: Jakarta, Arial, sans-serif;
   color: #102e35;
-  background: #fafaf7;
+  background: #ffffff;
   font-size: 16px;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -22,7 +22,7 @@ body {
   height: 640px;
   position: relative;
   overflow: hidden;
-  background: #fafaf7;
+  background: #ffffff;
   padding: 22px;
 }
 .page:last-child {
@@ -72,71 +72,143 @@ strong {
   object-fit: cover;
   z-index: 0;
 }
-.bg {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #022f3ac7, transparent 45%, #01272d40 55%, #02212bf7 96%);
-}
 .cover {
+  --deep: #00449a;
+  background: #057bab;
+  padding: 0;
   color: white;
-  background: #006d77;
 }
-.cover .brand {
-  display: flex;
-  align-items: center;
-  color: white;
-  letter-spacing: -4px;
-  font-size: 60px;
-  line-height: 1;
-  font-weight: 800;
+.park .cover {
+  --deep: #005668;
 }
-.cover .brand i {
-  color: #ffb454;
-  font-style: normal;
+.cover .full {
+  height: 447px;
+  object-position: 50% 48%;
 }
-.brandline {
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 183px;
+  background: linear-gradient(#002952ec, #002c53bb 63%, transparent);
+}
+.mast {
   position: relative;
-  border-bottom: 1px solid #ffffff91;
-  padding-bottom: 16px;
+  margin: 17px 21px;
 }
-.sun {
-  width: 45px;
-  height: 36px;
+.issue {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff9c;
+  padding-bottom: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.wordmark {
   display: flex;
   align-items: center;
-  margin-right: 6px;
+  justify-content: center;
+  font-size: 66px;
+  letter-spacing: -5px;
+  font-weight: 800;
+  line-height: 1.07;
+  margin: 3px 0 9px;
+}
+.wordmark span {
+  width: 50px;
+  display: flex;
+  margin-right: 5px;
+}
+.wordmark i {
+  font-style: normal;
+  color: #ffda38;
 }
 .eyebrow,
 .strap {
   font-size: 10.5px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.135em;
+  letter-spacing: 0.12em;
   line-height: 1.45;
 }
-.cover .strap {
-  margin-top: 13px;
-  display: block;
-  letter-spacing: 0.1em;
+.strap {
+  font-size: 9.8px;
+  text-align: center;
+  letter-spacing: 0.095em;
+}
+.wave {
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  color: var(--deep);
+}
+.crest {
+  position: absolute;
+  top: 348px;
+  left: 0;
 }
 .call {
   position: absolute;
-  bottom: 26px;
-  left: 22px;
-  right: 22px;
+  inset: 410px 21px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffde47;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.call.one-line h1 {
+  margin: 14px 0 12px;
+  line-height: 1.03;
+}
+.call.one-line .byline {
+  margin-top: 12px;
 }
 .call h1 {
-  font-size: 50px;
-  margin: 13px 0 12px;
+  margin: 6px 0 5px;
+  line-height: 0.93;
+  font-size: 51px;
+  letter-spacing: -0.045em;
 }
 .call p {
-  font-size: 16px;
-  line-height: 1.35;
-  max-width: 311px;
+  font-size: 13px;
+  line-height: 1.32;
+  font-weight: 600;
+}
+.jump {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: auto;
+}
+.jump a {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.jump a:first-child {
+  background: #ffda35;
+  color: #00315b;
+  flex: 1;
+  border-radius: 25px;
+}
+.jump a:last-child {
+  width: 97px;
 }
 .pill {
   display: inline-block;
-  background: #ffbe5d;
+  background: #ffda35;
   color: #102e35;
   padding: 7px 11px;
   border-radius: 24px;
@@ -145,22 +217,12 @@ strong {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.toclink {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid #ffffff70;
-  padding-top: 13px;
-  font-size: 13px;
-  font-weight: 800;
-  margin-top: 20px;
-}
 .topline,
 .bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #006d77;
+  color: #005b87;
   font-weight: 800;
   font-size: 12px;
 }
@@ -221,7 +283,7 @@ strong {
 }
 .item b {
   font-weight: 800;
-  color: #006d77;
+  color: #005b87;
 }
 .toc p {
   margin-top: 15px;
@@ -233,10 +295,17 @@ strong {
   position: relative;
   margin: -22px -22px 19px;
   height: 286px;
-  background: #006d77;
+  background: #005b87;
 }
-.bleed .plain { display: block; color: white; font: 38px Serif; padding: 42px 22px; }
-.duo:empty { height: 0; }
+.bleed .plain {
+  display: block;
+  color: white;
+  font: 38px Serif;
+  padding: 42px 22px;
+}
+.duo:empty {
+  height: 0;
+}
 .bleed .pill {
   position: absolute;
   left: 22px;
@@ -254,7 +323,19 @@ strong {
 }
 .intro .eyebrow,
 .practical .eyebrow {
-  color: #006d77;
+  color: #005b87;
+}
+.toc .item:first-of-type {
+  border-top: 3px solid #ffca19;
+}
+.topline b::after {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 5px;
+  border-radius: 3px;
+  background: #ffca19;
+  margin-left: 4px;
 }
 .intro h2 {
   margin: 8px 0 12px;
@@ -280,7 +361,7 @@ strong {
   justify-content: center;
   gap: 6px;
   color: white;
-  background: #006d77;
+  background: #005b87;
   border-radius: 11px;
 }
 .button.light {
@@ -302,6 +383,12 @@ strong {
   object-fit: cover;
   border-radius: 13px;
 }
+.duo img:first-child:not(:only-child) {
+  width: 59%;
+}
+.duo img:nth-child(2) {
+  width: calc(41% - 8px);
+}
 .duo img:only-child {
   width: 100%;
 }
@@ -315,8 +402,9 @@ strong {
 }
 .note {
   padding: 12px;
-  border-radius: 14px;
-  background: #ffeed2;
+  border-radius: 0 14px 14px 0;
+  border-left: 4px solid #ffca19;
+  background: #e6f5ff;
   margin: 14px 0;
 }
 .note strong {
@@ -349,13 +437,13 @@ strong {
   line-height: 1.4;
 }
 .end .button {
-  background: #ffbf62;
+  background: #ffda35;
   color: #103036;
   justify-content: space-between;
   margin: 14px 0;
 }
 .park .note {
-  background: #daf1ed;
+  background: #dcfaf6;
 }
 .park .bleed {
   height: 274px;
@@ -370,7 +458,12 @@ strong {
 }
 .profile strong {
   font-size: 17px;
-  color: #006d77;
+  color: #005b87;
+}
+.profile a {
+  color: #005b87;
+  font-weight: 700;
+  text-decoration: underline;
 }
 .profile p {
   margin-top: 5px;

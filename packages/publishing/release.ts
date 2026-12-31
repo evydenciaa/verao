@@ -72,7 +72,7 @@ export function deploy(id: string, rollback = false) {
     throw Error('A revisão não possui histórico de publicação')
   if (json(r.folder + '/approval.json', {}).id !== id) throw Error('Aprovação da edição ausente')
   const host = process.env.VERAO_SSH
-  if (!host || !/^[a-zA-Z0-9][\w.-]*@[a-zA-Z0-9][\w.-]*$/.test(host))
+  if (!host || host.startsWith('root@') || !/^[a-zA-Z0-9][\w.-]*@[a-zA-Z0-9][\w.-]*$/.test(host))
     throw Error('Configure VERAO_SSH conforme o manual')
   const dir = '/srv/verao-sc',
     remote = dir + '/releases/' + r.id
@@ -85,8 +85,13 @@ export function deploy(id: string, rollback = false) {
   put(r.folder + '/SHA256SUMS', manifest)
   if (!rollback) {
     ssh('set -e; mkdir -p ' + dir + '/releases; test ! -e ' + remote + '; mkdir ' + remote)
-    execFileSync('scp', ['-r', r.files + '/.', host + ':' + remote + '/'])
-    execFileSync('scp', [r.folder + '/SHA256SUMS', host + ':' + remote + '.checks'])
+    execFileSync('scp', ['-o', 'BatchMode=yes', '-r', r.files + '/.', host + ':' + remote + '/'])
+    execFileSync('scp', [
+      '-o',
+      'BatchMode=yes',
+      r.folder + '/SHA256SUMS',
+      host + ':' + remote + '.checks',
+    ])
   }
   const check =
     'cd ' +
@@ -107,7 +112,12 @@ export function deploy(id: string, rollback = false) {
     for (const p of ['index.html', 'guias/verao-sc.pdf', 'guias/parques-aquaticos.pdf']) {
       const bytes = execFileSync(
         'curl',
-        ['-fsS', '--max-time', '45', 'https://veraosc.com.br/' + p + '?rev=' + id],
+        [
+          '-fsS',
+          '--max-time',
+          '45',
+          'https://veraosc.com.br/' + (p === 'index.html' ? '' : p) + '?rev=' + id,
+        ],
         { maxBuffer: 20000000 },
       )
       if (sha(bytes) !== sha(readFileSync(resolve(r.files, p))))

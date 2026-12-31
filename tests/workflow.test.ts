@@ -22,6 +22,8 @@ test('entrada, revisão, contatos e importação de uma unidade em diretório is
     let id=intake(['https://www.parqueaquaticozacarias.com.br/','https://www.instagram.com/parqueazacarias/','https://www.facebook.com/parqueazacarias/'])
     assert.equal(id,'zacarias')
     assert.equal(intake(['https://www.instagram.com/parqueazacarias/?utm_source=test']),'zacarias')
+    assert.equal(intake(['https://instagram.com/ParqueAZacarias?evlk=exemplo']),'zacarias')
+    assert.ok(!JSON.stringify(json(secret(id)+'/links.json')).includes('evlk'))
     assert.throws(()=>intake(['https://www.parqueaquaticozacarias.com.br/','https://www.cascaneia.com.br/']))
     assert.throws(()=>approve('1234567890abcdef','APROVAR-1234567890abcdef'))
     const url='https://example.org/unidade'

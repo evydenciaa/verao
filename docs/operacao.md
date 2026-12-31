@@ -2,6 +2,20 @@
 
 ## Da URL até a prévia
 
+## Pesquisa a partir de um Instagram
+
+Use `pnpm guide add "https://www.instagram.com/aguashowpark/" --id agua-show-park`. O agente limpa parâmetros, tenta abrir a bio pública, expande a lista de links e registra candidatos. Para URLs que a captura ou o navegador mostram, use `pnpm guide bio agua-show-park "https://www.aguashowpark.com.br/" "https://wa.me/554833692354" --faltam 0`. O comando `bio` relembra as páginas salvas. `refresh` refaz as consultas. Confira a [skill de cadastro](../.agents/skills/destination-intake/SKILL.md) antes de promover links. O histórico de descoberta é privado.
+
+- `bio.json` contém a bio pública, o caminho até o site, as páginas que apontam de volta ao perfil e os itens a conferir. Um agregador é uma fonte intermediária. Para uma confirmação de outra fonte pública, use `agregadores.json` no diretório privado da unidade, com a URL do agregador como chave e um objeto com checked, method e anchors, cada link contendo name e url. A leitura atual do agregador prevalece.
+- `canais-conferidos.json` registra canais revisados fora do HTML principal. Use uma lista de objetos com url, source, label e checked. O CRM separa os canais candidatos das conversas. Um link para Messenger precisa de confirmação antes do uso.
+- `pnpm guide perfis` monta o painel privado da última prova em `~/.verao-sc/reviews/<id>/perfis.html`, ao lado da pasta site. Ajuste `PORT` ao mesmo valor da prévia. As capas e os arquivos ficam acessíveis em disco. A ficha interativa usa o servidor local. O painel e o inventário nunca são enviados para a hospedagem.
+
+## Guias de apresentação
+
+`pnpm guide build:pdf --edition geral --perfil agua-show-park` gera uma variação sem trocar a seleção principal. O comando `prepare` gera o pacote inteiro. As revistas principais usam Vivliostyle e as individuais reaproveitam o mesmo HTML de impressão em Chromium, com navegação e repaginação. Uma alteração editorial no miolo atualiza as variantes relevantes no próximo preparo. Confira também a data de validade dos fatos no site e os direitos por canal.
+
+Os downloads personalizados estão em `/guias/destaques/<id>/verao-sc.pdf` e, para os parques, `/guias/destaques/<id>/parques-aquaticos.pdf`. A ficha tem URL canônica `/<id>/` e o acesso anterior `/destinos/<id>/` continua funcionando. Os perfis fora da seleção ganham uma matéria extra apenas na versão própria. A tiragem personalizada não modifica os selos de credibilidade.
+
 Cada ação parte da raiz com Node 24. Os exemplos a seguir usam o Zacarias, cuja ficha fica em [content/destinations/zacarias](../content/destinations/zacarias/index.json). As fontes brutas não entram nos arquivos publicados.
 
 ```sh

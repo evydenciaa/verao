@@ -5,7 +5,7 @@ import { dest, json, put, secret, sha, today } from './io.ts'
 import { schema, verify, social } from '../schemas/catalog.ts'
 import { sources } from './intake.ts'
 import { source } from '../media/photos.ts'
-const rows = (id: string) =>
+export const rows = (id: string) =>
   existsSync(secret(id))
     ? readdirSync(secret(id))
         .filter((x) => x.endsWith('.source.json'))
@@ -36,6 +36,7 @@ export function inventory(id: string) {
   }))
   const contacts = [
     ...new Set([
+      ...(raw ? social(raw).map((x) => x[1]) : []),
       ...pages.flatMap((p) => p.contacts),
       ...pages.flatMap((p) => p.text.match(/(?:\+?55\s*)?\(\d{2}\)\s*\d{4,5}[-\s]\d{4}/g) || []),
       ...(raw?.whatsapp ? ['https://wa.me/' + raw.whatsapp] : []),
@@ -50,10 +51,14 @@ export function inventory(id: string) {
         ...(raw.facebook ? ['https://m.me/' + raw.facebook] : []),
       ]
     : []
+  const manual: string[] = json(dir + '/canais-conferidos.json', []).map((c: { url: string }) => c.url)
+  service.push(...manual)
   put(crm, {
     ...history,
     channels: [...new Set(service)],
-    pendingReview: contacts.filter((c) => !service.includes(c)),
+    pendingReview: contacts.filter(
+      (c) => !service.includes(c) && !service.includes('mailto:' + c.toLowerCase()),
+    ),
     sources: sources(id),
     marketing: history.marketing || 'não confirmado',
   })

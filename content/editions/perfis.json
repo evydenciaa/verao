@@ -28,5 +28,29 @@
     "story": "O Tsunami coloca duas pessoas na mesma boia. Para os pequenos, o Castelo Tibum muda a escala da brincadeira com chafariz e toboágua individual.",
     "tip": "Compare a descida do ToboÁguia com a do Tapete Mágico. O intervalo entre elas pode ser uma passagem pela piscina infantil ou uma pausa junto às mesas.",
     "note": "Antes de comprar, confira as regras das boias e as condições das churrasqueiras. A reserva do espaço pode ser separada da entrada."
+  },
+  "agua-show-park": {
+    "title": "No embalo das ondas",
+    "story": "A piscina do polvo gigante e o Rio Lento convidam a brincar de duas maneiras. Em uma, a água vai e volta em ondas. No outro, o percurso de boia leva a turma até o navio pirata.",
+    "tip": "Veja da borda como as ondas se formam. Se os pequenos preferirem outra brincadeira, procure a Passarela da Baleia antes de seguir para o toboágua.",
+    "note": "O parque restringe alimentos e bebidas de fora. Consulte a equipe antes da viagem se alguém tiver uma necessidade alimentar específica."
+  },
+  "multiparque": {
+    "title": "Da torre para a praia",
+    "story": "A Ilha Candy reúne jatos e pequenas descidas. Já na Torre Master, a escolha é entre cinco toboáguas. No meio do passeio, a areia da praia artificial vira ponto de encontro.",
+    "tip": "Façam uma volta juntos no Rio Lento. Depois, quem preferir ficar em terra pode conhecer o redário enquanto outro adulto acompanha a turma na água.",
+    "note": "O parque permite mamadeiras e papinhas infantis. Consulte as regras para outros alimentos e confira a disponibilidade de gazebos."
+  },
+  "recanto-do-sol": {
+    "title": "Churrasco depois da água",
+    "story": "O Recanto do Sol é o parque de Rio Farias com churrasqueiras para alugar. Uma boa escolha para famílias que gostam de preparar o almoço e voltar às piscinas.",
+    "tip": "Deixe um adulto responsável pela churrasqueira e outro acompanhando as crianças. Antes de levar utensílios, veja o que já está incluído na reserva.",
+    "note": "Quem vem de longe pode consultar os chalés da pousada. Confirme se a hospedagem inclui acesso ao parque e como reservar a tirolesa."
+  },
+  "recanto-da-natureza": {
+    "title": "Uma volta no funil",
+    "story": "O funil do Tobolouco é uma referência fácil de encontrar em Canudos. Na área infantil, os escorregadores saem de uma cena com pássaros, tartarugas e outros bichos.",
+    "tip": "O Tobolouco exige pulseira própria, idade mínima de dez anos e limite de peso por boia. Confira as instruções com os monitores antes de combinar a descida.",
+    "note": "Há estacionamento para visitantes. O parque permite água, sucos, frutas e alguns lanches de pacote para consumir na praça de alimentação."
   }
 }

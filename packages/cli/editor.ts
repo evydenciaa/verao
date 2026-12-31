@@ -63,5 +63,6 @@ export async function importDraft(id: string, plan: string[]) {
     }
   }
   for (const [key, value] of Object.entries(changes)) put(key, value)
+  if (changes['content/seeds.json']) seeds[id] = d.site
   return { id, changes: Object.keys(changes), next: 'pnpm guide prepare' }
 }

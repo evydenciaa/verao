@@ -1,0 +1,109 @@
+{
+  "id": "recanto-do-sol",
+  "brand": "recanto-do-sol",
+  "name": "Parque Aquático Recanto do Sol",
+  "city": "Antônio Carlos",
+  "address": "Rua Padre Carlos Guesser, s/n · Rio Farias",
+  "category": "parques-aquaticos",
+  "site": "https://parquerecantodosol.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://reservas.parquerecantodosol.com.br/entrada-parque-aquatico-recanto-do-sol"
+    },
+    {
+      "label": "Conhecer a pousada",
+      "url": "https://parquerecantodosol.com.br/hospedagem/"
+    }
+  ],
+  "instagram": "parquerecantodosol",
+  "facebook": "",
+  "whatsapp": "5548996634369",
+  "video": "2W5N1xJLRAA",
+  "caption": "Um dia com crianças no Recanto do Sol",
+  "videoAuthor": "🗽Acordei longe Canal",
+  "story": "Em Rio Farias, os toboáguas passam entre árvores e a tirolesa dá outra vista das piscinas. A churrasqueira alugada pode virar o ponto de encontro para um almoço em família.",
+  "title": "Do mergulho à varanda",
+  "tip": "Escolham uma descida mais suave para começar e observem o percurso da tirolesa. Para esticar a viagem, há chalés na pousada do parque.",
+  "note": "A loja pede compra antecipada e a tirolesa é opcional. Confirme a reserva da churrasqueira e o que a equipe fornece para o almoço.",
+  "tags": [
+    "Crianças",
+    "Adrenalina",
+    "Hospedagem",
+    "Economia"
+  ],
+  "attractions": [
+    "Toboáguas",
+    "Tirolesa",
+    "Piscinas",
+    "Churrasqueiras para alugar",
+    "Chalés"
+  ],
+  "service": {
+    "hours": "No verão, de terça a domingo. O Instagram informa 8h30 às 18h e a loja indica 8h às 18h no fim de semana. Confirme a abertura pelo WhatsApp.",
+    "pricing": "Inteira de R$ 100 e meia de R$ 50 com comprovante. Até 4 anos, entrada gratuita. A loja exige ao menos 24 horas de antecedência. Tirolesa à parte, anunciada a R$ 25.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://parquerecantodosol.com.br/",
+    "https://www.instagram.com/parquerecantodosol/",
+    "https://parquerecantodosol.com.br/o-parque/",
+    "https://parquerecantodosol.com.br/hospedagem/",
+    "https://parquerecantodosol.com.br/contato/",
+    "https://reservas.parquerecantodosol.com.br/entrada-parque-aquatico-recanto-do-sol"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "recanto-do-sol_f4e3863680b6cf",
+      "alt": "Piscinas e morros vistos entre as árvores",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2024/06/parquerecantodosol-5.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "f4e3863680b6cf5376280af997fae9bd935aa94c85b73879cc80a810fb2e96c7"
+    },
+    {
+      "key": "recanto-do-sol_01b888db3df4f0",
+      "alt": "Descida no toboágua amarelo até a piscina",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/parquerecantodosol-1.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "01b888db3df4f0b5f3d734771c29774ecfa88fd25566c42eccd8543e403b462f"
+    },
+    {
+      "key": "recanto-do-sol_9feef26f07bf11",
+      "alt": "Vista das rampas azuis a partir da plataforma",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/parquerecantodosol-4.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "9feef26f07bf117a8c0abb971cf333f41331f7cd86a8014c27375482708a5470"
+    },
+    {
+      "key": "recanto-do-sol_f074ef4c265aa3",
+      "alt": "Boia em uma das piscinas cercadas por vegetação",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2024/06/parquerecantodosol-8.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "f074ef4c265aa3389b4b2f41d5e35b0bf275b8f129bf4e399049dbe27538eac8"
+    },
+    {
+      "key": "recanto-do-sol_eedcf067a06204",
+      "alt": "Churrasqueira numerada com mesa e bancos",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/parquerecantodosol-14.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "eedcf067a06204675c808c14295a310b144d972ed5446788706a03f53d7001e6"
+    },
+    {
+      "key": "recanto-do-sol_40d414d358caab",
+      "alt": "Fachada dos chalés da pousada",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/parquerecantodosol-26.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "40d414d358caabf30a7aabb19e6ab66557c88cf9cba3b4d6ca6177ce0efe14e1"
+    }
+  ]
+}

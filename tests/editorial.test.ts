@@ -6,9 +6,22 @@ import { publicURL } from '../packages/cli/intake.ts'
 const site = catalog(),
   geral = catalog('geral'),
   special = catalog('parques')
-test('primeira edição por identidade', () => {
-  if (ed('site').number !== 1) return
-  assert.deepEqual([site.length, geral.length, special.length], [14, 10, 5])
+test('seleções das duas primeiras edições por identidade', () => {
+  const number = ed('site').number
+  if (number > 2 || ed('geral').number !== number || ed('parques').number !== number) return
+  assert.deepEqual([site.length, geral.length, special.length], number === 1 ? [14, 10, 5] : [18, 14, 9])
+  if (number === 2) {
+    const parks = special.filter((d) =>
+      ['multiparque', 'agua-show-park', 'recanto-da-natureza', 'recanto-do-sol'].includes(d.id),
+    )
+    assert.equal(parks.length, 4)
+    assert.equal(new Set(parks.map(gps)).size, 4)
+    assert.ok(parks.every((d) => d.instagram && d.whatsapp && d.video && d.photos.length >= 3))
+    assert.equal(
+      new Set(parks.flatMap((d) => d.photos.map((p) => p.hash))).size,
+      parks.flatMap((d) => d.photos).length,
+    )
+  }
   assert.deepEqual(
     geral.map((x) => x.id).sort(),
     site

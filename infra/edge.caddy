@@ -1,0 +1,9 @@
+# Acrescentar ao Caddyfile de entrada, preservando os outros sites.
+veraosc.com.br {
+	encode zstd gzip
+	reverse_proxy verao-sc-site:8080
+}
+
+www.veraosc.com.br {
+	redir https://veraosc.com.br{uri} 308
+}

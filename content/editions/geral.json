@@ -1,16 +1,20 @@
 {
-  "number": 1,
+  "number": 2,
   "date": "2026-12-31",
   "ids": [
-    "zacarias",
-    "cavera-country",
-    "cascata-carolina",
-    "cascaneia",
-    "arco-iris",
-    "casarao-do-vale",
-    "beto-carrero-world",
-    "bravura-park",
+    "agua-show-park",
+    "tamar-florianopolis",
+    "multiparque",
     "herois-da-pizza-bc",
-    "tamar-florianopolis"
+    "zacarias",
+    "beto-carrero-world",
+    "casarao-do-vale",
+    "cascaneia",
+    "cascata-carolina",
+    "arco-iris",
+    "recanto-do-sol",
+    "recanto-da-natureza",
+    "bravura-park",
+    "cavera-country"
   ]
 }

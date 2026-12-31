@@ -4,6 +4,8 @@
 
 Site para celular e duas revistas verticais, mantidos pelo Estúdio Evidência. A primeira edição tem 14 locais, 10 matérias no guia geral e 5 no especial. Os quatro endereços do WoW Park têm fichas individuais na web.
 
+A segunda prova traz 18 destinos, 14 matérias gerais, 9 no especial e 27 PDFs de apresentação. Cada ficha, por exemplo `/agua-show-park/`, abre os seus PDFs em `#revistas`. Os dois guias principais permanecem em `/guias/`. Consulte o [manual editorial](docs/operacao.md) e a [preparação da VPS com Caddy](infra/contabo.md).
+
 ## Abrir no computador
 
 No Windows com a versão do Node instalada pelo NVM, use o PowerShell na raiz do projeto.

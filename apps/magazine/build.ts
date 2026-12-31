@@ -6,15 +6,7 @@ import { pathToFileURL } from 'node:url'
 import { icons } from 'lucide'
 import sharp from 'sharp'
 import { put, sha, json, browserOptions } from '../../packages/cli/io.ts'
-import {
-  edition,
-  ed,
-  type Place,
-  link,
-  type Photo,
-  categories,
-  gps,
-} from '../../packages/schemas/catalog.ts'
+import { ed, type Place, link, type Photo, categories, gps } from '../../packages/schemas/catalog.ts'
 import { source } from '../../packages/media/photos.ts'
 const icon = (k: keyof typeof icons) =>
   '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" width="17" height="17">' +
@@ -38,30 +30,60 @@ const host = 'https://veraosc.com.br'
 const trim = (x: Place) => x.name.replace('Parque Aquático ', '').replace('Hotel Fazenda ', '')
 const logo = readFileSync('packages/design-system/mark.svg', 'utf8').replace('#007882', '#fff')
 const columns = [
-  ['Crianças', 'Para os pequenos', 'Castelo ou ilha para brincar.'],
-  ['Adrenalina', 'Para quem gosta de altura', 'Rampas e curvas para a turma mais radical.'],
-  ['Descanso', 'Para desacelerar', 'Trilha na mata ou piscina aquecida.'],
-  ['Hospedagem', 'Para ficar mais um dia', 'Confira o que a diária inclui.'],
-  ['Economia', 'Para organizar os gastos', 'Consulte as opções de quiosque para dividir o lanche.'],
+  ['Crianças', 'Para os pequenos', 'Castelo ou ilha para brincar.', 'arco-iris', 'multiparque'],
+  [
+    'Adrenalina',
+    'Para quem gosta de altura',
+    'Compare as descidas.',
+    'recanto-da-natureza',
+    'cascaneia',
+  ],
+  [
+    'Descanso',
+    'Para desacelerar',
+    'Trilha na mata ou passeio de boia.',
+    'cascata-carolina',
+    'agua-show-park',
+  ],
+  ['Hospedagem', 'Para ficar mais um dia', 'Consulte os pacotes.', 'cavera-country', 'recanto-do-sol'],
+  ['Economia', 'Para organizar os gastos', 'Planeje o almoço em grupo.', 'zacarias', 'recanto-do-sol'],
 ]
-export const pdfSlug = (kind: string) => (kind === 'geral' ? 'verao-sc' : 'parques-aquaticos')
-export async function pdf(kind: string) {
+import { issue, issuePath } from '../../packages/schemas/issues.ts'
+export { pdfSlug } from '../../packages/schemas/issues.ts'
+export async function pdf(kind: string, featured?: string, shared?: import('playwright').Browser) {
   if (!['parques', 'geral'].includes(kind)) throw Error('Escolha geral ou parques.')
   const park = kind === 'parques',
     special = park ? json('content/editions/perfis.json', {}) : {}
-  const data = edition(kind).map((d) => {
+  const data = issue(kind, featured).map((d) => {
       const s = special[d.id]
       return s ? { ...d, title: s.title, story: s.story, tip: s.tip, note: s.note } : d
     }),
     conf = ed(kind),
-    out = resolve('.cache/web/guias', pdfSlug(kind)),
+    out = resolve('.cache/web/guias', issuePath(kind, featured)),
     folder = resolve('.cache/books/', kind)
   mkdirSync(folder, { recursive: true })
-  mkdirSync(resolve('.cache/web/guias'), { recursive: true })
+  const runId = featured ? 'perfil-' + featured : 'index'
+  const meta = folder + '/' + runId + '.manifest.json'
+  mkdirSync(resolve(out, '..'), { recursive: true })
   const css = readFileSync('apps/magazine/edition.css', 'utf8')
   const printData = data.map(
-    ({ id, category, name, city, address, story, tip, note, title, photos, tags, video }) => ({
+    ({
       id,
+      category,
+      name,
+      city,
+      address,
+      story,
+      tip,
+      note,
+      title,
+      photos,
+      tags,
+      video,
+      coordinates,
+    }) => ({
+      id,
+      coordinates,
       category,
       name,
       city,
@@ -77,6 +99,7 @@ export async function pdf(kind: string) {
   )
   const signature = sha(
     JSON.stringify([
+      featured,
       printData,
       conf,
       process.env.PRINT_ENGINE || 'vivliostyle',
@@ -86,12 +109,12 @@ export async function pdf(kind: string) {
     ]),
   )
   if (
-    json(folder + '/manifest.json', {}).signature === signature &&
+    json(meta, {}).signature === signature &&
     existsSync(out + '.pdf') &&
     existsSync(out + '.webp') &&
-    sha(readFileSync(out + '.pdf')) === json(folder + '/manifest.json').digest
+    sha(readFileSync(out + '.pdf')) === json(meta).digest
   )
-    return json(folder + '/manifest.json')
+    return json(meta)
   for (const font of ['jakarta', 'serif'])
     copyFileSync('.cache/web/fonts/' + font + '.woff2', folder + '/' + font + '.woff2')
   for (const d of data)
@@ -120,31 +143,67 @@ export async function pdf(kind: string) {
   }
   const top = (s: string) =>
     '<div class="topline"><b>verãosc.</b><span class="eyebrow">' + s + '</span></div>'
-  const cover = park
-    ? data.find((x) => x.id === 'arco-iris') || data[0]
-    : data.find((x) => x.id === 'cascata-carolina') || data[0]
-  const coverPhoto = cover.photos[park ? 1 : 0] || cover.photos[0]
-  const title = park ? 'Parques aquáticos' : 'Verão em família'
+  const cover = featured
+    ? data[0]
+    : data.find((x) => x.id === (park ? 'multiparque' : 'arco-iris') && x.photos.length) ||
+      data.find((x) => x.photos.length) ||
+      data[0]
+  const focus: Record<string, number[]> = {
+    'agua-show-park': [2, 0],
+    'arco-iris': [1, 0],
+    multiparque: [0, 1],
+    'recanto-da-natureza': [0, 1],
+    'recanto-do-sol': [1, 0],
+    zacarias: [0, 1],
+    'beto-carrero-world': [1],
+    'casarao-do-vale': [1],
+    'bravura-park': [1],
+  }
+  const coverPhoto = cover.photos[focus[cover.id]?.[+park] ?? +park] || cover.photos[0]
+  const title =
+    (park ? 'Parques aquáticos' : 'Verão em família') + (featured ? ' · ' + escape(cover.name) : '')
   const coverName = coverPhoto ? escape(trim(cover)) : 'Verão SC'
+  const heading = featured ? escape(trim(cover)) : park ? 'Parques<br>aquáticos' : 'Férias em<br>família'
+  const strap = park ? 'Especial · Parques aquáticos' : 'Guia de férias em família'
+  const issueLine = data.length + (park ? ' parques' : ' passeios') + ' em Santa Catarina'
+  const city = escape(cover.city)
+  const swells =
+    '<svg class="crest" width="360" height="300" viewBox="0 0 360 300" aria-hidden="true"><path d="M0 24Q68 62 169 23T360 21V65H0Z" fill="#ffcf36"/><path d="M0 22Q108 2 198 31T360 7V65H0Z" fill="#20ded4"/><path d="M0 11Q79 4 185 35T360 17V300H0Z" fill="currentColor"/></svg>'
   add(
-    'cover',
+    'cover' + (featured ? ' custom' : ''),
     'capa',
     image(coverPhoto, 'full') +
-      '<div class="bg"></div><div class="brandline"><div class="brand"><span class="sun">' +
-      logo +
-      '</span>verãosc<i>.</i></div><span class="strap">O guia da família no verão de Santa Catarina</span></div><div class="call"><span class="pill">' +
-      (park ? 'Especial' : 'Guia geral') +
-      ' &nbsp; / &nbsp; Edição ' +
+      '<div class="sky"></div>' +
+      '<div class="mast"><div class="issue"><span>' +
+      strap +
+      '</span><span>Nº ' +
       pad(conf.number) +
-      '</span><h1>' +
-      (park ? 'Parques<br>aquáticos' : 'Férias em<br>família') +
-      '</h1><p>' +
-      (park
-        ? data.length + ' parques para escolher entre a calmaria da piscina e o frio na barriga.'
-        : data.length + ' passeios para descobrir entre a praia, o campo e os parques.') +
-      '</p><a class="toclink" href="#indice">Abrir o sumário ' +
-      icon('ArrowRight') +
-      '</a></div>',
+      '</span></div>' +
+      '<div class="wordmark"><span>' +
+      logo.replace('#FA9B28', '#FFD32F') +
+      '</span>verãosc<i>.</i></div>' +
+      '<div class="strap">O guia da família no verão de Santa Catarina</div></div>' +
+      '<div class="wave">' +
+      swells +
+      '</div>' +
+      '<div class="call"><div class="byline">' +
+      (featured ? icon('MapPin') + ' ' + city + ' · SC' : icon('Sun') + ' ' + issueLine) +
+      '</div>' +
+      '<h1>' +
+      heading +
+      '</h1>' +
+      '<p>' +
+      (featured ? issueLine : coverPhoto ? 'Na capa · ' + coverName : strap) +
+      '</p>' +
+      '<div class="jump"><a href="#' +
+      cover.id +
+      '">' +
+      (featured ? 'Conhecer o destino' : 'Ler a matéria') +
+      icon('ArrowUpRight') +
+      '</a>' +
+      '<a href="#indice">' +
+      icon('LayoutList') +
+      ' Sumário</a></div></div>',
     false,
   )
   const tocPages = Math.ceil(data.length / 6)
@@ -199,27 +258,20 @@ export async function pdf(kind: string) {
       top('Especial de parques') +
         '<h2>Qual é o ritmo<br>da sua turma?</h2>' +
         columns
-          .map(([tag, title, body]) => {
+          .map(([tag, title, body, ...preferred]) => {
+            const order = (id: string) => preferred.indexOf(id) + 1 || 100
             const group = data
               .filter((x) => x.tags.includes(tag))
-              .sort((a, b) =>
-                tag === 'Crianças'
-                  ? Number(b.id === 'arco-iris') - Number(a.id === 'arco-iris')
-                  : tag === 'Descanso'
-                    ? Number(b.id === 'cascata-carolina') - Number(a.id === 'cascata-carolina')
-                    : 0,
-              )
+              .sort((a, b) => order(a.id) - order(b.id))
               .slice(0, 2)
             return group.length
-              ? '<a class="profile" href="#' +
-                  group[0].id +
-                  '"><strong>' +
+              ? '<div class="profile"><strong>' +
                   title +
-                  ' ↗</strong><p>' +
-                  group.map((x) => escape(trim(x))).join(' ou ') +
+                  '</strong><p>' +
+                  group.map((x) => '<a href="#' + x.id + '">' + escape(trim(x)) + '</a>').join(' ou ') +
                   '. ' +
                   body +
-                  '</p></a>'
+                  '</p></div>'
               : ''
           })
           .join(''),
@@ -240,7 +292,9 @@ export async function pdf(kind: string) {
         ' / ' +
         escape(d.city) +
         '</span>' +
-        (main ? '<span class="credit">Foto · ' + escape(main.credit) + '</span>' : '<strong class="plain">'+place+'</strong>') +
+        (main
+          ? '<span class="credit">Foto · ' + escape(main.credit) + '</span>'
+          : '<strong class="plain">' + place + '</strong>') +
         '</div><div class="body"><div class="eyebrow">' +
         escape(categories[d.category][0]) +
         ' · SC</div><h2>' +
@@ -300,7 +354,10 @@ export async function pdf(kind: string) {
       '</a><a class="button" href="' +
       host +
       '/guias/' +
-      (park ? 'verao-sc' : 'parques-aquaticos') +
+      issuePath(
+        park ? 'geral' : 'parques',
+        featured && (park || cover.category === 'parques-aquaticos') ? featured : undefined,
+      ) +
       '.pdf">Baixar ' +
       (park ? 'o guia geral' : 'o especial de parques') +
       ' ' +
@@ -323,16 +380,29 @@ export async function pdf(kind: string) {
     '</body></html>'
   if (/R\$|\b\d{1,2}h\d*\b|\b\d{1,2}:\d\d\b/i.test(html.replace(/<[^>]*>/g, '')))
     throw Error('Valor ou horário no PDF')
-  const file = folder + '/index.html'
+  const file = folder + '/' + runId + '.html'
   put(file, html)
   let pageCount = pages.length
-  const browser = await chromium.launch(browserOptions())
+  const browser = shared || (await chromium.launch(browserOptions()))
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 })
   try {
-    const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 })
     await page.goto(pathToFileURL(file).href)
     await page.evaluate(() => document.fonts.ready)
     const conflicts = await page.evaluate(() => {
       const bad: string[] = []
+      const headline = document.querySelector<HTMLElement>('.call h1')!
+      const deck = document.querySelector<HTMLElement>('.call p')!
+      let font = 51
+      while (
+        (headline.scrollWidth > headline.clientWidth + 1 ||
+          headline.offsetHeight > 101 ||
+          deck.getBoundingClientRect().bottom > 574) &&
+        font > 27
+      )
+        headline.style.fontSize = --font + 'px'
+      if (headline.offsetHeight < 62) headline.parentElement!.classList.add('one-line')
+      if (headline.scrollWidth > headline.clientWidth + 2 || deck.getBoundingClientRect().bottom > 576)
+        bad.push('texto da capa')
       // Redistribuir textos por altura medida e atualizar os destinos do sumário.
       for (const original of document.querySelectorAll<HTMLElement>('.intro,.practical')) {
         let sheet = original,
@@ -353,7 +423,10 @@ export async function pdf(kind: string) {
             }
             const words = (p.textContent || '').split(' ')
             const removed: string[] = []
-            while (words.length > 0 && (area.getBoundingClientRect().bottom + 8 > actions.getBoundingClientRect().top)) {
+            while (
+              words.length > 0 &&
+              area.getBoundingClientRect().bottom + 8 > actions.getBoundingClientRect().top
+            ) {
               removed.unshift(words.pop()!)
               p.textContent = words.join(' ')
             }
@@ -363,7 +436,10 @@ export async function pdf(kind: string) {
               overflow.unshift(next)
             }
           }
-          if ((area.getBoundingClientRect().bottom + 8 > actions.getBoundingClientRect().top) || !overflow.length) {
+          if (
+            area.getBoundingClientRect().bottom + 8 > actions.getBoundingClientRect().top ||
+            !overflow.length
+          ) {
             bad.push(original.id + ' sem espaço para o título')
             break
           }
@@ -413,7 +489,7 @@ export async function pdf(kind: string) {
       .toFile(out + '.webp')
     pageCount = await page.locator('.page').count()
     put(file, await page.content())
-    if (process.env.PRINT_ENGINE !== 'chromium') {
+    if (!featured && process.env.PRINT_ENGINE !== 'chromium') {
       const executable =
         process.env.CHROME_PATH ||
         (existsSync('C:/Program Files/Google/Chrome/Application/chrome.exe')
@@ -434,7 +510,8 @@ export async function pdf(kind: string) {
         outline: true,
       })
   } finally {
-    await browser.close()
+    await page.close()
+    if (!shared) await browser.close()
   }
   const manifest = {
     signature,
@@ -443,6 +520,6 @@ export async function pdf(kind: string) {
     digest: sha(readFileSync(out + '.pdf')),
     bytes: readFileSync(out + '.pdf').length,
   }
-  put(folder + '/manifest.json', manifest)
+  put(meta, manifest)
   return manifest
 }

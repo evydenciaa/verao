@@ -1,4 +1,5 @@
 import { loadBuffer } from 'cheerio'
+import { profileAnchors } from './bio.ts'
 import { isIP } from 'node:net'
 import { lookup } from 'node:dns/promises'
 import { resolve } from 'node:path'
@@ -18,6 +19,19 @@ export const sources = (id: string): string[] => [
     ].filter(Boolean),
   ),
 ]
+// Links de perfil compartilhados pelo Instagram incluem parâmetros efêmeros.
+export function cleanLink(input: string) {
+  const url = new URL(input.trim().replace(/\\([:./])/g, '$1'))
+  if (url.username || url.password || url.protocol !== 'https:')
+    throw Error('Informe uma URL pública HTTPS.')
+  if (/^(?:www\.|m\.)?instagram\.com$/i.test(url.hostname) && /^\/[\w.]+\/?$/.test(url.pathname)) {
+    url.hostname = 'www.instagram.com'
+    url.pathname = url.pathname.toLowerCase().replace(/\/?$/, '/')
+    url.search = ''
+    url.hash = ''
+  }
+  return url.href
+}
 function canonical(u: string) {
   const x = new URL(u)
   x.hash = ''
@@ -36,6 +50,7 @@ function profileLinks(id: string) {
 }
 export function intake(links: string[], selected?: string) {
   if (!links.length) throw Error('Informe os links de uma única unidade.')
+  links = links.map(cleanLink)
   const list = links.map(canonical)
   const db = resolve(vault, 'drafts.json'),
     drafts: Record<string, string[]> = json(db, {})
@@ -49,7 +64,6 @@ export function intake(links: string[], selected?: string) {
       hits[0] ||
       new URL(list[0]).hostname.replace(/\./g, '-') + '-' + sha(list[0]).slice(0, 7),
   )
-  for (const l of links) if (new URL(l).protocol !== 'https:') throw Error('A entrada exige HTTPS.')
   const seen = sources(id),
     next = [...seen, ...links.filter((l) => !seen.some((s) => canonical(s) === canonical(l)))]
   put(secret(id) + '/links.json', [...new Set(next)])
@@ -102,7 +116,8 @@ export async function extract(url: string, dynamic = false) {
     if (size > 7000000) throw Error('HTML grande')
     chunks.push(x)
   }
-  let html = Buffer.concat(chunks)
+  let html = Buffer.concat(chunks),
+    summary = ''
   if (dynamic) {
     const browser = await chromium.launch(browserOptions())
     try {
@@ -118,6 +133,27 @@ export async function extract(url: string, dynamic = false) {
       })
       await p.goto(link, { waitUntil: 'domcontentloaded', timeout: 25000 })
       await p.waitForTimeout(1600)
+      if (new URL(url).hostname === 'www.instagram.com') {
+        const head = p.locator('main header').first()
+        await head.waitFor({ state: 'visible', timeout: 4500 }).catch(() => {})
+        const close = p.getByRole('button', { name: /^(Fechar|Close)$/i }).first()
+        if ((await close.isVisible()) && (await p.locator('[role="dialog"]').count()))
+          await close.click({ timeout: 1200 }).catch(() => {})
+        const label = await head.innerText({ timeout: 1000 }).catch(() => '')
+        summary = label
+          .split('\n')
+          .filter((l) => /(?:^www\.|^https:\/\/| e mais \d+| and \d+ more)/i.test(l))
+          .join(' ')
+        const more = head.getByText(/(?:e mais \d+|and \d+ more|\+\s*\d+ outros?)\s*$/i).last()
+        if ((await more.isVisible()) && !(await more.locator('xpath=ancestor-or-self::a').count())) {
+          await more.click({ timeout: 2000 }).catch(() => {})
+          await p
+            .locator('[role="dialog"] a[href^="https://l.instagram.com/"]')
+            .first()
+            .waitFor({ timeout: 2200 })
+            .catch(() => {})
+        }
+      }
       html = Buffer.from(await p.content())
     } finally {
       await browser.close()
@@ -150,6 +186,24 @@ export async function extract(url: string, dynamic = false) {
       rights: 'pendente',
     }))
     .filter((x) => x.url)
+  // Galerias do WordPress costumam ligar a miniatura ao arquivo em alta.
+  const seenImages = new Set(images.map((i) => i.url))
+  // A Wix oferece a mesma mídia em diferentes tamanhos na galeria pública.
+  for (const { url, alt } of [...images]) {
+    const original = url.match(
+      /^https:\/\/static\.wixstatic\.com\/media\/[\w~-]+\.jpe?g(?=\/v1\/)/i,
+    )?.[0]
+    if (original && !seenImages.has(original)) {
+      seenImages.add(original)
+      images.push({ url: original, alt, rights: 'pendente' })
+    }
+  }
+  for (const { name, url } of anchors) {
+    if (!/^https:\/\/[^?#]+\.(?:jpe?g|avif|webp|png)(?:[?#]|$)/i.test(url) || seenImages.has(url))
+      continue
+    seenImages.add(url)
+    images.push({ url, alt: name, rights: 'pendente' })
+  }
   const videos = unique(
     [
       ...$('iframe,video,video source')
@@ -159,14 +213,39 @@ export async function extract(url: string, dynamic = false) {
     ].filter((u) => /youtu|vimeo|\/reel|\.mp4|instagram.com\/p\//i.test(u)),
   )
   $('style,script,noscript,svg,template').remove()
-  const text = $('body').text().replace(/\s+/g, ' ').trim().slice(0, 85000)
+  const profile = new URL(url).hostname === 'www.instagram.com'
+  const text = (profile ? $('meta[name="description"]').attr('content') || '' : $('body').text())
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 85000)
+  if (profile) {
+    const handle = new URL(url).pathname.split('/')[1]
+    if (!text.toLowerCase().includes('@' + handle.toLowerCase()))
+      throw Error('Biografia pública indisponível')
+    // O cabeçalho é a área da bio. Não misture os links do rodapé da Meta.
+    const links = $('header a[href],a[href^="https://l.instagram.com/"]')
+      .toArray()
+      .map((el) => ({ url: absolute($(el).attr('href')), name: $(el).text().trim().slice(0, 80) }))
+    anchors.splice(0, anchors.length, ...profileAnchors(links, text + ' ' + summary))
+    images.length = 0
+    videos.length = 0
+  }
   const contacts = unique([
     ...anchors
       .filter((a) =>
         /wa\.me\/|whatsapp\.com|mailto:|tel:|facebook\.com|m\.me\/|instagram\.com/.test(a.url),
       )
       .map((a) => a.url),
-    ...(text.match(/[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}/g) || []),
+    ...((profile
+      ? text
+      : $('body')
+          .find('*')
+          .contents()
+          .toArray()
+          .filter((n) => n.type === 'text')
+          .map((n) => $(n).text())
+          .join(' ')
+    ).match(/[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}/g) || []),
   ])
   return {
     url,
@@ -188,14 +267,17 @@ export async function discover(id: string, dynamic = false) {
   let results: any[] = [],
     contacts: string[] = []
   for (const url of list) {
-    if (/instagram\.com|facebook\.com|youtu\.?be|wa\.me/.test(url)) {
+    const profile = /^https:\/\/www\.instagram\.com\/[\w.]+\/?$/.test(url)
+    if (!profile && /instagram\.com|facebook\.com|youtu\.?be|wa\.me/.test(url)) {
       results.push({ url, canal: 'consulta manual ou conexão autorizada' })
       continue
     }
     const file = resolve(dir, sha(url).slice(0, 15) + '.source.json')
     try {
-      const data = await extract(url, dynamic),
-        prev = json(file, {})
+      const prev = json(file, {})
+      const data = await extract(url, profile || dynamic)
+      if (profile && !data.anchors.length && prev.anchors?.length)
+        throw Error('Cabeçalho da bio não pôde ser reconfirmado')
       contacts.push(...data.contacts)
       if (prev.hash !== data.hash) {
         if (prev.hash) put(resolve(dir, 'history', prev.hash + '.json'), prev)

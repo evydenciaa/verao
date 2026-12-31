@@ -12,10 +12,12 @@ import {
   ed,
   type Place,
 } from '../../../../packages/schemas/catalog.ts'
+import { issuePath } from '../../../../packages/schemas/issues.ts'
 import Card from '../components/Card.astro'
 import Icon from '../components/Icon.astro'
 import Photo from '../components/Photo.astro'
 import '../style.css'
+import '../summer.css'
 export function getStaticPaths() {
   const all = edition()
   return [
@@ -27,6 +29,7 @@ export function getStaticPaths() {
     ...Object.keys(categories)
       .filter((x) => x !== 'parques-aquaticos')
       .map((c) => 'categorias/' + c),
+    ...all.map((d) => d.id),
     ...all.map((d) => 'destinos/' + d.id),
   ].map((path) => ({ params: { path } }))
 }
@@ -60,8 +63,8 @@ const title = d
           : 'O guia da família no verão de Santa Catarina'
 const catURL = (k: string) =>
   k === 'parques-aquaticos' ? '/parques-aquaticos/' : '/categorias/' + k + '/'
-const hero = all[0],
-  mainPic = (d || hero).photos[0],
+const hero = all.find((x) => x.id === 'agua-show-park') || all[0],
+  mainPic = d?.photos[0] || (!d ? hero.photos[2] || hero.photos[0] : undefined),
   group = catKey ? all.filter((x) => x.category === catKey) : all
 const cities = [...new Set(group.map((x) => x.city))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 const profiles = [...new Set(group.flatMap((x) => x.tags))]
@@ -98,7 +101,7 @@ const more = d
       )
       .slice(0, 4)
   : []
-const canonical = new URL(Astro.url.pathname, Astro.site)
+const canonical = new URL(d ? link(d) : Astro.url.pathname, Astro.site)
 const desc =
   d?.story ||
   'Descubra Santa Catarina em família. Escolha o passeio, salve a rota e baixe os guias de verão para levar no celular.'
@@ -118,7 +121,17 @@ const collections: [string, string, Place[]][] = [
     '/parques-aquaticos/',
     preferred(
       all.filter((x) => x.category === 'parques-aquaticos'),
-      ['cascaneia', 'arco-iris', 'cascata-carolina', 'cavera-country', 'zacarias'],
+      [
+        'multiparque',
+        'agua-show-park',
+        'cascaneia',
+        'recanto-do-sol',
+        'recanto-da-natureza',
+        'arco-iris',
+        'cascata-carolina',
+        'cavera-country',
+        'zacarias',
+      ],
     ),
   ],
   [
@@ -144,7 +157,7 @@ const collections: [string, string, Place[]][] = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#fafaf7" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/sol.svg" />
     <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title} · Verão SC</title>
@@ -209,7 +222,7 @@ const collections: [string, string, Place[]][] = [
           </nav>
           <section class="lead">
             <a class="hero" href={link(hero)}>
-              <Photo p={hero.photos[0]} eager={true} sizes="(max-width:790px) 96vw, 800px" />
+              <Photo p={mainPic} eager={true} sizes="(max-width:790px) 96vw, 800px" />
               <div>
                 <span class="eyebrow">
                   <Icon name="sun" size={17} />
@@ -243,6 +256,20 @@ const collections: [string, string, Place[]][] = [
               ))}
             </div>
           </section>
+          <nav class="moods rail" aria-label="Escolher pelo estilo do passeio">
+            {[
+              ['Crianças', 'baby', 'Com crianças'],
+              ['Descanso', 'umbrella', 'Descansar'],
+              ['Adrenalina', 'zap', 'Aventura'],
+              ['Hospedagem', 'bed-double', 'Dormir lá'],
+              ['Economia', 'wallet', 'Economizar'],
+            ].map(([tag, ic, label]) => (
+              <a href={'/explorar/?perfil=' + encodeURIComponent(tag)}>
+                <Icon name={ic} size={18} />
+                {label}
+              </a>
+            ))}
+          </nav>
           {collections
             .filter(([, , rows]) => rows.length)
             .map(([label, url, order]) => (
@@ -375,14 +402,23 @@ const collections: [string, string, Place[]][] = [
               {[
                 [
                   'Adrenalina',
-                  'Cascanéia e Zacarias têm descidas radicais. Consulte altura e restrições.',
+                  'Veja o funil do Recanto da Natureza e as descidas da Cascanéia. Confira idade, altura e peso.',
                 ],
-                ['Crianças', 'O Castelo Tibum fica no Arco-Íris. A Ilha das Crianças, no Zacarias.'],
-                ['Descanso', 'A Cascata Carolina tem trilha. O Zacarias oferece piscina aquecida.'],
-                ['Hospedagem', 'Caverá e Cascanéia têm opções para passar a noite.'],
+                [
+                  'Crianças',
+                  'O Arco-Íris tem o Castelo Tibum. O Multiparque oferece o Espaço Baby na Ilha Candy.',
+                ],
+                [
+                  'Descanso',
+                  'Faça a trilha da Cascata Carolina ou flutue no Rio Lento do Água Show Park.',
+                ],
+                [
+                  'Hospedagem',
+                  'Compare os chalés do Recanto do Sol com as opções do Caverá e da Cascanéia.',
+                ],
                 [
                   'Economia',
-                  'Compare a compra antecipada e as condições para dividir o lanche em um quiosque.',
+                  'Compare os quiosques do Zacarias com as churrasqueiras do Recanto do Sol. O Recanto da Natureza não tem churrasqueiras.',
                 ],
               ].map(([k, v]) => (
                 <a href={'?perfil=' + encodeURIComponent(k)}>
@@ -479,15 +515,27 @@ const collections: [string, string, Place[]][] = [
           <div>
             <div class="stage">
               {d.photos.length ? (
-                <button class="opener" data-show="0" aria-label="Ampliar fotografia">
-                  <Photo p={d.photos[0]} eager={true} />
-                </button>
+                <div class="reel" role="region" aria-label="Fotos do destino" tabindex="0">
+                  {d.photos.map((p, i) => (
+                    <button
+                      class="opener"
+                      data-show={i}
+                      aria-label={'Ampliar foto ' + (i + 1) + ' de ' + d.photos.length + ' · ' + p.alt}
+                    >
+                      <Photo p={p} eager={i === 0} sizes="(min-width:900px) 550px, 100vw" />
+                    </button>
+                  ))}
+                </div>
               ) : (
                 <div class="fallback">
                   <Icon name={categories[d.category][2]} size={60} />
                   {d.city}
                 </div>
               )}
+              <a href="/" class="signature" aria-label="Verão SC, início">
+                <Fragment set:html={mark} />
+                verãosc.
+              </a>
               <a class="round back" href="/explorar/" aria-label="Voltar">
                 <Icon name="arrow-left" />
               </a>
@@ -509,15 +557,15 @@ const collections: [string, string, Place[]][] = [
                 </button>
               )}
               {d.photos.length > 0 && (
-                <button class="total" data-show="0">
+                <button class="total" data-show="0" aria-label="Abrir galeria de fotos">
                   <Icon name="images" size={17} />
-                  {d.photos.length} fotos
+                  <span data-counter>1 / {d.photos.length}</span>
                 </button>
               )}
             </div>
             <div class="photos">
               {d.photos.map((p, i) => (
-                <button data-show={i} title={p.alt}>
+                <button data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'} title={p.alt}>
                   <Photo p={p} sizes="130px" />
                 </button>
               ))}
@@ -542,14 +590,28 @@ const collections: [string, string, Place[]][] = [
               ))}
             </div>
             <div class="utility">
-              <a href={gps(d)}>
-                <Icon name="navigation" size={18} />
-                Como chegar
+              <a href="#planejar" aria-label="Preços e horários">
+                <Icon name="calendar-days" />
+                Preços
               </a>
-              <a href="#planejar">
-                <Icon name="calendar-days" size={18} />
-                Preços e horários
+              <a href="#atracoes">
+                <Icon name="sparkles" />
+                Atrações
               </a>
+              <a href="#rota">
+                <Icon name="navigation" />
+                Rota
+              </a>
+              <a href="#revistas">
+                <Icon name="book-open" />
+                PDF
+              </a>
+              {d.whatsapp && (
+                <a href={'https://wa.me/' + d.whatsapp}>
+                  <Icon name="message-circle" />
+                  WhatsApp
+                </a>
+              )}
             </div>
             <section>
               <h2>{d.title}</h2>
@@ -560,8 +622,19 @@ const collections: [string, string, Place[]][] = [
               </div>
               <p>{d.story}</p>
             </section>
-            <section>
+            <section id="atracoes">
               <h2>O que fazer</h2>
+              {d.photos.length > 1 && (
+                <div class="highlights rail">
+                  {d.photos.slice(1, 5).map((p, i) => (
+                    <button data-show={i + 1}>
+                      <Photo p={p} sizes="240px" />
+                      <span>{p.alt}</span>
+                      <Icon name="expand" size={18} />
+                    </button>
+                  ))}
+                </div>
+              )}
               <ul class="list">
                 {d.attractions.map((a) => (
                   <li>
@@ -580,7 +653,7 @@ const collections: [string, string, Place[]][] = [
               <p>{d.note}</p>
             </aside>
             <section id="planejar">
-              <h2>Planeje sua visita</h2>
+              <h2>Preços e horários</h2>
               <div data-until={d.service.until}>
                 {fresh && (
                   <>
@@ -605,6 +678,51 @@ const collections: [string, string, Place[]][] = [
                 .
               </p>
               <small>Consulta em {d.checked.split('-').reverse().join('/')}</small>
+            </section>
+            <section id="revistas">
+              <span class="kicker">
+                <Icon name="sun" size={18} />
+                Capa desta edição
+              </span>
+              <h2>{short(d)} no Verão SC</h2>
+              {books
+                .filter(([kind]) => kind === 'geral' || d.category === 'parques-aquaticos')
+                .map(([kind, , name]) => {
+                  const base = issuePath(kind, d.id)
+                  const url = '/guias/' + base + '.pdf'
+                  return (
+                    <article class="profile-book">
+                      <a href={url}>
+                        <img
+                          src={'/guias/' + base + '.webp'}
+                          width="108"
+                          height="192"
+                          loading="lazy"
+                          alt={'Abrir ' + name + ' com ' + short(d) + ' na capa'}
+                        />
+                      </a>
+                      <div>
+                        <small>PDF · {fileSize(base)}</small>
+                        <h3>{name}</h3>
+                        <a
+                          class="btn"
+                          href={url}
+                          download={
+                            d.id + '-' + (kind === 'geral' ? 'verao-sc' : 'parques-aquaticos') + '.pdf'
+                          }
+                        >
+                          <Icon name="download" size={18} /> Baixar PDF
+                        </a>
+                        <button data-share={url} data-file={d.id + '-' + kind + '.pdf'}>
+                          <Icon name="share-2" size={17} /> Compartilhar
+                        </button>
+                      </div>
+                    </article>
+                  )
+                })}
+              <a href="/guias/" class="all-books">
+                Ver edições principais <Icon name="arrow-up-right" size={18} />
+              </a>
             </section>
             <section id="rota">
               <h2>Como chegar</h2>
@@ -645,7 +763,12 @@ const collections: [string, string, Place[]][] = [
               </p>
               {d.sources.map((s, i) => (
                 <a class="text" href={s}>
-                  Fonte {i + 1} · {new URL(s).hostname}
+                  {i + 1}. {new URL(s).hostname.replace(/^www\./, '')} ·{' '}
+                  {decodeURIComponent(new URL(s).pathname)
+                    .split('/')
+                    .filter(Boolean)
+                    .at(-1)
+                    ?.replaceAll('-', ' ') || 'Início'}
                 </a>
               ))}
               {d.video && (

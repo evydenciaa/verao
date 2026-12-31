@@ -11,7 +11,16 @@ const { spawn } = await import('node:child_process')
 const results = []
 try {
   const b = await chromium.launch(browserOptions())
-  for (const slug of ['', 'explorar/', 'destinos/zacarias/', 'guias/']) {
+  for (const slug of [
+    '',
+    'explorar/',
+    'agua-show-park/',
+    'guias/',
+    'parques-aquaticos/',
+    'recanto-do-sol/',
+    'multiparque/',
+    'recanto-da-natureza/',
+  ]) {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
     const p = await c.newPage()
     await p.goto(url + '/' + slug)

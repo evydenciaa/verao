@@ -1,0 +1,104 @@
+{
+  "id": "recanto-da-natureza",
+  "brand": "recanto-da-natureza",
+  "name": "Parque Aquático Recanto da Natureza",
+  "city": "Antônio Carlos",
+  "address": "Canudos",
+  "category": "parques-aquaticos",
+  "site": "https://www.parquerecantodanatureza.com.br/",
+  "links": [
+    {
+      "label": "Consultar ingressos",
+      "url": "https://www.parquerecantodanatureza.com.br/ingressos"
+    },
+    {
+      "label": "Regras e segurança",
+      "url": "https://www.parquerecantodanatureza.com.br/informacoes"
+    }
+  ],
+  "instagram": "parquerecantodanatureza",
+  "facebook": "parquerecantodanatureza",
+  "whatsapp": "5548988125150",
+  "video": "3pPkXrfJAK0",
+  "caption": "O Recanto da Natureza em Antônio Carlos, em 2023",
+  "videoAuthor": "hotelway city",
+  "story": "Tucanos e outros bichos coloridos enfeitam a piscina infantil em Canudos. Entre os dez toboáguas do parque, o funil azul e amarelo do Tobolouco chama a atenção lá do alto.",
+  "title": "Bichos à beira da piscina",
+  "tip": "Procurem os tucanos na área infantil. Quem quiser descer no Tobolouco precisa ter pelo menos dez anos e conferir as regras de peso antes de entrar na fila.",
+  "note": "O parque permite cadeiras de praia e guarda-sol. As refeições ficam na praça de alimentação. Não há churrasqueiras.",
+  "tags": [
+    "Crianças",
+    "Adrenalina",
+    "Economia"
+  ],
+  "attractions": [
+    "Piscina infantil",
+    "Piscina de adultos",
+    "Dez toboáguas",
+    "Tobolouco",
+    "Sorveteria",
+    "Restaurante"
+  ],
+  "service": {
+    "hours": "Confirme os dias e horários do parque pelo WhatsApp. A janela de 15h às 17h divulgada no site é específica do Tobolouco.",
+    "pricing": "A tabela sem data indica R$ 120 a inteira, R$ 60 de 11 a 18 anos, PCD e idosos, R$ 50 de 5 a 10 anos e gratuidade até 4 anos. Tobolouco à parte por R$ 15. Confirme os valores antes de ir.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.parquerecantodanatureza.com.br/",
+    "https://www.instagram.com/parquerecantodanatureza/",
+    "https://www.parquerecantodanatureza.com.br/parque",
+    "https://www.parquerecantodanatureza.com.br/brinquedos-radicais",
+    "https://www.parquerecantodanatureza.com.br/ingressos",
+    "https://www.parquerecantodanatureza.com.br/informacoes",
+    "https://www.parquerecantodanatureza.com.br/localizacao",
+    "https://www.parquerecantodanatureza.com.br/aviso",
+    "https://www.facebook.com/parquerecantodanatureza/"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "recanto-da-natureza_59ee9efe8740ca",
+      "alt": "Tucanos, tartarugas e escorregadores na piscina infantil",
+      "source": "https://static.wixstatic.com/media/e37f43_8ab78e5487184c77848020a252b305db~mv2.jpg",
+      "credit": "Parque Aquático Recanto da Natureza",
+      "rights": "review",
+      "hash": "59ee9efe8740cac25355940e44dba1446d54ea435e2446ae6c435f33b7791745"
+    },
+    {
+      "key": "recanto-da-natureza_565d10d4ec8d78",
+      "alt": "Piscina e funil azul e amarelo vistos do alto",
+      "source": "https://static.wixstatic.com/media/e37f43_c4ad92bd4d7041b282cd6c801589665f~mv2_d_3273_2455_s_4_2.jpg",
+      "credit": "Parque Aquático Recanto da Natureza",
+      "rights": "review",
+      "hash": "565d10d4ec8d78df21ec8874fcbb93a7560acea3a4637000fe9f1f8e0ff6e5ca"
+    },
+    {
+      "key": "recanto-da-natureza_a1378ae2868a3e",
+      "alt": "Funil bicolor do Tobolouco cercado de árvores",
+      "source": "https://static.wixstatic.com/media/e37f43_c2c89e93289d40a6b15c514c624ddd85~mv2.jpg",
+      "credit": "Parque Aquático Recanto da Natureza",
+      "rights": "review",
+      "hash": "a1378ae2868a3ed1e8966bb7a1bf850a69922ae320709852466633329c0d8691"
+    },
+    {
+      "key": "recanto-da-natureza_fef24dd73466b0",
+      "alt": "Piscina com chafariz e saídas de toboáguas",
+      "source": "https://static.wixstatic.com/media/e37f43_de624a073a53461ebe398acc13dadc77~mv2.jpg",
+      "credit": "Parque Aquático Recanto da Natureza",
+      "rights": "review",
+      "hash": "fef24dd73466b04aa35d83312f40636706d8c2dc0b62e3ab29593ac9e3803ed2"
+    },
+    {
+      "key": "recanto-da-natureza_28735b9c6064c9",
+      "alt": "Vista de dentro da rampa branca",
+      "source": "https://static.wixstatic.com/media/e37f43_a28371da1862433fb78570a544c9c863~mv2.jpg",
+      "credit": "Parque Aquático Recanto da Natureza",
+      "rights": "review",
+      "hash": "28735b9c6064c93466786f01fc665d9fbab4c4f8a619d53df8f763b7a502b4f1"
+    }
+  ]
+}

@@ -27,6 +27,7 @@ export const schema = z
     name: text,
     city: text,
     address: text,
+    coordinates: z.tuple([z.number().min(-30).max(-25), z.number().min(-54).max(-48)]).optional(),
     category: z.enum(Object.keys(categories) as (keyof typeof categories)[]),
     site: url,
     links: z.array(z.object({ label: text, url })).min(1),
@@ -102,16 +103,16 @@ export function edition(kind = 'site', review = process.env.VERAO_RELEASE !== '1
     ...(kind !== 'site' ? { service: { hours: '', pricing: '', until: '' } } : {}),
   }))
 }
-export const link = (d: Place) => '/destinos/' + d.id + '/'
+export const link = (d: Place) => '/' + d.id + '/'
 export const gps = (d: Place) =>
   'https://www.google.com/maps/dir/?api=1&destination=' +
-  encodeURIComponent(
-    d.id === 'zacarias'
-      ? '-26.99518362,-48.72047064'
-      : d.name + ' ' + d.address + ' ' + d.city + ' SC Brasil',
-  )
+  encodeURIComponent(d.coordinates?.join(',') || d.name + ' ' + d.address + ' ' + d.city + ' SC Brasil')
 export const waze = (d: Place) =>
-  'https://www.waze.com/ul?q=' + encodeURIComponent(d.name + ' ' + d.city + ' SC') + '&navigate=yes'
+  'https://www.waze.com/ul?' +
+  (d.coordinates
+    ? 'll=' + d.coordinates.join(',')
+    : 'q=' + encodeURIComponent(d.name + ' ' + d.address + ' ' + d.city + ' SC')) +
+  '&navigate=yes'
 export const media = (p: Photo, w = 960) => '/fotos/' + p.hash.slice(0, 18) + '-v2-' + w + '.webp'
 export const social = (d: Place) =>
   [

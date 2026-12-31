@@ -48,7 +48,8 @@
     "https://www.parqueaquaticozacarias.com.br/",
     "https://www.parqueaquaticozacarias.com.br/perguntas-frequentes",
     "https://www.parqueaquaticozacarias.com.br/ingressos",
-    "https://www.parqueaquaticozacarias.com.br/quiosques"
+    "https://www.parqueaquaticozacarias.com.br/quiosques",
+    "https://www.instagram.com/parqueazacarias/"
   ],
   "checked": "2026-12-31",
   "badges": [
@@ -104,5 +105,9 @@
       "hash": "1468a0d5ac7fd0f105431aefc33193a3a43b840514a7cdaf59033ada3e0d8309"
     }
   ],
-  "videoAuthor": "Sonhos Planos e Ação"
+  "videoAuthor": "Sonhos Planos e Ação",
+  "coordinates": [
+    -26.99518362,
+    -48.72047064
+  ]
 }
