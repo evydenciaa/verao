@@ -99,6 +99,10 @@ function connection() {
     'BatchMode=yes',
     '-o',
     'ConnectTimeout=12',
+    '-o',
+    'ServerAliveInterval=30',
+    '-o',
+    'ServerAliveCountMax=4',
     host,
   ]
 }
@@ -122,7 +126,9 @@ async function upload(r: ReturnType<typeof rev>) {
   const p = spawn('ssh', [...connection(), 'put ' + r.id], {
     stdio: ['pipe', 'pipe', 'inherit'],
     windowsHide: true,
-    timeout: 900000,
+    // Uma revisão de 1 GiB pode levar mais de 15 minutos em uma conexão de 10 Mbit/s.
+    // As sondagens SSH acima interrompem uma conexão que deixou de responder.
+    timeout: 45 * 60_000,
   })
   let out = ''
   p.stdout.on('data', (chunk) => (out += chunk))
