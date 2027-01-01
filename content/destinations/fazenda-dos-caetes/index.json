@@ -1,0 +1,152 @@
+{
+  "id": "fazenda-dos-caetes",
+  "brand": "fazenda-dos-caetes",
+  "name": "Pousada Fazenda Caetés",
+  "city": "Camboriú",
+  "address": "Estrada Distrito Vila Caetés, km 14, 16000 · Caetés",
+  "category": "fazendas",
+  "site": "https://pousadacaetes.com.br/",
+  "links": [
+    {
+      "label": "Ver day use",
+      "url": "https://www.pousadacaetes.com.br/day-use"
+    },
+    {
+      "label": "Ver acomodações",
+      "url": "https://www.pousadacaetes.com.br/acomodacoes"
+    }
+  ],
+  "instagram": "fazendacaetes",
+  "facebook": "fazendacaetes",
+  "whatsapp": "5547999085343",
+  "video": "",
+  "caption": "",
+  "story": "A estrada de Caetés leva ao lado rural de Camboriú. Na fazenda, a turma pode procurar a casa na árvore, caminhar entre os riachos e estender a visita até um banho de piscina.",
+  "title": "Uma casa na árvore",
+  "tip": "Separe tênis para a trilha e uma troca de roupa para depois da piscina. Para quem prefere ficar no gramado, a fazendinha e o lago de pesca rendem outra volta.",
+  "note": "A recreação acontece em datas selecionadas. Pergunte pelos passeios a cavalo e pelas refeições da sua modalidade antes de reservar.",
+  "tags": [
+    "Hospedagem",
+    "Natureza",
+    "Crianças",
+    "Descanso"
+  ],
+  "attractions": [
+    "Fazendinha e cavalos",
+    "Casa na árvore e gramados",
+    "Trilha e lago de pesca",
+    "Piscina e ofurô",
+    "Padel, pickleball e beach tennis"
+  ],
+  "details": [
+    {
+      "title": "Day use em Camboriú",
+      "body": "Dá para passar o dia sem reservar um quarto. Consulte a equipe sobre o acesso à piscina, à pesca e aos cavalos na data escolhida. A fazenda fica em Camboriú, no interior do município."
+    },
+    {
+      "title": "Uma noite no campo",
+      "body": "A pousada oferece cabanas independentes, casas e acomodações integradas para famílias. Compare as camas disponíveis e a distância até o restaurante antes de escolher."
+    },
+    {
+      "title": "O que vem à mesa",
+      "body": "O restaurante oferece café da manhã, café colonial com pães e bolos, almoços de fim de semana e jantar conforme a programação. Pergunte se o café colonial entra no pacote."
+    },
+    {
+      "title": "Para quem gosta de esportes",
+      "body": "Há duas quadras iluminadas de padel, além de pickleball e futebol society. Verifique como reservar uma quadra e se precisa levar raquete."
+    }
+  ],
+  "service": {
+    "hours": "Consulte a disponibilidade do day use e os horários de entrada e saída da pousada. A programação infantil varia por data.",
+    "pricing": "A fazenda faz cotações de hospedagem e de passeio sem pernoite. Peça a relação de refeições, equipamentos e atividades incluídas para o grupo.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://pousadacaetes.com.br/",
+    "https://www.pousadacaetes.com.br/day-use",
+    "https://www.pousadacaetes.com.br/estrutura",
+    "https://www.pousadacaetes.com.br/lazer",
+    "https://www.pousadacaetes.com.br/gastronomia",
+    "https://www.pousadacaetes.com.br/acomodacoes",
+    "https://www.pousadacaetes.com.br/contato",
+    "https://www.instagram.com/fazendacaetes/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "fazenda-dos-caetes_7c0e374011dc07",
+      "alt": "Menina ao lado de uma ovelha no gramado",
+      "source": "https://irp.cdn-website.com/1091404b/dms3rep/multi/opt/fazenda-dos-caetes-pousada-30-1920w.jpg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "7c0e374011dc078c195ebc28356b12cb5a50f9bb00dfc981e9fe80e99f617946"
+    },
+    {
+      "key": "fazenda-dos-caetes_60ad4eff12b312",
+      "alt": "Piscina cercada de palmeiras e mata",
+      "source": "https://irp.cdn-website.com/1091404b/dms3rep/multi/opt/fazenda-dos-caetes-8-1920w.jpg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "60ad4eff12b312152413da01408a2849b4dd7671f251196bb8ecbf01edf2ce94"
+    },
+    {
+      "key": "fazenda-dos-caetes_0817132227030e",
+      "alt": "Brinquedos de madeira e escorregador",
+      "source": "https://irp.cdn-website.com/1091404b/dms3rep/multi/opt/fazenda-dos-caetes-16-1920w.jpg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "0817132227030ed01859b9117ff0b8a271b4b657a99005cafd7e2c3efc06711c"
+    },
+    {
+      "key": "fazenda-dos-caetes_bf2be228fc7bee",
+      "alt": "Passarela sobre o lago da fazenda",
+      "source": "https://irp.cdn-website.com/1091404b/dms3rep/multi/opt/DSC_2239-1920w.jpg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "bf2be228fc7bee1d5cd9900c92e46a153e710959297f0d179edea1f44cae314d"
+    },
+    {
+      "key": "fazenda-dos-caetes_e1cdc90540d759",
+      "alt": "Quarto com paredes de madeira e mosquiteiro",
+      "source": "https://irp.cdn-website.com/2a772e52/dms3rep/multi/opt/fazenda-dos-caetes-pousada-50-1920w.jpg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "e1cdc90540d75906bf452fa0200bebee964d1ac24d6b871f8ce9b533a1a8e1f0"
+    },
+    {
+      "key": "fazenda-dos-caetes_ac743821741e31",
+      "alt": "Ponte de madeira ao lado do riacho",
+      "source": "https://irp.cdn-website.com/1091404b/dms3rep/multi/opt/DSC_1790-1920w.jpg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "ac743821741e312a2ef409655f375f5d2454e150edbc0efab339b564a46fb3a7"
+    },
+    {
+      "key": "fazenda-dos-caetes_aad6a552dff26a",
+      "alt": "Restaurante com mesas sob o telhado de madeira",
+      "source": "https://irp.cdn-website.com/2a772e52/dms3rep/multi/opt/Salao-restaurante-1920w.jpeg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "aad6a552dff26a501cb91ff8b8504d42cb4514b9272fe2ca0fb5d62894c08f2d"
+    },
+    {
+      "key": "fazenda-dos-caetes_8b7498b763ea50",
+      "alt": "Quadra de padel",
+      "source": "https://irp.cdn-website.com/1091404b/dms3rep/multi/opt/Padel+1-1920w.jpg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "8b7498b763ea5026625f7f793ae1a649c16ae8ad28168a5a6cfe939866c95780"
+    },
+    {
+      "key": "fazenda-dos-caetes_8fe552c37fc064",
+      "alt": "Fachada das acomodações entre as árvores",
+      "source": "https://irp.cdn-website.com/1091404b/dms3rep/multi/opt/fazenda-dos-caetes-11-1-1920w.jpg",
+      "credit": "Pousada Fazenda Caetés",
+      "rights": "review",
+      "hash": "8fe552c37fc0646b5308ecddd6715aba0e41f5696e591ffc51f4c498bbfa1bea"
+    }
+  ]
+}

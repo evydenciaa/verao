@@ -62,15 +62,26 @@ export function inventory(id: string) {
     sources: sources(id),
     marketing: history.marketing || 'não confirmado',
   })
-  const videos = Array.from(
-    new Set([...allVideos, ...(raw?.video ? ['https://www.youtube.com/watch?v=' + raw.video] : [])]),
-  )
+  const publishedVideos = [raw?.video, ...(raw?.details || []).map((d: { video?: string }) => d.video)]
+    .filter(Boolean)
+    .map((video) => 'https://www.youtube.com/watch?v=' + video)
+  const videos = Array.from(new Set([...allVideos, ...publishedVideos]))
+  const selectedPhotos = (raw?.photos || []).filter((p: { rights: string }) => p.rights !== 'withdrawn')
   const pending = !raw
     ? 'Preparar ficha conforme o schema e conferir unidade, fotos e fontes.'
     : !pages.length
       ? 'Coletar fontes.'
       : 'Comparar alterações com a ficha e confirmar os dados variáveis.'
-  put(dir + '/inventory.json', { id, proof, images: imgs, videos, channels: contacts, pending })
+  put(dir + '/inventory.json', {
+    id,
+    proof,
+    images: imgs,
+    selectedPhotos,
+    videos,
+    publishedVideos,
+    channels: contacts,
+    pending,
+  })
   return {
     id,
     sources: pages.length,

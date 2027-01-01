@@ -1,0 +1,142 @@
+{
+  "id": "torten-paradies",
+  "brand": "torten-paradies",
+  "name": "Torten Paradies",
+  "city": "Pomerode",
+  "address": "Rua 15 de Novembro, 350 · Centro",
+  "category": "gastronomia",
+  "site": "https://torten.com.br/",
+  "links": [
+    {
+      "label": "Ver cardápio",
+      "url": "https://torten.com.br/cardapio/"
+    }
+  ],
+  "instagram": "tortenparadies",
+  "facebook": "TortenParadiesOficial",
+  "whatsapp": "",
+  "video": "",
+  "caption": "",
+  "story": "Depois dos bichos do Zoo ou dos dinossauros da Vila Encantada, procure as cucas da Torten Paradies no Centro. Há também biscoitos pintados à mão e sorvetes artesanais.",
+  "title": "Uma fatia de Pomerode",
+  "tip": "Dividam uma fatia de cuca e uma de Apfelstrudel, o folhado de maçã. Se o calor pedir sorvete, procure o sabor de strudel no balcão.",
+  "note": "A confeitaria também serve almoço e café colonial. Confira qual serviço está disponível e avise sobre alergias antes de escolher os doces.",
+  "tags": [
+    "Coberto",
+    "Descanso"
+  ],
+  "attractions": [
+    "Cucas de farofa, banana e nata",
+    "Apfelstrudel e tortas",
+    "Biscoitos pintados à mão",
+    "Sorvetes artesanais",
+    "Buffet de almoço e café colonial"
+  ],
+  "details": [
+    {
+      "title": "Para uma parada curta",
+      "body": "A confeitaria anuncia cucas, pães, salgados e biscoitos de melado ou gengibre. Pergunte pelos sabores do dia e escolha algo para dividir ou levar para casa."
+    },
+    {
+      "title": "Quando a pausa vira almoço",
+      "body": "O buffet muda ao longo da semana e pode incluir massas caseiras, pratos típicos e saladas. Para experimentar o café colonial, consulte o serviço da data."
+    }
+  ],
+  "service": {
+    "hours": "O Instagram indica terça a quinta das 10h às 19h e sexta a domingo das 8h às 19h. O site cita buffet das 11h às 14h. Confirme em feriados e antes de ir na segunda.",
+    "pricing": "Consulte separadamente os valores do buffet, do café colonial e dos itens de balcão. Telefone da casa (47) 3387-0950.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://torten.com.br/",
+    "https://torten.com.br/cardapio/",
+    "https://torten.com.br/localizacao/",
+    "https://www.instagram.com/tortenparadies/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "torten-paradies_df812f01dd1937",
+      "alt": "Torta de frutas com morangos, uvas e fatias de laranja",
+      "source": "https://torten.com.br/img/cardapio/cafe/3.jpg?v=1",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "df812f01dd1937284cd310050c273ea3aa23a1639975621aeb085cdb590998d1"
+    },
+    {
+      "key": "torten-paradies_8edc0ee23cb704",
+      "alt": "Fachada da confeitaria com mesas na varanda",
+      "source": "https://torten.com.br/img/banners/5.jpg",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "8edc0ee23cb704749627ad04bc5533c5a647de0abd9c4c3e14b5a5aa2c7219e2"
+    },
+    {
+      "key": "torten-paradies_0f8620c207d8ba",
+      "alt": "Apfelstrudel servido com sorvete e calda",
+      "source": "https://torten.com.br/img/cardapio/confeitaria/3.jpg?v=1",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "0f8620c207d8ba6c7d6ec23c1d894305c5ea5c59655de57b57193fd8942e3ab9"
+    },
+    {
+      "key": "torten-paradies_abfe0a953d52b0",
+      "alt": "Sorvete de chocolate em taça de vidro",
+      "source": "https://torten.com.br/img/cardapio/sorvetes/6.jpg",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "abfe0a953d52b0398fcb7f5916cecd57b2b34bfddfad790ab157eab3e7d51ede"
+    },
+    {
+      "key": "torten-paradies_977cd8b91a210f",
+      "alt": "Biscoitos coloridos e decorados à mão",
+      "source": "https://torten.com.br/img/cardapio/confeitaria/6.jpg?v=1",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "977cd8b91a210fa523a7e172d290c4cd52b6fc6ec28088833fcc93cfb1fa1347"
+    },
+    {
+      "key": "torten-paradies_25be2fc2fcfc1e",
+      "alt": "Travessas no buffet de almoço",
+      "source": "https://torten.com.br/img/cardapio/almoco/2.jpg",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "25be2fc2fcfc1e8d153bd7ecc23333c0910f778bf63a560ee3c5c0facca140a5"
+    },
+    {
+      "key": "torten-paradies_d55489165f0eac",
+      "alt": "Bolos e tortas no balcão da confeitaria",
+      "source": "https://torten.com.br/img/cardapio/cafe/5.jpg?v=1",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "d55489165f0eacdc526217b67836b93b1e1633a096bd7aa73ffe5df5551e9097"
+    },
+    {
+      "key": "torten-paradies_c143fee8694d6d",
+      "alt": "Bolinhos dispostos em uma travessa",
+      "source": "https://torten.com.br/img/cardapio/cafe/1.jpg?v=1",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "c143fee8694d6d1d2088299b412ba7904bee53dcbb255215534915a26c5003f1"
+    },
+    {
+      "key": "torten-paradies_b435f068671157",
+      "alt": "Café com biscoito sobre a xícara",
+      "source": "https://torten.com.br/img/delicias/2tortencafe.png",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "b435f068671157260325a3f2d3926b4d1bc474304f2b5528421f7c162cd9de24"
+    },
+    {
+      "key": "torten-paradies_a4eb57654814da",
+      "alt": "Mesas no salão da Torten Paradies",
+      "source": "https://torten.com.br/img/banners/3.jpg",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "a4eb57654814da9e1000742449e953a6d4c106d48c870916da7a3a2a82011c9c"
+    }
+  ]
+}

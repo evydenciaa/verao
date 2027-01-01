@@ -37,12 +37,20 @@ const data: Item[] = list.map((d) => ({
     d.tags.includes('Hospedagem') ? 'dormir pernoite hospedagem' : '',
     d.category === 'parques-aquaticos' ? 'parque aquático toboágua água piscina' : '',
     d.tags.includes('Crianças') ? 'criança crianças filhos família' : '',
+    d.category === 'fazendas' ? 'hotel fazenda hospedagem' : '',
+    d.category === 'gastronomia' ? 'comida restaurante gastronomia comer' : '',
     d.category === 'tematicos' ? 'parque temático' : '',
     routes([d])[0]?.name,
   ]
     .filter(Boolean)
     .join(' '),
-  keywords: [...d.attractions, d.title, d.address, d.story]
+  keywords: [
+    ...d.attractions,
+    ...(d.details || []).map((item) => item.title),
+    d.title,
+    d.address,
+    d.story,
+  ]
     .join(' ')
     .replace(/piscinas? de (?:bolinhas|espuma)/gi, 'bolinhas ou espuma'),
   photo: d.photos[0] ? media(d.photos[0], 240) : undefined,

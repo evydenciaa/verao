@@ -44,6 +44,21 @@ export const schema = z
     note: text,
     tags: z.array(text).min(1),
     attractions: z.array(text).min(1),
+    details: z
+      .array(
+        z
+          .object({
+            title: text,
+            body: text,
+            video: z
+              .string()
+              .regex(/^[\w-]{11}$/)
+              .optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .optional(),
     service: z.object({ hours: text, pricing: text, until: date }),
     sources: z.array(url).min(1),
     checked: date,
@@ -67,6 +82,8 @@ export const ed = (kind: string) =>
     .object({ number: z.number().int().positive(), date, ids: z.array(key).min(1) })
     .parse(json('content/editions/' + kind + '.json'))
 export function verify(d: Place) {
+  if (d.details?.some((topic) => topic.video) && (!d.video || !d.videoAuthor))
+    throw Error('Informe o vídeo principal e o canal dos vídeos de ' + d.id)
   const approval = json(secret(d.id) + '/evidence.json', {})
   for (const s of d.badges)
     if (s !== 'pesquisa' && !approval[s]?.proof) throw Error(d.id + ' sem evidência de ' + s)

@@ -8,6 +8,17 @@ A segunda prova traz 18 destinos, 14 matérias gerais, 9 no especial e 27 PDFs d
 
 A edição 3 reúne **25 destinos em 15 cidades**. São 21 matérias na revista geral, nove parques no especial e 34 versões de apresentação. Em [Roteiros](https://veraosc.com.br/roteiros/) há cinco regiões com sugestões de passeios, favoritos e compartilhamento. Nas revistas, a opção Regiões leva ao índice geográfico. A seleção de cada região está em [routes.ts](packages/schemas/routes.ts) e os pontos aproximados do mapa estão em [map.json](content/categories/map.json).
 
+## Edição 5 · Férias em família
+
+A revista geral reúne **28 destinos em 77 páginas**. O site tem **32 perfis em 17 cidades**. São 32 capas personalizadas para a revista geral e nove para o especial de parques, além das duas capas principais. A seleção é por tipo de passeio e região. A pesquisa nos canais oficiais não equivale a uma visita da equipe.
+
+Para atualizar várias fichas juntas, prepare um rascunho por unidade no acervo privado e rode, por exemplo, `pnpm guide integrar fazzenda vale-das-pedras fazenda-dos-caetes --public`. O comando valida os rascunhos antes de gravar o catálogo, preserva as seleções existentes e incrementa uma vez cada edição que recebeu novas unidades. Atualiza o inventário, os contatos internos e a análise das fotos. Em seguida, gera e confere site, redes sociais e revistas. O comando não envia mensagens nem ativa a publicação.
+
+- Use `details` para dicas por tema. Se houver pelo menos quatro, os dois primeiros também aparecem em uma página extra da revista. Confira a ordem e mantenha preços e horários apenas em `service`.
+- Escolha seis imagens para a sequência da matéria ampliada. As duas últimas ilustram a página de dicas. A escolha da foto de abertura e da capa personalizada pode ser independente.
+- Execute `pnpm guide check-videos fazzenda` para consultar título e canal dos vídeos principais e temáticos. Verifique se cada vídeo retrata a unidade. Teste o reprodutor e o link direto.
+- Antes de publicar, confira os recortes das capas, a navegação no sumário, os links do PDF para a ficha e o relatório da revisão local.
+
 ## Edição 4 e cadastro integrado
 
 As duas revistas usam páginas verticais 9:16 com sumário, regiões e páginas práticas. A geral traz 21 passeios e o especial reúne 9 parques. Os 25 perfis recebem 34 versões de apresentação. A seleção, o índice e as capas são recalculados a partir das fichas.

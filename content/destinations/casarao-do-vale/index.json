@@ -1,10 +1,10 @@
 {
   "id": "casarao-do-vale",
-  "category": "fazendas",
+  "brand": "casarao-do-vale",
   "name": "Hotel Fazenda Casarão do Vale",
   "city": "Massaranduba",
   "address": "Rua Rio Bonito, 222",
-  "brand": "casarao-do-vale",
+  "category": "fazendas",
   "site": "https://www.casaraodovale.com.br/",
   "links": [
     {
@@ -17,10 +17,11 @@
     }
   ],
   "instagram": "hotelfazendacasaraodovale",
-  "whatsapp": "554733801717",
   "facebook": "hotelfazendacasaraodovale",
+  "whatsapp": "554733801717",
   "video": "j6uuSeJrzec",
   "caption": "O hotel fazenda em vídeo",
+  "videoAuthor": "Hotel Fazenda Casarão do Vale",
   "story": "A paisagem muda nos últimos quilômetros de estrada de chão. No Casarão, dá para conhecer a fazendinha, olhar o lago de perto e trocar o movimento da piscina pelo balanço de um pedalinho.",
   "title": "Um dia com gosto de campo",
   "tip": "Escolha o passeio de um dia se a ideia é voltar para casa depois das atividades. Para esticar a viagem, consulte a programação da hospedagem.",
@@ -32,15 +33,43 @@
     "Descanso"
   ],
   "attractions": [
-    "Fazendinha",
-    "Piscinas",
-    "Pedalinho",
-    "Passeio a cavalo"
+    "Fazendinha e pônei",
+    "Passeio a cavalo e de trator",
+    "Pedalinho no lago",
+    "Piscinas aquecidas",
+    "Playground coberto e sala de jogos",
+    "Recreação por idade"
+  ],
+  "details": [
+    {
+      "title": "Qual é a turma dos filhos?",
+      "body": "A Turminha do Reginaldo recebe crianças de 4 a 6 anos. Dos 7 aos 12, procure os Aventureiros. De 13 a 17, a turma é Teens. Combine o reencontro com os monitores."
+    },
+    {
+      "title": "Pônei ou cavalo",
+      "body": "A cavalgada é para quem tem 10 anos ou mais. Com os menores, confirme o passeio de pônei. Separe um calçado firme para caminhar até os animais."
+    },
+    {
+      "title": "Um dia sem pernoite",
+      "body": "O passaporte inclui almoço e café da tarde. As bebidas ficam à parte. Confira o que o passe escolhido libera e faça a reserva antecipada. Quadriciclo e massagem são extras."
+    },
+    {
+      "title": "Em caso de chuva",
+      "body": "Piscinas cobertas aquecidas, playground coberto e sala de jogos são alternativas. A lona de sabão e a festa das cores dependem da turma, do tempo e da programação."
+    },
+    {
+      "title": "Acessibilidade e acesso",
+      "body": "O hotel informa que a adaptação é parcial. Descreva à equipe o que sua família precisa e confirme o trajeto entre acomodação, restaurante e piscinas. O trecho final da estrada é de chão."
+    },
+    {
+      "title": "Viagem com pet",
+      "body": "Apenas algumas acomodações recebem um pet de até 10 kg por família ou reserva. Informe a equipe e leve a carteira de vacinação em dia. O day use não permite pets."
+    }
   ],
   "service": {
-    "hours": "Confira a programação do day use ou os horários da estadia.",
-    "pricing": "Datas, refeições e número de hóspedes mudam a cotação.",
-    "until": "2027-01-07"
+    "hours": "Day use das 10h às 18h. Para hospedagem, entrada a partir das 16h e saída até 13h. Confirme o mínimo de diárias para o período.",
+    "pricing": "Day use a partir de R$ 198 por adulto. De 6 a 11 anos, metade do valor. Até 5, entrada gratuita. Na hospedagem, a FAQ prevê até duas crianças de até 12 anos sem cobrança com dois adultos pagantes, conforme a capacidade do quarto. Confirme o pacote.",
+    "until": "2027-01-08"
   },
   "sources": [
     "https://www.casaraodovale.com.br/",
@@ -48,7 +77,7 @@
     "https://www.casaraodovale.com.br/pacotes/day-use",
     "https://www.instagram.com/hotelfazendacasaraodovale/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -92,7 +121,54 @@
       "credit": "Hotel Fazenda Casarão do Vale",
       "rights": "review",
       "hash": "fdb35fbca141f947e6cd6f50a128d3cead5ab985dec6ed1db15bcf096f809342"
+    },
+    {
+      "key": "casarao-do-vale_8083268c255b9b",
+      "alt": "Passeio de pônei com acompanhamento na fazenda",
+      "source": "https://www.casaraodovale.com.br/img/passeio-de-ponei-infantil-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "8083268c255b9be868ea9604669b838e31c0aeba22cbf0adbba009af329e3b13"
+    },
+    {
+      "key": "casarao-do-vale_2e7f7047faa1b0",
+      "alt": "Playground coberto com túneis e escorregador",
+      "source": "https://www.casaraodovale.com.br/img/brinquedoteca-coberta-playground-infantil-hotel-fazenda-casarao-do-vale-massaranduba-sc-02/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "2e7f7047faa1b09c264f0382ce8a4573fadfccbcae75130c8880ef7d33c71aca"
+    },
+    {
+      "key": "casarao-do-vale_29a290a49350cd",
+      "alt": "Brincadeira de escorregar na lona molhada",
+      "source": "https://www.casaraodovale.com.br/img/escorregador-lona-molhada-recreacao-infantil-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/hero.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "29a290a49350cdf1bba03e2c8ee7e0b07bdb4c64b5184f19be6d43f784abf6d6"
+    },
+    {
+      "key": "casarao-do-vale_65943ce2b9dba5",
+      "alt": "Passeio de trator pela fazenda",
+      "source": "https://www.casaraodovale.com.br/img/passeio-de-trator-recreacao-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "65943ce2b9dba5c4246818be00014a091e2ef9fa91df4e751f457de135d0af84"
+    },
+    {
+      "key": "casarao-do-vale_2963744fe06ccd",
+      "alt": "Família na piscina externa aquecida",
+      "source": "https://www.casaraodovale.com.br/img/piscina-externa-aquecida-familia-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/detail.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "2963744fe06ccdde91fd6e3a51027494b9715922da657c539d3ec1c4c6a4546c"
+    },
+    {
+      "key": "casarao-do-vale_a0a90530e793e6",
+      "alt": "Crianças durante a brincadeira com espuma",
+      "source": "https://www.casaraodovale.com.br/img/recreacao-tarde-espuma-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "a0a90530e793e6ab19c13b87083940d44888068246006bf7ee40bc4982fbd863"
     }
-  ],
-  "videoAuthor": "Hotel Fazenda Casarão do Vale"
+  ]
 }

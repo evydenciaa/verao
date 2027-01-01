@@ -3,6 +3,7 @@ import { portrait } from '../../packages/media/direction.ts'
 
 // Sequências da revista. Somente fotos já habilitadas para PDF participam da escolha.
 const shoots: Record<string, [string[], string[]]> = {
+  fazzenda: [['25ede6', '631ef5', 'c32634', '4e60e9', 'd22208', '5ac456'], []],
   'agua-show-park': [
     ['595d20', '1d5998', 'cd70b3', '60bf62'],
     ['60bf62', '25be76', '595d20', 'bbadd0'],
@@ -38,13 +39,18 @@ export function photographs(d: Place, park: boolean) {
   const lead = portrait(d, park)
   const preferred = shoots[d.id]?.[Number(park)] || []
   const rank = (p: Photo) => preferred.indexOf(p.hash.slice(0, 6)) + 1 || (p === lead ? 10 : 20)
-  return [...d.photos].sort((a, b) => rank(a) - rank(b)).slice(0, 4)
+  return [...d.photos].sort((a, b) => rank(a) - rank(b)).slice(0, (d.details?.length || 0) >= 4 ? 6 : 4)
 }
 export function coverFor(d: Place, park: boolean, profile: boolean) {
   // Algumas capas pedem uma cena diferente da abertura da matéria.
   const prefs: Record<string, string> = park
     ? { multiparque: '9f5181', 'agua-show-park': '60bf62' }
-    : { multiparque: 'cb603c', 'casarao-do-vale': '9163a8' }
+    : {
+        multiparque: 'cb603c',
+        'casarao-do-vale': '9163a8',
+        'vale-das-pedras': '576ac8',
+        'fazendinha-floripa': 'd05d42',
+      }
   const id = profile ? prefs[d.id] : undefined
   return d.photos.find((p) => id && p.hash.startsWith(id)) || d.photos[0]
 }

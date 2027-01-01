@@ -1,0 +1,114 @@
+{
+  "id": "ponta-das-caranhas",
+  "brand": "ponta-das-caranhas",
+  "name": "Ponta das Caranhas",
+  "city": "Florianópolis",
+  "address": "Margem da Lagoa da Conceição",
+  "category": "gastronomia",
+  "site": "https://pontadascaranhas.com.br/",
+  "links": [
+    {
+      "label": "Ver restaurante",
+      "url": "https://pontadascaranhas.com.br/"
+    }
+  ],
+  "instagram": "pontadascaranhas",
+  "facebook": "pontadascaranhas",
+  "whatsapp": "554832323076",
+  "video": "",
+  "caption": "",
+  "story": "De um lado da mesa, peixes e camarões. Do outro, a Lagoa da Conceição. O restaurante tem parquinho, um trecho de areia para brincar e um salão com aquário marinho.",
+  "title": "Almoço à beira da lagoa",
+  "tip": "Peça uma mesa perto de onde as crianças vão brincar. Se o vento apertar, o salão tem janelas de frente para a lagoa e um aquário para observar de perto.",
+  "note": "Acompanhe os pequenos junto à água e no trapiche. A casa reserva apenas parte das mesas. Combine a chegada antes de sair da praia.",
+  "tags": [
+    "Crianças",
+    "Natureza",
+    "Descanso",
+    "Coberto"
+  ],
+  "attractions": [
+    "Playground com balanço e escorregador",
+    "Areia à beira da lagoa",
+    "Aquário marinho no salão",
+    "Peixes, camarões e pratos infantis",
+    "Quiosque e trapiche"
+  ],
+  "details": [
+    {
+      "title": "Peixe ou prato infantil?",
+      "body": "O menu inclui peixes, camarões, frango e opções infantis. Pergunte quais peixes vêm em filé e confira as espinhas ao servir. Em caso de alergia, converse com a cozinha antes de pedir."
+    },
+    {
+      "title": "Onde sentar com as crianças",
+      "body": "Do lado de fora há mesas com guarda-sóis e um quiosque. Caso a turma se divida entre o parquinho e a areia, combine qual adulto vai acompanhar cada criança."
+    },
+    {
+      "title": "Chegada e reservas",
+      "body": "A casa informa estacionamento fechado com acesso ao restaurante e recebe animais de estimação. Use o nome do restaurante na rota e confirme a entrada pelo WhatsApp."
+    }
+  ],
+  "service": {
+    "hours": "O Instagram do restaurante informa atendimento diário das 11h às 23h. Confirme o horário da cozinha em feriados.",
+    "pricing": "Peça o cardápio atualizado e o tamanho das porções pelo WhatsApp. Há atendimento por ordem de chegada e uma parte das mesas aceita reserva.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://pontadascaranhas.com.br/",
+    "https://www.instagram.com/pontadascaranhas/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "ponta-das-caranhas_fb21fa9fa711b1",
+      "alt": "Mesas ao ar livre em frente à Lagoa da Conceição",
+      "source": "https://pontadascaranhas.com.br/wp-content/uploads/2026/12/4C6C86F9-B008-496A-BA9E-CA6D48A85F67.png",
+      "credit": "Ponta das Caranhas",
+      "rights": "review",
+      "hash": "fb21fa9fa711b14b9927b2712de610269b9115710d85a211e8eea6a91881fe2b"
+    },
+    {
+      "key": "ponta-das-caranhas_3fdeaef227f313",
+      "alt": "Prato de peixe servido com vista para a lagoa",
+      "source": "https://pontadascaranhas.com.br/wp-content/uploads/2026/12/P1097100-scaled.jpg",
+      "credit": "Ponta das Caranhas",
+      "rights": "review",
+      "hash": "3fdeaef227f313081b04370df9ae0cd2479f16551b1cdb5076e542221846a51f"
+    },
+    {
+      "key": "ponta-das-caranhas_5570f5e290d900",
+      "alt": "Mesas protegidas por ombrelones junto ao gramado",
+      "source": "https://pontadascaranhas.com.br/wp-content/uploads/2022/01/IMG_9190-2048x1365.jpg",
+      "credit": "Ponta das Caranhas",
+      "rights": "review",
+      "hash": "5570f5e290d900636c7bffcf0783c4a0ebed9baf52da398d4ed107a219ad368c"
+    },
+    {
+      "key": "ponta-das-caranhas_c13711062589c5",
+      "alt": "Vista da lagoa e dos morros pela varanda",
+      "source": "https://pontadascaranhas.com.br/wp-content/uploads/2026/12/IMG_1947.jpg",
+      "credit": "Ponta das Caranhas",
+      "rights": "review",
+      "hash": "c13711062589c5d08a032991d84be7d7e2c997d76533cffeb7c3283037d208bb"
+    },
+    {
+      "key": "ponta-das-caranhas_3ad126e9d42e02",
+      "alt": "Iluminação do trapiche à noite",
+      "source": "https://pontadascaranhas.com.br/wp-content/uploads/2022/01/IMG_1526.jpg",
+      "credit": "Ponta das Caranhas",
+      "rights": "review",
+      "hash": "3ad126e9d42e024d9de0bfeeb228ce4e57fc89a820b934fecb0d229923ac3bb1"
+    },
+    {
+      "key": "ponta-das-caranhas_874b0a78edb6d3",
+      "alt": "Área externa com mesas e guarda-sóis",
+      "source": "https://pontadascaranhas.com.br/wp-content/uploads/2026/12/DE4C1594-B086-4633-87E4-8D6B025ED7AE.png",
+      "credit": "Ponta das Caranhas",
+      "rights": "review",
+      "hash": "874b0a78edb6d328cc4363138bc34681019467430c6358d3b17bb4167d33a925"
+    }
+  ]
+}

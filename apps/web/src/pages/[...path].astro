@@ -193,14 +193,28 @@ const collections: [string, string, Place[]][] = [
     '/explorar/?perfil=Hospedagem',
     preferred(
       all.filter((x) => x.tags.includes('Hospedagem')),
-      ['fazzenda', 'aguas-de-palmas', 'casarao-do-vale'],
+      ['fazzenda', 'vale-das-pedras', 'fazenda-dos-caetes', 'casarao-do-vale', 'aguas-de-palmas'],
+    ),
+  ],
+  [
+    'Onde comer com crianças',
+    '/explorar/?categoria=gastronomia',
+    preferred(
+      all.filter((x) => x.category === 'gastronomia'),
+      [
+        'fazendinha-floripa',
+        'ponta-das-caranhas',
+        'guardioes-da-selva',
+        'wunderwald',
+        'torten-paradies',
+      ],
     ),
   ],
   [
     'Férias em família',
     '/explorar/',
     preferred(
-      all.filter((x) => x.category !== 'parques-aquaticos' && x.category !== 'coberto'),
+      all.filter((x) => x.category === 'tematicos' || x.category === 'natureza'),
       [
         'vila-encantada',
         'unipraias',
@@ -749,7 +763,16 @@ const collections: [string, string, Place[]][] = [
             <div class="cta primary">
               {actions[0] && (
                 <a href={actions[0].url} class="btn">
-                  <Icon name="ticket" size={20} />
+                  <Icon
+                    name={
+                      d.category === 'gastronomia'
+                        ? 'utensils'
+                        : d.tags.includes('Hospedagem') && d.category !== 'parques-aquaticos'
+                          ? 'calendar-days'
+                          : 'ticket'
+                    }
+                    size={20}
+                  />
                   {actions[0].label}
                 </a>
               )}
@@ -794,6 +817,13 @@ const collections: [string, string, Place[]][] = [
                 ))}
               </div>
               <p>{d.story}</p>
+              {d.details && (
+                <a class="about-link" href="#familia">
+                  <Icon name="book-open" size={19} />
+                  {d.details.length} dicas para a família
+                  <Icon name="arrow-down" size={17} />
+                </a>
+              )}
             </section>
             <section id="atracoes">
               <span class="kicker">Atrações</span>
@@ -819,6 +849,32 @@ const collections: [string, string, Place[]][] = [
               </ul>
               <p>{d.tip}</p>
             </section>
+            {d.details && (
+              <section id="familia" class="family-tips">
+                <span class="kicker">Dicas para a família</span>
+                <h2>{d.category === 'gastronomia' ? 'Antes de pedir' : 'Planeje a estadia'}</h2>
+                {d.details.map((item, n) => (
+                  <details open={n === 0}>
+                    <summary>
+                      <span>{String(n + 1).padStart(2, '0')}</span>
+                      {item.title}
+                      <Icon name="chevron-down" size={20} />
+                    </summary>
+                    <p>{item.body}</p>
+                    {item.video && (
+                      <a
+                        class="topic-video"
+                        href={'https://www.youtube.com/watch?v=' + item.video}
+                        data-clip={item.video}
+                        data-caption={item.title + ' · ' + d.videoAuthor}
+                      >
+                        <Icon name="circle-play" size={20} /> Ver vídeo do hotel
+                      </a>
+                    )}
+                  </details>
+                ))}
+              </section>
+            )}
             <aside class="tip">
               <span class="kicker">
                 <Icon name="lightbulb" />

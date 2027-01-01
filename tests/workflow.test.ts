@@ -15,7 +15,7 @@ test('entrada, revisão, contatos e importação de uma unidade em diretório is
   const code = `
     import assert from 'node:assert/strict'
     import {intake} from '${cli}/intake.ts'
-    import {importDraft} from '${cli}/editor.ts'
+    import {importDraft,importBatch} from '${cli}/editor.ts'
     import {inventory,contacts} from '${cli}/research.ts'
     import {json,put,secret} from '${cli}/io.ts'
     import {approve} from '${publisher}'
@@ -56,6 +56,20 @@ test('entrada, revisão, contatos e importação de uma unidade em diretório is
     assert.deepEqual(edition('parques').ids,[...special.ids,park])
     assert.deepEqual(edition('geral').ids,[...general.ids,id,park])
     assert.equal(edition('parques').number,special.number+1)
+    const batch=['lote-a','lote-b']
+    for(const key of batch){
+      const site='https://example.org/'+key
+      intake([site],key)
+      put(secret(key)+'/draft.json',{...fixture,id:key,site,sources:[site],name:key})
+    }
+    const before=edition('geral')
+    await assert.rejects(importBatch([...batch,'sem-rascunho'],['auto']))
+    assert.deepEqual(edition('geral'),before)
+    await importBatch(batch,['auto'])
+    assert.deepEqual(edition('geral').ids,[...before.ids,...batch])
+    assert.equal(edition('geral').number,before.number+1)
+    for(const key of batch)assert.equal(json('content/seeds.json')[key],'https://example.org/'+key)
+    assert.ok((await importBatch(batch,['auto'])).every(x=>x.changes.length===0))
   `
   execFileSync(
     process.execPath,

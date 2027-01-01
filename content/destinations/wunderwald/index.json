@@ -1,0 +1,109 @@
+{
+  "id": "wunderwald",
+  "brand": "wunderwald",
+  "name": "Restaurante Wunderwald",
+  "city": "Pomerode",
+  "address": "Rua 15 de Novembro, 8444 · Rodovia Blumenau–Pomerode, km 6",
+  "category": "gastronomia",
+  "site": "https://www.wunderwald.com.br/",
+  "links": [
+    {
+      "label": "Ver cardápio",
+      "url": "https://www.wunderwald.com.br/cardapio"
+    }
+  ],
+  "instagram": "restaurantewunderwald",
+  "facebook": "155535447846990",
+  "whatsapp": "5547991965221",
+  "video": "",
+  "caption": "",
+  "story": "Em Pomerode, o salão de madeira e os trajes típicos dão pistas da cozinha. O Eisbein, joelho de porco com pururuca, divide o cardápio com receitas italianas e frutos do mar.",
+  "title": "Uma mesa alemã",
+  "tip": "Mostre o cardápio antes de pedir. Pergunte quantas pessoas cada prato serve e escolha uma receita conhecida pelos pequenos junto com uma especialidade alemã.",
+  "note": "A casa fica na rodovia entre Blumenau e Pomerode. Combine a parada com a chegada ou a saída da cidade e verifique a programação musical.",
+  "tags": [
+    "Coberto",
+    "Descanso"
+  ],
+  "attractions": [
+    "Eisbein com pururuca",
+    "Cozinha alemã e italiana",
+    "Frutos do mar",
+    "Trajes típicos e música alemã"
+  ],
+  "details": [
+    {
+      "title": "Como montar o pedido",
+      "body": "O serviço é à la carte. Para apresentar uma receita nova às crianças, veja se é possível compartilhar o Eisbein e servir as guarnições separadas."
+    },
+    {
+      "title": "Com música ou mais sossego",
+      "body": "A casa anuncia música alemã ao vivo em fins de semana e feriados. Confirme a apresentação. Se o som incomodar os pequenos, pergunte sobre uma mesa mais distante."
+    }
+  ],
+  "service": {
+    "hours": "Almoço a partir de 11h30 até 15h de segunda a quarta, 15h30 quinta e sexta e 16h nos fins de semana e feriados. Jantar das 18h às 22h de segunda a sexta e até 22h30 no sábado.",
+    "pricing": "A casa serve pratos à la carte. Consulte o cardápio e confirme as porções e os valores na reserva.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://www.wunderwald.com.br/",
+    "https://www.wunderwald.com.br/restaurante",
+    "https://www.wunderwald.com.br/cardapio",
+    "https://www.instagram.com/restaurantewunderwald/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "wunderwald_65cb8d9ee9a293",
+      "alt": "Prato típico com carnes, repolho e acompanhamentos",
+      "source": "https://www.wunderwald.com.br/img/galeria6.webp",
+      "credit": "Restaurante Wunderwald",
+      "rights": "review",
+      "hash": "65cb8d9ee9a29358916a694236777278576c2d200c6909b9273c66cfc328b2f2"
+    },
+    {
+      "key": "wunderwald_9d6f6313770cb9",
+      "alt": "Entrada do Wunderwald em Pomerode",
+      "source": "https://www.wunderwald.com.br/img/wunder1.jpg",
+      "credit": "Restaurante Wunderwald",
+      "rights": "review",
+      "hash": "9d6f6313770cb927b46ad060b5708dc241336500041af36668a374886a2a1141"
+    },
+    {
+      "key": "wunderwald_2983588a17e7a6",
+      "alt": "Salão com vigas de madeira e mesas postas",
+      "source": "https://www.wunderwald.com.br/img/galeria2.webp",
+      "credit": "Restaurante Wunderwald",
+      "rights": "review",
+      "hash": "2983588a17e7a676e2a9e0cd949efdb536d5624a27697d5167f69236cfececf4"
+    },
+    {
+      "key": "wunderwald_7b9efa0c7aad89",
+      "alt": "Carnes e guarnições da cozinha alemã",
+      "source": "https://www.wunderwald.com.br/img/galeria3.webp",
+      "credit": "Restaurante Wunderwald",
+      "rights": "review",
+      "hash": "7b9efa0c7aad89d27e11412162bea6e0de1226e508e906da52b8e870b3626c17"
+    },
+    {
+      "key": "wunderwald_57f094658365e5",
+      "alt": "Prato de carne com arroz, fritas e salada",
+      "source": "https://www.wunderwald.com.br/img/galeria5.webp",
+      "credit": "Restaurante Wunderwald",
+      "rights": "review",
+      "hash": "57f094658365e5aa4651b136d8827f251bd5d4f898c43bd1f23acf3614454dee"
+    },
+    {
+      "key": "wunderwald_44cf66bec4f946",
+      "alt": "Detalhes da decoração do restaurante",
+      "source": "https://www.wunderwald.com.br/img/restaurante-foto1.webp",
+      "credit": "Restaurante Wunderwald",
+      "rights": "review",
+      "hash": "44cf66bec4f946ca6151fcbfd6ecfd2a4a7498f189102131ad299b3865c9b886"
+    }
+  ]
+}

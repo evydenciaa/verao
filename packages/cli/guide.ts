@@ -7,7 +7,7 @@ import { bio } from './bio.ts'
 import { rows } from './research.ts'
 import { catalog, ed, verify, schema, link } from '../schemas/catalog.ts'
 import { inventory, rank, contacts, analyzeVideo } from './research.ts'
-import { draftPhoto, importDraft } from './editor.ts'
+import { draftPhoto, importDraft, importBatch } from './editor.ts'
 import { portfolio } from './portfolio.ts'
 import { hosting } from '../publishing/hosting.ts'
 import { videoCheck } from './video-check.ts'
@@ -153,14 +153,21 @@ async function run() {
   }
   if (op === 'photo') return draftPhoto(id, args[1], args[2], args[3])
   if (op === 'import') return importDraft(id, args.slice(1))
-  if (op === 'check-videos') return videoCheck()
+  if (op === 'check-videos') return videoCheck(id && id !== '--all' ? safe(id) : undefined)
   if (op === 'contacts') return contacts(id, flag('--record') ? get('--record') : undefined)
   if (['build:web', 'build:pdf', 'prepare', 'integrar'].includes(op)) {
     const imported =
       op === 'integrar'
-        ? await importDraft(safe(id), flag('--so-site') ? ['site'] : ['auto'])
+        ? await importBatch(
+            args.filter((v) => !v.startsWith('--')),
+            flag('--so-site') ? ['site'] : ['auto'],
+          )
         : undefined
     validate()
+    for (const entry of imported || []) {
+      inventory(entry.id)
+      await rank(entry.id)
+    }
     await assets()
     if (op === 'build:pdf')
       return pdf(
@@ -172,10 +179,15 @@ async function run() {
       const report = await snapshot()
       const panel = portfolio(report.review)
       if (!imported) return report
-      const personal = variants()
-        .filter((v) => v.id === id)
-        .map((v) => '/guias/' + issuePath(v.kind, id) + '.pdf')
-      return { ...report, imported, profile: '/' + id + '/', personal, panel: panel.file }
+      const jobs = variants()
+      const profiles = imported.map((item) => ({
+        imported: item,
+        profile: '/' + item.id + '/',
+        personal: jobs
+          .filter((v) => v.id === item.id)
+          .map((v) => '/guias/' + issuePath(v.kind, v.id) + '.pdf'),
+      }))
+      return { ...report, ...(profiles.length === 1 ? profiles[0] : { profiles }), panel: panel.file }
     }
     return { dir: resolve('dist') }
   }

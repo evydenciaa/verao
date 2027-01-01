@@ -83,6 +83,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       note,
       title,
       photos,
+      details,
       tags,
       video,
       coordinates,
@@ -98,6 +99,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       note,
       title,
       photos,
+      details,
       tags,
       video,
     }),
@@ -496,6 +498,45 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
         icon('Navigation') +
         ' Rota</a></div>',
     )
+    if (d.details && d.details.length >= 4) {
+      const [first, second] = d.details
+      const photos = d.photos.slice(4, 6)
+      for (const photo of photos) await printImage(photo)
+      const more = second.video
+        ? '<a class="button light" href="https://www.youtube.com/watch?v=' +
+          second.video +
+          '">' +
+          icon('Play') +
+          ' Vídeo</a>'
+        : ''
+      add(
+        'practical family',
+        'familia-' + d.id,
+        top('Em família &nbsp; / &nbsp; ' + pad(i + 1)) +
+          '<div class="duo">' +
+          photos.map((p) => image(p)).join('') +
+          '</div><div class="body"><div class="eyebrow">' +
+          place +
+          ' · ' +
+          escape(d.city) +
+          '</div><h2>' +
+          escape(first.title) +
+          '</h2><p>' +
+          escape(first.body) +
+          '</p><div class="note"><strong>' +
+          icon('Sun') +
+          escape(second.title) +
+          '</strong><p>' +
+          escape(second.body) +
+          '</p></div></div><div class="nextline"><a class="button" href="' +
+          uri +
+          '#familia">Mais dicas no guia ' +
+          icon('ArrowUpRight') +
+          '</a>' +
+          more +
+          '</div>',
+      )
+    }
   }
   add(
     'end',

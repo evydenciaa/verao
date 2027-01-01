@@ -10,47 +10,236 @@
     {
       "label": "Consultar diárias",
       "url": "https://reservar.fazzenda.com.br/"
+    },
+    {
+      "label": "Recreação por idade",
+      "url": "https://www.fazzenda.com.br/programacao-diaria"
+    },
+    {
+      "label": "Conhecer os quartos",
+      "url": "https://www.fazzenda.com.br/acomodacoes"
+    },
+    {
+      "label": "Falar com o resort",
+      "url": "https://www.fazzenda.com.br/contato"
     }
   ],
   "instagram": "fazzendaparkresort",
   "facebook": "fazzendaparkresort",
   "whatsapp": "",
-  "video": "",
-  "caption": "",
-  "story": "Em Gaspar, o caminho a cavalo, a volta de pedalinho e as piscinas ficam no mesmo resort. A recreação infantil é outra escolha para intercalar com o tempo juntos.",
-  "title": "Da sela ao pedalinho",
-  "tip": "Escolha uma atividade no campo e uma na água. Consulte a equipe sobre o passeio de pônei para os menores antes de combinar a cavalgada com os maiores.",
-  "note": "A hospedagem inclui refeições, petiscos e bebidas. Confirme quais atividades precisam de reserva, acompanhamento ou pagamento à parte.",
+  "video": "LM3pJkve7-E",
+  "caption": "Verão no Fazzenda",
+  "videoAuthor": "Fazzenda Park Resort",
+  "story": "Em Gaspar, dá para acompanhar a ordenha no Rancho Campeiro e ver o resort de outro ângulo no pedalinho. Entre um passeio e outro, a família se reúne para o café colonial.",
+  "title": "Do rancho à piscina",
+  "tip": "Comece pelo rancho. Confira com a equipe quem pode andar de pônei ou a cavalo e faça a volta de charrete com a família. Guarde a roupa de banho para a volta.",
+  "note": "Arvorismo, quadriciclo, mini Fusca e massagens ficam fora da diária. Combine os extras antes de apresentar as opções às crianças.",
   "tags": [
     "Hospedagem",
     "Natureza",
     "Crianças",
-    "Descanso"
+    "Descanso",
+    "Coberto"
   ],
   "attractions": [
-    "Cavalgada",
-    "Passeio de pônei",
-    "Pedalinho",
-    "Piscinas",
-    "Recreação infantil",
-    "Esportes"
+    "Ordenha, pônei e cavalgada",
+    "Charrete e trilhas ecológicas",
+    "Pedalinho, pesca e stand up paddle",
+    "Piscina coberta e piscinas externas",
+    "Bicicletas e quadras de areia",
+    "Brinquedotecas e jogos no rancho",
+    "Recreação com os Fazzendásticos",
+    "Arvorismo e tirolesa"
+  ],
+  "details": [
+    {
+      "title": "Uma turma para cada idade",
+      "body": "A agenda separa as turmas de 3 a 6, 7 a 9 e 10 a 13 anos. A partir de 14, procure o grupo Adulto e Teens. Algumas brincadeiras pedem a presença dos pais."
+    },
+    {
+      "title": "As sete refeições",
+      "body": "Além de café da manhã, almoço e jantar, há petiscos na piscina, café colonial, pizzaria e ceia. Avise a equipe de reservas sobre restrições alimentares.",
+      "video": "BSrZykSpTO8"
+    },
+    {
+      "title": "A rotina do Rancho Campeiro",
+      "body": "Procure na agenda a alimentação dos cavalos e a ordenha. Confira o ponto de encontro e se é preciso acompanhar a criança. Para um passeio juntos, pergunte pela charrete.",
+      "video": "3O89TExnc0Q"
+    },
+    {
+      "title": "Se chover ou esfriar",
+      "body": "A piscina coberta e as brinquedotecas ajudam a reorganizar o dia. Com os maiores, procure o pebolim, a sinuca e o tênis de mesa no Rancho Campeiro."
+    },
+    {
+      "title": "Bebês e crianças pequenas",
+      "body": "Peça o berço e a banheira já na reserva. Ambos dependem de disponibilidade. Menores de 3 anos precisam de um responsável nas atividades de recreação."
+    },
+    {
+      "title": "Quartos e acessibilidade",
+      "body": "Os apartamentos têm ar-condicionado, frigobar, cofre, secador e Wi-Fi. Há rampas, elevadores e quartos para pessoas com mobilidade reduzida. Confirme a rota do quarto ao restaurante.",
+      "video": "uesnpFuME3s"
+    },
+    {
+      "title": "Documentos e bagagem",
+      "body": "Separe documentos de todos os hóspedes, inclusive das crianças. Se viajarem sem os pais, confirme a autorização exigida. Leve repelente, boné e roupas para campo e piscina."
+    },
+    {
+      "title": "Chegada e contato",
+      "body": "O resort informa estacionamento com manobrista e sinal de celular limitado em parte da propriedade. Salve a rota antes de sair. A central atende pelo (47) 3397-9000. O resort não recebe pets."
+    }
   ],
   "service": {
-    "hours": "Entrada a partir das 15h e saída do quarto até 12h. O resort informa uso da estrutura até 15h no dia da saída.",
-    "pricing": "Consulte a diária para as datas e as idades das crianças. O sistema all inclusive inclui refeições e bebidas.",
-    "until": "2027-01-07"
+    "hours": "Check-in a partir das 15h. No último dia, deixe o quarto até 12h e aproveite a estrutura até 15h. A piscina coberta abre das 9h às 21h e a externa, das 9h às 20h. Confira a agenda de recreação da data.",
+    "pricing": "O all inclusive inclui refeições, petiscos e bebidas. A FAQ informa gratuidade até 5 anos no quarto dos pais e adicional de R$ 189 por diária de 6 a 12 anos. Confirme a cotação para as idades e as datas da viagem.",
+    "until": "2027-01-08"
   },
   "sources": [
     "https://www.fazzenda.com.br/",
+    "https://www.fazzenda.com.br/contato",
+    "https://www.fazzenda.com.br/acomodacoes",
+    "https://www.fazzenda.com.br/natureza",
+    "https://www.fazzenda.com.br/all-inclusive",
     "https://www.fazzenda.com.br/localizacao",
+    "https://www.fazzenda.com.br/estutura",
     "https://www.fazzenda.com.br/diversao",
-    "https://www.fazzenda.com.br/duvidas-frequentes"
+    "https://www.fazzenda.com.br/duvidas-frequentes",
+    "https://www.fazzenda.com.br/programacao-diaria",
+    "https://www.instagram.com/fazzendaparkresort/",
+    "https://www.youtube.com/@fazzendaparkresort/videos"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
   "photos": [
+    {
+      "key": "fazzenda_25ede6d7983f27",
+      "alt": "Família com boia colorida na piscina ao ar livre",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/PISCINAS-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "25ede6d7983f279b06d610553daf44f694c2f50fcef1739eac6087cfac9bfa36"
+    },
+    {
+      "key": "fazzenda_631ef5419956c0",
+      "alt": "Passeio a cavalo sob as árvores do rancho",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/PASSEIO+DE+P%C3%94NEI-9685a0b8-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "631ef5419956c0283353001fdbcffd0f2c8737aa821daa1c4129551b7ffd56f4"
+    },
+    {
+      "key": "fazzenda_c32634631d6367",
+      "alt": "Pedalinho amarelo no lago",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/PEDALINHO-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "c32634631d63677e97504ad2cdbc690193f5b9012edc5654d7b6b99c92dbd01f"
+    },
+    {
+      "key": "fazzenda_4e60e9daf583a0",
+      "alt": "Ciclistas na margem do lago com o resort ao fundo",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/BICICLETAS-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "4e60e9daf583a0eeaa290c5c205c2174de038ad6f2db29280675e51380b70dbf"
+    },
+    {
+      "key": "fazzenda_d222080b9d6298",
+      "alt": "Criança na brinquedoteca do resort",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/BRINQUEDOTECA-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "d222080b9d629845821dac93d3592e195d6ed0d2c91cb8bedd8926d4263b6202"
+    },
+    {
+      "key": "fazzenda_5ac456a0e174ce",
+      "alt": "Bolos e tortas no café colonial",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/CAF%C3%89+DA+TARDE-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "5ac456a0e174ce2ae60fa0ae4c230d9737dd8c211bf3b1469c86dd87332dc889"
+    },
+    {
+      "key": "fazzenda_6f91e8cdff9a1d",
+      "alt": "Crianças e cavalo no estábulo do Rancho Campeiro",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/53943011904_296a23f575_k-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "6f91e8cdff9a1d40c195aa43313f1368000d5ce7448dc881818ee5c88f19efbe"
+    },
+    {
+      "key": "fazzenda_de181ec7c7b56b",
+      "alt": "Passeio no mini Fusca",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/FUSQUINHA-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "de181ec7c7b56ba7cdadad2d6e71b7152cc45fdeffd5b5332a6be3fd5b8591ac"
+    },
+    {
+      "key": "fazzenda_19a8889d1b317c",
+      "alt": "Pranchas de stand up paddle no lago",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/STAND-UP+PADDLE-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "19a8889d1b317c0d64917bc2a1c6603f942bda987d846ffbc34bf7dcad197489"
+    },
+    {
+      "key": "fazzenda_8cb3ac4fd4796d",
+      "alt": "Piscina coberta com janelas para o jardim",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/piscina3-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "8cb3ac4fd4796d1faf3a7d0fb530ecbda8672aa484d1ddfe0837398fb51cf3ca"
+    },
+    {
+      "key": "fazzenda_7c7da7d3322de2",
+      "alt": "Escorregadores na piscina infantil",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/piscina1-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "7c7da7d3322de20b848aa269a14ee45dc09546538ff86b8e77732fa25ca4c37e"
+    },
+    {
+      "key": "fazzenda_c2ecd043cf6702",
+      "alt": "Percurso de arvorismo entre as árvores",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/LAZER+-+ARVORISMO-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "c2ecd043cf670222b6046786aa6a99ade9473e0a97fc0b410f44e171d4fc88c0"
+    },
+    {
+      "key": "fazzenda_932b2c87df694a",
+      "alt": "Charrete na estrada em frente ao resort",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/CHARRETE-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "932b2c87df694a536f5972e009222aeda706484b171ca30fc884c936bb54ea47"
+    },
+    {
+      "key": "fazzenda_8ab666734bc551",
+      "alt": "Pescaria à margem do lago",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/PESCARIA-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "8ab666734bc551ae57856ae326347e613cbe3cab5e05ace16673e69fb11fd131"
+    },
+    {
+      "key": "fazzenda_6a7483da8c96d1",
+      "alt": "Jogos no rancho",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/JOGOS+RANCHO+1-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "6a7483da8c96d1db22bd478e4f8f5c8eec923311b977446eb71dc55d6a27ef70"
+    },
+    {
+      "key": "fazzenda_7434da222d9d5c",
+      "alt": "Equipe de recreação e mascotes",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/RECREA%C3%87%C3%83O-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "7434da222d9d5c16f3e08828158a785f3c77c69406c554856ab34913f9a2eeae"
+    },
     {
       "key": "e3_3_6",
       "alt": "Vista aérea das piscinas e dos jardins",

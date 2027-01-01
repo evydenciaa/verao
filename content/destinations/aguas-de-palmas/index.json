@@ -19,8 +19,8 @@
   "caption": "",
   "story": "Em Palmas, o transporte do resort leva os hóspedes até a praia. Se o tempo virar, a família ainda tem as piscinas cobertas e aquecidas e a programação de recreação.",
   "title": "Entre a praia e a piscina",
-  "tip": "Combine a volta da praia com uma pausa para o almoço. Na recepção, compare a programação infantil com a dos adolescentes antes de escolher o próximo passeio.",
-  "note": "Confirme os pontos de embarque para a praia e o que a pensão completa inclui na sua estadia. A oferta de café da tarde varia conforme a época.",
+  "tip": "Comece pela praia com o transporte do resort. Na volta, consulte as atividades dos grupos Infantil e Teen e deixe tempo para encontrar os animais da fazendinha.",
+  "note": "As piscinas do parque aquático não têm aquecimento. Para dias frios, procure as cobertas. Confirme se o seu pacote de verão inclui café da tarde.",
   "tags": [
     "Hospedagem",
     "Crianças",
@@ -28,16 +28,38 @@
     "Natureza"
   ],
   "attractions": [
-    "Parque aquático",
-    "Fazendinha",
-    "Piscinas cobertas e aquecidas",
-    "Recreação por idade",
-    "Transporte para a praia"
+    "Toboáguas e piscinas externas",
+    "Piscinas cobertas aquecidas e ofurôs",
+    "Transporte e quiosque na praia",
+    "Recreação Kids, Infantil e Teen",
+    "Fazendinha e jardins"
+  ],
+  "details": [
+    {
+      "title": "Qual piscina é aquecida?",
+      "body": "As piscinas dos toboáguas ficam à temperatura ambiente. Para os dias frescos, procure os dois complexos cobertos com três piscinas aquecidas, cinco ofurôs e sauna."
+    },
+    {
+      "title": "Uma ida à praia de Palmas",
+      "body": "Os hóspedes têm transporte de ida e volta, cadeiras, guarda-sol e um quiosque na praia. Verifique o ponto de retorno antes de desembarcar."
+    },
+    {
+      "title": "Refeições na temporada",
+      "body": "A página do resort restringe o café da tarde ao período de março a dezembro. Confira seu pacote de verão. Água, suco e refrigerante acompanham almoço e jantar."
+    },
+    {
+      "title": "Uma turma para cada fase",
+      "body": "A programação se divide entre Kids, Infantil, Teen e Adultos. Peça à recepção as idades e os pontos de encontro. Para um passeio juntos, visite a fazendinha."
+    },
+    {
+      "title": "Quarto perto da piscina",
+      "body": "O bloco Caravelas fica próximo à recepção e às piscinas aquecidas. O executivo acomoda até três pessoas. Para quatro ou mais, consulte outros quartos ou combinações."
+    }
   ],
   "service": {
     "hours": "Confira entrada e saída na reserva. Consulte a recepção sobre o transporte à praia e a recreação.",
     "pricing": "A reserva é por período, acomodação e composição familiar. Confira a pensão completa e quais bebidas estão incluídas.",
-    "until": "2027-01-07"
+    "until": "2027-01-08"
   },
   "sources": [
     "https://aguasdepalmas.com.br/",
@@ -45,7 +67,7 @@
     "https://aguasdepalmas.com.br/duvidas-frequentes/",
     "https://aguasdepalmas.com.br/acomodacoes/bloco-caravelas/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -89,6 +111,22 @@
       "credit": "Águas de Palmas Resort",
       "rights": "review",
       "hash": "f56dff75c6c5d04730f580735c5467fa20c02ce688df94422faaf83353aa0e16"
+    },
+    {
+      "key": "aguas-de-palmas_20295c3f249677",
+      "alt": "Piscina junto aos apartamentos do bloco Caravelas",
+      "source": "https://aguasdepalmas.com.br/wp-content/uploads/2023/06/Bloco-Caravelas_0287-2048x1150-1.jpg",
+      "credit": "Águas de Palmas Resort",
+      "rights": "review",
+      "hash": "20295c3f249677aafd442b1eb382aaf21a7ba8ce6ff531fcfaabe63edf7ff780"
+    },
+    {
+      "key": "aguas-de-palmas_e31994e7ddebe3",
+      "alt": "Entrada do bloco Aquarius entre árvores",
+      "source": "https://aguasdepalmas.com.br/wp-content/uploads/2023/06/110_Aquarius.jpg",
+      "credit": "Águas de Palmas Resort",
+      "rights": "review",
+      "hash": "e31994e7ddebe352f21cf640bf8e51dff4469abcd6b257e8d62357a4abeb9775"
     }
   ]
 }

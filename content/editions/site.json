@@ -1,6 +1,6 @@
 {
-  "number": 3,
-  "date": "2026-12-31",
+  "number": 4,
+  "date": "2027-01-01",
   "ids": [
     "zacarias",
     "cavera-country",
@@ -26,6 +26,13 @@
     "fazzenda",
     "aguas-de-palmas",
     "fluss-haus",
-    "zoo-pomerode"
+    "zoo-pomerode",
+    "vale-das-pedras",
+    "fazenda-dos-caetes",
+    "fazendinha-floripa",
+    "ponta-das-caranhas",
+    "wunderwald",
+    "guardioes-da-selva",
+    "torten-paradies"
   ]
 }

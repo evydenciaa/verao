@@ -7,15 +7,35 @@ import { put, vault, sha } from '../cli/io.ts'
 import { edition, media, type Photo } from '../schemas/catalog.ts'
 import { publicURL } from '../cli/intake.ts'
 export const raw = (p: Photo) => vault + '/candidates/' + p.key + '.img'
+// Alguns sites oficiais mantêm as fotos na página ou em uma CDN com endereço temporário.
+export async function fetchPhoto(url: string, hash?: string) {
+  const signal = AbortSignal.timeout(20000)
+  const embedded = new URL(url).hash === '#inline-jpeg'
+  for (let hop = 0; hop <= 3; hop++) {
+    const r = await fetch(await publicURL(url), { redirect: 'manual', signal })
+    const to = r.headers.get('location')
+    if (to && [301, 302, 303, 307, 308].includes(r.status)) {
+      await r.body?.cancel()
+      url = new URL(to, url).href
+      continue
+    }
+    if (!r.ok) break
+    if (embedded && hash) {
+      for (const m of (await r.text()).matchAll(/data:image\/jpeg;base64,([a-z0-9+/=]+)/gi)) {
+        const data = Buffer.from(m[1], 'base64')
+        if (sha(data) === hash) return data
+      }
+      break
+    }
+    if (!r.headers.get('content-type')?.startsWith('image/')) break
+    return Buffer.from(await r.arrayBuffer())
+  }
+  throw Error('Rever foto em ' + new URL(url).hostname)
+}
 export async function source(p: Photo) {
   const path = raw(p)
   if (!existsSync(path)) {
-    const r = await fetch(await publicURL(p.source), {
-      redirect: 'error',
-      signal: AbortSignal.timeout(20000),
-    })
-    if (!r.ok) throw Error('Rever origem ' + p.source)
-    const b = Buffer.from(await r.arrayBuffer())
+    const b = await fetchPhoto(p.source, p.hash)
     if (sha(b) !== p.hash) throw Error('Conteúdo alterado ' + p.key)
     put(path, b)
   }

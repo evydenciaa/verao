@@ -1,8 +1,8 @@
 import { routes } from '../schemas/routes.ts'
 import { ed, schema, verify, type Photo } from '../schemas/catalog.ts'
 import { sha, safe, json, secret, put, vault, dest, today } from './io.ts'
-import { sources, seeds, publicURL } from './intake.ts'
-import { source } from '../media/photos.ts'
+import { sources, seeds } from './intake.ts'
+import { source, fetchPhoto } from '../media/photos.ts'
 import { readFileSync, existsSync } from 'node:fs'
 import sharp from 'sharp'
 export async function draftPhoto(id: string, url: string, alt: string, credit: string) {
@@ -11,13 +11,7 @@ export async function draftPhoto(id: string, url: string, alt: string, credit: s
     json(secret(id) + '/inventory.json', {}).images?.map((x: any) => x.url) || [],
   )
   if (!trusted.has(url)) throw Error('Use uma URL do inventário da unidade.')
-  const res = await fetch(await publicURL(url), {
-    redirect: 'error',
-    signal: AbortSignal.timeout(18000),
-  })
-  if (!res.ok || !res.headers.get('content-type')?.startsWith('image/'))
-    throw Error('Origem indisponível')
-  const bytes = Buffer.from(await res.arrayBuffer())
+  const bytes = await fetchPhoto(url)
   const m = await sharp(bytes).metadata()
   if (!['jpeg', 'png', 'webp', 'avif', 'heif'].includes(m.format))
     throw Error('Formato de foto desconhecido')
@@ -30,7 +24,7 @@ export async function draftPhoto(id: string, url: string, alt: string, credit: s
   put(file, [...list.filter((p) => p.hash !== hash), photo])
   return photo
 }
-export async function importDraft(id: string, plan: string[]) {
+async function stage(id: string, plan: string[]) {
   safe(id)
   const base = secret(id)
   const input = json(base + '/draft.json')
@@ -73,12 +67,42 @@ export async function importDraft(id: string, plan: string[]) {
       changes['content/editions/' + kind + '.json'] = config
     }
   }
-  for (const [key, value] of Object.entries(changes)) put(key, value)
-  if (changes['content/seeds.json']) seeds[id] = d.site
-  return {
+  return { id, changes, d }
+}
+
+// Validar todos os rascunhos antes de alterar o catálogo. Cada edição avança uma vez por lote.
+export async function importBatch(ids: string[], plan: string[]) {
+  if (!ids.length || new Set(ids).size !== ids.length) throw Error('Informe destinos distintos.')
+  const staged: Awaited<ReturnType<typeof stage>>[] = []
+  for (const id of ids) {
+    const item = await stage(id, plan)
+    const { d } = item
+    if (
+      staged.some(
+        ({ d: x }) =>
+          x.site === d.site || (x.name === d.name && x.city === d.city && x.address === d.address),
+      )
+    )
+      throw Error('Possível duplicação no lote de ' + id)
+    staged.push(item)
+  }
+  const merged: Record<string, any> = {}
+  for (const { id, changes, d } of staged) {
+    for (const [file, value] of Object.entries(changes)) {
+      if (file === 'content/seeds.json') merged[file] = { ...(merged[file] || seeds), [id]: d.site }
+      else if (file.startsWith('content/editions/') && merged[file]) merged[file].ids.push(id)
+      else merged[file] = value
+    }
+  }
+  for (const [file, value] of Object.entries(merged)) put(file, value)
+  if (merged['content/seeds.json']) Object.assign(seeds, merged['content/seeds.json'])
+  return staged.map(({ id, changes }) => ({
     id,
     changes: Object.keys(changes),
     editions: ['site', 'geral', 'parques'].filter((k) => ed(k).ids.includes(id)),
     next: 'pnpm guide prepare --public',
-  }
+  }))
+}
+export async function importDraft(id: string, plan: string[]) {
+  return (await importBatch([id], plan))[0]
 }

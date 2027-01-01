@@ -1,10 +1,10 @@
 {
   "id": "herois-da-pizza-bc",
-  "category": "gastronomia",
+  "brand": "herois-da-pizza-bc",
   "name": "Heróis da Pizza",
   "city": "Balneário Camboriú",
   "address": "Terceira Avenida, 1120 · Rodízio",
-  "brand": "herois-da-pizza-bc",
+  "category": "gastronomia",
   "site": "https://heroisdapizza.com.br/balneario-camboriu",
   "links": [
     {
@@ -13,13 +13,14 @@
     }
   ],
   "instagram": "heroisdapizza",
-  "whatsapp": "",
   "facebook": "heroisdapizza",
+  "whatsapp": "",
   "video": "cosArbo0ED8",
   "caption": "O rodízio em Balneário Camboriú",
+  "videoAuthor": "TV Bom Dia SC",
   "story": "Entre a pizza salgada e a doce, a atenção pode ir toda para o palco. A proposta da casa em Balneário Camboriú combina rodízio e apresentações temáticas.",
   "title": "Quando o jantar vira espetáculo",
-  "tip": "Pergunte sobre a programação da noite ao reservar. Se houver restrição alimentar, converse com o restaurante sobre ingredientes e preparo antes de comprar.",
+  "tip": "Se as crianças quiserem brincar, confira onde ficam os dois espaços kids. Pergunte em que momento começa o espetáculo para voltar à mesa antes da apresentação.",
   "note": "O atendimento de rodízio e o delivery têm endereços diferentes. Para o jantar, use o número 1120 da Terceira Avenida. As bebidas são cobradas à parte.",
   "tags": [
     "Coberto",
@@ -27,15 +28,30 @@
     "Espetáculos"
   ],
   "attractions": [
-    "Pizzas salgadas e doces",
+    "Rodízio de pizzas salgadas e doces",
     "Shows temáticos",
-    "Massas",
-    "Mini churros"
+    "Dois espaços kids",
+    "Crepes e dadinhos de tapioca",
+    "Minichurros e algodão-doce"
+  ],
+  "details": [
+    {
+      "title": "Para quem é o espaço kids?",
+      "body": "A unidade informa dois espaços com monitoras, voltados a crianças de 2 a 9 anos. Para a faixa de 1 a 2 anos, a casa pede acompanhamento de um adulto. Confirme a regra na chegada."
+    },
+    {
+      "title": "Além das pizzas",
+      "body": "No rodízio há crepes, dadinhos de tapioca, espaguete na manteiga e polenta frita. Entre as sobremesas estão os minichurros e o algodão-doce. Consulte a equipe sobre alergênicos."
+    },
+    {
+      "title": "Vai comemorar aniversário?",
+      "body": "Avise a equipe sobre a comemoração. A casa usa um bolo cenográfico na hora dos parabéns e informa que é possível levar o próprio bolo. Confirme as condições para a data."
+    }
   ],
   "service": {
     "hours": "Rodízio diariamente das 18h às 23h. Confirme sua sessão na reserva.",
     "pricing": "O rodízio do aniversariante é cortesia na data com três pagantes e documento com foto. A promoção não é cumulativa. Confirme as condições ao reservar.",
-    "until": "2027-01-07"
+    "until": "2027-01-08"
   },
   "sources": [
     "https://heroisdapizza.com.br/balneario-camboriu",
@@ -43,7 +59,7 @@
     "https://bc.heroisdapizza.com.br/",
     "https://heroisdapizza.com.br/balneario-camboriu/lojas"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -72,6 +88,5 @@
       "rights": "review",
       "hash": "430fed2d9b55e0036de8ad993dbd83591651ad9e19812ec5f1eb11fd4b8c4966"
     }
-  ],
-  "videoAuthor": "TV Bom Dia SC"
+  ]
 }

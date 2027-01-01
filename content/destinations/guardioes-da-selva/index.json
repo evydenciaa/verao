@@ -1,0 +1,107 @@
+{
+  "id": "guardioes-da-selva",
+  "brand": "guardioes-da-selva",
+  "name": "Guardiões da Selva",
+  "city": "Joinville",
+  "address": "Rua Bento Torquato da Rocha, 286 · Vila Nova",
+  "category": "gastronomia",
+  "site": "https://guardioesdaselva.com.br/",
+  "links": [
+    {
+      "label": "Ver rodízio",
+      "url": "https://guardioesdaselva.com.br/"
+    }
+  ],
+  "instagram": "guardioesdaselvajoinville",
+  "facebook": "",
+  "whatsapp": "5547988648077",
+  "video": "",
+  "caption": "",
+  "story": "Sons da mata, luzes e fliperama fazem parte do jantar na Vila Nova, em Joinville. Pizzas e minilanches chegam à mesa em rodízio. Para fechar, há uma mesa de doces.",
+  "title": "Uma selva no jantar",
+  "tip": "Antes da primeira rodada, dê uma volta com as crianças para localizar os brinquedos. Combinem um ponto de encontro para voltar à mesa entre uma partida e outra.",
+  "note": "O salão funciona apenas em rodízio. Confira as regras para cada idade e separe os documentos das crianças antes de ir.",
+  "tags": [
+    "Crianças",
+    "Coberto"
+  ],
+  "attractions": [
+    "Ambientação com sons da mata",
+    "Rodízio de pizzas e minilanches",
+    "Fliperama e brinquedos",
+    "Mesa de tortas e doces"
+  ],
+  "details": [
+    {
+      "title": "O que circula pelo salão",
+      "body": "A equipe leva à mesa opções como pizzas, hambúrgueres e cachorros-quentes. Na mesa de doces, a casa anuncia tortas, mousses e docinhos de colher."
+    },
+    {
+      "title": "Brinquedos e estímulos",
+      "body": "Há fliperama e brinquedos para crianças. Combine o acompanhamento com outro adulto. Para quem é sensível a luz e som, consulte a possibilidade de sentar em uma área tranquila."
+    }
+  ],
+  "service": {
+    "hours": "Abertura diária às 18h30. O site e o Instagram divergem sobre o encerramento de sexta e sábado. Confirme o último atendimento na reserva.",
+    "pricing": "O site informa R$ 69,90 por adulto e R$ 34,95 de 11 a 12 anos. Até 10 anos, anuncia gratuidade com adulto pagante e documento. Confirme o limite de crianças por adulto e as condições da data.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://guardioesdaselva.com.br/",
+    "https://www.instagram.com/guardioesdaselvajoinville/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "guardioes-da-selva_df44126d0377d0",
+      "alt": "Mini-hambúrgueres servidos com palitos coloridos",
+      "source": "https://guardioesdaselva.com.br/#inline-jpeg",
+      "credit": "Guardiões da Selva",
+      "rights": "review",
+      "hash": "df44126d0377d04a8c491cfd03eb2f64d577b04a4e78282150b62924399fe903"
+    },
+    {
+      "key": "guardioes-da-selva_9792dfbe2072f4",
+      "alt": "Salão temático com luzes e bandeirinhas",
+      "source": "https://guardioesdaselva.com.br/#inline-jpeg",
+      "credit": "Guardiões da Selva",
+      "rights": "review",
+      "hash": "9792dfbe2072f4335b9bfd871b3a44798d95936867e6d44ab02c319368f220f8"
+    },
+    {
+      "key": "guardioes-da-selva_651843d80bc1d3",
+      "alt": "Porção de mini cachorros-quentes",
+      "source": "https://guardioesdaselva.com.br/#inline-jpeg",
+      "credit": "Guardiões da Selva",
+      "rights": "review",
+      "hash": "651843d80bc1d3f57c2798ef7d5a5c809fbe436d0621f73609c55c303368f748"
+    },
+    {
+      "key": "guardioes-da-selva_44b49ca3b03143",
+      "alt": "Fachada iluminada do Guardiões da Selva",
+      "source": "https://guardioesdaselva.com.br/#inline-jpeg",
+      "credit": "Guardiões da Selva",
+      "rights": "review",
+      "hash": "44b49ca3b0314302bef9c3d5ba4c6e66c3da9e52d6c51e2f9970e3520a6ce5e5"
+    },
+    {
+      "key": "guardioes-da-selva_5792c83170ca00",
+      "alt": "Bebida com morango e gelo",
+      "source": "https://guardioesdaselva.com.br/#inline-jpeg",
+      "credit": "Guardiões da Selva",
+      "rights": "review",
+      "hash": "5792c83170ca00c2b69c83aebdeb0778b33e9e858c267d96edcb6aad1ffdc034"
+    },
+    {
+      "key": "guardioes-da-selva_daec998067d3e3",
+      "alt": "Bebida amarela em taça alta",
+      "source": "https://guardioesdaselva.com.br/#inline-jpeg",
+      "credit": "Guardiões da Selva",
+      "rights": "review",
+      "hash": "daec998067d3e32b10844652fd19d5e6a7e4336c43269e3122b6d3fc78cee386"
+    }
+  ]
+}

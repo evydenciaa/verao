@@ -1,0 +1,122 @@
+{
+  "id": "fazendinha-floripa",
+  "brand": "fazendinha-floripa",
+  "name": "Fazendinha Floripa",
+  "city": "Florianópolis",
+  "address": "Rodovia José Carlos Daux, 11198 · Santo Antônio de Lisboa",
+  "category": "gastronomia",
+  "site": "https://fazendinhafloripa.com.br/",
+  "links": [
+    {
+      "label": "Ver cardápios",
+      "url": "https://www.fazendinhafloripa.com.br/cardapio"
+    }
+  ],
+  "instagram": "fazendinhafloripa",
+  "facebook": "",
+  "whatsapp": "5548991787410",
+  "video": "",
+  "caption": "",
+  "story": "Em Santo Antônio de Lisboa, o almoço pode começar com uma volta para ver os bichos. Depois, a família escolhe entre carnes na brasa, massas, pizzas e um café no jardim.",
+  "title": "Da brasa ao jardim",
+  "tip": "Escolham juntos onde sentar antes de pedir. Compare a brasa do Bem Brazza com as massas da Olivia Cucina e guarde espaço para uma pausa no Café Quintal.",
+  "note": "Confira a recreação da data e acompanhe as crianças perto dos bichos. Espere a orientação da equipe para tocar ou alimentar os animais.",
+  "tags": [
+    "Crianças",
+    "Natureza",
+    "Descanso"
+  ],
+  "attractions": [
+    "Animais da fazendinha",
+    "Recreação infantil",
+    "Fogo de chão e carnes",
+    "Massas e pizzas",
+    "Café e jardim"
+  ],
+  "details": [
+    {
+      "title": "Quatro cardápios no mesmo passeio",
+      "body": "O Bem Brazza trabalha com fogo de chão. A Olivia Cucina serve massas e pizzas. Para uma pausa menor, há o Café Quintal e os petiscos do Bar da Fazenda."
+    },
+    {
+      "title": "A visita aos animais",
+      "body": "O perfil oficial anuncia animais soltos e recreação. Veja com a equipe quais áreas estão abertas e como funciona a participação dos pequenos no dia."
+    },
+    {
+      "title": "Para encaixar no roteiro",
+      "body": "Combine o almoço com uma caminhada pela orla de Santo Antônio de Lisboa. O restaurante fica na rodovia, então planeje também o deslocamento até a orla."
+    }
+  ],
+  "service": {
+    "hours": "De quarta a segunda, das 11h às 18h. Fecha às terças. Confirme o atendimento da casa escolhida.",
+    "pricing": "Consulte cada cardápio e confirme com a equipe as condições da reserva e da recreação.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://fazendinhafloripa.com.br/",
+    "https://www.fazendinhafloripa.com.br/cardapio",
+    "https://www.instagram.com/fazendinhafloripa/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "fazendinha-floripa_00082cd706ff91",
+      "alt": "Crianças perto dos pôneis da Fazendinha",
+      "source": "https://www.fazendinhafloripa.com.br/assets/pony-DxQW3hq6.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "00082cd706ff91a1acdc6e2ca020e09ce3b92707dc5311f849f4bd96ec7c73c1"
+    },
+    {
+      "key": "fazendinha-floripa_32a8ffd76306c0",
+      "alt": "Carnes e acompanhamentos servidos à mesa",
+      "source": "https://www.fazendinhafloripa.com.br/assets/meats-DbzjGd0C.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "32a8ffd76306c078bdc8a769b02f0ef93f9069466e8c6369880fe15760b8a23a"
+    },
+    {
+      "key": "fazendinha-floripa_41bc8047c5d898",
+      "alt": "Encontro com uma ovelha junto à cerca",
+      "source": "https://www.fazendinhafloripa.com.br/assets/sheep-Y10fPvIl.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "41bc8047c5d898b3bb5f906eef3189aa2df0492bb991652985b231e371db4f6b"
+    },
+    {
+      "key": "fazendinha-floripa_d05d424c7a5f9c",
+      "alt": "Pátio arborizado do complexo gastronômico",
+      "source": "https://www.fazendinhafloripa.com.br/assets/hero-Cpzqu-8z.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "d05d424c7a5f9c22d6a682de3f672fc517b254039393dbb6f2af3e2268c51038"
+    },
+    {
+      "key": "fazendinha-floripa_619a7035cebeb2",
+      "alt": "Crianças com um porquinho no cercado",
+      "source": "https://www.fazendinhafloripa.com.br/assets/pig-xLikAh14.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "619a7035cebeb227a126123d13687660fe1f83fd19ed1e16a6685c7a7bdc13b4"
+    },
+    {
+      "key": "fazendinha-floripa_7b22be1a42f98c",
+      "alt": "Churrasqueira ao ar livre junto às árvores",
+      "source": "https://www.fazendinhafloripa.com.br/assets/bbq-BcYr7_jK.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "7b22be1a42f98cbdc9732d7c92c888249bcdfc2075474df1252ba27f9b81e9af"
+    },
+    {
+      "key": "fazendinha-floripa_bb9e977057ea07",
+      "alt": "Fachada da Fazendinha em Santo Antônio de Lisboa",
+      "source": "https://www.fazendinhafloripa.com.br/assets/facade-dRhmLEb-.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "bb9e977057ea07aabe108fc80231e905cd996de78dcbda7c8d5719bd15b4fe0a"
+    }
+  ]
+}

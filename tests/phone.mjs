@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { browserOptions } from '../packages/cli/io.ts'
+import { edition } from '../packages/schemas/catalog.ts'
 import { serve } from '../packages/cli/server.ts'
 const { url, server } = await serve('dist')
 const browser = await chromium.launch(browserOptions())
@@ -50,7 +51,10 @@ try {
   await page.fill('#q', 'Floripa')
   await page.tap('#option-0')
   await page.waitForURL('**/explorar/?cidade=**')
-  assert.equal(await page.locator('#results article:visible').count(), 3)
+  assert.equal(
+    await page.locator('#results article:visible').count(),
+    edition().filter((d) => d.city === 'Florianópolis').length,
+  )
   await page.fill('#q', 'o que fazer com chuva')
   assert.match(await page.innerText('#option-0'), /Square SC/)
   await page.press('#q', 'Escape')
@@ -110,6 +114,34 @@ try {
   await page.waitForSelector('[data-pick="1"][aria-pressed="true"]')
   assert.equal(await page.locator('.stage .total').getAttribute('data-show'), '1')
   console.log('Galeria sem vídeo.')
+  await page.goto(url + '/fazzenda/')
+  const topics = page.locator('#familia details')
+  const hotel = edition().find((d) => d.id === 'fazzenda')
+  assert.equal(await topics.count(), hotel.details.length)
+  for (const [n, topic] of hotel.details.entries()) {
+    if (!topic.video) continue
+    const row = topics.nth(n)
+    if (!(await row.evaluate((el) => el.open))) await row.locator('summary').tap()
+    await row.locator('[data-clip]').tap()
+    await page.waitForSelector('#frame iframe')
+    assert.equal(
+      new URL(await page.getAttribute('#frame iframe', 'src')).pathname,
+      '/embed/' + topic.video,
+    )
+    assert.equal(
+      new URL(await page.getAttribute('#player a', 'href')).searchParams.get('v'),
+      topic.video,
+    )
+    await page.keyboard.press('Escape')
+    await page.waitForSelector('#frame iframe', { state: 'detached' })
+  }
+  await page.tap('[data-video]')
+  assert.equal(
+    new URL(await page.getAttribute('#frame iframe', 'src')).pathname,
+    '/embed/' + hotel.video,
+  )
+  await page.keyboard.press('Escape')
+  console.log('Vídeos de cada tema e retorno ao vídeo de verão.')
   await page.tap('.bar a[href="/roteiros/"]')
   await page.tap('.trip-index a[href="#vale"]')
   await page.waitForURL('**/roteiros/#vale')
@@ -126,7 +158,10 @@ try {
   await page.goto(url + '/explorar/?cidade=Pomerode&perfil=Natureza')
   assert.equal(await page.locator('#results article:visible').count(), 1)
   await page.tap('button[aria-label="Remover filtro Natureza"]')
-  assert.equal(await page.locator('#results article:visible').count(), 2)
+  assert.equal(
+    await page.locator('#results article:visible').count(),
+    edition().filter((d) => d.city === 'Pomerode').length,
+  )
   await page.tap('#clear')
   await page.fill('#q', 'dino')
   assert(await page.locator('[data-id="vila-encantada"]').isVisible())

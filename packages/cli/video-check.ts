@@ -1,7 +1,14 @@
 import { catalog } from '../schemas/catalog.ts'
 import { put, secret, today } from './io.ts'
-export async function videoCheck() {
-  const list = catalog().filter((d) => d.video)
+export async function videoCheck(only?: string) {
+  const list = catalog()
+    .filter((d) => d.video && (!only || d.id === only))
+    .flatMap((d) => [
+      { id: d.id, video: d.video, main: true },
+      ...(d.details || [])
+        .filter((t) => t.video)
+        .map((t) => ({ id: d.id, video: t.video!, main: false })),
+    ])
   const results: any[] = []
   for (const d of list) {
     const url = 'https://www.youtube.com/watch?v=' + d.video
@@ -20,7 +27,7 @@ export async function videoCheck() {
         channel: body.author_url,
         date: today(),
       }
-      put(secret(d.id) + '/youtube.json', row)
+      put(secret(d.id) + (d.main ? '/youtube.json' : '/youtube-' + d.video + '.json'), row)
       results.push(row)
     } catch (e) {
       results.push({ id: d.id, url, error: String(e) })

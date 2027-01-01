@@ -23,31 +23,46 @@
   "caption": "",
   "story": "Na estrada de Vargem do Cedro, a visita reúne bolachas decoradas, jardins e café colonial. No espaço de brincar, as crianças encontram arvorismo e um domo de escalada.",
   "title": "Uma parada para o café colonial",
-  "tip": "Reserve o restaurante antes de definir o trajeto. Deixe uma parte do passeio para conhecer a loja de bolachas e outra para explorar o jardim e o redário.",
-  "note": "A reserva do restaurante é obrigatória. Confira os acessos ao parque e à refeição e consulte as condições da estrada até Vargem do Cedro.",
+  "tip": "Reserve a refeição com antecedência. Entre a loja e o lago, proponha um desafio às crianças. Quem encontra primeiro o navio Maria Therezia?",
+  "note": "Confirme o que está incluído no ingresso do parque e na reserva do restaurante. Confira também as condições da estrada até Vargem do Cedro.",
   "tags": [
     "Crianças",
     "Natureza",
     "Descanso"
   ],
   "attractions": [
-    "Café colonial",
-    "Bolachas artesanais",
-    "Espaço de brincar",
-    "Redário",
-    "Jardins"
+    "Café colonial e loja de bolachas",
+    "Cantinho dos Peixes e carpas",
+    "Casas nas árvores e arvorismo",
+    "Domo de escalada e escorregador",
+    "Redário e jardins",
+    "Lago e navio Maria Therezia"
+  ],
+  "details": [
+    {
+      "title": "Do café para a antiga casa",
+      "body": "A loja de bolachas ocupa a antiga residência da família. Antes de ir embora, procure os desenhos nos biscoitos e deixe as crianças escolherem um para levar."
+    },
+    {
+      "title": "Uma volta entre as carpas",
+      "body": "No Cantinho dos Peixes, pergunte à equipe como alimentar as carpas. Depois contorne o bosque até o navio Maria Therezia, que conta parte da história da imigração alemã."
+    },
+    {
+      "title": "Para gastar energia",
+      "body": "Na vila de casas nas árvores há atividades de arvorismo. O Espaço de Brincar reúne escorregador, domo de escalada e redário. Confirme as regras de cada brinquedo com a equipe."
+    }
   ],
   "service": {
     "hours": "Parque de terça a sexta, das 9h30 às 18h. Fins de semana e feriados nacionais até 19h. Fecha às segundas. Sem atendimento em 31/12/2026 e 01/01/2027.",
     "pricing": "Consulte os ingressos do parque e o valor da refeição na reserva do restaurante.",
-    "until": "2027-01-07"
+    "until": "2027-01-08"
   },
   "sources": [
     "https://flusshaus.com.br/land/",
     "https://flusshaus.com.br/land/parque/",
     "https://flusshaus.com.br/land/contato/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -99,6 +114,30 @@
       "credit": "Fluss Haus Land",
       "rights": "review",
       "hash": "63005bb70ad3926635aac29cde7173e4c87167bf98d186b277dbdaac83d3767d"
+    },
+    {
+      "key": "fluss-haus_6349696c972cf7",
+      "alt": "Prato de almoço servido na Fluss Haus",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2026/06/almoco2.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "6349696c972cf75455cfb652db78c9f1af5f8d3bd394b2e488393e853d905461"
+    },
+    {
+      "key": "fluss-haus_1e707209c806de",
+      "alt": "Interior de madeira sob o telhado inclinado",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2024/06/Sem-Titulo-2-1.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "1e707209c806de0686bb3361959dffbbfe12aa080c2efab5df34ecb8a6095fa1"
+    },
+    {
+      "key": "fluss-haus_60a263b627f4dd",
+      "alt": "Passarela sobre o rio junto à vegetação",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2024/06/Sem-Titulo-2-2.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "60a263b627f4dde04160e66c252e7fa4d5b88d040b90e8863a8f0ecfa47569f5"
     }
   ]
 }

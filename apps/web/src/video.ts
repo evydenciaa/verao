@@ -41,6 +41,10 @@ export function setupVideo(
   const box = dialog.querySelector<HTMLElement>('#frame')!
   const status = dialog.querySelector<HTMLElement>('#film-status')!
   const retry = dialog.querySelector<HTMLButtonElement>('#retry')!
+  const caption = dialog.querySelector<HTMLElement>('.film-info p')!
+  const direct = dialog.querySelector<HTMLAnchorElement>('.film-info a')!
+  const original = caption.textContent
+  let active = trigger.dataset.video!
   let controller: Controller | undefined, timeout: number
   function stop() {
     clearTimeout(timeout)
@@ -66,7 +70,7 @@ export function setupVideo(
       enablejsapi: '1',
       origin: location.origin,
     })
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + trigger.dataset.video + '?' + params
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + active + '?' + params
     function update(message: string, again = false) {
       if (!frame.isConnected || !dialog.open) return
       clearTimeout(timeout)
@@ -103,9 +107,20 @@ export function setupVideo(
       })
       .catch(() => update('Se necessário, toque no botão de reprodução do vídeo.', true))
   }
-  trigger.onclick = () => {
+  function show(id: string, label: string) {
+    active = id
+    caption.textContent = label
+    direct.href = 'https://www.youtube.com/watch?v=' + id
     open(dialog)
     play()
+  }
+  trigger.onclick = () => show(trigger.dataset.video!, original)
+  for (const clip of document.querySelectorAll<HTMLAnchorElement>('a[data-clip]')) {
+    clip.onclick = (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      show(clip.dataset.clip!, clip.dataset.caption!)
+    }
   }
   retry.onclick = play
   dialog.addEventListener('close', stop)
