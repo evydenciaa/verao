@@ -10,6 +10,10 @@
     {
       "label": "Ver cardápios",
       "url": "https://www.fazendinhafloripa.com.br/cardapio"
+    },
+    {
+      "label": "Reservar mesa",
+      "url": "https://gruponoma.leadersclub.pro/reservar/fazendinha"
     }
   ],
   "instagram": "fazendinhafloripa",
@@ -18,7 +22,7 @@
   "video": "GEgJJANRf00",
   "caption": "A Fazendinha pelo olhar de uma visitante",
   "videoAuthor": "Vitória Daitx | Emagrecimento • Lifestyle",
-  "story": "Em Santo Antônio de Lisboa, o almoço pode começar com uma volta para ver os bichos. Depois, a família escolhe entre carnes na brasa, massas, pizzas e um café no jardim.",
+  "story": "Em Santo Antônio de Lisboa, a família pode observar os animais antes de escolher entre a brasa e a cozinha italiana. Nos dias de brincadeiras com água, reserve um lugar para a toalha na mochila.",
   "title": "Da brasa ao jardim",
   "tip": "Escolham juntos onde sentar antes de pedir. Compare a brasa do Bem Brazza com as massas da Olivia Cucina e guarde espaço para uma pausa no Café Quintal.",
   "note": "Confira a recreação da data e acompanhe as crianças perto dos bichos. Espere a orientação da equipe para tocar ou alimentar os animais.",
@@ -50,17 +54,31 @@
     {
       "title": "Do parquinho à mesa",
       "body": "Se os pequenos quiserem brincar enquanto o pedido é preparado, escolham uma mesa próxima ao parquinho. Revezem o acompanhamento e combinem quando todos vão se reunir."
+    },
+    {
+      "title": "Dia de brincar com água",
+      "body": "A programação de verão pode incluir brinquedos com água. Pergunte o que estará montado no dia da visita. Leve uma muda seca, toalha, roupa de banho e protetor solar.",
+      "author": "Brincando por aí",
+      "video": "hul6_2O1QGk"
+    },
+    {
+      "title": "Um ponto de encontro",
+      "body": "O endereço da Fazendinha fica na Rodovia José Carlos Daux. Se o grupo vier em carros separados, envie o link da reserva e combine a chegada na entrada do complexo."
     }
   ],
   "service": {
     "hours": "De quarta a segunda, das 11h às 18h. Fecha às terças. Confirme o atendimento da casa escolhida.",
-    "pricing": "Consulte cada cardápio e confirme com a equipe as condições da reserva e da recreação.",
+    "pricing": "A publicação de verão informa R$ 38 aos fins de semana para crianças de 2 a 12 anos e entrada gratuita para as demais idades. Confirme a recreação e o consumo na reserva.",
     "until": "2027-01-08"
   },
   "sources": [
     "https://fazendinhafloripa.com.br/",
     "https://www.fazendinhafloripa.com.br/cardapio",
-    "https://www.instagram.com/fazendinhafloripa/"
+    "https://www.instagram.com/fazendinhafloripa/",
+    "https://www.fazendinhafloripa.com.br/",
+    "https://linktr.ee/fazendinhafloripa",
+    "https://www.instagram.com/fazendinhafloripa/p/Dha7focDmSp/",
+    "https://www.instagram.com/fazendinhafloripa/reel/DTDBT0ejesZ/"
   ],
   "checked": "2027-01-01",
   "badges": [
@@ -82,6 +100,22 @@
       "credit": "Fazendinha Floripa",
       "rights": "review",
       "hash": "32a8ffd76306c078bdc8a769b02f0ef93f9069466e8c6369880fe15760b8a23a"
+    },
+    {
+      "key": "fazendinha-floripa_9ba533b89aed25",
+      "alt": "Criança ao lado de um porquinho",
+      "source": "https://www.instagram.com/fazendinhafloripa/p/Dha7focDmSp/",
+      "credit": "Fazendinha Floripa · Instagram",
+      "rights": "review",
+      "hash": "9ba533b89aed254e41efd2505da9f7b5c726be78147ebc214b9bedd89c01b17d"
+    },
+    {
+      "key": "fazendinha-floripa_899407bd32dbd1",
+      "alt": "Prato com carne e acompanhamentos",
+      "source": "https://www.instagram.com/fazendinhafloripa/reel/DTDBT0ejesZ/",
+      "credit": "Fazendinha Floripa · Instagram",
+      "rights": "review",
+      "hash": "899407bd32dbd13fdc5022302850c9ad213439cf872b7dff24d1da049784a331"
     },
     {
       "key": "fazendinha-floripa_fb1094b74e53e3",
@@ -138,6 +172,14 @@
       "credit": "Fazendinha Floripa",
       "rights": "review",
       "hash": "434545feb815f83036a36b4b699644324fe52b6648346960bc28180a338c8363"
+    },
+    {
+      "key": "fazendinha-floripa_cb49c5e24e145c",
+      "alt": "Atividade com os personagens da fazendinha",
+      "source": "https://www.fazendinhafloripa.com.br/assets/funfarra-Bjz5OSkl.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "cb49c5e24e145c502aa4e46ae8220e1d72f9074d8d8446ec0c094a1afb4328a0"
     }
   ]
 }

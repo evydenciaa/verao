@@ -1,0 +1,146 @@
+{
+  "id": "karazan",
+  "brand": "karazan",
+  "name": "Karazan e o Castelo Mágico",
+  "city": "Balneário Camboriú",
+  "address": "Av. do Estado Dalmo Vieira, 2000 · Nações",
+  "category": "gastronomia",
+  "site": "https://karazan.com.br/",
+  "links": [
+    {
+      "label": "Reservar sessão",
+      "url": "https://karazan.com.br/"
+    }
+  ],
+  "instagram": "karazaneocastelomagico",
+  "facebook": "",
+  "whatsapp": "5547991797094",
+  "video": "zH8B0WPPMk4",
+  "caption": "Visita ao castelo com Dai Ramos",
+  "videoAuthor": "Portal Radio Cidade",
+  "story": "No salão do Karazan, os filhos podem pedir uma runa de sabor e esperar a pizza chegar. Entre uma rodada e outra, os personagens do castelo aparecem para contar a história.",
+  "title": "À mesa no castelo",
+  "tip": "Mostre o salão aos pequenos antes de escolher a mesa. Se alguém se incomoda com música ou luz forte, pergunte à equipe onde acompanhar o espetáculo com mais tranquilidade.",
+  "note": "Escolha a mesma sessão para o grupo inteiro e confira a tolerância para chegada. Avise a equipe se a família precisar de cadeira infantil.",
+  "tags": [
+    "Crianças",
+    "Coberto"
+  ],
+  "attractions": [
+    "Rodízio de pizzas doces e salgadas",
+    "Portal dos Sonhos",
+    "Encontros com personagens",
+    "Pequenos espetáculos",
+    "Salões temáticos"
+  ],
+  "details": [
+    {
+      "title": "Quem entra no Portal dos Sonhos?",
+      "body": "A área infantil é voltada a crianças de 2 a 9 anos. Para a faixa de 1 a 2 anos, a casa pede a presença de um adulto. Confirme com a monitoria como funciona a entrada dos menores."
+    },
+    {
+      "title": "O que são as runas?",
+      "body": "É o nome das pizzas do rodízio, em versões doces e salgadas. Na tela da mesa, procure as relíquias para escolher acompanhamentos e as poções para encontrar as bebidas."
+    },
+    {
+      "title": "Antes de começar o show",
+      "body": "Peça à equipe uma indicação de quando reunir a família à mesa. Assim as crianças podem brincar no Portal dos Sonhos sem perder a entrada dos personagens."
+    },
+    {
+      "title": "Várias famílias juntas",
+      "body": "O castelo orienta grupos que precisam de links de pagamento individuais a falar com a equipe. Informe o total de adultos e crianças e pergunte se as mesas podem ficar próximas."
+    },
+    {
+      "title": "Lembrança do castelo",
+      "body": "Proponha uma caça aos detalhes do cenário. Procurem os quadros, as estantes e as janelas do castelo e escolham juntos um cantinho para a foto de família."
+    }
+  ],
+  "service": {
+    "hours": "A casa anuncia jantares às 17h45 e às 20h45. Consulte as sessões de almoço e a agenda da data.",
+    "pricing": "O convite inclui o rodízio e as apresentações. Bebidas e serviço são cobrados separadamente. Confira o valor por idade na reserva.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://karazan.com.br/",
+    "https://bc.karazan.com.br/",
+    "https://www.instagram.com/karazaneocastelomagico/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "karazan_22977843c9a4c6",
+      "alt": "Salão do banquete e mesas do castelo",
+      "source": "https://karazan.com.br/galeria/gal12.jpg",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "22977843c9a4c66bb5d94fd1b85bf700c6335dcbf7d06b531154ec3644cd073e"
+    },
+    {
+      "key": "karazan_b75b58b45d6a59",
+      "alt": "Fachada iluminada à noite",
+      "source": "https://karazan.com.br/galeria/gal11.jpg",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "b75b58b45d6a593b09dd9e46914170fa62ab9753325778494e018ad2ad22566d"
+    },
+    {
+      "key": "karazan_9617e90998ed20",
+      "alt": "Livros e arcos no teto do castelo",
+      "source": "https://karazan.com.br/galeria/gal09.jpg",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "9617e90998ed20e83c41f04d30f0ecc0b3bf18121ff6e59ce060cdbc1dacab01"
+    },
+    {
+      "key": "karazan_79f8269ac40f4e",
+      "alt": "Corredor com quadros e arandelas",
+      "source": "https://karazan.com.br/galeria/gal06.jpg",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "79f8269ac40f4ed2575282110b6a6c34a81230eb902d9c4b721ecae7e41740cd"
+    },
+    {
+      "key": "karazan_7d0007ffc59929",
+      "alt": "Janelão do salão",
+      "source": "https://karazan.com.br/galeria/gal10.jpg",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "7d0007ffc59929404b7f7711c90284a8275ee40fe79ec9cf3cb46a5d02425706"
+    },
+    {
+      "key": "karazan_2b0c12533ba1a4",
+      "alt": "Galeria de retratos",
+      "source": "https://karazan.com.br/galeria/gal05.jpg",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "2b0c12533ba1a45ac587ba01b8ba45d447600928a222837f92e602217aa6d9e6"
+    },
+    {
+      "key": "karazan_0ddd5cef2c1ee4",
+      "alt": "Estantes de madeira e poltronas",
+      "source": "https://karazan.com.br/galeria/gal08.jpg",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "0ddd5cef2c1ee45a875b3c5316f826fc7db66f56bd02f2c42bc657a038ad716d"
+    },
+    {
+      "key": "karazan_1e5b9cc86dd1a2",
+      "alt": "Lustre e pinturas no teto",
+      "source": "https://karazan.com.br/galeria/gal07.jpg",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "1e5b9cc86dd1a2c1a7572c48e6dcca2883e7e61404c3f0179ce8471fef7398d6"
+    },
+    {
+      "key": "karazan_f35d41f04c1668",
+      "alt": "Detalhes da janela iluminada",
+      "source": "https://karazan.com.br/galeria/gal04.png",
+      "credit": "Karazan e o Castelo Mágico",
+      "rights": "review",
+      "hash": "f35d41f04c16689c22f8887b3eced91882914ca6da38799c34fbac828278a1bc"
+    }
+  ]
+}

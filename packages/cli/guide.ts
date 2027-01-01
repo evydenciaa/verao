@@ -8,6 +8,7 @@ import { rows } from './research.ts'
 import { catalog, ed, verify, schema, link } from '../schemas/catalog.ts'
 import { inventory, rank, contacts, analyzeVideo } from './research.ts'
 import { draftPhoto, importDraft, importBatch } from './editor.ts'
+import { compareCovers } from './cover-audit.ts'
 import { portfolio } from './portfolio.ts'
 import { hosting } from '../publishing/hosting.ts'
 import { videoCheck } from './video-check.ts'
@@ -66,6 +67,8 @@ async function buildWeb() {
 }
 async function run() {
   mkdirSync(vault, { recursive: true })
+  if (op === 'capas')
+    return compareCovers(id, flag('--anterior') ? get('--anterior') : undefined, flag('--pdf'))
   if (op === 'perfis') return portfolio(id)
   if (op === 'hosting') return hosting()
   if (op === 'doctor') {

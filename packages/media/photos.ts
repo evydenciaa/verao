@@ -1,4 +1,5 @@
 import sharp from 'sharp'
+import { loadBuffer } from 'cheerio'
 import { routes } from '../schemas/routes.ts'
 import { coverForHome, forWeb } from './web-covers.ts'
 import { focus, leadPath, widths, type Shape } from './responsive.ts'
@@ -11,6 +12,7 @@ export const raw = (p: Photo) => vault + '/candidates/' + p.key + '.img'
 export async function fetchPhoto(url: string, hash?: string) {
   const signal = AbortSignal.timeout(20000)
   const embedded = new URL(url).hash === '#inline-jpeg'
+  let post = !!hash && /^(www\.)?instagram\.com$/.test(new URL(url).hostname)
   for (let hop = 0; hop <= 3; hop++) {
     const r = await fetch(await publicURL(url), { redirect: 'manual', signal })
     const to = r.headers.get('location')
@@ -27,6 +29,15 @@ export async function fetchPhoto(url: string, hash?: string) {
       }
       break
     }
+    // Mantemos o link permanente no catálogo. A URL temporária da miniatura nunca vai para o Git.
+    if (post && r.headers.get('content-type')?.startsWith('text/html')) {
+      post = false
+      const $ = loadBuffer(Buffer.from(await r.arrayBuffer()))
+      const preview = $('meta[property="og:image"]').first().attr('content')
+      if (!preview) break
+      url = new URL(preview, url).href
+      continue
+    }
     if (!r.headers.get('content-type')?.startsWith('image/')) break
     return Buffer.from(await r.arrayBuffer())
   }
@@ -35,9 +46,20 @@ export async function fetchPhoto(url: string, hash?: string) {
 export async function source(p: Photo) {
   const path = raw(p)
   if (!existsSync(path)) {
-    const b = await fetchPhoto(p.source, p.hash)
-    if (sha(b) !== p.hash) throw Error('Conteúdo alterado ' + p.key)
-    put(path, b)
+    try {
+      const b = await fetchPhoto(p.source, p.hash)
+      if (sha(b) !== p.hash) throw Error('Conteúdo alterado ' + p.key)
+      put(path, b)
+    } catch (cause) {
+      if (/^(www\.)?instagram\.com$/.test(new URL(p.source).hostname))
+        throw Error(
+          'Foto do Instagram indisponível ou alterada. Restaure o original privado de ' +
+            p.key +
+            ' ou refaça a curadoria.',
+          { cause },
+        )
+      throw cause
+    }
   }
   if (sha(readFileSync(path)) !== p.hash) throw Error('Arquivo modificado ' + p.key)
   return path

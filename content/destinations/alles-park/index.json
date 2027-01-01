@@ -1,0 +1,225 @@
+{
+  "id": "alles-park",
+  "brand": "alles-park",
+  "name": "Alles Park",
+  "city": "Pomerode",
+  "address": "Avenida 21 de Janeiro, 2300 · Centro",
+  "category": "tematicos",
+  "site": "https://allespark.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://allespark.com.br/comprar/"
+    },
+    {
+      "label": "Atrações",
+      "url": "https://allespark.com.br/atracoes"
+    },
+    {
+      "label": "Alimentação",
+      "url": "https://allespark.com.br/alimentacao/"
+    },
+    {
+      "label": "Perguntas frequentes",
+      "url": "https://allespark.com.br/faq/"
+    },
+    {
+      "label": "Como chegar",
+      "url": "https://allespark.com.br/mapa"
+    }
+  ],
+  "instagram": "allespark_pomerode",
+  "facebook": "",
+  "whatsapp": "5547991517270",
+  "video": "HmJw7E2fxPQ",
+  "caption": "Da Vila da Neve aos brinquedos do parque",
+  "videoAuthor": "Lugares que recomendo",
+  "story": "Num mesmo passeio em Pomerode, a família pode brincar na Vila da Neve e espiar a cidade do alto da roda-gigante. O carrossel e a praça de alimentação ficam no caminho.",
+  "title": "Neve em pleno verão",
+  "tip": "Antes de entrar no frio, pergunte quais peças de roupa o parque fornece. Leve meias e uma troca seca para as crianças voltarem a brincar do lado de fora.",
+  "note": "Confira a lista de atrações do seu passaporte. O acesso rápido à Vila da Neve tem regras próprias e não inclui a fila da descida de boia.",
+  "tags": [
+    "Crianças",
+    "Coberto",
+    "Adrenalina"
+  ],
+  "attractions": [
+    "Vila da Neve",
+    "Roda-gigante",
+    "Carrossel e Spielplatz",
+    "Geiser e Fliegl",
+    "Kinderzone",
+    "Puzzle Room",
+    "Essenplatz"
+  ],
+  "details": [
+    {
+      "title": "Começar pelo frio ou pela vista?",
+      "body": "Localize primeiro a entrada da Vila da Neve e confirme como é o acesso da família. Use o intervalo para uma volta no carrossel ou para ver os telhados de Pomerode na roda-gigante."
+    },
+    {
+      "title": "Os irmãos querem coisas diferentes",
+      "body": "Confira se Kinderzone, trenzinho, simulador e Puzzle Room fazem parte da modalidade escolhida. Para reunir a turma depois, combinem um ponto de encontro na vila."
+    },
+    {
+      "title": "Na hora do lanche",
+      "body": "A praça Essenplatz reúne comida típica, lanches e sobremesas. O parque restringe a entrada com alimentos e bebidas, com exceção para restrições alimentares. Combine o caso com a equipe."
+    },
+    {
+      "title": "Onde deixar as coisas",
+      "body": "Há armários para alugar e guarda-calçados em atrações específicas. Separe os agasalhos em uma bolsa para não precisar abrir todas as mochilas antes de entrar na neve."
+    },
+    {
+      "title": "Com o ingresso no celular",
+      "body": "O parque aceita o voucher digital. Salve a tela, separe o documento das crianças e confirme o estacionamento privativo antes de seguir para a entrada."
+    }
+  ],
+  "service": {
+    "hours": "A página de dúvidas e a bio divergem sobre as quartas. Veja o calendário da loja. Em 1º de janeiro, o parque anuncia abertura das 10h30 às 17h30 e atrações das 11h às 17h.",
+    "pricing": "Até 2 anos e 11 meses, entrada gratuita com documento. A partir de 3, consulte o passaporte escolhido. Pacotes Família e Vila da Neve são vendidos online.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://allespark.com.br/",
+    "https://allespark.com.br/atracoes",
+    "https://allespark.com.br/faq",
+    "https://allespark.com.br/alimentacao/",
+    "https://allespark.com.br/nossas-politicas",
+    "https://allespark.com.br/comprar/",
+    "https://allespark.com.br/fliegl/",
+    "https://allespark.com.br/geiser/",
+    "https://allespark.com.br/roda-gigante/",
+    "https://allespark.com.br/spielplatz/",
+    "https://allespark.com.br/karussel/",
+    "https://allespark.com.br/quem-somos",
+    "https://allespark.com.br/zonzo/",
+    "https://www.instagram.com/allespark_pomerode/",
+    "https://www.caasc.org.br/convenio?atividade=2&convenio=8995"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "alles-park_bcb158c109916a",
+      "alt": "Roda-gigante contra o céu azul",
+      "source": "https://allespark.com.br/wp-content/uploads/2024/06/271_WilliamBucholtz__1175-2048x1365.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "bcb158c109916ac10adab5d36ee59dc7cb477483d1537674498a81661f0b4e05"
+    },
+    {
+      "key": "alles-park_10af5fbf764c7f",
+      "alt": "Passeio em família no carrossel",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/07/Sem-Titulo-1Prancheta-10.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "10af5fbf764c7f188931dfd43b81342c9738044bb8b093bd2ee20cb37155aa94"
+    },
+    {
+      "key": "alles-park_415774bf3ed6db",
+      "alt": "Vista da vila ao entardecer",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/10/Prancheta-1.png",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "415774bf3ed6db35eaf7711d6079d779eeb0d77c9514e79df046e9c585586841"
+    },
+    {
+      "key": "alles-park_155a8cdaa46e0a",
+      "alt": "Brinquedo colorido ao lado do pavilhão",
+      "source": "https://allespark.com.br/wp-content/uploads/2024/03/IMG_1269-scaled.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "155a8cdaa46e0a7a79f7c6433e9d7390c42ec3936cae59d377b7b147dbb88e57"
+    },
+    {
+      "key": "alles-park_dc3c0f6fc3391b",
+      "alt": "Atração vista do alto",
+      "source": "https://allespark.com.br/wp-content/uploads/2024/03/dji_fly_20240316_130924_33_1710606807071_photo-scaled.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "dc3c0f6fc3391b4052afed0fe2c794c50f87d130686ceefa82be248f03ec12a5"
+    },
+    {
+      "key": "alles-park_f8b71926744ef0",
+      "alt": "Torre e cavalinhos do carrossel",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/07/Sem-Titulo-1Prancheta-9.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "f8b71926744ef0b74b21600a586db7a5b26de5d96b5ffb88e9bf8e8e4853f3e4"
+    },
+    {
+      "key": "alles-park_68079faf25c261",
+      "alt": "Fonte na área ao ar livre",
+      "source": "https://allespark.com.br/wp-content/uploads/2024/03/geiser.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "68079faf25c261285a1156eb8fc093f47c0083e824ff0b3a8efe70a8729b738d"
+    },
+    {
+      "key": "alles-park_60af9c637e4919",
+      "alt": "Giro do Zonzo",
+      "source": "https://allespark.com.br/wp-content/uploads/2024/03/IMG_1368.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "60af9c637e491915d11e994c511352dc4e4aef32e4dd4b4fa0f8f21aa69855b6"
+    },
+    {
+      "key": "alles-park_09e8c8aad0b31b",
+      "alt": "Cabines da roda-gigante",
+      "source": "https://allespark.com.br/wp-content/uploads/2024/06/270_WilliamBucholtz__1173-scaled.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "09e8c8aad0b31b79820796e7c99d3e6b3bb5747919049b1360f212267068a0f8"
+    },
+    {
+      "key": "alles-park_7f3814c838c38e",
+      "alt": "Taça de sobremesa",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/08/Schornstein-Kneipe-Alles-Park-5.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "7f3814c838c38e75b273994e485aadaf8f27c474215f55d0d801a95e261bd4ad"
+    },
+    {
+      "key": "alles-park_6bf032b34f60a6",
+      "alt": "Salão do Essenplatz",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/08/Schornstein-Kneipe-Alles-Park-16-1024x630.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "6bf032b34f60a6d10119c8e6b57cf3679704a96cebbf5b12d2d10a37be38aa90"
+    },
+    {
+      "key": "alles-park_283e0ecdf5fb3f",
+      "alt": "Lanches na tábua",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/08/Schornstein-Kneipe-Alles-Park-6.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "283e0ecdf5fb3f882d63d790b0e1675bd60c7f37303ff0115a84b1af35503b0c"
+    },
+    {
+      "key": "alles-park_41089bddd0dcbb",
+      "alt": "Fatia de pizza na praça",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/08/Sem-Titulo-1_0000s_0005_IMG_8987.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "41089bddd0dcbbaa890ff4ec4e3be056397f99f99a808265bb9f86a3276da0e7"
+    },
+    {
+      "key": "alles-park_b8b0f430ac5001",
+      "alt": "Fachadas da vila",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/08/Schornstein-Kneipe-Alles-Park-7-1024x630.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "b8b0f430ac5001a1dd46b6e319100849bf13b29dac361cd83cc0774dd7cd3fc6"
+    },
+    {
+      "key": "alles-park_e5aa95256c23fb",
+      "alt": "Kombi amarela na área de alimentação",
+      "source": "https://allespark.com.br/wp-content/uploads/2022/08/Schornstein-Kneipe-Alles-Park-10-1024x630.jpg",
+      "credit": "Alles Park",
+      "rights": "review",
+      "hash": "e5aa95256c23fb8e50a4f36b9b5b5ba453921e2d1f20872115f7c7e8c7dbbbcb"
+    }
+  ]
+}

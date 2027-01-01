@@ -181,7 +181,17 @@ try {
   }))
   assert(position.destination >= position.nav, 'A navegação não pode cobrir a seção')
   await page.goto(url + '/explorar/?cidade=Pomerode&perfil=Natureza')
-  assert.equal(await page.locator('#results article:visible').count(), 1)
+  const nature = edition()
+    .filter((d) => d.city === 'Pomerode' && d.tags.includes('Natureza'))
+    .map((d) => d.id)
+    .sort()
+  assert(nature.includes('zoo-pomerode'))
+  assert.deepEqual(
+    await page
+      .locator('#results article:visible')
+      .evaluateAll((cards) => cards.map((c) => c.dataset.id).sort()),
+    nature,
+  )
   await page.tap('button[aria-label="Remover filtro Natureza"]')
   assert.equal(
     await page.locator('#results article:visible').count(),

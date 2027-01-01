@@ -10,15 +10,23 @@
     {
       "label": "Comprar ingresso",
       "url": "https://loja.zoopomerode.com.br/"
+    },
+    {
+      "label": "Bem-estar animal",
+      "url": "https://www.zoopomerode.com.br/bem-estar.php"
+    },
+    {
+      "label": "Contatos",
+      "url": "https://www.zoopomerode.com.br/contato.php"
     }
   ],
-  "instagram": "",
+  "instagram": "zoopomerode",
   "facebook": "ZoologicoPomerode",
   "whatsapp": "5547997501211",
   "video": "_6BKhOJloe4",
   "caption": "Um passeio pelo Zoo Pomerode",
   "videoAuthor": "Beatriz Fontana",
-  "story": "O passeio pelo bioparque, no centro de Pomerode, aproxima as crianças dos projetos de conservação. Vale observar o que cada animal faz antes de procurar a placa com seu nome.",
+  "story": "Em Pomerode, que tal trocar a lista de bichos por uma pergunta? Comecem pelo bico do tucano, observem como ele pega a comida e procurem outra ave que se alimenta de um jeito diferente.",
   "title": "Um olhar de naturalista",
   "tip": "Escolham no mapa os recintos que mais chamam a atenção. Durante o percurso, comparem bicos, patas e pelagens. Que pistas dão sobre a alimentação de cada espécie?",
   "note": "A entrada fica na Rua Hermann Weege. O segundo estacionamento fica na Rua dos Imigrantes, 250. Se quiserem combinar com a Vila Encantada, reservem tempo para uma pausa.",
@@ -28,9 +36,10 @@
     "Crianças"
   ],
   "attractions": [
-    "Observação de animais",
+    "Tucanos e outras aves",
+    "Recintos dos felinos",
     "Educação ambiental",
-    "Projetos de conservação",
+    "Conservação e bem-estar animal",
     "Cinema 7D"
   ],
   "details": [
@@ -52,12 +61,22 @@
     {
       "title": "Para combinar com a Vila",
       "body": "O segundo estacionamento fica na Rua dos Imigrantes, 250. Marque o ponto de retorno no celular antes de seguir a pé e reserve tempo para o lanche entre os dois passeios."
+    },
+    {
+      "title": "O bico do tucano-toco",
+      "body": "O Zoo explica que a alimentação do tucano-toco é composta principalmente por frutos. Procurem o formato do bico e observem como a ave move a cabeça. Deixem a alimentação para os cuidadores."
+    },
+    {
+      "title": "O que é enriquecimento ambiental?",
+      "body": "É uma das frentes de bem-estar apresentadas pelo Zoo, ao lado de nutrição e medicina preventiva. Perguntem à equipe quais recursos estimulam os animais a explorar o ambiente.",
+      "author": "luany wendland",
+      "video": "RuIulO6gXis"
     }
   ],
   "service": {
     "hours": "Todos os dias, das 8h às 18h. Confirme a última entrada em feriados.",
     "pricing": "Consulte a loja do Zoo para ingressos e condições de meia-entrada. Verifique o acesso ao cinema separadamente.",
-    "until": "2027-01-07"
+    "until": "2027-01-08"
   },
   "sources": [
     "https://www.zoopomerode.com.br/",
@@ -66,7 +85,14 @@
     "https://visitepomerode.com.br/pomerode/zoo-pomerode/",
     "https://www.zoopomerode.com.br/educacao.php",
     "https://www.zoopomerode.com.br/bem-estar.php",
-    "https://www.zoopomerode.com.br/animais.php"
+    "https://www.zoopomerode.com.br/animais.php",
+    "https://www.zoopomerode.com.br/contato.php",
+    "https://www.zoopomerode.com.br/arca-de-noe.php",
+    "https://loja.zoopomerode.com.br/",
+    "https://www.instagram.com/zoopomerode/",
+    "https://www.instagram.com/zoopomerode/p/DhppSTwqzzZ/",
+    "https://www.instagram.com/zoopomerode/p/Dhh645Gst58/",
+    "https://www.instagram.com/zoopomerode/reel/DhVLK2VRRXG/"
   ],
   "checked": "2027-01-01",
   "badges": [
@@ -88,6 +114,22 @@
       "credit": "Visite Pomerode",
       "rights": "review",
       "hash": "8f05573328cdb9440bd8eeb1fee2a41fe9ecbf7b9798831c00fba249f58cf5bb"
+    },
+    {
+      "key": "zoo-pomerode_a57f5f68972fbf",
+      "alt": "Tucano-toco em um galho",
+      "source": "https://www.instagram.com/zoopomerode/p/Dhh645Gst58/",
+      "credit": "Zoo Pomerode · Instagram",
+      "rights": "review",
+      "hash": "a57f5f68972fbf5e0964acae907c8aa89b1fae3f5923150ef42b908e0c9bf9ec"
+    },
+    {
+      "key": "zoo-pomerode_821ce3789bd3c3",
+      "alt": "Detalhes do bico do tucano entre as folhas",
+      "source": "https://www.instagram.com/zoopomerode/p/DhppSTwqzzZ/",
+      "credit": "Zoo Pomerode · Instagram",
+      "rights": "review",
+      "hash": "821ce3789bd3c33395f754a55e19390c69a9e60db1db4acc50431578bf571d78"
     },
     {
       "key": "zoo-pomerode_886a317f3c9236",
@@ -136,6 +178,14 @@
       "credit": "Zoo Pomerode",
       "rights": "review",
       "hash": "ac06f86aced517de8ae75424bda4e8321e2601141dc5e53d389bdc424b52cdbc"
+    },
+    {
+      "key": "zoo-pomerode_98c0e3b4d88dab",
+      "alt": "Araras junto ao recinto",
+      "source": "https://www.instagram.com/zoopomerode/reel/DhVLK2VRRXG/",
+      "credit": "Zoo Pomerode · Instagram",
+      "rights": "review",
+      "hash": "98c0e3b4d88dab2513ccb41acc0fa60dde27bb2c93ca7686ef4ce8537df29d41"
     }
   ]
 }

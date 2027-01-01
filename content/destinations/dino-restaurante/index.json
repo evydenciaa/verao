@@ -1,0 +1,150 @@
+{
+  "id": "dino-restaurante",
+  "brand": "dino-restaurante",
+  "name": "Dino Restaurante Floripa",
+  "city": "Florianópolis",
+  "address": "Rodovia de Acesso ao Aeroporto, 6200 · Carianos",
+  "category": "gastronomia",
+  "site": "https://dinorestaurante.com.br/",
+  "links": [
+    {
+      "label": "Reservar mesa",
+      "url": "https://dguests.com/dinofloripa"
+    },
+    {
+      "label": "Ver cardápio",
+      "url": "https://dguests.com/cardapio/dinofloripa"
+    }
+  ],
+  "instagram": "dinofloripa",
+  "facebook": "dinorestauranteoficial",
+  "whatsapp": "554888667759",
+  "video": "jtA2F60TD90",
+  "caption": "Por dentro do Dino de Florianópolis",
+  "videoAuthor": "Hewyllann Melo",
+  "story": "No aeroporto de Florianópolis, a parada para almoçar também pode ter escalada no brinquedão e encontro com dinossauros. Há uma área para bebês e outra para a turma maior.",
+  "title": "À espera dos dinossauros",
+  "tip": "Se houver voo no roteiro, defina a hora de voltar ao terminal antes da brincadeira. Considere o tempo de espera pela mesa e pelo pedido.",
+  "note": "Na reserva, selecione Dino Floripa. Confirme o tamanho do brinquedão com as crianças e leve um adulto para acompanhar os menores na área baby.",
+  "tags": [
+    "Crianças",
+    "Coberto"
+  ],
+  "attractions": [
+    "Área baby",
+    "Brinquedão em vários níveis",
+    "Ambiente de dinossauros",
+    "Cardápio digital",
+    "Aniversários e confraternizações"
+  ],
+  "details": [
+    {
+      "title": "As duas áreas infantis",
+      "body": "O espaço baby recebe crianças de até 3 anos acompanhadas por um responsável. O brinquedão atende a faixa de 3 a 8 anos, com altura máxima de 1,30 m. Confira a orientação ao chegar."
+    },
+    {
+      "title": "Antes ou depois do voo?",
+      "body": "Quem vai buscar parentes pode combinar o encontro no restaurante depois do desembarque. Para uma refeição antes de viajar, reserve tempo para bagagem e deslocamento até o portão."
+    },
+    {
+      "title": "Chegada sem reserva",
+      "body": "A unidade também atende por ordem de chegada, conforme as mesas disponíveis depois das reservas. Pergunte pela espera antes de levar os pequenos aos brinquedos."
+    },
+    {
+      "title": "O que pedir",
+      "body": "Abra o cardápio da unidade de Florianópolis. Veja com a equipe quais pratos podem ser divididos e confirme os ingredientes se houver restrição alimentar."
+    },
+    {
+      "title": "Uma turma grande",
+      "body": "Para confraternizações com mais de 20 pessoas, consulte o atendimento da unidade. Confira se a taxa gera crédito para a refeição e quais crianças entram na contagem."
+    }
+  ],
+  "service": {
+    "hours": "A unidade Floripa Airport informa atendimento diário das 11h às 23h. Veja os horários disponíveis para reserva.",
+    "pricing": "Consulte os pratos no cardápio digital da unidade. Grupos com mais de 20 pessoas têm regras próprias de reserva e crédito.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://dinorestaurante.com.br/",
+    "https://dguests.com/dinofloripa",
+    "https://linkbio.co/dinorestaurante",
+    "https://linkbio.co/dinofloripa",
+    "https://www.instagram.com/dinofloripa/",
+    "https://www.instagram.com/dinofloripa/p/De13RCoHCAo/",
+    "https://www.instagram.com/dinofloripa/p/DefIkAHiR2z/",
+    "https://www.instagram.com/dinofloripa/p/DcgkgrflJ2F/",
+    "https://www.instagram.com/dinofloripa/p/Dai2XHQDzO3/",
+    "https://www.instagram.com/dinofloripa/p/DaDtIqolp-e/",
+    "https://www.instagram.com/dinofloripa/p/DZqUxTDE-Z4/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "dino-restaurante_eedc6d99a9203e",
+      "alt": "Brinquedão iluminado com passarelas coloridas",
+      "source": "https://images.builderservices.io/s/cdn/v1.0/i/m?url=https%3A%2F%2Fstorage.googleapis.com%2Fproduction-hostgator-brasil-v1-0-0%2F650%2F1066650%2FCov4jDFJ%2F8a52e976c19c46adb5e5ec45272e50ac&methods=resize%2C2000%2C5000",
+      "credit": "Dino Restaurante Floripa",
+      "rights": "review",
+      "hash": "eedc6d99a9203ee9a47e8405e04dc0a4fc9fb93a35f2e74b1e9b0e9e963f6254"
+    },
+    {
+      "key": "dino-restaurante_d12988591c7dc3",
+      "alt": "Dinossauro e efeito de fumaça à mesa",
+      "source": "https://www.instagram.com/dinofloripa/p/DZqUxTDE-Z4/",
+      "credit": "Dino Restaurante Floripa · Instagram",
+      "rights": "review",
+      "hash": "d12988591c7dc3b47d1f3aad723da8abadf5fcb84e8ca41e9cfb788464a635d3"
+    },
+    {
+      "key": "dino-restaurante_0efc2076de01e2",
+      "alt": "Prato com fritas junto à folhagem",
+      "source": "https://www.instagram.com/dinofloripa/p/De13RCoHCAo/",
+      "credit": "Dino Restaurante Floripa · Instagram",
+      "rights": "review",
+      "hash": "0efc2076de01e24e1ffd7d3787288ee92a488c4f69133776cc48d8885acfb73d"
+    },
+    {
+      "key": "dino-restaurante_b76ad62c741e1d",
+      "alt": "Sanduíche da casa servido com batatas",
+      "source": "https://bio.linkcdn.cc/upload/2025051016/174689591885560317.jpg",
+      "credit": "Dino Restaurante Floripa",
+      "rights": "review",
+      "hash": "b76ad62c741e1d0008eefc4cbf86182b9d7d9946e2353044822e43c6fdc99723"
+    },
+    {
+      "key": "dino-restaurante_fd4b26858cf000",
+      "alt": "Sobremesa com chocolate",
+      "source": "https://www.instagram.com/dinofloripa/p/DefIkAHiR2z/",
+      "credit": "Dino Restaurante Floripa · Instagram",
+      "rights": "review",
+      "hash": "fd4b26858cf0003d41b266e8f7df868db97a3abf942f366e3599b63eb4be6283"
+    },
+    {
+      "key": "dino-restaurante_cfd2e1447a0471",
+      "alt": "Prato com carne e acompanhamento",
+      "source": "https://www.instagram.com/dinofloripa/p/DcgkgrflJ2F/",
+      "credit": "Dino Restaurante Floripa · Instagram",
+      "rights": "review",
+      "hash": "cfd2e1447a047113fa75c26fc54de251e0c96542df31969243d308741e520e75"
+    },
+    {
+      "key": "dino-restaurante_0d816d3e649c63",
+      "alt": "Porção com limão e molhos",
+      "source": "https://www.instagram.com/dinofloripa/p/DaDtIqolp-e/",
+      "credit": "Dino Restaurante Floripa · Instagram",
+      "rights": "review",
+      "hash": "0d816d3e649c63dd12f0797623119776782629c5dad382b678b14af711731bf2"
+    },
+    {
+      "key": "dino-restaurante_5ebf0ff2bd14fa",
+      "alt": "Carne na brasa",
+      "source": "https://www.instagram.com/dinofloripa/p/Dai2XHQDzO3/",
+      "credit": "Dino Restaurante Floripa · Instagram",
+      "rights": "review",
+      "hash": "5ebf0ff2bd14fad558c5f18f5d1511843338cc71886b275eeb7a7c67649f6a98"
+    }
+  ]
+}

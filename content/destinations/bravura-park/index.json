@@ -10,6 +10,14 @@
     {
       "label": "Ver passaportes",
       "url": "https://bravurapark.com.br/ingressos"
+    },
+    {
+      "label": "Regras e atrações",
+      "url": "https://bravurapark.com.br/atracoes"
+    },
+    {
+      "label": "Sobre o parque",
+      "url": "https://bravurapark.com.br/o-parque"
     }
   ],
   "instagram": "bravurapark",
@@ -18,8 +26,8 @@
   "video": "xVlklcAGQrs",
   "caption": "Conheça o Bravura Park",
   "videoAuthor": "Novos Horizontes por Peterson e Amanda",
-  "story": "O tamanho dos veículos chama atenção logo de perto. Em Tijucas, o acervo militar divide o passeio com atividades de aventura como tirolesa e arvorismo.",
-  "title": "Aventura sobre rodas",
+  "story": "Em Tijucas, escolham uma viatura para procurar no museu e comparem seu tamanho com os blindados do lado de fora. Para os pequenos há outra escala de aventura no Mundo do Dudinha.",
+  "title": "Do museu ao aerobarco",
   "tip": "Antes de escolher o passaporte, faça uma lista das atividades que cada pessoa quer experimentar. A visita ao museu pode ser o ponto de encontro entre uma aventura e outra.",
   "note": "Compare os pacotes e as atividades que têm limite de idade ou estatura. Confirme as regras para crianças pequenas e o custo do estacionamento.",
   "tags": [
@@ -51,19 +59,34 @@
     {
       "title": "Patrulha na água",
       "body": "O aerobarco exige colete e altura mínima de 1,20 m. Menores de 12 anos vão acompanhados. Consulte a distribuição nos bancos e os limites de peso com a equipe."
+    },
+    {
+      "title": "Mundo do Dudinha",
+      "body": "A partir de 3 anos há atividades como o miniblindado e o arvorismo infantil. Verifique a altura máxima de cada equipamento. Crianças não podem ir no colo nas atividades nem nos veículos."
+    },
+    {
+      "title": "Na mochila do bebê",
+      "body": "O parque permite a entrada de mamadeiras e papinhas. Há fraldário e banheiros adaptados. Combine uma pausa no museu se o grupo se dividir nas atividades ao ar livre."
+    },
+    {
+      "title": "Se o tempo mudar",
+      "body": "O aerobarco, a escalada e outras atividades ao ar livre podem parar por segurança. Consulte a equipe sobre o funcionamento e as regras de retorno em caso de suspensão.",
+      "author": "Ledaux",
+      "video": "yyFLsA5jgI0"
     }
   ],
   "service": {
     "hours": "Em dias de abertura, 10h às 18h durante a semana e até 19h no fim de semana. Atenção às exceções no calendário de férias, inclusive 31/12 e 01/01.",
     "pricing": "Referência online da Missão Recruta, R$ 58 adulto e R$ 29 infantil. Verifique regras e data.",
-    "until": "2027-01-07"
+    "until": "2027-01-08"
   },
   "sources": [
     "https://bravurapark.com.br/",
     "https://bravurapark.com.br/ingressos",
     "https://bravurapark.com.br/atracoes",
     "https://bravurapark.com.br/o-parque",
-    "https://www.instagram.com/bravurapark/"
+    "https://www.instagram.com/bravurapark/",
+    "https://bravurapark.com.br/BIO"
   ],
   "checked": "2027-01-01",
   "badges": [
@@ -85,6 +108,22 @@
       "credit": "Bravura Park",
       "rights": "review",
       "hash": "294b6fc4657fc4da9f46fd816ee5c0528bd205157894d2b3034f1aeeecd115c9"
+    },
+    {
+      "key": "bravura-park_639bc35f416b20",
+      "alt": "Aerobarco contornando a margem",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/aerobarco-2.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "639bc35f416b2068b257ec435af9ba324b24bdb0ea9196c63e4b74e21c005b8d"
+    },
+    {
+      "key": "bravura-park_13519fb7eb50bf",
+      "alt": "Passageiros no aerobarco",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/aerobarco-1.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "13519fb7eb50bf19a04534bab0a5e917875923bb7a73982106048c8868dec145"
     },
     {
       "key": "bravura-park_6a6f42b24a7c68",
@@ -189,6 +228,38 @@
       "credit": "Bravura Park",
       "rights": "review",
       "hash": "4bfc276fb186d377d68f30c1698147fd328198e031b00c50a3dc9d2e40585fea"
+    },
+    {
+      "key": "bravura-park_c915b6358b368c",
+      "alt": "Paredão de escalada",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/escalada-2-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "c915b6358b368c8102f2d4b828b26198b59e190c748b7b3cad7500cde8ef5b09"
+    },
+    {
+      "key": "bravura-park_c418c696abb960",
+      "alt": "Estrutura suspensa do circuito infantil",
+      "source": "https://www.instagram.com/bravurapark/reel/DhnfkjWzl9y/",
+      "credit": "Bravura Park · Instagram",
+      "rights": "review",
+      "hash": "c418c696abb9607c2dd0e46b1d83928cd8823d17a19ad9da0a13d1d4de1edb3a"
+    },
+    {
+      "key": "bravura-park_a5bfef6a43427b",
+      "alt": "Silhueta do aerobarco na água",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/aerobarco-5.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "a5bfef6a43427bdd3a6efe63d8c9dac03d70c0064c657aeeeb6413be2b9cc929"
+    },
+    {
+      "key": "bravura-park_d5c94f149e86cb",
+      "alt": "Equipe junto à torre de atividades",
+      "source": "https://www.instagram.com/bravurapark/reel/Dhl21RNytxV/",
+      "credit": "Bravura Park · Instagram",
+      "rights": "review",
+      "hash": "d5c94f149e86cb42f5013779d57823867464411eda08b0048a1d6d845c041d49"
     }
   ]
 }

@@ -41,19 +41,6 @@ export function photographs(d: Place, park: boolean) {
   const rank = (p: Photo) => preferred.indexOf(p.hash.slice(0, 6)) + 1 || (p === lead ? 10 : 20)
   return [...d.photos].sort((a, b) => rank(a) - rank(b)).slice(0, (d.details?.length || 0) >= 4 ? 6 : 4)
 }
-export function coverFor(d: Place, park: boolean, profile: boolean) {
-  // Algumas capas pedem uma cena diferente da abertura da matéria.
-  const prefs: Record<string, string> = park
-    ? { multiparque: '9f5181', 'agua-show-park': '60bf62' }
-    : {
-        multiparque: 'cb603c',
-        'casarao-do-vale': '9163a8',
-        'vale-das-pedras': '576ac8',
-        'fazendinha-floripa': 'd05d42',
-      }
-  const id = profile ? prefs[d.id] : undefined
-  return d.photos.find((p) => id && p.hash.startsWith(id)) || d.photos[0]
-}
 export const wave = (
   shade: string,
 ) => `<svg class="shore" preserveAspectRatio="none" viewBox="0 0 360 55" width="360" height="55" aria-hidden="true">
@@ -61,11 +48,6 @@ export const wave = (
 <path fill="#0087b8" d="M0 23C141 79 223 -14 360 34V56H0Z"/>
 <path fill="none" stroke="white" stroke-width="1.6" d="M0 17C112 76 254 -19 360 29"/>
 <path fill="${shade}" d="M0 37C112 69 226 -4 360 41V56H0Z"/></svg>`
-export const underline =
-  '<svg class="flourish" viewBox="0 0 188 11" width="188" height="11"><path fill="#ffcb16" d="M1 8 Q91 -6 187 6Q189 7 184 8 Q102 4 5 11Z"/></svg>'
-export const rays =
-  '<svg class="rays" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffda35"/><circle cx="50" cy="50" r="40" fill="none" stroke="#c48301" stroke-width=".6" stroke-dasharray="1 3"/></svg>'
-
 // Distribui os itens uniformemente para nunca deixar uma última página com um só item por acidente.
 export function batches<T>(items: T[], max: number) {
   const count = Math.ceil(items.length / max)

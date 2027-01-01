@@ -18,6 +18,10 @@
     {
       "label": "Dúvidas frequentes",
       "url": "https://saltodasaguas.com.br/duvidas-frequentes/"
+    },
+    {
+      "label": "Onde comer",
+      "url": "https://saltodasaguas.com.br/alimentacao/"
     }
   ],
   "instagram": "saltodasaguas",
@@ -28,7 +32,7 @@
   "videoAuthor": "Restaurante Salto das Águas",
   "story": "No Saltinho, a missão começa no convés do Navio Pirata. Depois de procurar o tesouro, a turma pode escolher entre o circuito de boias, os toboáguas e uma caminhada até a cascata.",
   "title": "Um navio na serra",
-  "tip": "Comecem pelo navio e combinem onde se encontrar depois das descidas. Se os pequenos ficarem no Estreito do Náufrago, mantenha um adulto por perto.",
+  "tip": "No Acqua Boat, duas pessoas podem descer na mesma boia. Verifique as regras com o monitor e guarde um calçado para mudar de cenário na trilha da cascata.",
   "note": "A conexão de celular pode falhar. Salve os ingressos e o caminho antes da viagem. Consulte as regras de alimentação e de trajes.",
   "tags": [
     "Crianças",
@@ -73,6 +77,16 @@
     {
       "title": "Se decidirem dormir na região",
       "body": "O parque não oferece pernoite. Veja as opções de pousadas indicadas no site e confira a distância pela estrada até a entrada."
+    },
+    {
+      "title": "O que muda no Vertigem",
+      "body": "O parque informa queda de 42 metros e restringe a descida a maiores de 18 anos, com limite de 90 kg e uso obrigatório de camiseta. A operação tem programação própria. Confirme todas as condições com o monitor."
+    },
+    {
+      "title": "Uma descida em dupla",
+      "body": "O Acqua Boat usa boias para duas pessoas. Consulte a equipe sobre os critérios de embarque e combine onde esperar os demais assim que sair da água.",
+      "author": "joaoparaiba",
+      "video": "tdJHXv0QtcE"
     }
   ],
   "service": {
@@ -111,6 +125,22 @@
       "credit": "Parque Aquático Salto das Águas",
       "rights": "review",
       "hash": "f9a168035aeb784793c5149baa14301294057f487bbf2991b1a2ebfd0d258a7f"
+    },
+    {
+      "key": "salto-das-aguas_261046bf256368",
+      "alt": "Águia no alto do toboágua",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-b90a5124-26bf4.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "261046bf256368fe730a0915a0789cb2cd534c1d969b8a92ef7c819d78890e7f"
+    },
+    {
+      "key": "salto-das-aguas_7e5b45eaecfc95",
+      "alt": "Descida pelo túnel azul",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-salto-das-guas-167-e4520.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "7e5b45eaecfc95989e1b62c6d2ecd47d4d455c99f0752ede9bdc1f8094ab7333"
     },
     {
       "key": "salto-das-aguas_86d3cda29cb16f",
@@ -223,6 +253,38 @@
       "credit": "Parque Aquático Salto das Águas",
       "rights": "review",
       "hash": "6886903cf0117d1d0990d6826179b48a3aa1747cb924cac08c8db3b607c317d2"
+    },
+    {
+      "key": "salto-das-aguas_dbacfea34606e9",
+      "alt": "Chegada à piscina sob a serpente",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-b90a5409-d4509.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "dbacfea34606e914a2984d0de4c6b0d8d5543638fac651c2c95494be94fddbce"
+    },
+    {
+      "key": "salto-das-aguas_658f24eaab52d3",
+      "alt": "Pastéis da lanchonete",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-alimentacao-1-1156x600-23a5c.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "658f24eaab52d38004923199ec0eff4b9f9b6531694173954ee96f7b006f0981"
+    },
+    {
+      "key": "salto-das-aguas_40ff643c367f21",
+      "alt": "Piscina junto aos quiosques",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-alimentacao-5-1156x600-83f35.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "40ff643c367f219606975a5cc9d9876cb144837299105d568cbadba4544d9b18"
+    },
+    {
+      "key": "salto-das-aguas_4b4f30d314d0b1",
+      "alt": "Entrada de uma das pistas",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-gopr0717-98a1e.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "4b4f30d314d0b1a873720ccbedacb2749d04b87dadcaee7ac9401a8cd45a17c0"
     }
   ]
 }

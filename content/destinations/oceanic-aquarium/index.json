@@ -14,6 +14,14 @@
     {
       "label": "Mapa do aquário",
       "url": "https://www.oceanicaquarium.com.br/explore-aquario"
+    },
+    {
+      "label": "Contato do aquário",
+      "url": "https://www.oceanicaquarium.com.br/contato"
+    },
+    {
+      "label": "Conhecer o aquário",
+      "url": "https://www.oceanicaquarium.com.br/sobre-aquario"
     }
   ],
   "instagram": "oceanicaquarium",
@@ -22,7 +30,7 @@
   "video": "86qVkUo_eZY",
   "caption": "Um passeio pelos ambientes do aquário",
   "videoAuthor": "Oceanic Aquarium",
-  "story": "Na Barra Sul, dá para acompanhar o nado das lontras e observar os tubarões pelo vidro. Os ambientes de água doce e salgada rendem um passeio abrigado quando o tempo vira.",
+  "story": "Na Barra Sul, a caminhada passa por mais de 30 habitats. Da água doce à plataforma oceânica, o desafio é descobrir como a lontra, o pinguim e o tubarão se movimentam na água.",
   "title": "Do rio ao fundo do mar",
   "tip": "Escolham dois nadadores, como a lontra e o pinguim. Observem como cada um muda de direção na água e que parte do corpo usa para acelerar.",
   "note": "Compare o ingresso do aquário com o passaporte de várias atrações. Confira quais passeios entram no pacote e se há tempo para todos.",
@@ -56,12 +64,26 @@
     {
       "title": "O que fazer depois",
       "body": "Se o grupo pretende visitar outras atrações de Balneário Camboriú, compare as opções de passaporte. Confira se o percurso até a próxima parada cabe no dia dos pequenos."
+    },
+    {
+      "title": "A lancheira da lontra",
+      "body": "O aquário compartilhou imagens da alimentação das lontras. Observem como usam as patas para segurar a comida e comparem com o jeito de nadar. A atividade dos animais varia ao longo da visita."
+    },
+    {
+      "title": "Entre um tanque e outro",
+      "body": "O aquário apresenta mais de 170 espécies. Para não apressar os pequenos, deixe cada pessoa escolher um ambiente onde o grupo vai ficar mais tempo. O mapa ajuda a encontrá-lo.",
+      "author": "Turistando com Luiz",
+      "video": "GCq6z0AZVqU"
+    },
+    {
+      "title": "Um grupo da escola",
+      "body": "O Grupo Oceanic atende visitas escolares. Consulte o setor de escolas sobre os objetivos da turma, o tamanho do grupo e as opções de visita guiada antes de montar o roteiro."
     }
   ],
   "service": {
     "hours": "Diariamente, das 8h às 21h. A página principal indica última entrada às 20h. Confirme antes de sair.",
     "pricing": "A loja separa ingresso individual, meia-entrada e passaporte. Confira os valores do dia e a documentação exigida.",
-    "until": "2027-01-07"
+    "until": "2027-01-08"
   },
   "sources": [
     "https://www.oceanicaquarium.com.br/",
@@ -69,7 +91,11 @@
     "https://www.oceanicaquarium.com.br/sobre-aquario",
     "https://www.oceanicaquarium.com.br/explore-aquario",
     "https://www.oceanicaquarium.com.br/faq",
-    "https://www.instagram.com/oceanicaquarium/"
+    "https://www.instagram.com/oceanicaquarium/",
+    "https://www.oceanicaquarium.com.br/contato",
+    "https://www.oceanicaquarium.com.br/visitas-escolares",
+    "https://linktr.ee/oceanicaquariumbc",
+    "https://www.instagram.com/oceanicaquarium/p/DgKweaDjNIu/"
   ],
   "checked": "2027-01-01",
   "badges": [
@@ -91,6 +117,14 @@
       "credit": "Oceanic Aquarium",
       "rights": "review",
       "hash": "4114b91dff625f958526e9b4aacc4302a201b51908f76d28bb4802142eb8ac3b"
+    },
+    {
+      "key": "oceanic-aquarium_0d00e717634949",
+      "alt": "Lontra segura o alimento com as patas",
+      "source": "https://www.instagram.com/oceanicaquarium/p/DgKweaDjNIu/",
+      "credit": "Oceanic Aquarium · Instagram",
+      "rights": "review",
+      "hash": "0d00e717634949af3a6a1137a3252cd01e52443cdb27876f49dd251712d5561c"
     },
     {
       "key": "oceanic-aquarium_657618f86b01b2",

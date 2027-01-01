@@ -1,0 +1,169 @@
+{
+  "id": "ponto-com-pizza",
+  "brand": "ponto-com-pizza",
+  "name": "Pontocom Pizza",
+  "city": "Balneário Camboriú",
+  "address": "Avenida do Estado Dalmo Vieira, 2263 · Centro",
+  "category": "gastronomia",
+  "site": "https://pontocompizza.com.br/",
+  "links": [
+    {
+      "label": "Reservar mesa",
+      "url": "https://pontocompizza.com.br/reservas/"
+    },
+    {
+      "label": "Cardápio",
+      "url": "https://pontocompizza.com.br/cardapio/"
+    },
+    {
+      "label": "Dúvidas",
+      "url": "https://pontocompizza.com.br/duvidas/"
+    }
+  ],
+  "instagram": "pontocompizza",
+  "facebook": "pontocompizzabc",
+  "whatsapp": "",
+  "video": "a7CwaAYXBYM",
+  "caption": "Uma noite de rodízio na Pontocom",
+  "videoAuthor": "VooVisu",
+  "story": "Em Balneário Camboriú, as pizzas chegam à mesa enquanto os menores exploram a casinha e os brinquedos. Deixem um lugar no prato para a rodada de sabores doces.",
+  "title": "Uma fatia de cada vez",
+  "tip": "O espaço infantil tem uma programação de atendimento própria. Pergunte onde ele fica e combinem um sinal para voltar à mesa quando chegar a pizza preferida.",
+  "note": "As reservas são feitas no site. A casa orienta todos os convidados a chegarem juntos e trabalha com uma tolerância curta para atrasos.",
+  "tags": [
+    "Crianças",
+    "Coberto"
+  ],
+  "attractions": [
+    "Rodízio de pizzas",
+    "Sabores doces e salgados",
+    "Espaço kids com monitora",
+    "Jogos e brinquedos",
+    "Salão climatizado"
+  ],
+  "details": [
+    {
+      "title": "Quem acompanha a brincadeira?",
+      "body": "O espaço kids tem monitora, jogos, brinquedos e TV. Antes de levar os menores, consulte a faixa de idade e como a equipe chama o responsável quando a criança pede para voltar."
+    },
+    {
+      "title": "Rodízio em família",
+      "body": "Cada um pode escolher uma fatia diferente para começar. No cardápio, procurem uma combinação nova para provar juntos e perguntem quais sobremesas circulam pelo salão."
+    },
+    {
+      "title": "Como reservar",
+      "body": "A pizzaria faz a reserva pelo formulário do site, conforme disponibilidade. Aguarde a confirmação antes de sair. Combine com os convidados um encontro na entrada."
+    },
+    {
+      "title": "Estrutura da casa",
+      "body": "A Pontocom informa sala de espera, ambiente climatizado e estacionamento. Pergunte pela entrada dos veículos na avenida e pelo caminho mais curto até a mesa com carrinho de bebê."
+    },
+    {
+      "title": "Aniversário no rodízio",
+      "body": "Consulte as regras para o aniversariante no site e confirme a quantidade de acompanhantes necessária. Inclua as crianças ao informar o tamanho do grupo."
+    }
+  ],
+  "service": {
+    "hours": "Domingo a quinta, das 18h30 às 23h. Sexta e sábado, das 18h30 à meia-noite. Área kids das 19h às 22h30. Reservas online até as 17h.",
+    "pricing": "Integral R$ 149,90. De 6 a 9 anos, R$ 79,90. De 10 a 11, R$ 99,90. Até 5 anos, cortesia com um adulto pagante por criança. Confira a tabela da data.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://pontocompizza.com.br/",
+    "https://pontocompizza.com.br/sobre/",
+    "https://pontocompizza.com.br/cardapio/",
+    "https://pontocompizza.com.br/duvidas/",
+    "https://pontocompizza.com.br/reservas/",
+    "https://www.instagram.com/pontocompizza/",
+    "https://www.instagram.com/pontocompizza/p/DhGtlm_TY_b/",
+    "https://www.instagram.com/pontocompizza/reel/Dg_JbHqoQsE/",
+    "https://www.instagram.com/pontocompizza/p/DgyUPfDIFDz/",
+    "https://www.instagram.com/pontocompizza/p/DgtEV4GtSHY/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "ponto-com-pizza_615afcbb584c52",
+      "alt": "Pizza com tomates e folhas de manjericão",
+      "source": "https://www.instagram.com/pontocompizza/p/DgtEV4GtSHY/",
+      "credit": "Pontocom Pizza · Instagram",
+      "rights": "review",
+      "hash": "615afcbb584c52942b0b5d1f1e39ad093b68a18e7f04173da2ddc963abaf7a91"
+    },
+    {
+      "key": "ponto-com-pizza_bf39311705e90c",
+      "alt": "Mural e salão da pizzaria",
+      "source": "https://pontocompizza.com.br/wp-content/uploads/2022/05/Sobre-3.png",
+      "credit": "Pontocom Pizza",
+      "rights": "review",
+      "hash": "bf39311705e90ca3a22e7c99469239c06991c84db431fab1d4bef2a92e3f9cdf"
+    },
+    {
+      "key": "ponto-com-pizza_b369d456420d84",
+      "alt": "Amigos à mesa no rodízio",
+      "source": "https://www.instagram.com/pontocompizza/p/DhGtlm_TY_b/",
+      "credit": "Pontocom Pizza · Instagram",
+      "rights": "review",
+      "hash": "b369d456420d84df2506f8ff1d31a5b2a05aa8460cfd30ac75ce70039a799e17"
+    },
+    {
+      "key": "ponto-com-pizza_a8715613653e70",
+      "alt": "Casinha na área infantil",
+      "source": "https://pontocompizza.com.br/wp-content/uploads/2022/08/Area-Kids-2.png",
+      "credit": "Pontocom Pizza",
+      "rights": "review",
+      "hash": "a8715613653e70900c672a0e1889fca4e13b8318c313312848e61d2b3f2d5bb8"
+    },
+    {
+      "key": "ponto-com-pizza_a092a4ef599972",
+      "alt": "Mesas e brinquedos das crianças",
+      "source": "https://pontocompizza.com.br/wp-content/uploads/2022/08/Area-Kids-1.png",
+      "credit": "Pontocom Pizza",
+      "rights": "review",
+      "hash": "a092a4ef5999721b8e7970681f4ee37e7e72bc072ef52353d043a024fb4b13cb"
+    },
+    {
+      "key": "ponto-com-pizza_efbc319661049d",
+      "alt": "Pizza doce com frutas e chocolate",
+      "source": "https://www.instagram.com/pontocompizza/p/DgyUPfDIFDz/",
+      "credit": "Pontocom Pizza · Instagram",
+      "rights": "review",
+      "hash": "efbc319661049d590c03743010712f8e19f4f2c9b7d9cf6b093841fa6e3599d7"
+    },
+    {
+      "key": "ponto-com-pizza_e5918df5d728a0",
+      "alt": "Estantes de brinquedos",
+      "source": "https://pontocompizza.com.br/wp-content/uploads/2022/08/Area-Kids-3.png",
+      "credit": "Pontocom Pizza",
+      "rights": "review",
+      "hash": "e5918df5d728a0a2046b2613c40bb1cca2d5fae64e4d1628f1f16b455806f026"
+    },
+    {
+      "key": "ponto-com-pizza_4b143686d4844f",
+      "alt": "Pizza de camarão",
+      "source": "https://www.instagram.com/pontocompizza/reel/Dg_JbHqoQsE/",
+      "credit": "Pontocom Pizza · Instagram",
+      "rights": "review",
+      "hash": "4b143686d4844f1e922e06dd565761421a94a8152c97f0f11348b071407fb4d3"
+    },
+    {
+      "key": "ponto-com-pizza_7161f1688b9350",
+      "alt": "Cliente com sobremesa",
+      "source": "https://pontocompizza.com.br/wp-content/uploads/2022/05/duvidas-pontocom.png",
+      "credit": "Pontocom Pizza",
+      "rights": "review",
+      "hash": "7161f1688b9350711732988f8bf1724dfcf65860cc888637eab77b9165243da9"
+    },
+    {
+      "key": "ponto-com-pizza_bfbb34f435d455",
+      "alt": "Controles dos jogos",
+      "source": "https://pontocompizza.com.br/wp-content/uploads/2022/08/Area-Kids-4.png",
+      "credit": "Pontocom Pizza",
+      "rights": "review",
+      "hash": "bfbb34f435d4556a77b972d1632be8f86cdaefbbc7a3a6bbfaab77ee82680a17"
+    }
+  ]
+}

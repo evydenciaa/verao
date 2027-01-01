@@ -1,0 +1,219 @@
+{
+  "id": "spitz-pomer",
+  "brand": "spitz-pomer",
+  "name": "Spitz Pomer",
+  "city": "Pomerode",
+  "address": "Rua Jerusalém, 159 · Centro",
+  "category": "tematicos",
+  "site": "https://spitzpomer.com.br/",
+  "links": [
+    {
+      "label": "Ver passaportes",
+      "url": "https://spitzpomer.com.br/loja"
+    },
+    {
+      "label": "Atrações",
+      "url": "https://spitzpomer.com.br/atracoes"
+    },
+    {
+      "label": "Estrutura",
+      "url": "https://spitzpomer.com.br/estrutura"
+    },
+    {
+      "label": "Como chegar",
+      "url": "https://spitzpomer.com.br/como-chegar"
+    },
+    {
+      "label": "WhatsApp e compra",
+      "url": "https://spitzpomer.com.br/links/spitzpomer"
+    }
+  ],
+  "instagram": "spitzpomer",
+  "facebook": "",
+  "whatsapp": "",
+  "video": "I6-KFgW-TC0",
+  "caption": "Conheça a fazenda do Hundy",
+  "videoAuthor": "Spitz Pomer",
+  "story": "Na fazenda do cãozinho Hundy, o tubing leva a família ladeira abaixo em boias. Quem quiser seguir devagar encontra a minifazenda, a casa da árvore e o redário entre as árvores.",
+  "title": "A fazenda do Hundy",
+  "tip": "Na chegada, procure a pista de tubing e consulte os limites para descer. Se a turma estiver com ritmos diferentes, marquem um reencontro no minigolfe.",
+  "note": "O estacionamento fica atrás do parque. Consulte as condições da tirolesa infantil, do balanço e do tubing, especialmente se estiver chovendo.",
+  "tags": [
+    "Crianças",
+    "Natureza",
+    "Adrenalina",
+    "Descanso"
+  ],
+  "attractions": [
+    "Tubing e balanço gigante",
+    "Minifazenda e casa da árvore",
+    "Tirolesa infantil",
+    "Minigolfe com nove pistas",
+    "Arco e flecha",
+    "Balonismo virtual",
+    "Redário e roda d’água"
+  ],
+  "details": [
+    {
+      "title": "Uma pista para cada um",
+      "body": "Quem gosta de descer de boia pode procurar o tubing. Para um desafio em que os irmãos consigam jogar juntos, escolham uma das nove pistas de minigolfe e contem as tacadas."
+    },
+    {
+      "title": "Almoço sem perder a volta",
+      "body": "O PomerMarkt fica anexo ao parque. É possível sair para comer e voltar com o mesmo ingresso no dia da visita. Confirme na saída como registrar o retorno."
+    },
+    {
+      "title": "Com bebê e carrinho",
+      "body": "O parque informa fraldários, rampas, banheiros adaptados e armários em pontos do percurso. Peça a indicação de uma rota confortável para a minifazenda e o redário."
+    },
+    {
+      "title": "Fora das pistas",
+      "body": "Visite os bichos, procure a roda d’água e deixe tempo para a casa da árvore. Pergunte ao monitor como funciona a tirolesa para os menores."
+    },
+    {
+      "title": "E se quiserem conhecer o Zoo?",
+      "body": "O parque oferece um combo com o Zoo Pomerode. Confira a validade de cada entrada e planeje uma pausa para comer entre as visitas antes de escolher as datas."
+    }
+  ],
+  "service": {
+    "hours": "Bilheteria e atrações diariamente das 10h às 18h. Confira o funcionamento em caso de chuva.",
+    "pricing": "Confira o passaporte da data e compare com o combo Spitz Pomer e Zoo Pomerode. Consulte atrações em manutenção antes da compra.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://spitzpomer.com.br/",
+    "https://spitzpomer.com.br/atracoes",
+    "https://spitzpomer.com.br/estrutura",
+    "https://spitzpomer.com.br/como-chegar",
+    "https://spitzpomer.com.br/contato",
+    "https://spitzpomer.com.br/loja",
+    "https://spitzpomer.com.br/links/spitzpomer",
+    "https://www.instagram.com/spitzpomer/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "spitz-pomer_d68969e778535b",
+      "alt": "Família em meio à paisagem do parque",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/c781be3d5_FamliafeliznoSpitzPomer.webp",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "d68969e778535baf9d3c68eff4a0cf19e3a007f49caf2aca9f65a96e1052a87a"
+    },
+    {
+      "key": "spitz-pomer_f2937510e1221c",
+      "alt": "Pistas de boias do tubing",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/225a929cf_Tubing.webp",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "f2937510e1221c169a64ae610907973d84ddb251ccdf1a59a683a73724c00c9a"
+    },
+    {
+      "key": "spitz-pomer_7309957112471c",
+      "alt": "Tirolesa infantil no gramado",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/0adbbaf02_Rectangle5033.png",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "7309957112471c18e0ef63576b532b9f03c06d55c56ca8eeb1da745dea17bc4d"
+    },
+    {
+      "key": "spitz-pomer_5c90e8c892a109",
+      "alt": "Encontro com os animais",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/bb15b3746_Rectangle5025.png",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "5c90e8c892a109acfa7fd8cff951638c5092587712ec5647581c913c9bfd6097"
+    },
+    {
+      "key": "spitz-pomer_31b705f7d62724",
+      "alt": "Área verde com redário",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/d12bd6fce_AreadepiqueniqueSpitzPomer.webp",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "31b705f7d62724ab1c8ed607cb75ec327d2e0b944e4eade5af70f47d1e38895f"
+    },
+    {
+      "key": "spitz-pomer_93b4e2723e4170",
+      "alt": "Casa na árvore",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/14fd56817_Rectangle5031.png",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "93b4e2723e4170926de55f77dd4b47571d66656b769b0666b2f036f3fed15084"
+    },
+    {
+      "key": "spitz-pomer_d8984fad43d911",
+      "alt": "Jogo de blocos ao ar livre",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/0d3fc334c_Rectangle5037.png",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "d8984fad43d911283785997e7991cdefce57ef28144c4c4e5d199a126315c816"
+    },
+    {
+      "key": "spitz-pomer_3ebbb3513a2bac",
+      "alt": "Balanço gigante entre as árvores",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/0c90e10b6_IMG_2220.jpg",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "3ebbb3513a2bac1ecc119f0ef97d7d91aa3e4b1f2a95ab59431dc7ddb6769107"
+    },
+    {
+      "key": "spitz-pomer_30a224026c70d1",
+      "alt": "Queda de água entre as pedras",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/76150b4ce_cachoeira.webp",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "30a224026c70d1b2d90d7a9611e44f8ff476fe2524aefc7c9050ecea0aa35181"
+    },
+    {
+      "key": "spitz-pomer_96b2dea4d2339c",
+      "alt": "Jardim e entrada junto à estrutura de madeira",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/9ca70c452_orquidriospitzpomer.webp",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "96b2dea4d2339cadd7ffdc7b323c7ed40a250caae63d6c600e1808bb70635cf7"
+    },
+    {
+      "key": "spitz-pomer_b071805dad6ba6",
+      "alt": "Família no arco e flecha",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/361a140a8_ArcoeFlecha.webp",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "b071805dad6ba6e2c3a748bca36e0c31b3acaa7c4d95be3573d47e2c0ef66068"
+    },
+    {
+      "key": "spitz-pomer_88bd9aac6384f7",
+      "alt": "Mesas e espaço coberto",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/144cbb730_IMG_1192.jpg",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "88bd9aac6384f756d4444cfc552745cbdd750d248feb5b3c103dc4434e2744a8"
+    },
+    {
+      "key": "spitz-pomer_9708dad4ff8378",
+      "alt": "Criança entre as lembranças do parque",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/c4c8a313f_IMG_2688.jpg",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "9708dad4ff8378cb37b2638aee2edd981068bba43c131142829963f69dac72dc"
+    },
+    {
+      "key": "spitz-pomer_9117afe8b6040c",
+      "alt": "Circuito entre as árvores",
+      "source": "https://base44.app/api/apps/69efacd3c801c8b25d9cabbc/files/mp/public/69efacd3c801c8b25d9cabbc/3227c161a_BalanoGigante.webp",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "9117afe8b6040ca9e8592db0e7464d1885f2f28c860f9bf17a43a17a8c590fb9"
+    },
+    {
+      "key": "spitz-pomer_681b7efd73d2e5",
+      "alt": "Vista da pista no parque",
+      "source": "https://media.base44.com/images/public/69efacd3c801c8b25d9cabbc/56f9b22cc_Fundo-de-site.png",
+      "credit": "Spitz Pomer",
+      "rights": "review",
+      "hash": "681b7efd73d2e597198d6907d472557f91edeeac35347165e1b24fa89b5c9597"
+    }
+  ]
+}

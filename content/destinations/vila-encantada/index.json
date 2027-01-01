@@ -10,6 +10,14 @@
     {
       "label": "Comprar ingresso",
       "url": "https://loja.vilaencantada.com.br/"
+    },
+    {
+      "label": "Ver programação",
+      "url": "https://www.vilaencantada.com.br/programacao"
+    },
+    {
+      "label": "Todas as experiências",
+      "url": "https://www.vilaencantada.com.br/atracoes"
     }
   ],
   "instagram": "vila_encantada",
@@ -29,10 +37,11 @@
   ],
   "attractions": [
     "Vila do Paleontólogo",
+    "Caça ao Fóssil Perdido",
+    "Laboratório Encantado",
     "Circuito aéreo",
     "Oficina de fósseis",
-    "Vila do Bebê",
-    "Sala do Silêncio",
+    "Vila do Bebê e Sala do Silêncio",
     "Vila do Calor"
   ],
   "details": [
@@ -55,12 +64,22 @@
     {
       "title": "Leve uma muda seca",
       "body": "Na Vila do Calor, os jatos de água saem do chão. Deixe a toalha por perto e uma sacola separada para guardar as roupas molhadas."
+    },
+    {
+      "title": "De onde veio esse dente?",
+      "body": "No Paleontólogo Encantado, um explorador conduz o grupo pela Vila dos Fósseis. Procurem o tronco petrificado, as impressões de plantas e o dente de megalodonte."
+    },
+    {
+      "title": "Uma experiência no laboratório",
+      "body": "No Laboratório Encantado, os monitores apresentam experimentos sobre dinossauros e paleontologia. Pergunte como participar e combine a sequência com a visita guiada pelo parque.",
+      "author": "Mais um canal",
+      "video": "nQr2qQsPB4Q"
     }
   ],
   "service": {
     "hours": "De terça a domingo, das 9h às 18h. Em janeiro, julho e outubro, o parque anuncia abertura diária.",
     "pricing": "Selecione a data na loja para conferir ingressos e condições de cada experiência.",
-    "until": "2027-01-07"
+    "until": "2027-01-08"
   },
   "sources": [
     "https://www.vilaencantada.com.br/",
@@ -68,7 +87,10 @@
     "https://www.vilaencantada.com.br/programacao",
     "https://www.vilaencantada.com.br/vila-encantada",
     "https://www.vilaencantada.com.br/perguntas-frequentes",
-    "https://www.vilaencantada.com.br/atracoes"
+    "https://www.vilaencantada.com.br/atracoes",
+    "https://linktr.ee/vilaencantadapomerode",
+    "https://www.instagram.com/vila_encantada/p/DhiGendtmzO/",
+    "https://www.instagram.com/vila_encantada/p/DhaUczyNT94/"
   ],
   "checked": "2027-01-01",
   "badges": [
@@ -90,6 +112,22 @@
       "credit": "Vila Encantada",
       "rights": "review",
       "hash": "42f621b33c0b7ac5bb7e2a24a1abd38cd4285af726f085b552c6ae17a2bddd3a"
+    },
+    {
+      "key": "vila-encantada_9e3504dca66b6a",
+      "alt": "Crianças observam o filhote de dinossauro",
+      "source": "https://www.instagram.com/vila_encantada/p/DhiGendtmzO/",
+      "credit": "Vila Encantada · Instagram",
+      "rights": "review",
+      "hash": "9e3504dca66b6a75beb2b6cf118cf762baef588853238db82836a3a963055488"
+    },
+    {
+      "key": "vila-encantada_190a3344eb74d1",
+      "alt": "Estrutura de brincadeiras entre as árvores",
+      "source": "https://www.vilaencantada.com.br/assets/foto-historia-vila-encantada-D6fdsCZo.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "190a3344eb74d1e44891ab14cbb8a5e4e5ee390c42ca69bf07bdb2d50c144334"
     },
     {
       "key": "vila-encantada_f678d1a36c14ea",
@@ -210,6 +248,30 @@
       "credit": "Vila Encantada",
       "rights": "review",
       "hash": "98333912abc906aa55c04495192aff74ea0296c171c907bb5c5ddb3689139f7e"
+    },
+    {
+      "key": "vila-encantada_dece2a7e5e6c55",
+      "alt": "Grupo de exploradores com certificados",
+      "source": "https://www.instagram.com/vila_encantada/p/DhaUczyNT94/",
+      "credit": "Vila Encantada · Instagram",
+      "rights": "review",
+      "hash": "dece2a7e5e6c555c64d7b6364273eb599b29ac68602c5f1d4fea3daf4e9f2933"
+    },
+    {
+      "key": "vila-encantada_ac1f126c5f5cd6",
+      "alt": "Mascote no banco com os visitantes",
+      "source": "https://www.instagram.com/vila_encantada/p/DhoG0m5NRjk/",
+      "credit": "Vila Encantada · Instagram",
+      "rights": "review",
+      "hash": "ac1f126c5f5cd6e1fb134a18820f075b361fb09d8a9d16a530eab204d01a8fa5"
+    },
+    {
+      "key": "vila-encantada_f746f5cbbc2ffe",
+      "alt": "Criança escavando com pincel",
+      "source": "https://www.instagram.com/vila_encantada/reel/DhTpN7_t5S-/",
+      "credit": "Vila Encantada · Instagram",
+      "rights": "review",
+      "hash": "f746f5cbbc2ffe7f2216b864c82f9060e8484d1dc2b9702271bd23ddf2c50e4b"
     }
   ]
 }

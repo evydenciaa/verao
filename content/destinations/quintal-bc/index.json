@@ -1,0 +1,96 @@
+{
+  "id": "quintal-bc",
+  "brand": "quintal-bc",
+  "name": "Quintal da Pizza BC",
+  "city": "Balneário Camboriú",
+  "address": "Rua Dom Luiz, 720 · Vila Real",
+  "category": "gastronomia",
+  "site": "https://www.instagram.com/quintalbc/",
+  "links": [
+    {
+      "label": "Ver o perfil oficial",
+      "url": "https://www.instagram.com/quintalbc/"
+    }
+  ],
+  "instagram": "quintalbc",
+  "facebook": "",
+  "whatsapp": "554730652736",
+  "video": "QvyxxaKucFc",
+  "caption": "Jantar em família no Quintal da Pizza",
+  "videoAuthor": "Ariane Schlindwein | Viagens em Família",
+  "story": "Na Vila Real, a pizza sai do forno a lenha e a brincadeira tem dois endereços na mesma casa. Dá para explorar o quintal ou procurar a área infantil coberta.",
+  "title": "Pizza no quintal",
+  "tip": "Procure uma mesa próxima da área que os pequenos vão usar. Se o tempo virar durante o jantar, confirmem onde fica a passagem para a parte coberta.",
+  "note": "O perfil oficial indica estacionamento e reservas por WhatsApp. Confirme a disponibilidade de vagas e se há monitoria na área infantil.",
+  "tags": [
+    "Crianças",
+    "Coberto"
+  ],
+  "attractions": [
+    "Forno a lenha",
+    "Rodízio de pizzas",
+    "Quintal ao ar livre",
+    "Área kids coberta",
+    "Estacionamento"
+  ],
+  "details": [
+    {
+      "title": "Duas áreas para brincar",
+      "body": "Os pequenos podem preferir a área fechada enquanto os irmãos maiores seguem para o quintal. Combinem qual adulto fica em cada espaço e onde todos voltam a se encontrar."
+    },
+    {
+      "title": "A pizza que chega à mesa",
+      "body": "A casa mostra versões com bacon e outras combinações de ingredientes nas redes sociais. Pergunte pelos sabores da rodada e veja se é possível pedir uma fatia menor para provar."
+    },
+    {
+      "title": "Chegada de carro",
+      "body": "A bio divulga estacionamento gratuito. Pergunte onde fica o acesso e se há lugar para deixar o carrinho perto da mesa."
+    },
+    {
+      "title": "O que enviar na reserva",
+      "body": "Informe o total de pessoas e a idade dos filhos. Se quiser usar o quintal, confirme as condições do espaço ao ar livre e se há uma alternativa coberta para o grupo."
+    }
+  ],
+  "service": {
+    "hours": "A bio oficial informa atendimento diário das 18h às 23h. Confirme a sessão no WhatsApp, especialmente aos domingos.",
+    "pricing": "A casa anuncia descontos para reservas. Pergunte pelo rodízio, pelas faixas infantis e pelas condições da data no WhatsApp.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://www.instagram.com/quintalbc/",
+    "https://www.kidspot.com.br/local/quintal-da-pizza-balneario-camboriu-r2761",
+    "https://www.instagram.com/quintalbc/p/DfXfCPAJRis/",
+    "https://www.instagram.com/quintalbc/reel/C7jgn62OqlA/",
+    "https://www.instagram.com/quintalbc/p/DV4B-H1iYXA/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "quintal-bc_2bb91156c7cf3a",
+      "alt": "Pizza com bacon saindo do forno",
+      "source": "https://www.instagram.com/quintalbc/p/DfXfCPAJRis/",
+      "credit": "Quintal da Pizza BC · Instagram",
+      "rights": "review",
+      "hash": "2bb91156c7cf3ae3fd46563cb7ec0607f3b81eac3296c72bbfb12b83465f125a"
+    },
+    {
+      "key": "quintal-bc_18587ca9a9465e",
+      "alt": "Quintal e salão durante o jantar",
+      "source": "https://www.instagram.com/quintalbc/reel/C7jgn62OqlA/",
+      "credit": "Quintal da Pizza BC · Instagram",
+      "rights": "review",
+      "hash": "18587ca9a9465ef8355069d7c3c175fa5f360ccd5d4d3aa80f7273e0dd7a654c"
+    },
+    {
+      "key": "quintal-bc_ccb3e7c6f03b6e",
+      "alt": "Borda dourada e cobertura da pizza",
+      "source": "https://www.instagram.com/quintalbc/p/DV4B-H1iYXA/",
+      "credit": "Quintal da Pizza BC · Instagram",
+      "rights": "review",
+      "hash": "ccb3e7c6f03b6e56df350e0e07ce95082044b8aaff7bc4d8d23bfbbda0d7b18a"
+    }
+  ]
+}

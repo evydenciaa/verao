@@ -28,7 +28,8 @@ const escape = (s: string) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const host = 'https://veraosc.com.br'
 const trim = (x: Place) => x.name.replace('Parque Aquático ', '').replace('Hotel Fazenda ', '')
-import { coverFor, photographs, wave, underline, rays, batches, waterIndex } from './art.ts'
+import { coverArt, fitCover } from './covers.ts'
+import { photographs, wave, batches, waterIndex } from './art.ts'
 import { position } from '../../packages/media/direction.ts'
 const logo = readFileSync('packages/design-system/verao-sc.svg', 'utf8')
 const reverse = logo.replace('#003957', '#ffffff').replaceAll('#ffbc05', '#ffdb35')
@@ -58,8 +59,22 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
   if (!['parques', 'geral'].includes(kind)) throw Error('Escolha geral ou parques.')
   const park = kind === 'parques',
     special = park ? json('content/editions/perfis.json', {}) : {}
-  const data = issue(kind, featured).map((d) => {
-      d = { ...d, photos: photographs(d, park) }
+  const original = issue(kind, featured)
+  const cover = featured
+    ? original[0]
+    : original.find((d) => d.id === (park ? 'multiparque' : 'agua-show-park')) || original[0]
+  const art = coverArt(cover, park, !!featured)
+  const coverPhoto = art.photo
+  const data = original.map((d) => {
+      const sequence = photographs(d, park)
+      // O quarto espaço é reserva para não repetir a capa nas duplas de fotos.
+      const repeat = coverPhoto ? sequence.indexOf(coverPhoto) : -1
+      if (repeat > 0 && repeat !== 3 && sequence[3]) {
+        const alternate = sequence[3]
+        sequence[3] = sequence[repeat]
+        sequence[repeat] = alternate
+      }
+      d = { ...d, photos: sequence }
       const s = special[d.id]
       return s ? { ...d, title: s.title, story: s.story, tip: s.tip, note: s.note } : d
     }),
@@ -112,6 +127,8 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     JSON.stringify([
       featured,
       printData,
+      art,
+      readFileSync('apps/magazine/covers.ts', 'utf8'),
       readFileSync('packages/schemas/routes.ts', 'utf8'),
       conf,
       engine,
@@ -141,17 +158,11 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     if (!existsSync(target) || !readFileSync(original).equals(readFileSync(target)))
       copyFileSync(original, target)
   }
-  const cover = featured
-    ? data[0]
-    : data.find((x) => x.id === (park ? 'multiparque' : 'agua-show-park') && x.photos.length) ||
-      data.find((x) => x.photos.length) ||
-      data[0]
-  const coverPhoto = coverFor(cover, park, !!featured)
   const heroes = new Set(
     data.map((d) => (d.photos[0] === coverPhoto && d.photos[3] ? d.photos[3] : d.photos[0])),
   )
   const fileName = (p: Photo) =>
-    p.hash + (p === coverPhoto ? '-srgb3.jpg' : heroes.has(p) ? '-inner5.jpg' : '-detail5.jpg')
+    p.hash + (p === coverPhoto ? '-srgb3.jpg' : heroes.has(p) ? '-inner6.jpg' : '-detail6.jpg')
   async function printImage(p: Photo) {
     const f = folder + '/' + fileName(p)
     if (!existsSync(f))
@@ -165,7 +176,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
           withoutEnlargement: true,
         })
         .jpeg({
-          quality: p === coverPhoto ? 89 : heroes.has(p) ? 84 : 81,
+          quality: p === coverPhoto ? 89 : heroes.has(p) ? 81 : 76,
           mozjpeg: true,
           chromaSubsampling: p === coverPhoto ? '4:4:4' : '4:2:0',
         })
@@ -200,47 +211,20 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
   const title =
     (park ? 'Parques aquáticos' : 'Verão em família') + (featured ? ' · ' + escape(cover.name) : '')
   const coverName = escape(trim(cover))
-  const framed =
-    coverPhoto &&
-    [
-      '576ac8',
-      '510119',
-      'bfd584',
-      '1a7f4d',
-      '068dad',
-      '9163a8',
-      '797234',
-      '4114b9',
-      'ebfcf3',
-      '16f497',
-      '3aacd9',
-      '9257d3',
-      '60bf62',
-    ].includes(coverPhoto.hash.slice(0, 6))
-  const city = escape(cover.city)
-  const stamp = park ? 'parques' : 'passeios'
   const strap = park ? 'Especial parques aquáticos' : 'Guia de férias em família'
-  const titleParts = coverName.split(' · ')
-  const heading = featured
-    ? titleParts.length > 1
-      ? titleParts[0] + '<br><i>· ' + titleParts.slice(1).join(' · ') + '</i>'
-      : coverName
-    : park
-      ? 'Parques<br><i>aquáticos</i>'
-      : 'Férias<br><i>em família</i>'
-  const caption = featured ? escape(cover.title) : coverPhoto ? coverName + ' · ' + city : strap
-  const paper = park ? '#003654' : '#fffdf6'
+  const heading = art.lines
+    .map((line, i) => (i ? '<i>' + escape(line) + '</i>' : '<span>' + escape(line) + '</span>'))
+    .join('')
   add(
-    'cover' + (featured ? ' custom' : ''),
+    'cover ' + art.framing,
     'capa',
-    `<div class="cover-shot${framed ? ' framed' : ''}">${image(coverPhoto, 'full')}<div class="sky"></div>${wave(paper)}</div>
-    <div class="mast"><div class="issue"><span>${strap}</span><span>Nº ${pad(conf.number)}  /  ${conf.date.slice(0, 4)}</span></div>
+    `<div class="cover-shot" style="--crop:${art.x}% ${art.y}%">${image(coverPhoto, 'full')}</div>
+    <div class="mast"><div class="issue"><span>${strap}</span><span>Nº ${pad(conf.number)} &nbsp; / &nbsp; ${conf.date.slice(0, 4)}</span></div>
     <div class="wordmark">${reverse}</div></div>
-    <a class="stamp" href="#indice">${rays}<b>${data.length}</b><span>${stamp}</span></a>
-    <div class="call"><div class="byline">${featured ? icon('MapPin') + city + ' · SC' : 'Santa Catarina'}</div>
-    <div class="headline"><h1>${heading}</h1>${underline}</div>
-    <p>${featured ? '' : '<b>Na capa</b> '}${caption}</p>
-    <div class="jump"><a href="#${cover.id}">${featured ? 'Ver o destino' : 'Ler a matéria'} ${icon('ArrowUpRight')}</a>
+    <div class="call"><div class="byline">${icon('MapPin')} ${featured ? escape(cover.city) : 'Santa Catarina'}<b>${data.length} ${park ? 'parques' : 'passeios'}</b></div>
+    <div class="headline"><h1>${heading}</h1></div>
+    <p>${escape(art.deck)}</p>
+    <div class="jump"><a href="#${cover.id}">${icon('ArrowUpRight')} ${featured ? 'Ver o destino' : 'Ler a matéria'}</a>
     <a href="#indice">${icon('LayoutList')} Sumário</a></div></div>`,
     false,
   )
@@ -614,6 +598,8 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       await document.fonts.ready
       await Promise.all(Array.from(document.images, (img) => img.decode()))
     })
+    const coverErrors = await page.evaluate(fitCover)
+    if (coverErrors.length) throw Error('Revisar ' + (featured || kind) + ' ' + coverErrors.join(', '))
     const conflicts = await page.evaluate(() => {
       const bad: string[] = []
       for (const heading of document.querySelectorAll<HTMLElement>('h1,h2,h3')) {
@@ -640,32 +626,6 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
         }
         h.normalize()
       }
-      const headline = document.querySelector<HTMLElement>('.call h1')!
-      const mast = document.querySelector<HTMLElement>('.byline')!
-      const stamp = document.querySelector<HTMLElement>('.stamp')!
-      if (
-        mast.scrollWidth > mast.clientWidth ||
-        mast.getBoundingClientRect().top < stamp.getBoundingClientRect().bottom
-      ) {
-        const text = new Range()
-        text.selectNodeContents(mast)
-        if (text.getBoundingClientRect().right > stamp.getBoundingClientRect().left - 2)
-          stamp.style.top = '298px'
-      }
-      const deck = document.querySelector<HTMLElement>('.call p')!
-      let font = parseFloat(getComputedStyle(headline).fontSize)
-      while (
-        (headline.scrollWidth > headline.clientWidth + 1 || headline.offsetHeight > 111) &&
-        font > 29
-      )
-        headline.style.fontSize = --font + 'px'
-      const jump = document.querySelector('.jump')!
-      if (
-        headline.scrollWidth > headline.clientWidth + 1 ||
-        deck.getBoundingClientRect().bottom > jump.getBoundingClientRect().top - 3 ||
-        headline.offsetHeight > 112
-      )
-        bad.push('texto da capa')
       // Redistribuir textos por altura medida e atualizar os destinos do sumário.
       for (const original of document.querySelectorAll<HTMLElement>('.intro,.practical')) {
         const img = original.querySelector<HTMLElement>('.bleed,.duo')!

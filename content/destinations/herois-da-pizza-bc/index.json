@@ -10,16 +10,24 @@
     {
       "label": "Reservar jantar",
       "url": "https://bc.heroisdapizza.com.br/"
+    },
+    {
+      "label": "Conhecer personagens",
+      "url": "https://www.heroisdapizza.com.br/balneario-camboriu/nossos-personagens"
+    },
+    {
+      "label": "Dúvidas sobre a unidade",
+      "url": "https://www.heroisdapizza.com.br/balneario-camboriu/duvidas-frequentes"
     }
   ],
-  "instagram": "heroisdapizza",
+  "instagram": "heroisdapizza.bc",
   "facebook": "heroisdapizza",
   "whatsapp": "",
-  "video": "cosArbo0ED8",
-  "caption": "O rodízio em Balneário Camboriú",
-  "videoAuthor": "TV Bom Dia SC",
-  "story": "Entre a pizza salgada e a doce, a atenção pode ir toda para o palco. A proposta da casa em Balneário Camboriú combina rodízio e apresentações temáticas.",
-  "title": "Quando o jantar vira espetáculo",
+  "video": "Wox-0UVI8kc",
+  "caption": "Apresentação dos Heróis da Pizza",
+  "videoAuthor": "HERÓIS DA PIZZA",
+  "story": "Em Balneário Camboriú, o rodízio tem pausas para acompanhar as aventuras dos heróis. Entre um sabor e outro, a família pode procurar pistas dos personagens e explorar dois espaços infantis.",
+  "title": "Entre pizzas e heróis",
   "tip": "Se as crianças quiserem brincar, confira onde ficam os dois espaços kids. Pergunte em que momento começa o espetáculo para voltar à mesa antes da apresentação.",
   "note": "O atendimento de rodízio e o delivery têm endereços diferentes. Para o jantar, use o número 1120 da Terceira Avenida. As bebidas são cobradas à parte.",
   "tags": [
@@ -52,6 +60,20 @@
       "body": "Veja como é o salão em uma visita à unidade de Balneário Camboriú. Para acompanhar o show, pergunte sobre a posição da mesa e a circulação dos personagens ao reservar.",
       "author": "O Vendedor de Rua",
       "video": "cgLFFsxghCw"
+    },
+    {
+      "title": "Antes de conhecer o elenco",
+      "body": "O site apresenta o Corvo Solar e outros personagens da história. Deixe cada criança escolher um favorito e descobrir seu poder antes de ir. Confira com a equipe quem participa da sessão."
+    },
+    {
+      "title": "Onde fica a mesa?",
+      "body": "O rodízio acontece no número 1120 da Terceira Avenida. Para quem vai com carrinho, vale conferir o caminho entre a entrada, a mesa e o espaço infantil. O endereço do delivery é outro."
+    },
+    {
+      "title": "O salão de Balneário Camboriú",
+      "body": "Veja a reportagem para se situar antes de reservar. O elenco e a sequência das apresentações podem mudar de uma sessão para outra.",
+      "author": "TV Bom Dia SC",
+      "video": "cosArbo0ED8"
     }
   ],
   "service": {
@@ -64,7 +86,17 @@
     "https://heroisdapizza.com.br/balneario-camboriu/duvidas-frequentes",
     "https://bc.heroisdapizza.com.br/",
     "https://heroisdapizza.com.br/balneario-camboriu/lojas",
-    "https://www.instagram.com/heroisdapizza/"
+    "https://www.instagram.com/heroisdapizza/",
+    "https://www.heroisdapizza.com.br/balneario-camboriu",
+    "https://www.heroisdapizza.com.br/balneario-camboriu/nossos-personagens",
+    "https://www.heroisdapizza.com.br/balneario-camboriu/valor-bc",
+    "https://www.heroisdapizza.com.br/balneario-camboriu/contato",
+    "https://www.heroisdapizza.com.br/balneario-camboriu/historia",
+    "https://www.heroisdapizza.com.br/balneario-camboriu/duvidas-frequentes",
+    "https://www.heroisdapizza.com.br/balneario-camboriu/lojas",
+    "https://www.instagram.com/heroisdapizza.bc/",
+    "https://www.instagram.com/heroisdapizza.bc/reel/DhlyHxrhGpW/",
+    "https://www.instagram.com/heroisdapizza/reel/DhWOekTODYj/"
   ],
   "checked": "2027-01-01",
   "badges": [
@@ -72,12 +104,60 @@
   ],
   "photos": [
     {
+      "key": "herois-da-pizza-bc_5b04c853ac6ca3",
+      "alt": "Criança e família com personagens no salão",
+      "source": "https://www.heroisdapizza.com.br/storage/uploaded_files/2019/12/aniversario-herois-da-pizza-001.jpg",
+      "credit": "Heróis da Pizza",
+      "rights": "review",
+      "hash": "5b04c853ac6ca3434cab4cb7bbd2effd22156a067808aef6e84f1236b314accc"
+    },
+    {
       "key": "8_d21",
       "alt": "Mesas do rodízio",
       "source": "https://www.heroisdapizza.com.br/storage/uploaded_files/2019/12/loja-balneario-camboriu-02.png",
       "credit": "Heróis da Pizza",
       "rights": "review",
       "hash": "9c958b39a9db0a7793e9b6add7b66d827b4148dd35bea62b4e30c94e64b4f864"
+    },
+    {
+      "key": "herois-da-pizza-bc_9a5c1a83ba81a1",
+      "alt": "Pizza servida aos visitantes",
+      "source": "https://www.heroisdapizza.com.br/storage/uploaded_files/2019/12/aniversario-herois-da-pizza-004.jpg",
+      "credit": "Heróis da Pizza",
+      "rights": "review",
+      "hash": "9a5c1a83ba81a1c3f755cd39bfaa2733c82cb2295bb2dae7d7becae983d18331"
+    },
+    {
+      "key": "herois-da-pizza-bc_0b32c3b0235e2d",
+      "alt": "Família fotografa o encontro com os heróis",
+      "source": "https://www.heroisdapizza.com.br/storage/uploaded_files/2019/12/aniversario-herois-da-pizza-003.jpg",
+      "credit": "Heróis da Pizza",
+      "rights": "review",
+      "hash": "0b32c3b0235e2dc2dd57dc52436537fe76c157f6bd0af0eaf5a697fced726f85"
+    },
+    {
+      "key": "herois-da-pizza-bc_caebdad566b97d",
+      "alt": "Vista das mesas durante a apresentação",
+      "source": "https://www.heroisdapizza.com.br/storage/uploaded_files/2019/12/aniversario-herois-da-pizza-002.jpg",
+      "credit": "Heróis da Pizza",
+      "rights": "review",
+      "hash": "caebdad566b97d52b28595773cf4acb17f9de3cc9a64038f76acaa25832ad940"
+    },
+    {
+      "key": "herois-da-pizza-bc_b8238a22b80974",
+      "alt": "Personagens da unidade de Balneário Camboriú",
+      "source": "https://www.instagram.com/heroisdapizza.bc/reel/DhlyHxrhGpW/",
+      "credit": "Heróis da Pizza · Instagram",
+      "rights": "review",
+      "hash": "b8238a22b80974eb09641c3643cdae64d7335690dd2de285baa3142079ffc13b"
+    },
+    {
+      "key": "herois-da-pizza-bc_5005109c588e2d",
+      "alt": "Personagem no salão da pizzaria",
+      "source": "https://www.instagram.com/heroisdapizza/reel/DhWOekTODYj/",
+      "credit": "Heróis da Pizza · Instagram",
+      "rights": "review",
+      "hash": "5005109c588e2d8a5e6d7252717e866f15477fa58a251fcca5bce58b69748088"
     },
     {
       "key": "8_d20",
