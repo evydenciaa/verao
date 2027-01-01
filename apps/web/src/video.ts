@@ -140,7 +140,12 @@ export function setupVideo(
     active = id
     caption.textContent = label
     direct.href = movie || 'https://www.youtube.com/watch?v=' + id
-    open(dialog)
+    if (!dialog.open) open(dialog)
+    for (const b of dialog.querySelectorAll<HTMLElement>('[data-film]')) {
+      const current = b.dataset.key === (movie || active)
+      b.setAttribute('aria-pressed', String(current))
+      if (current) b.scrollIntoView({ block: 'nearest', inline: 'center' })
+    }
     play()
   }
   trigger.onclick = () => show(trigger.dataset.video!, original)
@@ -149,6 +154,16 @@ export function setupVideo(
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       event.preventDefault()
       show(clip.dataset.clip || '', clip.dataset.caption!, clip.dataset.movie)
+    }
+  }
+  const topics = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-clip],a[data-movie]'))
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-film]')) {
+    b.onclick = () => {
+      if (b.dataset.key === trigger.dataset.video) show(trigger.dataset.video!, original)
+      else {
+        const topic = topics.find((a) => (a.dataset.clip || a.dataset.movie) === b.dataset.key)
+        if (topic) show(topic.dataset.clip || '', topic.dataset.caption!, topic.dataset.movie)
+      }
     }
   }
   retry.onclick = play

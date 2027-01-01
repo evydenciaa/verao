@@ -3,9 +3,41 @@ import { chromium } from 'playwright'
 import sharp from 'sharp'
 import { browserOptions, json, sha, put } from '../cli/io.ts'
 import { edition, media, type Place } from '../schemas/catalog.ts'
-import { coverForHome, forWeb } from './web-covers.ts'
-import { position } from './direction.ts'
+import { coverForHome, forWeb, webPosition as position } from './web-covers.ts'
 
+// A marca pode ocupar o canto livre da foto panorâmica, sem cruzar os rostos.
+const socialCorner: Record<string, 'left' | 'right'> = {
+  '7c0e37': 'right',
+  '1a7f4d': 'left',
+  '5ec2d4': 'left',
+  d12988: 'left',
+  '657618': 'right',
+  bfd584: 'left',
+  '3aacd9': 'right',
+  '9257d3': 'left',
+  '5b04c8': 'right',
+  ebfcf3: 'left',
+  '9ba533': 'left',
+  '06e423': 'left',
+  '16f497': 'right',
+  '068dad': 'left',
+  d655d1: 'left',
+  '510119': 'right',
+  f29375: 'left',
+  '83816d': 'right',
+  '4238c3': 'left',
+  cb603c: 'left',
+  '595d20': 'right',
+}
+const socialFocus: Record<string, string> = {
+  ebfcf3: '50% 29%',
+  '16f497': '50% 0%',
+  '4114b9': '50% 0%',
+  '7c0e37': '49% 60%',
+  '9ba533': '51% 7%',
+  '5b04c8': '48% 0%',
+  '5ec2d4': '50% 0%',
+}
 const dir = '.cache/web'
 const asset = (path: string) => readFileSync(dir + '/' + path)
 async function icons() {
@@ -52,6 +84,8 @@ export async function buildSocial() {
     img,main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     main{background:linear-gradient(#00223ee6,transparent 29%,transparent 43%,#001a35d9 84%,#001c35f5)}
     header svg{margin-top:38px;width:302px;filter:drop-shadow(0 3px 10px #001d3777)}
+    header[class]{padding:0 46px}header[class] svg{width:245px}
+    header.left{text-align:left}header.right{text-align:right}
     article{position:absolute;bottom:72px;width:100%}
     h1{margin:0 auto 12px;max-width:608px;text-wrap:balance;font-size:72px;line-height:.99;font-weight:800;letter-spacing:-.04em;text-shadow:0 3px 18px #001d3799}
     b{display:inline-flex;align-items:center;gap:10px;border-radius:48px;background:#ffda35;color:#002d4a;padding:7px 24px;font-size:28px;font-weight:750}
@@ -71,14 +105,9 @@ export async function buildSocial() {
         : place.name.replace('Parque Aquático ', '').replace('Hotel Fazenda ', '')
       const city = general ? 'Santa Catarina' : place.city + ' · SC'
       const image = pic ? asset(media(pic, 1440).slice(1)) : undefined
-      const pos = pic
-        ? pic.hash.startsWith('ebfcf3')
-          ? '50% 29%'
-          : ['16f497', '4114b9'].includes(pic.hash.slice(0, 6))
-            ? '50% 0%'
-            : position(pic)
-        : 'center'
-      const fingerprint = sha(JSON.stringify([template, name, city, pos, image && sha(image)]))
+      const pos = pic ? socialFocus[pic.hash.slice(0, 6)] || position(pic) : 'center'
+      const corner = pic && socialCorner[pic.hash.slice(0, 6)]
+      const fingerprint = sha(JSON.stringify([template, name, city, pos, corner, image && sha(image)]))
       const prev = old[key]
       if (
         prev?.fingerprint === fingerprint &&
@@ -91,7 +120,10 @@ export async function buildSocial() {
       }
       const src = image ? 'data:image/webp;base64,' + image.toString('base64') : ''
       await page.evaluate(
-        async ({ name, city, pos, src }) => {
+        async ({ name, city, pos, src, corner }) => {
+          const header = document.querySelector('header')!
+          if (corner) header.className = corner
+          else header.removeAttribute('class')
           const img = document.querySelector('img')!
           img.hidden = !src
           if (src) {
@@ -109,7 +141,7 @@ export async function buildSocial() {
             h.style.fontSize = --size + 'px'
           if (h.scrollWidth > 608 || h.offsetHeight > 138) throw Error('Rever título social ' + name)
         },
-        { name, city, pos, src },
+        { name, city, pos, src, corner },
       )
       const frame = await page.screenshot()
       let jpg = await sharp(frame).jpeg({ quality: 87, mozjpeg: true }).toBuffer()

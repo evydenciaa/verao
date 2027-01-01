@@ -73,15 +73,15 @@ export async function photos() {
     used.add(file.split('/').pop()!)
     return dir + file
   }
-  async function lead(photo: Photo | undefined, shape: Shape) {
+  async function lead(photo: Photo | undefined, shape: Shape, size = 672) {
     if (!photo) return
-    const dest = keep(leadPath(photo, shape))
+    const dest = keep(leadPath(photo, shape, size))
     if (existsSync(dest)) return
     const img = sharp(await source(photo))
       .rotate()
       .toColourspace('srgb')
     const { width, height } = (await img.metadata()).autoOrient
-    const ratio = shape === 'square' ? 1 : 1.82
+    const ratio = shape === 'profile' ? 1.07 : shape === 'square' ? 1 : 1.82
     const w = Math.min(width, Math.round(height * ratio)),
       h = Math.min(height, Math.round(width / ratio))
     const [x, y] = focus(photo)
@@ -92,11 +92,12 @@ export async function photos() {
         width: w,
         height: h,
       })
-      .resize({ width: 672, withoutEnlargement: true })
-      .webp({ quality: 72, effort: 6 })
+      .resize({ width: size, withoutEnlargement: true })
+      .webp({ quality: shape === 'profile' ? 79 : 72, effort: 5 })
       .toFile(dest)
   }
   await lead(coverForHome(list)?.photos[0], 'square')
+  for (const d of list) await Promise.all([480, 840].map((w) => lead(d.photos[0], 'profile', w)))
   for (const r of routes(list))
     await lead((r.places.find((x) => x.id === r.hero) || r.places[0]).photos[0], 'landscape')
   for (const d of list)

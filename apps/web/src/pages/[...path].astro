@@ -20,7 +20,7 @@ import Card from '../components/Card.astro'
 import Icon from '../components/Icon.astro'
 import { sourcesFor } from '../../../../packages/media/responsive.ts'
 import Photo from '../components/Photo.astro'
-import { portrait } from '../../../../packages/media/direction.ts'
+import { posterFor } from '../../../../packages/media/web-covers.ts'
 import Itineraries from '../components/Itineraries.astro'
 import { routes } from '../../../../packages/schemas/routes.ts'
 import About from '../components/About.astro'
@@ -28,6 +28,8 @@ import Channel from '../components/Channel.astro'
 import '../style.css'
 import '../summer.css'
 import '../mobile.css'
+import '../explore.css'
+import '../destination.css'
 export function getStaticPaths() {
   const all = edition()
   return [
@@ -96,6 +98,37 @@ const cities = [...new Set(group.map((x) => x.city))].sort((a, b) => a.localeCom
 const profiles = [...new Set(group.flatMap((x) => x.tags))]
 const mark = readFileSync(process.cwd() + '/packages/design-system/verao-sc.svg', 'utf8')
 const channels = d ? visitorChannels(d) : []
+const clips = d?.video
+  ? [
+      { label: 'Conheça o destino', video: d.video, clip: '', author: d.videoAuthor || 'YouTube' },
+      ...(d.details || [])
+        .filter((t) => t.clip || t.video)
+        .map((t) => ({
+          label: t.title,
+          video: t.video,
+          clip: t.clip,
+          author: t.clip ? d.name : t.author || d.videoAuthor || 'YouTube',
+        })),
+    ].filter((c, n, a) => a.findIndex((x) => (x.video || x.clip) === (c.video || c.clip)) === n)
+  : []
+const mastAbove =
+  d &&
+  [
+    'dona-francisca',
+    'vale-das-pedras',
+    'dino-restaurante',
+    'oceanic-aquarium',
+    'salto-das-aguas',
+    'unipraias',
+    'beto-carrero-world',
+    'herois-da-pizza-bc',
+    'bravura-park',
+    'vila-encantada',
+    'fazendinha-floripa',
+    'casarao-do-vale',
+    'zoo-pomerode',
+    'aguas-de-palmas',
+  ].includes(d.id)
 const whatsapp = channels.find(([k]) => k === 'WhatsApp')?.[1]
 const actions =
   d?.links.filter(
@@ -255,7 +288,7 @@ const collections: [string, string, Place[]][] = [
         rel="preload"
         as="image"
         fetchpriority="high"
-        imagesrcset={sourcesFor(firstPhoto, home ? 'square' : firstRoute ? 'landscape' : undefined)}
+        imagesrcset={sourcesFor(firstPhoto, home ? 'square' : firstRoute ? 'landscape' : 'profile')}
         imagesizes={
           home
             ? '(max-width:790px) calc(100vw - 32px), 800px'
@@ -447,7 +480,24 @@ const collections: [string, string, Place[]][] = [
       )}
       {listing && (
         <>
-          <h1>{title}</h1>
+          <div class="browse-title">
+            <h1>
+              {title}
+              {explore && <em> SC</em>}
+            </h1>
+            {!saved && (
+              <div class="switch-view" role="group" aria-label="Modo de visualização">
+                <button id="listbtn" aria-pressed="true" aria-controls="results">
+                  <Icon name="layout-list" size={18} />
+                  Lista
+                </button>
+                <button id="mapbtn" aria-pressed="false" aria-expanded="false" aria-controls="maparea">
+                  <Icon name="map" size={18} />
+                  Mapa
+                </button>
+              </div>
+            )}
+          </div>
           {park && (
             <a class="feature" href="/guias/#parques">
               <Icon name="book-open" />
@@ -456,18 +506,28 @@ const collections: [string, string, Place[]][] = [
           )}
           {!saved && (
             <>
-              <Search list={group} />
-              <div class="tools">
-                <button data-panel>
-                  <Icon name="sliders-horizontal" size={19} />
-                  Filtros <span id="n"></span>
+              <div class="browse-search">
+                <Search list={group} />
+                <button data-panel aria-label="Filtros" aria-haspopup="dialog" aria-controls="filters">
+                  <Icon name="sliders-horizontal" size={22} />
+                  <span>Filtros</span>
+                  <b id="n" hidden></b>
                 </button>
-                <button id="mapbtn" aria-expanded="false">
-                  <Icon name="map" size={19} />
-                  Mapa
-                </button>
-                <button id="clear">Limpar</button>
               </div>
+              {explore && (
+                <div class="rail shortcuts" role="group" aria-label="Tipo de passeio">
+                  <button data-type-pick="" aria-pressed="true">
+                    <SummerIcon id="tudo" />
+                    Tudo
+                  </button>
+                  {Object.entries(categories).map(([k, [v, short]]) => (
+                    <button data-type-pick={k} aria-pressed="false" aria-label={v}>
+                      <SummerIcon id={k} />
+                      {short}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div class="rail applied" id="applied" role="group" aria-label="Filtros ativos"></div>
               <dialog id="filters" aria-labelledby="f-title">
                 <div class="row sheet-head">
@@ -489,10 +549,10 @@ const collections: [string, string, Place[]][] = [
                   {!catKey && (
                     <fieldset>
                       <legend>Tipo de passeio</legend>
-                      {Object.entries(categories).map(([k, [v, , ic]]) => (
+                      {Object.entries(categories).map(([k, [v]]) => (
                         <label>
                           <input type="checkbox" name="categoria" value={k} />
-                          <Icon name={ic} size={19} />
+                          <SummerIcon id={k} />
                           <span>{v}</span>
                         </label>
                       ))}
@@ -503,7 +563,9 @@ const collections: [string, string, Place[]][] = [
                     {profiles.map((v) => (
                       <label>
                         <input type="checkbox" name="perfil" value={v} />
-                        <Icon name={profileIcons[v] || 'sparkles'} size={19} />
+                        <span class="style-icon">
+                          <Icon name={profileIcons[v] || 'sparkles'} size={19} />
+                        </span>
                         <span>{v}</span>
                       </label>
                     ))}
@@ -517,21 +579,31 @@ const collections: [string, string, Place[]][] = [
                 </div>
               </dialog>
               <section id="maparea" hidden>
-                <div id="map"></div>
-                <small>
-                  Posições aproximadas por cidade. Para a rota de cada destino, abra a ficha.
-                </small>
+                <div id="map-surface">
+                  <div id="map" role="region" aria-label="Mapa de cidades com passeios"></div>
+                  <button id="fit-map" class="round" aria-label="Enquadrar todas as cidades">
+                    <Icon name="scan" />
+                  </button>
+                </div>
+                <div class="map-caption">
+                  <Icon name="map-pin" size={16} />
+                  <span id="map-hint" role="status">
+                    Pontos aproximados por cidade
+                  </span>
+                </div>
+                <div id="city-strip" class="rail" role="group" aria-label="Ver passeios da cidade"></div>
+                <div class="row map-results">
+                  <strong id="map-count" aria-live="polite"></strong>
+                  <button id="see-list">
+                    Ver na lista <Icon name="arrow-right" size={16} />
+                  </button>
+                </div>
+                <div class="rail" id="map-cards"></div>
               </section>
             </>
           )}
           {saved && <p class="sub">Os favoritos ficam neste navegador, sem cadastro.</p>}
-          {explore && (
-            <div class="tags">
-              {Object.entries(categories).map(([k, [v]]) => (
-                <a href={catURL(k)}>{v}</a>
-              ))}
-            </div>
-          )}
+
           {park && (
             <details class="criteria">
               <summary>Qual parque combina com a família?</summary>
@@ -564,7 +636,7 @@ const collections: [string, string, Place[]][] = [
               ))}
             </details>
           )}
-          {(explore || catKey === 'coberto') && (
+          {catKey === 'coberto' && (
             <details class="criteria">
               <summary>WoW Park · Escolher unidade</summary>
               <div class="links">
@@ -580,7 +652,20 @@ const collections: [string, string, Place[]][] = [
           )}
           <div class="row count">
             <b aria-live="polite" id="count"></b>
-            <a href="/explorar/">Todas as categorias</a>
+            {explore ? (
+              <button id="clear" hidden>
+                Limpar filtros <Icon name="x" size={15} />
+              </button>
+            ) : (
+              <>
+                {!saved && (
+                  <button id="clear" hidden>
+                    Limpar filtros <Icon name="x" size={15} />
+                  </button>
+                )}
+                <a href="/explorar/">Todas as categorias</a>
+              </>
+            )}
           </div>
           <div class="grid" id="results">
             {group.map((x, i) => (
@@ -652,7 +737,7 @@ const collections: [string, string, Place[]][] = [
       {d && (
         <article class="detail">
           <div>
-            <div class="stage">
+            <div class:list={['stage', { separate: mastAbove }]}>
               {d.photos.length ? (
                 <div
                   class="reel"
@@ -671,6 +756,7 @@ const collections: [string, string, Place[]][] = [
                         <Photo
                           p={p}
                           eager={i === 0}
+                          shape={i === 0 ? 'profile' : undefined}
                           defer={i > 0}
                           sizes="(min-width:900px) 550px, 100vw"
                         />
@@ -681,7 +767,7 @@ const collections: [string, string, Place[]][] = [
                           data-preview
                           aria-label="Assistir ao vídeo do destino"
                         >
-                          <Photo defer p={portrait(d)} sizes="(min-width:900px) 550px, 100vw" />
+                          <Photo defer p={posterFor(d)} sizes="(min-width:900px) 550px, 100vw" />
                           <span>
                             <Icon name="play" size={32} />
                           </span>
@@ -729,26 +815,34 @@ const collections: [string, string, Place[]][] = [
                 </button>
               )}
             </div>
-            <div class="photos">
-              {d.photos.map((p, i) => (
-                <>
-                  <button
-                    data-pick={i}
-                    aria-label={'Mostrar foto ' + (i + 1) + ' · ' + p.alt}
-                    aria-pressed={i === 0 ? 'true' : 'false'}
-                    title={p.alt}
-                  >
-                    <Photo p={p} sizes="95px" />
-                  </button>
-                  {i === 0 && d.video && (
-                    <button data-pick="video" aria-label="Mostrar vídeo" aria-pressed="false">
-                      <Photo p={portrait(d)} sizes="95px" />
-                      <Icon name="play" size={24} />
-                    </button>
-                  )}
-                </>
-              ))}
-            </div>
+            {d.photos.length > 0 && (
+              <div class="album-strip">
+                <div class="photos" role="group" aria-label="Escolher foto ou vídeo">
+                  {d.photos.map((p, i) => (
+                    <>
+                      <button
+                        data-pick={i}
+                        aria-label={'Mostrar foto ' + (i + 1) + ' · ' + p.alt}
+                        aria-pressed={i === 0 ? 'true' : 'false'}
+                        title={p.alt}
+                      >
+                        <Photo p={p} thumb sizes="72px" />
+                      </button>
+                      {i === 0 && d.video && (
+                        <button data-pick="video" aria-label="Mostrar vídeo" aria-pressed="false">
+                          <Photo p={posterFor(d)} thumb sizes="72px" />
+                          <Icon name="play" size={24} />
+                        </button>
+                      )}
+                    </>
+                  ))}
+                </div>
+                <button class="open-album" data-album aria-haspopup="dialog">
+                  <Icon name="grid-2x2" size={21} />
+                  Galeria
+                </button>
+              </div>
+            )}
           </div>
           <div class="intro">
             <a href={catURL(d.category)} class="meta">
@@ -796,6 +890,12 @@ const collections: [string, string, Place[]][] = [
                 <Icon name="sparkles" />
                 Atrações
               </a>
+              {!!d.details?.length && (
+                <a href="#familia">
+                  <Icon name="lightbulb" />
+                  Dicas
+                </a>
+              )}
               <a href="#rota">
                 <Icon name="navigation" />
                 Rota
@@ -809,7 +909,7 @@ const collections: [string, string, Place[]][] = [
                 Canais
               </a>
             </div>
-            <section>
+            <section class="story">
               <h2>{d.title}</h2>
               <div class="tags">
                 {d.tags.map((t) => (
@@ -817,6 +917,19 @@ const collections: [string, string, Place[]][] = [
                 ))}
               </div>
               <p>{d.story}</p>
+              {d.quick?.length && (
+                <div class="quick-plan">
+                  {d.quick.map((text, n) => (
+                    <div>
+                      <Icon name={['waves', 'umbrella', 'backpack'][n]} size={21} />
+                      <span>
+                        <b>{['Para brincar', 'Para descansar', 'Leve em conta'][n]}</b>
+                        {text}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
               {d.details && (
                 <a class="about-link" href="#familia">
                   <Icon name="book-open" size={19} />
@@ -827,7 +940,7 @@ const collections: [string, string, Place[]][] = [
             </section>
             <section id="atracoes">
               <span class="kicker">Atrações</span>
-              <h2>O que fazer por lá</h2>
+              <h2>{d.category === 'gastronomia' ? 'Sabores e experiências' : 'O que fazer por lá'}</h2>
               {d.photos.length > 1 && (
                 <div class="highlights rail">
                   {d.photos.slice(1, 5).map((p, i) => (
@@ -970,9 +1083,13 @@ const collections: [string, string, Place[]][] = [
             </section>
             <section id="rota">
               <h2>Como chegar</h2>
-              <p>
+              <p id="address">
                 {d.address} · {d.city}, SC
               </p>
+              <button id="copy-address">
+                <Icon name="copy" size={17} />
+                Copiar endereço
+              </button>
               <div class="cta route">
                 <a class="btn" href={gps(d)}>
                   <Channel name="Google Maps" />
@@ -1035,10 +1152,64 @@ const collections: [string, string, Place[]][] = [
               )}
             </details>
           </div>
-          <dialog id="gallery" aria-label="Galeria">
-            <button class="round" data-close aria-label="Fechar">
-              <Icon name="x" />
-            </button>
+          <dialog id="album" aria-labelledby="album-heading">
+            <div class="album-head">
+              <div>
+                <small>Galeria</small>
+                <h2 id="album-heading">{d.name}</h2>
+              </div>
+              <button class="round" data-close aria-label="Fechar galeria">
+                <Icon name="x" />
+              </button>
+            </div>
+            <div class="album-switch" role="group" aria-label="Tipo de mídia">
+              <button data-pane="images" aria-pressed="true" aria-controls="tiles">
+                <Icon name="images" size={18} /> Fotos · {d.photos.length}
+              </button>
+              {clips.length > 0 && (
+                <button data-pane="movies" aria-pressed="false" aria-controls="movies">
+                  <Icon name="circle-play" size={18} /> Vídeos · {clips.length}
+                </button>
+              )}
+            </div>
+            <div id="tiles"></div>
+            <div id="movies" hidden>
+              {clips.map((v, n) => (
+                <button
+                  data-film={n}
+                  data-key={v.video || v.clip}
+                  class:list={{ 'feature-film': n === 0 && !!d.photos.length }}
+                >
+                  {n === 0 && d.photos.length > 0 && (
+                    <div class="film-photo" aria-hidden="true">
+                      <Photo p={posterFor(d)} sizes="(max-width: 480px) 94vw, 440px" />
+                    </div>
+                  )}
+                  <span>
+                    <Icon name="play" size={21} />
+                  </span>
+                  <div class="film-name">
+                    <b>{v.label}</b>
+                    <small>{v.author}</small>
+                  </div>
+                  <Icon name="chevron-right" size={18} />
+                </button>
+              ))}
+            </div>
+          </dialog>
+          <dialog id="gallery" aria-label="Foto ampliada">
+            <div class="viewer-top">
+              <button data-album>
+                <Icon name="grid-2x2" size={19} />
+                Galeria
+              </button>
+              <button id="zoom" class="round" aria-label="Ampliar 2 vezes" aria-pressed="false">
+                <Icon name="zoom-in" />
+              </button>
+              <button class="round" data-close aria-label="Fechar foto">
+                <Icon name="x" />
+              </button>
+            </div>
             <div id="viewer"></div>
             <div class="row">
               <button id="prev" aria-label="Anterior">
@@ -1075,6 +1246,16 @@ const collections: [string, string, Place[]][] = [
                   </a>
                 </div>
               </div>
+              {clips.length > 1 && (
+                <div class="playlist rail" role="group" aria-label="Vídeos deste destino">
+                  {clips.map((v, n) => (
+                    <button data-film={n} data-key={v.video || v.clip}>
+                      <Icon name="circle-play" size={18} />
+                      {v.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </dialog>
           )}
         </article>

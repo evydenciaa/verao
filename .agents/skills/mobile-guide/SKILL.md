@@ -30,3 +30,11 @@ Referências oficiais de [Open Graph e imagens](https://developers.facebook.com/
 ## Auditoria de novas páginas
 
 Rode `node --import tsx tests/page-audit.mjs` depois da compilação. O relatório `.review/quality/pages.json` contém larguras de tela, falhas de mídia, respostas HTTP e o tamanho das transferências iniciais. As páginas principais entram na análise de acessibilidade. Use `node --import tsx tests/mobile-quality.mjs` para medir a mediana de três execuções móveis por rota. Preserve as versões de capa em proporção quadrada na home e panorâmica em Roteiros. Mantenha o mesmo conjunto de fontes responsivas no preload e na imagem. Confira os arquivos de compartilhamento e download no bloco `#revistas` de cada unidade.
+
+## Revisão do álbum e do mapa
+
+Para cada destino confira a capa, a prévia de vídeo e as primeiras fotos lado a lado. Use `webDirection` em `packages/media/web-covers.ts` para registrar os percentuais X e Y do recorte, os seis primeiros caracteres do hash da capa e da prévia e, em seguida, as fotos que abrem a galeria. Confira que os prefixos identificam arquivos distintos. Se o rosto ficar atrás dos botões, avalie a faixa de marca separada em `mastAbove` na página de perfil. Abra a foto ampliada para ver o quadro inteiro. A seleção da web preserva a ordem original das revistas.
+
+Depois de gerar a prova pública, rode `node --import tsx tests/profile-mobile.mjs`. O teste percorre os perfis em quatro larguras, confere alvos de toque e navega pelo álbum, pelo zoom e pelas dicas. Confira também o mapa com e sem conexão aos blocos de imagem, o total de destinos agrupados, a seleção de cidade e a volta à lista filtrada.
+
+Com a revisão atual ainda em `dist`, rode `node --import tsx tests/page-audit.mjs` e `node --import tsx tests/mobile-report.mjs <id-anterior>` para comparar as duas provas. Mantenha `auditoria-mobile.html` e os relatórios de medição na pasta privada da revisão. A comparação de bytes exige medições das mesmas páginas na revisão anterior.

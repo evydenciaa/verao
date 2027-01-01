@@ -1,15 +1,23 @@
 ---
-import { sourcesFor } from '../../../../packages/media/responsive.ts'
+import { sourcesFor, leadPath } from '../../../../packages/media/responsive.ts'
 import { media } from '../../../../packages/schemas/catalog.ts'
-import { position } from '../../../../packages/media/direction.ts'
-const { p, shape, eager = false, defer = false, sizes = '(max-width:680px) 90vw, 430px' } = Astro.props
+import { webPosition as position } from '../../../../packages/media/web-covers.ts'
+const {
+  p,
+  thumb = false,
+  shape,
+  eager = false,
+  defer = false,
+  sizes = '(max-width:680px) 90vw, 430px',
+} = Astro.props
 const sources = p ? sourcesFor(p, shape) : undefined
 ---
 
 {p ? (
   <img
-    src={media(p, defer ? 144 : 960)}
-    srcset={defer ? undefined : sources}
+    src={shape === 'profile' ? leadPath(p, shape, 480) : media(p, defer || thumb ? 144 : 960)}
+    data-original={shape === 'profile' ? sourcesFor(p) : undefined}
+    srcset={defer || thumb ? undefined : sources}
     data-hires={defer ? sources : undefined}
     style={{ objectPosition: position(p) }}
     sizes={sizes}

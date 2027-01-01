@@ -116,6 +116,7 @@ if (anchors.length) {
       .filter((x) => x.target.getBoundingClientRect().top < innerHeight * 0.35)
       .at(-1)
     for (const s of sections) {
+      if (s.a.hasAttribute('aria-current') === (s === active)) continue
       if (s === active) s.a.setAttribute('aria-current', 'location')
       else s.a.removeAttribute('aria-current')
     }
@@ -156,13 +157,18 @@ if (
     until.dataset.until!
 )
   until.hidden = true
-function openDialog(d: HTMLDialogElement) {
-  const trigger = document.activeElement as HTMLElement
+const stack: HTMLDialogElement[] = []
+function openDialog(d: HTMLDialogElement, source?: HTMLElement) {
+  if (d.open) return
+  stack.push(d)
+  const trigger = source || (document.activeElement as HTMLElement)
   d.showModal()
-  history.pushState({ overlay: d.id }, '', location.href)
+  history.pushState({ ...history.state, overlay: d.id }, '', location.href)
   d.addEventListener(
     'close',
     () => {
+      const at = stack.indexOf(d)
+      if (at >= 0) stack.splice(at, 1)
       if (history.state?.overlay === d.id) history.back()
       trigger?.focus({ preventScroll: true })
     },
@@ -170,7 +176,8 @@ function openDialog(d: HTMLDialogElement) {
   )
 }
 window.onpopstate = () => {
-  document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
+  const top = stack.at(-1)
+  if (top?.open && history.state?.overlay !== top.id) top.close()
 }
 many('[data-close]').forEach((b) => (b.onclick = () => b.closest('dialog')?.close()))
 const player = $<HTMLDialogElement>('#player')
@@ -244,6 +251,64 @@ if (gal) {
       if (i >= 0) reel.scrollTo({ left: i * reel.clientWidth, behavior: 'instant' })
     }
   })
+  const viewer = $('#viewer'),
+    zoom = $('#zoom'),
+    album = $<HTMLDialogElement>('#album')
+  function zoomTo(on: boolean) {
+    zoom.setAttribute('aria-pressed', String(on))
+    zoom.setAttribute('aria-label', on ? 'Reduzir imagem' : 'Ampliar 2 vezes')
+    viewer.classList.toggle('zoomed', on)
+    const photo = viewer.querySelector('img')
+    if (photo) photo.sizes = on ? '200vw' : '100vw'
+    viewer.scrollTo(
+      (viewer.scrollWidth - viewer.clientWidth) / 2,
+      (viewer.scrollHeight - viewer.clientHeight) / 2,
+    )
+  }
+  zoom.onclick = () => zoomTo(!viewer.classList.contains('zoomed'))
+  viewer.ondblclick = () => zoom.click()
+  const tiles = $('#tiles'),
+    movies = $('#movies')
+  const panes = many('[data-pane]')
+  for (const btn of panes)
+    btn.onclick = () => {
+      const showPhotos = btn.dataset.pane === 'images'
+      tiles.hidden = !showPhotos
+      movies.hidden = showPhotos
+      for (const el of panes) el.setAttribute('aria-pressed', String(btn === el))
+      album.scrollTop = 0
+    }
+  for (const b of many('[data-album]'))
+    b.onclick = () => {
+      if (album.open) {
+        gal.close()
+        return
+      }
+      if (!tiles.childElementCount)
+        for (const [n, p] of pics.entries()) {
+          const item = document.createElement('button')
+          item.setAttribute('aria-label', 'Foto ' + (n + 1) + ' · ' + p.alt)
+          const mini = new Image()
+          mini.width = mini.height = n === 0 ? 480 : 240
+          mini.loading = 'lazy'
+          mini.src = p.src.replace(/-\d+\.webp$/, n === 0 ? '-480.webp' : '-240.webp')
+          mini.alt = ''
+          mini.style.objectPosition = p.style.objectPosition
+          item.append(mini)
+          item.onclick = () => {
+            if (gal.open) {
+              slide(n)
+              album.close()
+            } else {
+              slide(n)
+              openDialog(gal, item)
+            }
+          }
+          tiles.append(item)
+        }
+      panes[0].click()
+      openDialog(album, b)
+    }
   let index = 0,
     start = 0,
     startY = 0,
@@ -254,10 +319,24 @@ if (gal) {
     const p = pics[index],
       img = new Image()
     img.sizes = '100vw'
-    img.srcset = p.dataset.hires || p.srcset
+    img.fetchPriority = 'high'
+    img.srcset = p.dataset.original || p.dataset.hires || p.srcset
     img.src = p.src
     img.alt = p.alt
-    $('#viewer').replaceChildren(img)
+    zoomTo(false)
+    viewer.replaceChildren(img)
+    viewer.style.backgroundImage = 'url("' + p.src + '")'
+    const finish = () => {
+      if (img.isConnected) viewer.style.backgroundImage = ''
+    }
+    img.onload = finish
+    img.onerror = () => {
+      finish()
+      if (img.srcset) {
+        img.removeAttribute('srcset')
+        img.src = p.src
+      }
+    }
     $('#credit').innerText =
       index + 1 + ' / ' + pics.length + ' · ' + p.alt + ' — ' + (p.dataset.credit || $('h1').innerText)
   }
@@ -277,20 +356,33 @@ if (gal) {
   $('#prev').onclick = () => slide(index - 1)
   $('#next').onclick = () => slide(index + 1)
   gal.onkeydown = (e) => {
+    if (viewer.classList.contains('zoomed')) return
     if (e.key === 'ArrowLeft') slide(index - 1)
     if (e.key === 'ArrowRight') slide(index + 1)
   }
   gal.ontouchstart = (e) => {
-    single = e.touches.length === 1
+    single = e.touches.length === 1 && !viewer.classList.contains('zoomed')
     start = e.changedTouches[0].clientX
     startY = e.changedTouches[0].clientY
   }
   gal.ontouchend = (e) => {
+    if ((window.visualViewport?.scale || 1) > 1) return
     let dx = e.changedTouches[0].clientX - start
     if (single && Math.abs(dx) > Math.max(48, Math.abs(e.changedTouches[0].clientY - startY) * 1.4))
       slide(index - Math.sign(dx))
   }
 }
+const copyAddress = $('#copy-address')
+if (copyAddress)
+  copyAddress.onclick = async () => {
+    const text = $('#address').innerText.trim()
+    try {
+      await navigator.clipboard.writeText(text)
+      tell('Endereço copiado')
+    } catch {
+      window.prompt('Copie o endereço', text)
+    }
+  }
 const form = document.querySelector<HTMLFormElement>('form.search')
 const items: Item[] = JSON.parse(form?.dataset.index || '[]')
 const rank = ranker(items)
@@ -307,7 +399,20 @@ if (filters) {
       ''
     checks.forEach((c) => (c.checked = params.getAll(c.name).includes(c.value)))
   }
-  const maparea = $('#maparea')
+  const maparea = $('#maparea'),
+    mapbtn = $('#mapbtn'),
+    listbtn = $('#listbtn')
+  const picks = many('[data-type-pick]')
+  let shown: HTMLElement[] = []
+  function persist() {
+    const url = new URL(location.href)
+    for (const key of ['categoria', 'perfil', 'q', 'cidade', 'modo']) {
+      url.searchParams.delete(key)
+      params.getAll(key).forEach((v) => url.searchParams.append(key, v))
+    }
+    if (params.get('modo') !== 'mapa') url.searchParams.delete('foco')
+    history.replaceState(history.state, '', url)
+  }
   let draw: ((v: HTMLElement[]) => void) | undefined
   function filter(apply: boolean) {
     const chosen = (name: string) =>
@@ -350,21 +455,53 @@ if (filters) {
       chip(c.closest('label')?.textContent?.trim() || c.value, () => {
         c.checked = false
       })
-    $('#n').innerText = count ? '(' + count + ')' : ''
+    $('#n').hidden = !count
+    $('#n').innerText = String(count)
+    $('#clear').hidden = !count && !q.value
+    for (const b of picks)
+      b.setAttribute(
+        'aria-pressed',
+        String(b.dataset.typePick ? types.includes(b.dataset.typePick) : !types.length),
+      )
+    shown = visible
     for (const k of ['categoria', 'perfil', 'q', 'cidade']) params.delete(k)
     if (city.value) params.set('cidade', city.value)
     if (q.value) params.set('q', q.value)
     checks.filter((c) => c.checked).forEach((c) => params.append(c.name, c.value))
-    const url = location.pathname + (params.size ? '?' + params.toString() : '')
-    history.replaceState(history.state, '', url)
+    persist()
     cards.forEach((c) => (c.hidden = !visible.includes(c)))
     const grid = $('#results')
-    for (const c of visible) grid.append(c)
+    // Só reordenar se a busca mudou a sequência, preservando a ordem do teclado.
+    const current = Array.from(grid.children).filter((c) => !(c as HTMLElement).hidden)
+    if (visible.some((c, i) => current[i] !== c)) grid.append(...visible)
     resultCount(visible.length)
     if (!maparea.hidden) draw?.(visible)
   }
   restore()
   filter(true)
+  for (const button of picks)
+    button.onclick = () => {
+      const key = button.dataset.typePick
+      const deselect = button.getAttribute('aria-pressed') === 'true'
+      for (const c of checks)
+        if (c.name === 'categoria') c.checked = !!key && !deselect && c.value === key
+      filter(true)
+    }
+  // O histórico do painel conserva a consulta anterior até fechar. Reaplicar a seleção confirmada.
+  addEventListener('popstate', () => {
+    if (!filters.open) persist()
+  })
+  filters.onclick = (e) => {
+    if (e.target === filters && e.clientY < filters.getBoundingClientRect().top) filters.close()
+  }
+  let startSheet = 0
+  const handle = $('.sheet-head')
+  handle.ontouchstart = (e) => {
+    startSheet = e.touches[0].clientY
+  }
+  handle.ontouchend = (e) => {
+    if (e.changedTouches[0].clientY - startSheet > 65) filters.close()
+  }
   $('#finder').onsubmit = (e) => {
     if (e.defaultPrevented) return
     e.preventDefault()
@@ -389,21 +526,43 @@ if (filters) {
   }
   $('#clear').onclick = () => {
     q.value = city.value = ''
+    if (!maparea.hidden) $('#fit-map').click()
     checks.forEach((c) => (c.checked = false))
     filter(true)
   }
-  $('#mapbtn').onclick = async () => {
-    maparea.hidden = !maparea.hidden
-    $('#mapbtn').setAttribute('aria-expanded', String(!maparea.hidden))
-    if (!maparea.hidden)
-      try {
-        draw ??= (await import('./map')).createMap()
-        draw(cards.filter((c) => !c.hidden))
-      } catch {
-        tell('Mapa indisponível. Consulte as rotas nas fichas.')
-        maparea.hidden = true
-      }
+  let loading: Promise<typeof import('./map')> | undefined
+  async function view(map: boolean) {
+    maparea.hidden = !map
+    document.body.classList.toggle('on-map', map)
+    mapbtn.setAttribute('aria-pressed', String(map))
+    mapbtn.setAttribute('aria-expanded', String(map))
+    listbtn.setAttribute('aria-pressed', String(!map))
+    if (map) params.set('modo', 'mapa')
+    else params.delete('modo')
+    persist()
+    if (!map) return
+    try {
+      maparea.setAttribute('aria-busy', 'true')
+      const mod = await (loading ??= import('./map'))
+      if (maparea.hidden) return
+      draw ??= mod.createMap((selected) => {
+        if (selected) city.value = selected
+        void view(false)
+        filter(true)
+        $('#count').scrollIntoView({ block: 'nearest' })
+      })
+      draw(shown)
+    } catch {
+      loading = undefined
+      void view(false)
+      tell('Mapa indisponível. Consulte as rotas nas fichas.')
+    } finally {
+      maparea.removeAttribute('aria-busy')
+    }
   }
+  listbtn.onclick = () => void view(false)
+  mapbtn.onclick = () => void view(true)
+  if (params.get('modo') === 'mapa') void view(true)
 }
 if (form) autocomplete(form, items, rank)
 export {}

@@ -138,6 +138,8 @@ try {
   await page.tap('[data-video]')
   assert.equal(new URL(await page.getAttribute('#frame iframe', 'src')).pathname, '/embed/' + park.video)
   await page.keyboard.press('Escape')
+  await page.waitForSelector('#frame iframe', { state: 'detached' })
+  await page.waitForFunction(() => !history.state?.overlay)
   console.log('Link direto do PDF, player nativo, recuperação de falha e troca para o YouTube.')
   await page.goto(url + '/fazzenda/')
   const topics = page.locator('#familia details')
@@ -166,6 +168,8 @@ try {
     '/embed/' + hotel.video,
   )
   await page.keyboard.press('Escape')
+  await page.waitForSelector('#frame iframe', { state: 'detached' })
+  await page.waitForFunction(() => !history.state?.overlay)
   console.log('Vídeos de cada tema e retorno ao vídeo de verão.')
   await page.tap('.bar a[href="/roteiros/"]')
   await page.tap('.trip-index a[href="#vale"]')

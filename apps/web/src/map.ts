@@ -1,35 +1,166 @@
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import coords from '../../../content/categories/map.json'
-export function createMap() {
-  const map = L.map('map', { scrollWheelZoom: false }).setView([-27.4, -49], 7)
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+
+type Entry = { city: string; xy: L.LatLng; places: HTMLElement[] }
+export function createMap(select: (city: string) => void) {
+  const get = (id: string) => document.getElementById(id)!
+  const map = L.map('map', {
+    scrollWheelZoom: false,
+    zoomControl: false,
+    attributionControl: false,
+    minZoom: 6,
+    maxZoom: 12,
+    zoomSnap: 0.5,
+  }).setView([-27.4, -49], 7)
+  L.control.zoom({ position: 'topright', zoomInTitle: 'Aproximar', zoomOutTitle: 'Afastar' }).addTo(map)
+  L.control.attribution({ prefix: false }).addTo(map)
+  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    maxZoom: 11,
-  }).addTo(map)
-  const markers = L.layerGroup().addTo(map)
+    maxZoom: 12,
+    keepBuffer: 1,
+  })
+  let loaded = false
+  const hint = get('map-hint')
+  const message = hint.textContent
+  tiles.on('tileerror', () => {
+    if (!loaded) hint.textContent = 'Mapa sem conexão. Escolha uma cidade abaixo.'
+  })
+  tiles.on('tileload', () => {
+    if (!loaded) {
+      loaded = true
+      hint.textContent = message
+    }
+  })
+  tiles.addTo(map)
+  const layer = L.layerGroup().addTo(map)
+  const strip = get('city-strip'),
+    results = get('map-cards')
+  let entries: Entry[] = [],
+    selected = '',
+    cards: HTMLElement[] = []
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  function markers() {
+    layer.clearLayers()
+    const pending = [...entries].sort(
+      (a, b) => Number(b.city === selected) - Number(a.city === selected),
+    )
+    // Um toque amplia grupos próximos até que cada alvo tenha espaço próprio.
+    while (pending.length) {
+      const first = pending.shift()!,
+        group = [first],
+        anchor = map.latLngToLayerPoint(first.xy)
+      if (map.getZoom() < map.getMaxZoom())
+        for (let n = pending.length - 1; n >= 0; n--) {
+          if (anchor.distanceTo(map.latLngToLayerPoint(pending[n].xy)) < 48)
+            group.push(...pending.splice(n, 1))
+        }
+      const total = group.reduce((sum, e) => sum + e.places.length, 0)
+      const multi = group.length > 1
+      const label =
+        (multi ? 'Aproximar ' + group.length + ' cidades' : first.city) +
+        ' · ' +
+        total +
+        (total === 1 ? ' destino' : ' destinos')
+      const icon = L.divIcon({
+        className: 'city-pin' + (multi ? ' grouped' : '') + (first.city === selected ? ' current' : ''),
+        iconSize: [44, 44],
+        iconAnchor: [22, 22],
+        html: '<span>' + total + '</span>',
+      })
+      const marker = L.marker(first.xy, { icon, title: label, alt: label, riseOnHover: true }).addTo(
+        layer,
+      )
+      marker.getElement()?.setAttribute('aria-label', label)
+      marker.on('click', () => {
+        if (multi) {
+          map.setView(first.xy, Math.min(12, map.getZoom() + 2), { animate: !reduce })
+          return
+        }
+        choose(first.city)
+      })
+    }
+  }
+  function choose(target: string) {
+    const entry = entries.find((e) => e.city === target)
+    selected = entry?.city || ''
+    const places = entry ? entry.places : cards
+    if (entry) map.setView(entry.xy, Math.max(map.getZoom(), 11), { animate: false })
+    else if (entries.length)
+      map.fitBounds(L.latLngBounds(entries.map((e) => e.xy)), {
+        paddingTopLeft: [24, 27],
+        paddingBottomRight: [32, 28],
+        maxZoom: 10,
+        animate: false,
+      })
+    markers()
+    for (const btn of strip.querySelectorAll('button')) {
+      const active = btn.dataset.city === selected
+      btn.setAttribute('aria-pressed', String(active))
+      if (active)
+        strip.scrollTo({
+          left: btn.offsetLeft - strip.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2,
+          behavior: reduce ? 'instant' : 'smooth',
+        })
+    }
+    get('map-count').textContent =
+      places.length +
+      (places.length === 1 ? ' destino' : ' destinos') +
+      (entry
+        ? ' em ' + selected
+        : ' · ' + entries.length + (entries.length === 1 ? ' cidade' : ' cidades'))
+    get('see-list').hidden = !places.length
+    results.replaceChildren()
+    for (const place of places) {
+      const a = document.createElement('a')
+      a.href = place.querySelector('a')!.href
+      const img = place.querySelector<HTMLImageElement>('figure img')
+      if (img) {
+        const pic = new Image(76, 76)
+        pic.style.objectPosition = img.style.objectPosition
+        pic.loading = 'lazy'
+        pic.src = img.src.replace(/-\d+\.webp$/, '-240.webp')
+        pic.alt = ''
+        a.append(pic)
+      }
+      const text = document.createElement('div'),
+        title = document.createElement('b'),
+        city = document.createElement('small')
+      title.textContent = place.querySelector('h3')!.textContent
+      city.textContent = place.dataset.city + ' · ' + place.dataset.tags!.split('|')[0]
+      text.append(title, city)
+      a.append(text)
+      results.append(a)
+    }
+    results.scrollLeft = 0
+    const url = new URL(location.href)
+    if (selected) url.searchParams.set('foco', selected)
+    else url.searchParams.delete('foco')
+    history.replaceState(history.state, '', url)
+  }
+  get('see-list').onclick = () => select(selected)
+  get('fit-map').onclick = () => choose('')
+  map.on('zoomend', markers)
+  new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(get('map'))
   return (list: HTMLElement[]) => {
     map.invalidateSize()
-    markers.clearLayers()
-    const bounds = L.latLngBounds([])
-    for (const [city, point] of Object.entries(coords)) {
-      const places = list.filter((p) => p.dataset.city === city)
-      if (!places.length) continue
-      const xy = point as [number, number],
-        info = document.createElement('div')
-      info.innerText = city + ' · ' + places.length
-      for (const c of places) {
-        const a = document.createElement('a')
-        a.href = c.querySelector('a')!.href
-        a.textContent = c.querySelector('h3')!.textContent
-        a.style.display = 'block'
-        info.append(a)
-      }
-      L.circleMarker(xy, { radius: 10, color: 'white', weight: 2, fillColor: '#006d77', fillOpacity: 1 })
-        .addTo(markers)
-        .bindPopup(info)
-      bounds.extend(xy)
+    cards = list
+    entries = Object.entries(coords)
+      .map(([city, xy]) => ({
+        city,
+        xy: L.latLng(xy[0], xy[1]),
+        places: list.filter((c) => c.dataset.city === city),
+      }))
+      .filter((e) => e.places.length)
+      .sort((a, b) => a.city.localeCompare(b.city, 'pt-BR'))
+    strip.replaceChildren()
+    for (const name of ['', ...entries.map((e) => e.city)]) {
+      const btn = document.createElement('button')
+      btn.textContent = name || 'Todas'
+      btn.dataset.city = name
+      btn.onclick = () => choose(name)
+      strip.append(btn)
     }
-    if (bounds.isValid()) map.fitBounds(bounds, { padding: [28, 28], maxZoom: 9 })
+    choose(new URL(location.href).searchParams.get('foco') || '')
   }
 }

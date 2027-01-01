@@ -8,6 +8,12 @@ const aliases: Record<string, string> = {
   'oceanic-aquarium': 'aquário peixes pinguim vida marinha tubarão',
   'vila-encantada': 'dino dinossauro dinossauros fóssil escavação',
   'zoo-pomerode': 'zoológico bioparque animais tucano',
+  'quintal-bc': 'quintalbc pizzaria forno a lenha',
+  'ponto-com-pizza': 'pontocom ponto com pizza rodízio pizzaria',
+  karazan: 'castelo mágico jantar pizzaria rodízio magia',
+  'dino-restaurante': 'dino floripa aeroporto dinossauros',
+  'spitz-pomer': 'spitzpomer fazendinha tubing boia',
+  'alles-park': 'allespark neve roda gigante',
   unipraias: 'teleférico bondinho laranjeiras praia',
   fazzenda: 'fazenda hotel fazenda all inclusive',
   'aguas-de-palmas': 'palmas praia hotel piscina coberta',
@@ -80,7 +86,7 @@ const data: Item[] = list.map((d) => ({
     enterkeyhint="search"
     name="q"
     maxlength="120"
-    placeholder={home ? 'Cidade, parque ou atração' : 'Buscar entre os passeios'}
+    placeholder={home ? 'Cidade, parque ou atração' : 'Cidade ou passeio'}
   />
   <button aria-label={home ? 'Pesquisar' : 'Aplicar busca'}>
     <Icon name="arrow-right" />
