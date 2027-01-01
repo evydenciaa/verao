@@ -1,3 +1,4 @@
+import { routes } from '../schemas/routes.ts'
 import { ed, schema, verify, type Photo } from '../schemas/catalog.ts'
 import { sha, safe, json, secret, put, vault, dest, today } from './io.ts'
 import { sources, seeds, publicURL } from './intake.ts'
@@ -39,7 +40,17 @@ export async function importDraft(id: string, plan: string[]) {
   )
   if (d.id !== id || !sources(id).includes(d.site) || !d.sources.includes(d.site))
     throw Error('Confira o ID e a fonte principal do pedido')
-  if (d.category !== 'parques-aquaticos' && plan.includes('parques'))
+  if (plan.includes('auto')) {
+    if (plan.length !== 1) throw Error('Use auto ou indique as edições.')
+    // A curadoria de fichas antigas é preservada. A inserção de uma nova unidade é cumulativa.
+    plan = ed('site').ids.includes(id)
+      ? []
+      : ['geral', ...(d.category === 'parques-aquaticos' ? ['parques'] : [])]
+  }
+  if (plan.some((k) => !['site', 'geral', 'parques'].includes(k))) throw Error('Edição desconhecida')
+  if (!routes([d]).length || !json('content/categories/map.json', {})[d.city])
+    throw Error('Adicione a região e o ponto no mapa para ' + d.city + ' antes da importação.')
+  if (d.category !== 'parques-aquaticos' && (plan.includes('parques') || ed('parques').ids.includes(id)))
     throw Error('O especial é exclusivo de parques aquáticos.')
   for (const p of d.photos) if (p.rights !== 'withdrawn') await source(p)
   for (const other of ed('site').ids)
@@ -51,7 +62,7 @@ export async function importDraft(id: string, plan: string[]) {
   const changes: Record<string, any> = {}
   const file = dest(id) + 'index.json'
   if (existsSync(file)) put(base + '/history/' + sha(readFileSync(file)) + '.index.json', json(file))
-  changes[file] = d
+  if (!existsSync(file) || JSON.stringify(json(file)) !== JSON.stringify(d)) changes[file] = d
   if (seeds[id] !== d.site) changes['content/seeds.json'] = { ...seeds, [id]: d.site }
   for (const kind of ['site', 'geral', 'parques']) {
     const config = ed(kind)
@@ -64,5 +75,10 @@ export async function importDraft(id: string, plan: string[]) {
   }
   for (const [key, value] of Object.entries(changes)) put(key, value)
   if (changes['content/seeds.json']) seeds[id] = d.site
-  return { id, changes: Object.keys(changes), next: 'pnpm guide prepare' }
+  return {
+    id,
+    changes: Object.keys(changes),
+    editions: ['site', 'geral', 'parques'].filter((k) => ed(k).ids.includes(id)),
+    next: 'pnpm guide prepare --public',
+  }
 }

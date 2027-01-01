@@ -14,3 +14,9 @@ Execute `pnpm guide build:pdf --edition geral --perfil agua-show-park` para uma 
 ## Índice regional
 
 Confira se a navegação por Regiões funciona também nas capas de apresentação e nas páginas de continuação. A lista do especial contém apenas os parques selecionados. Compare os destinos de cada roteiro com a seleção da revista geral, inclusive depois de retirar uma unidade. Confira a distribuição equilibrada do sumário, os números de página recalculados e os links para a mesma região em `/roteiros/`. Em uma região nova ou ampliada, revise os títulos com cidades longas e as quebras de página.
+
+## Edição 4 e seguintes
+
+A direção das sequências fotográficas e das capas de apresentação está em `apps/magazine/art.ts`. A função `portrait` mantém a escolha padrão para os demais destinos. O build calcula a altura das fotos internas antes de dividir o texto. Quando o rosto fica próximo do topo, inclua a foto entre as capas com mais espaço para a marca e confira a prova. Evite encobrir o assunto com o selo de contagem. Confira se cada matéria volta à sua página do sumário e se o link Próximo leva à matéria correta. O índice regional dos parques continua em novas páginas conforme a quantidade de destinos.
+
+O comando `pnpm guide integrar <id> --public` inclui uma unidade nova, gera as capas elegíveis e prepara a revisão no computador. Para reprocessar apenas a prova depois de alterações no modelo, use `pnpm guide prepare --public`. A assinatura do conteúdo e a verificação do PDF e da miniatura permitem reutilizar os arquivos inalterados. Abra primeiro as duas revistas e depois inspecione as versões personalizadas em `perfis.html`.

@@ -26,3 +26,7 @@ Use `pnpm guide prepare --public` na conferência pública. A auditoria confere 
 No vídeo, teste a reprodução após o toque, tela cheia, fechamento e a alternativa de abrir no YouTube. O teste de interface que intercepta a rede não demonstra reprodução. Confira também o avanço do vídeo em uma sessão com rede.
 
 Referências oficiais de [Open Graph e imagens](https://developers.facebook.com/documentation/sharing/webmasters/images), [prévias do WhatsApp](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews) e [player do YouTube](https://developers.google.com/youtube/player_parameters).
+
+## Auditoria de novas páginas
+
+Rode `node --import tsx tests/page-audit.mjs` depois da compilação. O relatório `.review/quality/pages.json` contém larguras de tela, falhas de mídia, respostas HTTP e o tamanho das transferências iniciais. As páginas principais entram na análise de acessibilidade. Use `node --import tsx tests/mobile-quality.mjs` para medir a mediana de três execuções móveis por rota. Preserve as versões de capa em proporção quadrada na home e panorâmica em Roteiros. Mantenha o mesmo conjunto de fontes responsivas no preload e na imagem. Confira os arquivos de compartilhamento e download no bloco `#revistas` de cada unidade.

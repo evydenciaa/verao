@@ -111,3 +111,27 @@ test('nenhuma foto em estudo entra em capa pública', () => {
     else process.env.VERAO_RELEASE = saved
   }
 })
+
+test('sumário e índice aquático crescem sem alterar a ordem nem repetir matérias', async () => {
+  const { batches, waterIndex } = await import('../apps/magazine/art.ts')
+  const parks = catalog('parques')
+  for (const count of [1, 6, 7, 9, 10, 13, 25, 40, 99]) {
+    const units = Array.from({ length: count }, (_, i) => ({
+      ...parks[i % parks.length],
+      id: 'unidade-' + i,
+    }))
+    const pages = batches(units, 6)
+    assert.deepEqual(pages.flat(), units)
+    assert.ok(pages.every((p) => p.length <= 6 && p.length >= 1))
+    assert.ok(Math.abs(pages[0].length - pages.at(-1)!.length) <= 1)
+    const grouped = waterIndex([
+      { name: 'Litoral', places: units.slice(0, 3) },
+      { name: 'Vale', places: units.slice(3) },
+    ])
+    assert.deepEqual(
+      grouped.flat().flatMap((g) => g.places),
+      units,
+    )
+    assert.ok(grouped.every((page) => page.flatMap((g) => g.places).length <= 9))
+  }
+})

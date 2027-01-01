@@ -15,3 +15,9 @@ Use quando Anderson fornecer Instagram, Facebook, site, agregador, vídeo ou vá
 6. Use `fact-check-provenance`, `media-curation`, `family-editorial` e `partner-contacts`. Selecione cenas complementares e confira as capas. Importe o rascunho, execute `pnpm guide prepare` e abra `perfis.html` no diretório privado da revisão. Entregue o endereço curto, o material de apresentação e as lacunas. Nenhuma conversa ou publicação parte da coleta.
 
 O perfil @aguashowpark traz uma URL do site e outra de atendimento. A loja é encontrada no site. Cada vínculo tem uma função distinta. A ficha usa o site como fonte principal. O vínculo para atendimento não deve ser aberto para enviar mensagem durante a pesquisa.
+
+## Integrar um novo local ao catálogo e às revistas
+
+Após conferir os fatos, as fotos e o rascunho, use `pnpm guide integrar <id> --public`. O comando prepara uma cópia local das páginas e PDFs com as mídias liberadas para cada canal. Uma unidade nova entra no fim do site e da revista geral. Parques aquáticos entram também no especial. Para uma inclusão intencionalmente restrita à seleção do site, use `--so-site`. Mesmo nesse caso, o perfil individual recebe seu PDF de apresentação. Uma ficha existente conserva as seleções das revistas. Para incluí-la em outra seleção use `pnpm guide import <id> geral` ou `pnpm guide import <id> geral parques` e depois `pnpm guide prepare --public`.
+
+Confira o município em `content/categories/map.json` e em `packages/schemas/routes.ts`. Verifique se a origem, o hash e a autorização correspondem ao canal de cada foto. A melhor imagem para a tela pode ser diferente da imagem para impressão. Registre preferências de capa em `apps/magazine/art.ts` e `packages/media/web-covers.ts`. Confira a etiqueta com a cidade, o nome no índice, a chamada da matéria, o recorte e os links da seção Revistas. A integração informa o endereço do perfil, os PDFs e o painel local. Mantenha a publicação como etapa separada.

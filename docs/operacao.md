@@ -12,7 +12,7 @@ Use `pnpm guide add "https://www.instagram.com/aguashowpark/" --id agua-show-par
 
 ## Guias de apresentação
 
-`pnpm guide build:pdf --edition geral --perfil agua-show-park` gera uma variação sem trocar a seleção principal. O comando `prepare` gera o pacote inteiro. As revistas principais usam Vivliostyle e as individuais reaproveitam o mesmo HTML de impressão em Chromium, com navegação e repaginação. Uma alteração editorial no miolo atualiza as variantes relevantes no próximo preparo. Confira também a data de validade dos fatos no site e os direitos por canal.
+`pnpm guide build:pdf --edition geral --perfil agua-show-park` gera uma variação sem trocar a seleção principal. O comando `prepare` gera o pacote inteiro. As revistas principais e as individuais usam o mesmo HTML de impressão em Chromium, com navegação, marcadores e repaginação. Uma alteração editorial no miolo atualiza as variantes relevantes no próximo preparo. Confira também a data de validade dos fatos no site e os direitos por canal.
 
 Os downloads personalizados estão em `/guias/destaques/<id>/verao-sc.pdf` e, para os parques, `/guias/destaques/<id>/parques-aquaticos.pdf`. A ficha tem URL canônica `/<id>/` e o acesso anterior `/destinos/<id>/` continua funcionando. Os perfis fora da seleção ganham uma matéria extra apenas na versão própria. A tiragem personalizada não modifica os selos de credibilidade.
 
@@ -67,7 +67,7 @@ pnpm guide prepare
 pnpm guide preview
 ```
 
-A prova de referência tem páginas de 360 × 640 CSS px. O gerador calcula os atalhos do sumário novamente após inserir uma continuação. Conferir texto em todas as fotos e ler as páginas no tamanho de destino. HTML e arquivos auxiliares ficam em `.cache/books/`. A impressão padrão usa Vivliostyle. O motor alternativo do Chromium é selecionável com `PRINT_ENGINE=chromium`. Uma revisão local preserva os arquivos e as capturas por tamanho. Consulte o [manual da VPS](../infra/contabo.md) quando houver pedido de publicação.
+A prova de referência tem páginas de 360 × 640 CSS px. O gerador calcula os atalhos do sumário novamente após inserir uma continuação. Conferir texto em todas as fotos e ler as páginas no tamanho de destino. HTML e arquivos auxiliares ficam em `.cache/books/`. A impressão padrão usa Chromium com marcadores e PDF estruturado. A opção `PRINT_ENGINE=vivliostyle` permite comparar o layout das duas edições principais, sem garantia de marcadores. Uma revisão local preserva os arquivos e as capturas por tamanho. Consulte o [manual da VPS](../infra/contabo.md) quando houver pedido de publicação.
 
 ### Marketing e parcerias
 

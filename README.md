@@ -8,6 +8,12 @@ A segunda prova traz 18 destinos, 14 matérias gerais, 9 no especial e 27 PDFs d
 
 A edição 3 reúne **25 destinos em 15 cidades**. São 21 matérias na revista geral, nove parques no especial e 34 versões de apresentação. Em [Roteiros](https://veraosc.com.br/roteiros/) há cinco regiões com sugestões de passeios, favoritos e compartilhamento. Nas revistas, a opção Regiões leva ao índice geográfico. A seleção de cada região está em [routes.ts](packages/schemas/routes.ts) e os pontos aproximados do mapa estão em [map.json](content/categories/map.json).
 
+## Edição 4 e cadastro integrado
+
+As duas revistas usam páginas verticais 9:16 com sumário, regiões e páginas práticas. A geral traz 21 passeios e o especial reúne 9 parques. Os 25 perfis recebem 34 versões de apresentação. A seleção, o índice e as capas são recalculados a partir das fichas.
+
+Com a unidade pesquisada e o rascunho local conferido, execute `pnpm guide integrar <id> --public`. Uma unidade nova entra no site e no guia geral. Se for parque aquático, entra também no especial. A opção `--so-site` limita a inclusão às fichas do site e às apresentações personalizadas. Repetir o comando preserva as seleções e evita duplicações. O resultado inclui os links da ficha, as apresentações e o painel local. A publicação da revisão é separada.
+
 ## Abrir no computador
 
 No Windows com a versão do Node instalada pelo NVM, use o PowerShell na raiz do projeto.
@@ -27,7 +33,7 @@ Em outra máquina, procure primeiro o acervo autorizado ou restaure a cópia pri
 
 ## Conferir a prévia e a hospedagem
 
-Depois de gerar uma prova com fotos, rode `node --import tsx tests/phone.mjs` para testar o carrossel, o vídeo e o compartilhamento simulado. Execute `node --import tsx tests/mobile-quality.mjs --axe` para a inspeção de acessibilidade. A página `/sobre/` usa a apresentação do Estúdio e uma frase opcional só da prova local, lida de `~/.verao-sc/sobre-local.json`, campo `familia`.
+Depois de gerar uma prova com fotos, rode `node --import tsx tests/phone.mjs` para testar o carrossel, o vídeo e o compartilhamento simulado. Execute `pnpm run auditar:mobile --axe` para a inspeção de acessibilidade. A página `/sobre/` usa a apresentação do Estúdio e uma frase opcional só da prova local, lida de `~/.verao-sc/sobre-local.json`, campo `familia`.
 
 Use `pnpm guide hosting` para consultar DNS e HTTPS. O comando `pnpm guide origin` lê qual versão está ativa na VPS, usando a chave exclusiva deste computador. Os dois comandos são de consulta. Veja os detalhes de publicação e reversão no [manual do Caddy](infra/contabo.md).
 
@@ -38,7 +44,7 @@ Use `pnpm guide hosting` para consultar DNS e HTTPS. O comando `pnpm guide origi
 | [AGENTS.md](AGENTS.md) e [.agents/skills](.agents/skills) | Instruções de trabalho para Codex e Antigravity |
 | [content](content) | Sementes oficiais, uma ficha por endereço e ordem das seleções |
 | [apps/web](apps/web) | Astro, filtros locais, fotos, vídeos, mapa e downloads |
-| [apps/magazine](apps/magazine) | HTML paginado, Vivliostyle, capa, índices e navegação |
+| [apps/magazine](apps/magazine) | HTML paginado, Chromium, capas, índices e navegação |
 | [packages](packages) | CLI, validação, identidade visual, curadoria e revisão |
 | [Operação editorial](docs/operacao.md) | Pesquisa, cadastro, provas, contatos e permissões |
 | [Manual da VPS](infra/contabo.md) | Implantação sob comando, aprovação e reversão |
@@ -50,9 +56,9 @@ pnpm check
 pnpm test
 pnpm guide prepare
 pnpm guide audit
-node --import tsx tests/mobile-quality.mjs
+pnpm run auditar:mobile
 ```
 
-Os testes de interface rodam em Chrome com telas simuladas. A auditoria verifica a navegação e os PDFs, inclusive as anotações no arquivo final. O último comando executa axe e três medições móveis locais por rota com Lighthouse. A velocidade em campo e o comportamento de aplicativos externos precisam de medições próprias.
+Os testes de interface rodam em Chrome com telas simuladas. A auditoria verifica a navegação e os PDFs, inclusive as anotações no arquivo final. O último comando testa as páginas em três larguras, executa axe nos endereços principais e faz três medições locais por rota em Início, Explorar e Roteiros com Lighthouse. O relatório fica em `.review/quality/auditoria.html` e na pasta da revisão correspondente, junto de `capas.html` e `perfis.html`. A velocidade em campo e o comportamento de aplicativos externos precisam de medições próprias.
 
 A compilação é local. A hospedagem serve somente arquivos estáticos. Nenhuma automação de contato ou de publicação é disparada pelo Git.

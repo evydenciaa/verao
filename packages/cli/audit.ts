@@ -25,6 +25,14 @@ export async function inspectPdf(folder: string, kind: string, featured?: string
   const bytes = readFileSync(folder + '/guias/' + issuePath(kind, featured) + '.pdf')
   const task = pdfjs.getDocument({ data: new Uint8Array(bytes), useSystemFonts: true })
   const doc = await task.promise
+  const outline = await doc.getOutline()
+  type Mark = { items: Mark[] }
+  function countMarks(nodes: Mark[]): number {
+    return nodes.reduce((n, node) => n + 1 + countMarks(node.items), 0)
+  }
+  const bookmarks = countMarks(outline || [])
+  if (featured || process.env.PRINT_ENGINE !== 'vivliostyle')
+    assert(bookmarks > 0, 'Sem marcadores em ' + issuePath(kind, featured))
   const order = issue(kind, featured)
   const list = order.map((d) => d.id)
   const short = (s: string) =>
@@ -67,7 +75,7 @@ export async function inspectPdf(folder: string, kind: string, featured?: string
   }
   for (const id of list)
     assert(web.has('https://veraosc.com.br/' + id + '/#planejar'), 'Atalho ausente ' + id)
-  const result = { kind, bytes: bytes.length, pages: doc.numPages, clicks }
+  const result = { kind, bytes: bytes.length, pages: doc.numPages, clicks, bookmarks }
   await task.destroy()
   return result
 }
@@ -75,6 +83,7 @@ export async function audit(folder: string, report: string) {
   const pages = tree(folder).filter((f) => f.endsWith('.html')),
     errors: string[] = []
   const previews = new Set<string>()
+  const books = variants()
   const profileByPath = new Map(edition().map((d) => [link(d), d.id]))
   for (const f of pages) {
     const html = readFileSync(f, 'utf8'),
@@ -86,6 +95,44 @@ export async function audit(folder: string, report: string) {
     assert.equal(canonical.href, $('link[rel="canonical"]').attr('href'))
     assert(meta('title') && meta('description') && meta('image:alt'), f)
     assert.equal($('link[rel="icon"][href="/favicon.svg"]').length, 1)
+    const unit = profileByPath.get(canonical.pathname)
+    if (unit) {
+      const expected = books
+        .filter((v) => v.id === unit)
+        .map((v) => '/guias/' + issuePath(v.kind, unit) + '.pdf')
+      assert.deepEqual(
+        $('#revistas a[download]')
+          .toArray()
+          .map((a) => $(a).attr('href')),
+        expected,
+        'Downloads da ficha ' + unit,
+      )
+      assert.deepEqual(
+        $('#revistas button[data-share]')
+          .toArray()
+          .map((a) => $(a).attr('data-share')),
+        expected,
+        'Compartilhamento de ' + unit,
+      )
+      assert.deepEqual(
+        $('#revistas img')
+          .toArray()
+          .map((a) => $(a).attr('src')),
+        expected.map((u) => u.replace(/\.pdf$/, '.webp')),
+        'Capas de ' + unit,
+      )
+    }
+    for (const img of $('img[srcset], img[data-hires], link[imagesrcset]')) {
+      const sources =
+        $(img).attr('srcset') || $(img).attr('data-hires') || $(img).attr('imagesrcset') || ''
+      for (const variant of sources.split(',')) {
+        const path = variant.trim().split(/\s+/)[0]
+        assert(
+          path.startsWith('/fotos/') && existsSync(join(folder, path)),
+          'Imagem responsiva ausente em ' + f + ' ' + path,
+        )
+      }
+    }
     const image = new URL(meta('image'))
     assert.equal(image.origin, canonical.origin)
     assert.equal(image.href, $('meta[name="twitter:image"]').attr('content'))

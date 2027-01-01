@@ -13,6 +13,7 @@ import { hosting } from '../publishing/hosting.ts'
 import { videoCheck } from './video-check.ts'
 import { assets } from './assets.ts'
 import { pdf } from '../../apps/magazine/build.ts'
+import { variants, issuePath } from '../schemas/issues.ts'
 import { allIssues } from '../../apps/magazine/variants.ts'
 import { audit } from './audit.ts'
 import { serve } from './server.ts'
@@ -119,7 +120,10 @@ async function run() {
         ...result,
         bio: profile.entries,
         pendencias: profile.issues,
-        step: 'Conferir evidências, mídias e cadastro. Depois executar prepare sem links.',
+        step:
+          'Conferir fontes, fotos e draft.json. Executar pnpm guide integrar ' +
+          key +
+          ' --public para montar a revisão local.',
       })
       return { task: secret(key) + '/task.json', ...result }
     }
@@ -151,7 +155,11 @@ async function run() {
   if (op === 'import') return importDraft(id, args.slice(1))
   if (op === 'check-videos') return videoCheck()
   if (op === 'contacts') return contacts(id, flag('--record') ? get('--record') : undefined)
-  if (['build:web', 'build:pdf', 'prepare'].includes(op)) {
+  if (['build:web', 'build:pdf', 'prepare', 'integrar'].includes(op)) {
+    const imported =
+      op === 'integrar'
+        ? await importDraft(safe(id), flag('--so-site') ? ['site'] : ['auto'])
+        : undefined
     validate()
     await assets()
     if (op === 'build:pdf')
@@ -160,10 +168,14 @@ async function run() {
         flag('--perfil') ? safe(get('--perfil')) : undefined,
       )
     await buildWeb()
-    if (op === 'prepare') {
+    if (op === 'prepare' || imported) {
       const report = await snapshot()
-      if (process.env.VERAO_RELEASE !== '1') portfolio(report.review)
-      return report
+      const panel = portfolio(report.review)
+      if (!imported) return report
+      const personal = variants()
+        .filter((v) => v.id === id)
+        .map((v) => '/guias/' + issuePath(v.kind, id) + '.pdf')
+      return { ...report, imported, profile: '/' + id + '/', personal, panel: panel.file }
     }
     return { dir: resolve('dist') }
   }

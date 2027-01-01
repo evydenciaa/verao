@@ -42,6 +42,20 @@ test('entrada, revisão, contatos e importação de uma unidade em diretório is
     assert.equal(edition('site').ids.length,initial.ids.length+1)
     assert.equal(edition('geral').ids.length,general.ids.length+1)
     assert.deepEqual(edition('parques'),special)
+    const sitePark='https://example.net/parque-piloto'
+    const park=intake([sitePark],'parque-piloto')
+    const entry={...json('content/destinations/agua-show-park/index.json'),id:park,name:'Parque de teste',photos:[],site:sitePark,sources:[sitePark]}
+    put(secret(park)+'/draft.json',{...entry,city:'Município desconhecido'})
+    await assert.rejects(importDraft(park,['auto']),/mapa/)
+    assert.deepEqual(edition('parques'),special)
+    put(secret(park)+'/draft.json',entry)
+    const added=await importDraft(park,['auto'])
+    assert.deepEqual(added.editions,['site','geral','parques'])
+    const repeated=await importDraft(park,['auto'])
+    assert.deepEqual(repeated.changes,[])
+    assert.deepEqual(edition('parques').ids,[...special.ids,park])
+    assert.deepEqual(edition('geral').ids,[...general.ids,id,park])
+    assert.equal(edition('parques').number,special.number+1)
   `
   execFileSync(
     process.execPath,

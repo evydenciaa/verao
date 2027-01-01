@@ -1,3 +1,4 @@
+import { digest } from '../packages/cli/audit.ts'
 import { serve } from '../packages/cli/server.ts'
 import { browserOptions, put } from '../packages/cli/io.ts'
 import { chromium } from 'playwright'
@@ -8,6 +9,7 @@ const { url, server } = await serve('dist')
 const dest = '.review/quality'
 mkdirSync(dest, { recursive: true })
 const { spawn } = await import('node:child_process')
+const revision = digest('dist').id
 const results = []
 try {
   const b = await chromium.launch(browserOptions())
@@ -38,7 +40,7 @@ try {
       problem: v.nodes[0].failureSummary,
     }))
     console.log(slug, violations)
-    results.push({ slug, violations, scores: [] })
+    results.push({ slug, revision, violations, scores: [], samples: [] })
     await c.close()
   }
   await b.close()
@@ -75,6 +77,11 @@ try {
           proc.on('exit', (code) => (code ? no(Error('Lighthouse ' + code)) : ok()))
         })
         const r = JSON.parse(readFileSync(file))
+        test.samples.push({
+          lcp: r.audits['largest-contentful-paint'].numericValue,
+          cls: r.audits['cumulative-layout-shift'].numericValue,
+          bytes: r.audits['total-byte-weight'].numericValue,
+        })
         test.scores.push(Math.round(r.categories.performance.score * 100))
         put(dest + '/result.json', results)
       }

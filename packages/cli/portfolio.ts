@@ -136,6 +136,28 @@ export function portfolio(revision?: string) {
       '</p></details></div></article>'
     )
   })
+  const proof = r.folder + '/capas.html'
+  const issues = ['geral', 'parques']
+    .map((kind) => {
+      const entries = [
+        { id: '', name: 'Edição principal', city: 'Santa Catarina' },
+        ...catalog().filter((d) => kind === 'geral' || d.category === 'parques-aquaticos'),
+      ]
+      const grid = entries
+        .map((d) => {
+          const path = 'site/guias/' + issuePath(kind, d.id || undefined)
+          return `<a href="${path}.pdf" target="_blank" rel="noopener"><img src="${path}.webp" alt="" width="180" height="320" loading="lazy"><b>${esc(d.name)}</b><small>${esc(d.city)}</small></a>`
+        })
+        .join('')
+      return `<section id="${kind}"><h2>${kind === 'geral' ? 'Férias em família' : 'Parques aquáticos'} · ${entries.length} capas</h2><div>${grid}</div></section>`
+    })
+    .join('')
+  put(
+    proof,
+    `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prova de capas · Verão SC</title><style>
+  *{box-sizing:border-box}body{margin:0 auto;background:#f1fcff;color:#003654;font:16px/1.4 system-ui;max-width:1440px;padding:20px}nav{position:sticky;top:0;background:#003654;color:white;padding:12px 16px;display:flex;flex-wrap:wrap;gap:18px;border-radius:20px}a{color:inherit;font-weight:650}nav a{color:#ffdf52}section{scroll-margin-top:92px}section div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,185px),1fr));gap:18px}section a{text-decoration:none}img{width:100%;height:auto;display:block;margin-bottom:8px;box-shadow:0 5px 12px #04355122;border-radius:8px}small{display:block;font-weight:400}h1{letter-spacing:-.04em}
+  </style><h1>Verão SC · Prova de capas</h1><nav><a href="#geral">Geral</a><a href="#parques">Parques</a><a href="perfis.html">Perfis</a><span>Revisão ${r.id}</span></nav><p>Abra uma capa para conferir o PDF desta revisão.</p>${issues}</html>`,
+  )
   const file = r.folder + '/perfis.html'
   put(
     file,
@@ -155,8 +177,9 @@ export function portfolio(revision?: string) {
   [hidden]{display:none}@media(max-width:710px){article{grid-template-columns:1fr;padding:18px}}
   </style><header><small>ESTÚDIO EVYDÊNCIA  /  USO INTERNO</small><h1>Verão SC · Perfis</h1><p>${cards.length} destinos · ${today()} · Prova ${r.id}</p>
   <p>As capas abrem os PDFs da prova. As fichas usam a prévia da porta ${port}. Links de bios são pistas de pesquisa. Confirme a unidade e o canal antes do contato. ${manifest.mode === 'public' ? 'Edição pública. Painel de pesquisa privado.' : 'Prova de trabalho. Confira as permissões das fotos.'}</p>
+  <a href="capas.html" style="color:#ffdf59">Conferir todas as capas</a>
   <input type="search" aria-label="Buscar perfil" placeholder="Destino, cidade, canal ou atração"></header>${cards.join('')}
   <script>const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');document.querySelector('input').oninput=e=>document.querySelectorAll('article').forEach(el=>el.hidden=!norm(el.textContent).includes(norm(e.target.value.trim())))</script></html>`,
   )
-  return { file, profiles: cards.length }
+  return { file, proof, profiles: cards.length }
 }

@@ -170,14 +170,14 @@ if ('IntersectionObserver' in window) {
   const photos = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        if (!e.isIntersecting) continue
+        if (!e.isIntersecting || e.intersectionRatio === 0) continue
         const img = e.target as HTMLImageElement
         img.srcset = img.dataset.hires!
         delete img.dataset.hires
         photos.unobserve(img)
       }
     },
-    { rootMargin: '175px 140px' },
+    { rootMargin: '50px 0px', threshold: 0.001 },
   )
   many('img[data-hires]').forEach((img) => photos.observe(img))
 } else

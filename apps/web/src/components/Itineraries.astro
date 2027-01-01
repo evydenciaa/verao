@@ -24,8 +24,9 @@ const plans = routes(Astro.props.all as Place[])
             <Photo
               p={main.photos[0]}
               eager={i === 0}
+              shape="landscape"
               defer={i > 0}
-              sizes="(max-width:700px) 94vw, 510px"
+              sizes="(max-width:700px) calc(100vw - 32px), 510px"
             />
             <div>
               <span>
@@ -46,7 +47,7 @@ const plans = routes(Astro.props.all as Place[])
           {r.places.map((d) => (
             <div class="trip-stop">
               <a href={link(d)}>
-                <Photo p={d.photos[0]} sizes="75px" />
+                <Photo p={d.photos[0]} sizes="70px" />
                 <div>
                   <small>{d.city}</small>
                   <strong>{d.name.replace('Parque Aquático ', '')}</strong>

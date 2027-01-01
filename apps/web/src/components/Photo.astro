@@ -1,21 +1,20 @@
 ---
+import { sourcesFor } from '../../../../packages/media/responsive.ts'
 import { media } from '../../../../packages/schemas/catalog.ts'
 import { position } from '../../../../packages/media/direction.ts'
-const { p, eager = false, defer = false, sizes = '(max-width:680px) 90vw, 430px' } = Astro.props
-const sources = p
-  ? [240, 480, 720, 960, 1440].map((w) => media(p, w) + ' ' + w + 'w').join(', ')
-  : undefined
+const { p, shape, eager = false, defer = false, sizes = '(max-width:680px) 90vw, 430px' } = Astro.props
+const sources = p ? sourcesFor(p, shape) : undefined
 ---
 
 {p ? (
   <img
-    src={media(p, defer ? 240 : 960)}
+    src={media(p, defer ? 144 : 960)}
     srcset={defer ? undefined : sources}
     data-hires={defer ? sources : undefined}
     style={{ objectPosition: position(p) }}
     sizes={sizes}
     loading={eager ? 'eager' : 'lazy'}
-    fetchpriority={eager ? 'high' : 'auto'}
+    fetchpriority={eager ? 'high' : 'low'}
     decoding="async"
     alt={p.alt}
     data-credit={p.credit}

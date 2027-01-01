@@ -20,6 +20,7 @@ const cat = categories[d.category]
       <Photo
         p={d.photos[0]}
         eager={eager}
+        defer={!eager}
         sizes={wide ? '(max-width:650px) 90vw, 390px' : '(max-width:650px) 62vw, 285px'}
       />
       {d.video && (
