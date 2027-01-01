@@ -1,0 +1,94 @@
+{
+  "id": "aguas-de-palmas",
+  "brand": "aguas-de-palmas",
+  "name": "Águas de Palmas Resort",
+  "city": "Governador Celso Ramos",
+  "address": "Rua dos Recantos, 80 · Praia de Palmas",
+  "category": "hospedagem",
+  "site": "https://aguasdepalmas.com.br/",
+  "links": [
+    {
+      "label": "Consultar diárias",
+      "url": "https://book.omnibees.com/hotel/7824"
+    }
+  ],
+  "instagram": "aguasdepalmas",
+  "facebook": "AguasdePalmas",
+  "whatsapp": "5548984050406",
+  "video": "",
+  "caption": "",
+  "story": "Em Palmas, o transporte do resort leva os hóspedes até a praia. Se o tempo virar, a família ainda tem as piscinas cobertas e aquecidas e a programação de recreação.",
+  "title": "Entre a praia e a piscina",
+  "tip": "Combine a volta da praia com uma pausa para o almoço. Na recepção, compare a programação infantil com a dos adolescentes antes de escolher o próximo passeio.",
+  "note": "Confirme os pontos de embarque para a praia e o que a pensão completa inclui na sua estadia. A oferta de café da tarde varia conforme a época.",
+  "tags": [
+    "Hospedagem",
+    "Crianças",
+    "Descanso",
+    "Natureza"
+  ],
+  "attractions": [
+    "Parque aquático",
+    "Fazendinha",
+    "Piscinas cobertas e aquecidas",
+    "Recreação por idade",
+    "Transporte para a praia"
+  ],
+  "service": {
+    "hours": "Confira entrada e saída na reserva. Consulte a recepção sobre o transporte à praia e a recreação.",
+    "pricing": "A reserva é por período, acomodação e composição familiar. Confira a pensão completa e quais bebidas estão incluídas.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://aguasdepalmas.com.br/",
+    "https://aguasdepalmas.com.br/o-resort/",
+    "https://aguasdepalmas.com.br/duvidas-frequentes/",
+    "https://aguasdepalmas.com.br/acomodacoes/bloco-caravelas/"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "ext3_6_20",
+      "alt": "Parque aquático visto do alto",
+      "source": "https://aguasdepalmas.com.br/wp-content/uploads/2023/06/DJI_0609.jpg",
+      "credit": "Águas de Palmas Resort",
+      "rights": "review",
+      "hash": "5535ba8bb96e022a02da7c4c85280c219b7d8c014c6f2c57ae148c25186d35f6"
+    },
+    {
+      "key": "ext3_6_13",
+      "alt": "Família na piscina",
+      "source": "https://aguasdepalmas.com.br/wp-content/uploads/2026/10/Familia_Piscina_Resort_Aguas_De_Palmas2.jpg",
+      "credit": "Águas de Palmas Resort",
+      "rights": "review",
+      "hash": "068dadfe63db9b5f69d104c459ffca9ddd260f674c914189fbde4fc65a895ecd"
+    },
+    {
+      "key": "ext3_6_21",
+      "alt": "Jardins e palmeiras do resort",
+      "source": "https://aguasdepalmas.com.br/wp-content/uploads/2023/06/HVN_00650.jpg",
+      "credit": "Águas de Palmas Resort",
+      "rights": "review",
+      "hash": "cd6874809be56258e3f513496519a3cc461c730c0ba1e5da14e7fe2405ff9e73"
+    },
+    {
+      "key": "ext3_6_9",
+      "alt": "Refeição servida no resort",
+      "source": "https://aguasdepalmas.com.br/wp-content/uploads/2023/06/CATH_00830-scaled-1.jpg",
+      "credit": "Águas de Palmas Resort",
+      "rights": "review",
+      "hash": "068c135a8e178dbea099e68ae6d043eda6f1b81ed705d2d1ec06c5c08b0d0908"
+    },
+    {
+      "key": "e3_7_28",
+      "alt": "Cadeiras e guarda-sóis na praia",
+      "source": "https://aguasdepalmas.com.br/wp-content/uploads/elementor/thumbs/Praia_Santa_Catarina-rw8y1l9dce0jnnrccn66b1bv19qc8z0aotz6ebynjs.png",
+      "credit": "Águas de Palmas Resort",
+      "rights": "review",
+      "hash": "f56dff75c6c5d04730f580735c5467fa20c02ce688df94422faaf83353aa0e16"
+    }
+  ]
+}

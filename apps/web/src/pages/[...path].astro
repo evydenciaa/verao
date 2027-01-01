@@ -17,6 +17,8 @@ import Card from '../components/Card.astro'
 import Icon from '../components/Icon.astro'
 import Photo from '../components/Photo.astro'
 import { portrait } from '../../../../packages/media/direction.ts'
+import Itineraries from '../components/Itineraries.astro'
+import { routes } from '../../../../packages/schemas/routes.ts'
 import About from '../components/About.astro'
 import Channel from '../components/Channel.astro'
 import '../style.css'
@@ -27,6 +29,7 @@ export function getStaticPaths() {
     undefined,
     'explorar',
     'salvos',
+    'roteiros',
     'sobre',
     'guias',
     'parques-aquaticos',
@@ -51,23 +54,27 @@ const listing = explore || !!catKey || saved,
   menu = [
     ['', 'house', 'Início'],
     ['explorar', 'compass', 'Explorar'],
+    ['roteiros', 'map', 'Roteiros'],
     ['salvos', 'heart', 'Salvos'],
     ['guias', 'book-open', 'Guia'],
   ]
+const region = d ? routes([d])[0] : undefined
 const title =
-  path === 'sobre'
-    ? 'Sobre a família do Verão SC'
-    : d
-      ? d.name
-      : saved
-        ? 'Seus salvos'
-        : guide
-          ? 'Guias de verão'
-          : catKey
-            ? categories[catKey][0]
-            : explore
-              ? 'Explorar'
-              : 'O guia da família no verão de Santa Catarina'
+  path === 'roteiros'
+    ? 'Roteiros em família'
+    : path === 'sobre'
+      ? 'Sobre a família do Verão SC'
+      : d
+        ? d.name
+        : saved
+          ? 'Seus salvos'
+          : guide
+            ? 'Guias de verão'
+            : catKey
+              ? categories[catKey][0]
+              : explore
+                ? 'Explorar'
+                : 'O guia da família no verão de Santa Catarina'
 const catURL = (k: string) =>
   k === 'parques-aquaticos' ? '/parques-aquaticos/' : '/categorias/' + k + '/'
 const hero = all.find((x) => x.id === 'agua-show-park') || all[0],
@@ -125,7 +132,7 @@ const showcase = [
   hero,
   ...preferred(
     all.filter((x) => x.id !== hero.id),
-    ['tamar-florianopolis', 'casarao-do-vale', 'beto-carrero-world'],
+    ['unipraias', 'vila-encantada', 'fazzenda'],
   ).slice(0, 3),
 ]
 const collections: [string, string, Place[]][] = [
@@ -148,11 +155,23 @@ const collections: [string, string, Place[]][] = [
     ),
   ],
   [
+    'Para dormir e brincar',
+    '/explorar/?perfil=Hospedagem',
+    preferred(
+      all.filter((x) => x.tags.includes('Hospedagem')),
+      ['fazzenda', 'aguas-de-palmas', 'casarao-do-vale'],
+    ),
+  ],
+  [
     'Férias em família',
     '/explorar/',
     preferred(
       all.filter((x) => x.category !== 'parques-aquaticos' && x.category !== 'coberto'),
       [
+        'vila-encantada',
+        'unipraias',
+        'zoo-pomerode',
+        'fluss-haus',
         'casarao-do-vale',
         'tamar-florianopolis',
         'beto-carrero-world',
@@ -161,7 +180,14 @@ const collections: [string, string, Place[]][] = [
       ],
     ),
   ],
-  ['Para um dia de chuva', '/categorias/coberto/', all.filter((x) => x.category === 'coberto')],
+  [
+    'Para um dia de chuva',
+    '/explorar/?perfil=Coberto',
+    preferred(
+      all.filter((x) => x.tags.includes('Coberto')),
+      ['oceanic-aquarium', 'wow-florianopolis', 'herois-da-pizza-bc'],
+    ),
+  ],
 ]
 ---
 
@@ -207,6 +233,7 @@ const collections: [string, string, Place[]][] = [
     )}
     <main id="principal" class="wrap">
       {path === 'sobre' && <About />}
+      {path === 'roteiros' && <Itineraries all={all} />}
       {home && (
         <>
           <h1 class="welcome">
@@ -291,6 +318,7 @@ const collections: [string, string, Place[]][] = [
           <nav class="moods rail" aria-label="Escolher pelo estilo do passeio">
             {[
               ['Crianças', 'baby', 'Com crianças'],
+              ['Coberto', 'cloud-rain', 'Se chover'],
               ['Descanso', 'umbrella', 'Descansar'],
               ['Adrenalina', 'zap', 'Aventura'],
               ['Hospedagem', 'bed-double', 'Dormir lá'],
@@ -302,6 +330,14 @@ const collections: [string, string, Place[]][] = [
               </a>
             ))}
           </nav>
+          <a href="/roteiros/" class="trip-link home-trips">
+            <Icon name="map" size={26} />
+            <span>
+              <small>Roteiros em família</small>
+              <b>Escolha por região</b>
+            </span>
+            <Icon name="arrow-right" size={21} />
+          </a>
           {collections
             .filter(([, , rows]) => rows.length)
             .map(([label, url, order]) => (
@@ -374,6 +410,7 @@ const collections: [string, string, Place[]][] = [
                 </button>
                 <button id="clear">Limpar</button>
               </div>
+              <div class="rail applied" id="applied" role="group" aria-label="Filtros ativos"></div>
               <dialog id="filters" aria-labelledby="f-title">
                 <div class="row">
                   <h2 id="f-title">Filtrar passeios</h2>
@@ -674,7 +711,7 @@ const collections: [string, string, Place[]][] = [
                 </a>
               )}
             </div>
-            <div class="utility">
+            <div class="utility" role="navigation" aria-label="Neste destino">
               <a href="#planejar" aria-label="Preços e horários">
                 <Icon name="calendar-days" />
                 Preços
@@ -829,6 +866,16 @@ const collections: [string, string, Place[]][] = [
                 </a>
               </div>
             </section>
+            {region && (
+              <a class="trip-link" href={'/roteiros/#' + region.id}>
+                <Icon name="map" />
+                <span>
+                  <small>Passeios na região</small>
+                  <b>{region.name}</b>
+                </span>
+                <Icon name="chevron-right" />
+              </a>
+            )}
             <section id="canais">
               <h2>Canais do destino</h2>
               <div class="links">

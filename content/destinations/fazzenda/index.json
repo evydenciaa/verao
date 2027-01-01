@@ -1,0 +1,87 @@
+{
+  "id": "fazzenda",
+  "brand": "fazzenda",
+  "name": "Fazzenda Park Resort",
+  "city": "Gaspar",
+  "address": "Rua João Mathias Zimmermann, 2299 · Gasparinho",
+  "category": "hospedagem",
+  "site": "https://www.fazzenda.com.br/",
+  "links": [
+    {
+      "label": "Consultar diárias",
+      "url": "https://reservar.fazzenda.com.br/"
+    }
+  ],
+  "instagram": "fazzendaparkresort",
+  "facebook": "fazzendaparkresort",
+  "whatsapp": "",
+  "video": "",
+  "caption": "",
+  "story": "Em Gaspar, o caminho a cavalo, a volta de pedalinho e as piscinas ficam no mesmo resort. A recreação infantil é outra escolha para intercalar com o tempo juntos.",
+  "title": "Da sela ao pedalinho",
+  "tip": "Escolha uma atividade no campo e uma na água. Consulte a equipe sobre o passeio de pônei para os menores antes de combinar a cavalgada com os maiores.",
+  "note": "A hospedagem inclui refeições, petiscos e bebidas. Confirme quais atividades precisam de reserva, acompanhamento ou pagamento à parte.",
+  "tags": [
+    "Hospedagem",
+    "Natureza",
+    "Crianças",
+    "Descanso"
+  ],
+  "attractions": [
+    "Cavalgada",
+    "Passeio de pônei",
+    "Pedalinho",
+    "Piscinas",
+    "Recreação infantil",
+    "Esportes"
+  ],
+  "service": {
+    "hours": "Entrada a partir das 15h e saída do quarto até 12h. O resort informa uso da estrutura até 15h no dia da saída.",
+    "pricing": "Consulte a diária para as datas e as idades das crianças. O sistema all inclusive inclui refeições e bebidas.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.fazzenda.com.br/",
+    "https://www.fazzenda.com.br/localizacao",
+    "https://www.fazzenda.com.br/diversao",
+    "https://www.fazzenda.com.br/duvidas-frequentes"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "e3_3_6",
+      "alt": "Vista aérea das piscinas e dos jardins",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/PISCINAS+-+3+MIL+M--1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "d2b5d717d4e75c1b6665f239732200741952acd14ad4610e3f7c9b86e549c23e"
+    },
+    {
+      "key": "e3_3_7",
+      "alt": "Cavalgada pelo caminho arborizado",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/CAVALGADA-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "fd7605aa78943a1b77ca1e71ad97427f91cac368361ad17ec85c332b7903d1d0"
+    },
+    {
+      "key": "e3_3_10",
+      "alt": "Mesa de café da manhã",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/CAF%C3%89+DA+MANH%C3%83-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "f942f2edb32bdcc1a2e86a827eb76f2d382954ecbb81d3c49919b0628881e431"
+    },
+    {
+      "key": "e3_3_8",
+      "alt": "Partida na quadra de areia",
+      "source": "https://irp.cdn-website.com/a60ff280/dms3rep/multi/opt/ESPORTES-1920w.jpg",
+      "credit": "Fazzenda Park Resort",
+      "rights": "review",
+      "hash": "e18fd8d0f964d09639dd3520cfe184b49a67bbb0500e16fd7244ed0e62bd36bd"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "oceanic-aquarium",
+  "brand": "oceanic-aquarium",
+  "name": "Oceanic Aquarium",
+  "city": "Balneário Camboriú",
+  "address": "Rua 4000, 133 · Barra Sul",
+  "category": "natureza",
+  "site": "https://www.oceanicaquarium.com.br/",
+  "links": [
+    {
+      "label": "Ingressos",
+      "url": "https://www.oceanicaquarium.com.br/ingressos"
+    }
+  ],
+  "instagram": "oceanicaquarium",
+  "facebook": "oceanicaquariumoficial",
+  "whatsapp": "",
+  "video": "86qVkUo_eZY",
+  "caption": "Um passeio pelos ambientes do aquário",
+  "videoAuthor": "Oceanic Aquarium",
+  "story": "Na Barra Sul, dá para acompanhar o nado das lontras e observar os tubarões pelo vidro. Os ambientes de água doce e salgada rendem um passeio abrigado quando o tempo vira.",
+  "title": "Do rio ao fundo do mar",
+  "tip": "Escolham dois nadadores, como a lontra e o pinguim. Observem como cada um muda de direção na água e que parte do corpo usa para acelerar.",
+  "note": "Compare o ingresso do aquário com o passaporte de várias atrações. Confira quais passeios entram no pacote e se há tempo para todos.",
+  "tags": [
+    "Natureza",
+    "Coberto",
+    "Crianças",
+    "Cultura"
+  ],
+  "attractions": [
+    "Pinguins",
+    "Lontras",
+    "Tubarões",
+    "Capivaras",
+    "Ambientes de água doce"
+  ],
+  "service": {
+    "hours": "Diariamente, das 8h às 21h. A página principal indica última entrada às 20h. Confirme antes de sair.",
+    "pricing": "A loja separa ingresso individual, meia-entrada e passaporte. Confira os valores do dia e a documentação exigida.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.oceanicaquarium.com.br/",
+    "https://www.oceanicaquarium.com.br/ingressos",
+    "https://www.oceanicaquarium.com.br/sobre-aquario",
+    "https://www.oceanicaquarium.com.br/explore-aquario"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "e3_0_6",
+      "alt": "Passagem entre os tanques iluminados",
+      "source": "https://novo.oceanicaquarium.com.br/images/sobre-aquario/20260113-aquario-acessibilidade_1.png",
+      "credit": "Oceanic Aquarium",
+      "rights": "review",
+      "hash": "dbf6db8abce5218d317e92a862acb45ee1fe9601dafc77afc690aec065d2cd79"
+    },
+    {
+      "key": "e3_0_19",
+      "alt": "Lontra vista debaixo da água",
+      "source": "https://novo.oceanicaquarium.com.br/images/sobre-aquario/20260113-2aa7963df9230f622fe7364707769a779656b7e3.jpg",
+      "credit": "Oceanic Aquarium",
+      "rights": "review",
+      "hash": "4114b91dff625f958526e9b4aacc4302a201b51908f76d28bb4802142eb8ac3b"
+    },
+    {
+      "key": "e3_0_18",
+      "alt": "Capivara com melancia",
+      "source": "https://novo.oceanicaquarium.com.br/images/sobre-aquario/20260113-resgate-capivara_1.png",
+      "credit": "Oceanic Aquarium",
+      "rights": "review",
+      "hash": "0e7fd27197cb530790a3e3432948ea6570bfdd38259bad37eb37bf22bd32f657"
+    },
+    {
+      "key": "e3_1_14",
+      "alt": "Manejo de uma ave pela equipe",
+      "source": "https://novo.oceanicaquarium.com.br/images/explore/20260114-med-vet-desktop.png",
+      "credit": "Oceanic Aquarium",
+      "rights": "review",
+      "hash": "bd6ba997b0aa7a3e6f91150e00c5b2a57c0c92f131f22cd056cc626acf29bb28"
+    }
+  ]
+}

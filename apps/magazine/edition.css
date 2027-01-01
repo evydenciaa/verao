@@ -275,7 +275,7 @@ strong {
   font-weight: 700;
   font-size: 15px;
   letter-spacing: -0.03em;
-  min-height: 62px;
+  min-height: 55px;
   line-height: 1.2;
 }
 .item img {
@@ -299,7 +299,7 @@ strong {
   color: #005b87;
 }
 .toc p {
-  margin-top: 15px;
+  margin-top: 10px;
   font-size: 14px;
   line-height: 1.4;
   color: #425e62;
@@ -481,4 +481,100 @@ strong {
 }
 .sizesmall p {
   font-size: 15px;
+}
+
+.bottom a {
+  min-height: 36px;
+}
+.atlas {
+  background: linear-gradient(180deg, #ddf8fa, #fff 48%);
+}
+.atlas .body h2 {
+  font: 800 29px/1.06 Display;
+  margin: 9px 0 6px;
+}
+.atlas .body p {
+  font-size: 14.4px;
+  line-height: 1.36;
+  color: #24465b;
+  margin-bottom: 9px;
+}
+.atlas h3 {
+  font: 800 18px/1.1 Display;
+  color: #005679;
+  margin: 16px 0 2px;
+  border-left: 4px solid #ffcd16;
+  padding-left: 8px;
+}
+.area,
+.way {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #bfdbdd;
+  color: #003b59;
+}
+.area {
+  height: 73px;
+  font: 800 18px/1.02 Display;
+}
+.area img {
+  width: 94px;
+  height: 59px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.area div,
+.way strong {
+  flex: 1;
+}
+.area small {
+  display: block;
+  margin-top: 5px;
+  font: 700 12px Jakarta;
+  color: #006473;
+}
+.area svg,
+.way svg {
+  color: #007b80;
+}
+.way {
+  min-height: 36px;
+  line-height: 1.13;
+  font-size: 13.6px;
+  letter-spacing: -0.03em;
+}
+.way small {
+  font-size: 11.2px;
+  color: #395b68;
+  max-width: 116px;
+  text-align: right;
+}
+.panorama {
+  background: #007e99;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  border-bottom: 5px solid #ffce24;
+}
+.panorama img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panorama span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font: 700 11px Jakarta;
+  background: #003750ec;
+  color: white;
+  padding: 4px 9px;
+  border-radius: 0 9px 0 0;
+}
+.atlas.water .way {
+  min-height: 34px;
+}
+.atlas.water h3 {
+  margin-top: 11px;
 }

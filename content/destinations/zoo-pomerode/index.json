@@ -1,0 +1,101 @@
+{
+  "id": "zoo-pomerode",
+  "brand": "zoo-pomerode",
+  "name": "Zoo Pomerode",
+  "city": "Pomerode",
+  "address": "Rua Hermann Weege, 180 · Centro",
+  "category": "natureza",
+  "site": "https://www.zoopomerode.com.br/",
+  "links": [
+    {
+      "label": "Comprar ingresso",
+      "url": "https://loja.zoopomerode.com.br/"
+    }
+  ],
+  "instagram": "",
+  "facebook": "ZoologicoPomerode",
+  "whatsapp": "5547997501211",
+  "video": "",
+  "caption": "",
+  "story": "O passeio pelo bioparque, no centro de Pomerode, aproxima as crianças dos projetos de conservação. Vale observar o que cada animal faz antes de procurar a placa com seu nome.",
+  "title": "Um olhar de naturalista",
+  "tip": "Escolham no mapa os recintos que mais chamam a atenção. Durante o percurso, comparem bicos, patas e pelagens. Que pistas dão sobre a alimentação de cada espécie?",
+  "note": "A entrada fica na Rua Hermann Weege. O segundo estacionamento fica na Rua dos Imigrantes, 250. Se quiserem combinar com a Vila Encantada, reservem tempo para uma pausa.",
+  "tags": [
+    "Natureza",
+    "Cultura",
+    "Crianças"
+  ],
+  "attractions": [
+    "Observação de animais",
+    "Educação ambiental",
+    "Projetos de conservação",
+    "Cinema 7D"
+  ],
+  "service": {
+    "hours": "Todos os dias, das 8h às 18h. Confirme a última entrada em feriados.",
+    "pricing": "Consulte a loja do Zoo para ingressos e condições de meia-entrada. Verifique o acesso ao cinema separadamente.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.zoopomerode.com.br/",
+    "https://www.zoopomerode.com.br/o-zoo.php",
+    "https://www.zoopomerode.com.br/projetos.php",
+    "https://visitepomerode.com.br/pomerode/zoo-pomerode/",
+    "https://www.zoopomerode.com.br/educacao.php"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "zoo3_0_18",
+      "alt": "Tucano pousado no galho",
+      "source": "https://i0.wp.com/visitepomerode.com.br/wp-content/uploads/2020/12/Zoo-Pomerode6.jpg",
+      "credit": "Visite Pomerode",
+      "rights": "review",
+      "hash": "16f497c6fb6fbc58b2defe07899a2aa583d9755501c79426d63b0f586019b1bb"
+    },
+    {
+      "key": "zoo3_0_16",
+      "alt": "Onça-pintada em repouso",
+      "source": "https://i0.wp.com/visitepomerode.com.br/wp-content/uploads/2020/12/Zoo-Pomerode7.jpg",
+      "credit": "Visite Pomerode",
+      "rights": "review",
+      "hash": "8f05573328cdb9440bd8eeb1fee2a41fe9ecbf7b9798831c00fba249f58cf5bb"
+    },
+    {
+      "key": "zoo3_0_15",
+      "alt": "Pinguins junto à água",
+      "source": "https://i1.wp.com/visitepomerode.com.br/wp-content/uploads/2020/12/Zoo-Pomerode8.jpg",
+      "credit": "Visite Pomerode",
+      "rights": "review",
+      "hash": "87334fb9770db91927efe437e8098f60fec10ebf2b0d169e54597a99dd983aee"
+    },
+    {
+      "key": "zoo3_0_13",
+      "alt": "Girafa entre as árvores",
+      "source": "https://i3.wp.com/visitepomerode.com.br/wp-content/uploads/2020/12/Zoo-Pomerode2.jpg",
+      "credit": "Visite Pomerode",
+      "rights": "review",
+      "hash": "db8e04a6ea6f533714b884c54b8c1c446220d8eec3d800c7b134dc8596bda73b"
+    },
+    {
+      "key": "zoo3_0_6",
+      "alt": "Primata na vegetação",
+      "source": "https://i3.wp.com/visitepomerode.com.br/wp-content/uploads/2020/12/Zoo-Pomerode4.jpg",
+      "credit": "Visite Pomerode",
+      "rights": "review",
+      "hash": "d330019c769d13397679f368ec824cffcef5e989463569eb8f0b834aee37bbeb"
+    },
+    {
+      "key": "zoo3_0_19",
+      "alt": "Leão à sombra",
+      "source": "https://i1.wp.com/visitepomerode.com.br/wp-content/uploads/2020/12/Zoo-Pomerode5.jpg",
+      "credit": "Visite Pomerode",
+      "rights": "review",
+      "hash": "536d86f4faa6a18e19a15920a794d483b00e9443161fb3bc6a5ba261435e8aa3"
+    }
+  ]
+}

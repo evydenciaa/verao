@@ -14,7 +14,8 @@ const visit = (url: string, text: string) =>
 export function portfolio(revision?: string) {
   const r = rev(revision),
     manifest = json(r.folder + '/manifest.json')
-  if (!manifest || manifest.mode !== 'review') throw Error('Escolha uma prova de trabalho.')
+  if (!manifest || !['review', 'public'].includes(manifest.mode))
+    throw Error('Escolha uma revisão válida.')
   const port = Number(process.env.PORT || 4321)
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw Error('Porta inválida')
   const cards = catalog().map((d) => {
@@ -152,8 +153,8 @@ export function portfolio(revision?: string) {
   details{border-top:1px solid #dae7ed;margin-top:12px}summary{cursor:pointer;padding:12px 0 4px;font-weight:650}
   input{font:inherit;padding:12px 18px;width:100%;border:0;border-radius:15px;margin-top:10px}
   [hidden]{display:none}@media(max-width:710px){article{grid-template-columns:1fr;padding:18px}}
-  </style><header><small>ESTÚDIO EVIDÊNCIA  /  USO INTERNO</small><h1>Verão SC · Perfis</h1><p>${cards.length} destinos · ${today()} · Prova ${r.id}</p>
-  <p>As capas abrem os PDFs da prova. As fichas usam a prévia da porta ${port}. Links de bios são pistas de pesquisa. Confirme a unidade e o canal antes do contato. As fotos aguardam liberação para publicação.</p>
+  </style><header><small>ESTÚDIO EVYDÊNCIA  /  USO INTERNO</small><h1>Verão SC · Perfis</h1><p>${cards.length} destinos · ${today()} · Prova ${r.id}</p>
+  <p>As capas abrem os PDFs da prova. As fichas usam a prévia da porta ${port}. Links de bios são pistas de pesquisa. Confirme a unidade e o canal antes do contato. ${manifest.mode === 'public' ? 'Edição pública. Painel de pesquisa privado.' : 'Prova de trabalho. Confira as permissões das fotos.'}</p>
   <input type="search" aria-label="Buscar perfil" placeholder="Destino, cidade, canal ou atração"></header>${cards.join('')}
   <script>const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');document.querySelector('input').oninput=e=>document.querySelectorAll('article').forEach(el=>el.hidden=!norm(el.textContent).includes(norm(e.target.value.trim())))</script></html>`,
   )

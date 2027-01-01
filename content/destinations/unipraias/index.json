@@ -1,0 +1,107 @@
+{
+  "id": "unipraias",
+  "brand": "unipraias",
+  "name": "Parque Unipraias",
+  "city": "Balneário Camboriú",
+  "address": "Avenida Atlântica, 6006 · Estação Barra Sul",
+  "category": "tematicos",
+  "site": "https://www.unipraias.com.br/",
+  "links": [
+    {
+      "label": "Comprar ingresso",
+      "url": "https://loja.unipraias.com.br/"
+    }
+  ],
+  "instagram": "unipraias",
+  "facebook": "unipraias",
+  "whatsapp": "",
+  "video": "9KiosvdCFmg",
+  "caption": "Travessia de bondinho entre as duas praias",
+  "videoAuthor": "Parque Unipraias",
+  "story": "O bondinho sai da Barra Sul e sobe até a Estação Mata Atlântica. Lá em cima, os mirantes revelam a curva da orla antes da descida para a Praia de Laranjeiras.",
+  "title": "Uma praia de cada lado",
+  "tip": "Na estação do alto, procurem a praia de onde saíram. Quem gosta de histórias pode seguir para o trem suspenso da Fantástica Floresta.",
+  "note": "O bilhete cobre ida e volta no mesmo dia. Verifique os extras e as regras de altura. Deixe as cadeiras de praia fora do passeio e leve uma roupa seca.",
+  "tags": [
+    "Crianças",
+    "Adrenalina",
+    "Natureza"
+  ],
+  "attractions": [
+    "Bondinhos aéreos",
+    "Mirantes",
+    "Fantástica Floresta",
+    "Trenó Youhooo!",
+    "ZipRider",
+    "Estação Laranjeiras"
+  ],
+  "service": {
+    "hours": "Veja a programação no site e confirme o último embarque de volta na estação.",
+    "pricing": "Bondinho a R$ 88 dos 11 aos 59 anos e R$ 44 de 6 a 10 anos. Até 5 anos, gratuito com documento. Consulte a tarifa sênior e os valores das atrações extras.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.unipraias.com.br/",
+    "https://www.unipraias.com.br/precos",
+    "https://www.unipraias.com.br/perguntas-frequentes",
+    "https://www.unipraias.com.br/atracao/fantastica-floresta",
+    "https://www.unipraias.com.br/atracao/youhooo",
+    "https://www.unipraias.com.br/atracao/mirantes-bc-e-incrivel-daqui",
+    "https://www.unipraias.com.br/estacao/barra-sul",
+    "https://www.unipraias.com.br/atracao/bondinho"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "ext3_0_2",
+      "alt": "Cabine amarela subindo sobre a mata",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_684dae349f90b8_10559246.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "3aacd917e6289f5780e5a04547dc88353acf17e579a08bfe6f74a85a6e94a4a9"
+    },
+    {
+      "key": "ext3_3_8",
+      "alt": "Mirante de frente para o mar",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_6390d6c8146363_04758494.jpeg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "c75f66754429ba898dd0bb0238cd1ca68ef3598a5c79bd176e11173a39b3f2cc"
+    },
+    {
+      "key": "ext3_1_5",
+      "alt": "Trem suspenso da Fantástica Floresta",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_620aadb25f25f3_90338407.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "ba6f6c2bc2ac3337d2b9132cdd59afcad9b81c6354dcdfaaf2b072d99be7c581"
+    },
+    {
+      "key": "ext3_2_2",
+      "alt": "Descida no trenó entre as árvores",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_5defda69c06ed5_17004016.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "2db66487a5b921ac7d30207f3784a5510329d1ec0565c313c34105ffe89080d9"
+    },
+    {
+      "key": "ext3_0_5",
+      "alt": "Cabines sobre a Mata Atlântica",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_684dae4e769e89_26290600.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "f5716f7684ed6a25d5991112aa05c470803031e06f58abc96a5022ce2f2b2260"
+    },
+    {
+      "key": "ext3_1_2",
+      "alt": "Entrada da Fantástica Floresta",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_620aad82be7fd6_51087591.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "a68108c9ca3e7bf2825956dcfafc1b20edb7f456776385bb571da444d8102ebc"
+    }
+  ]
+}

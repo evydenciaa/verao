@@ -102,6 +102,34 @@ many('[data-share]').forEach(
       }
     }),
 )
+const anchors = many('.utility a')
+if (anchors.length) {
+  const sections = anchors
+    .map((a) => ({ a, target: $(a.getAttribute('href')!) }))
+    .sort((x, y) => x.target.offsetTop - y.target.offsetTop)
+  let scheduled = false
+  const highlight = () => {
+    scheduled = false
+    const active = sections
+      .filter((x) => x.target.getBoundingClientRect().top < innerHeight * 0.35)
+      .at(-1)
+    for (const s of sections) {
+      if (s === active) s.a.setAttribute('aria-current', 'location')
+      else s.a.removeAttribute('aria-current')
+    }
+  }
+  addEventListener(
+    'scroll',
+    () => {
+      if (!scheduled) {
+        scheduled = true
+        requestAnimationFrame(highlight)
+      }
+    },
+    { passive: true },
+  )
+  highlight()
+}
 if (location.hash === '#planejar') document.querySelector('#planejar')?.scrollIntoView()
 const back = $('.back')
 if (back && document.referrer.startsWith(location.origin + '/'))
@@ -301,6 +329,27 @@ if (filters) {
       'Ver ' + visible.length + (visible.length === 1 ? ' resultado' : ' resultados')
     if (!apply) return
     const count = types.length + tags.length + Number(!!city.value)
+    const labels = $('#applied')
+    labels.replaceChildren()
+    const chip = (text: string, remove: () => void) => {
+      const b = document.createElement('button')
+      b.textContent = text + ' ×'
+      b.setAttribute('aria-label', 'Remover filtro ' + text)
+      b.onclick = () => {
+        remove()
+        filter(true)
+        ;(labels.querySelector('button') || $('[data-panel]')).focus({ preventScroll: true })
+      }
+      labels.append(b)
+    }
+    if (city.value)
+      chip(city.value, () => {
+        city.value = ''
+      })
+    for (const c of checks.filter((c) => c.checked))
+      chip(c.closest('label')?.textContent?.trim() || c.value, () => {
+        c.checked = false
+      })
     $('#n').innerText = count ? '(' + count + ')' : ''
     for (const k of ['categoria', 'perfil', 'q', 'cidade']) params.delete(k)
     if (city.value) params.set('cidade', city.value)

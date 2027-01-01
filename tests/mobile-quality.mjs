@@ -14,6 +14,9 @@ try {
   for (const slug of [
     '',
     'explorar/',
+    'roteiros/',
+    'vila-encantada/',
+    'oceanic-aquarium/',
     'agua-show-park/',
     'guias/',
     'sobre/',

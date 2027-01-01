@@ -6,6 +6,8 @@ Site para celular e duas revistas verticais, mantidos pelo Estúdio Evydência. 
 
 A segunda prova traz 18 destinos, 14 matérias gerais, 9 no especial e 27 PDFs de apresentação. Cada ficha, por exemplo `/agua-show-park/`, abre os seus PDFs em `#revistas`. Os dois guias principais permanecem em `/guias/`. Consulte o [manual editorial](docs/operacao.md) e a [preparação da VPS com Caddy](infra/contabo.md).
 
+A edição 3 reúne **25 destinos em 15 cidades**. São 21 matérias na revista geral, nove parques no especial e 34 versões de apresentação. Em [Roteiros](https://veraosc.com.br/roteiros/) há cinco regiões com sugestões de passeios, favoritos e compartilhamento. Nas revistas, a opção Regiões leva ao índice geográfico. A seleção de cada região está em [routes.ts](packages/schemas/routes.ts) e os pontos aproximados do mapa estão em [map.json](content/categories/map.json).
+
 ## Abrir no computador
 
 No Windows com a versão do Node instalada pelo NVM, use o PowerShell na raiz do projeto.
@@ -17,7 +19,7 @@ pnpm guide doctor
 .\Iniciar-Guia.ps1 -Preparar
 ```
 
-O script prepara uma prova e serve o conteúdo em [127.0.0.1](http://127.0.0.1:4321/). Para reabrir a última prova, execute o mesmo script sem `-Preparar`. Em outros sistemas, use Node 24, pnpm e Chrome ou instale Chromium com `pnpm exec playwright install chromium`. Rode `pnpm guide prepare` e depois `pnpm guide preview`. O domínio previsto é [veraosc.com.br](https://veraosc.com.br/).
+O script prepara uma prova e serve o conteúdo em [127.0.0.1](http://127.0.0.1:4321/). Para reabrir a última prova, execute o mesmo script sem `-Preparar`. Em outros sistemas, use Node 24, pnpm e Chrome ou instale Chromium com `pnpm exec playwright install chromium`. Rode `pnpm guide prepare` e depois `pnpm guide preview`. O domínio é [veraosc.com.br](https://veraosc.com.br/).
 
 O material de pesquisa e as fotos reais da prévia ficam em `~/.verao-sc/`. Os arquivos da versão de trabalho em `dist/` são substituídos a cada geração. A cópia estável de cada revisão fica em `~/.verao-sc/reviews/<id>/site/`. Os guias nessa pasta são `guias/verao-sc.pdf` e `guias/parques-aquaticos.pdf`. Os links permanentes nos PDFs usam o domínio de produção.
 

@@ -121,6 +121,7 @@ export async function audit(folder: string, report: string) {
         '/guias/',
         '/sobre/',
         '/salvos/',
+        '/roteiros/',
         '/parques-aquaticos/',
         ...(w === 390 ? edition().map(link) : ['/agua-show-park/', '/recanto-da-natureza/']),
       ]
@@ -263,7 +264,10 @@ export async function audit(folder: string, report: string) {
         await page.selectOption('#city', { label: 'Gaspar' })
         await page.click('#apply')
         await page.waitForTimeout(200)
-        assert.equal(await page.locator('#results article:visible').count(), 2)
+        assert.equal(
+          await page.locator('#results article:visible').count(),
+          edition().filter((d) => d.city === 'Gaspar').length,
+        )
         await page.click('#clear')
         await page.fill('#q', 'tartarugas')
         assert(await page.locator('[data-id="tamar-florianopolis"]').isVisible())

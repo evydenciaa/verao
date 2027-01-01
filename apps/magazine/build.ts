@@ -50,6 +50,7 @@ const columns = [
   ['Hospedagem', 'Para ficar mais um dia', 'Consulte os pacotes.', 'cavera-country', 'recanto-do-sol'],
   ['Economia', 'Para organizar os gastos', 'Planeje o almoço em grupo.', 'zacarias', 'recanto-do-sol'],
 ]
+import { routes } from '../../packages/schemas/routes.ts'
 import { issue, issuePath } from '../../packages/schemas/issues.ts'
 export { pdfSlug } from '../../packages/schemas/issues.ts'
 export async function pdf(kind: string, featured?: string, shared?: import('playwright').Browser) {
@@ -103,6 +104,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     JSON.stringify([
       featured,
       printData,
+      readFileSync('packages/schemas/routes.ts', 'utf8'),
       conf,
       process.env.PRINT_ENGINE || 'vivliostyle',
       css,
@@ -118,8 +120,13 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     sha(readFileSync(out + '.pdf')) === json(meta).digest
   )
     return json(meta)
-  for (const font of ['jakarta', 'serif', 'display', 'italic'])
-    copyFileSync('.cache/web/fonts/' + font + '.woff2', folder + '/' + font + '.woff2')
+  for (const font of ['jakarta', 'serif', 'display', 'italic']) {
+    const filename = font + '.woff2'
+    const original = '.cache/web/fonts/' + filename
+    const target = folder + '/' + filename
+    if (!existsSync(target) || !readFileSync(original).equals(readFileSync(target)))
+      copyFileSync(original, target)
+  }
   const cover = featured
     ? data[0]
     : data.find((x) => x.id === (park ? 'multiparque' : 'agua-show-park') && x.photos.length) ||
@@ -156,7 +163,9 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     const bot =
       '<div class="bottom"><a href="#indice">' +
       icon('LayoutList') +
-      ' Sumário</a><span>VERÃO SC &nbsp; / &nbsp; ' +
+      ' Sumário</a><a href="#roteiros">' +
+      icon('Map') +
+      ' Regiões</a><span>VERÃO SC &nbsp; / &nbsp; ' +
       pad(pages.length + 1) +
       '</span></div>'
     pages.push(
@@ -192,6 +201,8 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       (featured ? ' custom' : '') +
       (coverPhoto &&
       [
+        '068dad',
+        'ebfcf3',
         'd476df',
         '21db6c',
         '797234',
@@ -220,7 +231,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
   )
   const tocPages = Math.ceil(data.length / 6)
   const start = 2 + tocPages + (park ? 1 : 0)
-  const per = Math.ceil(data.length / tocPages)
+  const boundary = (n: number) => Math.ceil((n * data.length) / tocPages)
   for (let n = 0; n < tocPages; n++) {
     add(
       'toc',
@@ -234,7 +245,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
         (n ? 'Mais passeios' : 'Por onde ir?') +
         '</h1>' +
         data
-          .slice(n * per, n * per + per)
+          .slice(boundary(n), boundary(n + 1))
           .map(
             (d, j) =>
               '<a class="item" href="#' +
@@ -246,22 +257,138 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
               '<small>' +
               escape(d.city) +
               '</small></div><b>' +
-              pad(start + (n * per + j) * 2) +
+              pad(start + (boundary(n) + j) * 2) +
               '</b></a>',
           )
           .join('') +
-        '<p>Toque no nome para abrir a matéria. O botão Sumário traz você de volta.</p><div class="nextline"><a class="button" href="#' +
-        (n + 1 < tocPages ? 'indice' + (n + 1) : park ? 'perfis' : data[0].id) +
+        '<p>Toque no destino ou veja as opções por região no rodapé.</p><div class="nextline"><a class="button" href="#' +
+        (n + 1 < tocPages ? 'indice' + (n + 1) : 'roteiros') +
         '">' +
-        (n + 1 < tocPages
-          ? 'Continuar o sumário'
-          : park
-            ? 'Escolher pelo perfil'
-            : 'Começar a leitura') +
+        (n + 1 < tocPages ? 'Continuar o sumário' : 'Explorar por região') +
         ' ' +
         icon('ArrowRight') +
         '</a></div>',
     )
+  }
+  const groups = routes(data)
+  if (park) {
+    add(
+      'atlas water',
+      'roteiros',
+      top('Parques por região') +
+        '<div class="body"><h2>Perto de onde?</h2>' +
+        groups
+          .map(
+            (g) =>
+              '<h3>' +
+              escape(g.name) +
+              '</h3>' +
+              g.places
+                .map(
+                  (d) =>
+                    '<a class="way" href="#' +
+                    d.id +
+                    '"><strong>' +
+                    escape(trim(d)) +
+                    '</strong><small>' +
+                    escape(d.city) +
+                    '</small>' +
+                    icon('ChevronRight') +
+                    '</a>',
+                )
+                .join(''),
+          )
+          .join('') +
+        '</div><div class="nextline"><a href="#perfis" class="button">Escolher pelo perfil ' +
+        icon('ArrowRight') +
+        '</a></div>',
+    )
+  } else {
+    const stops = groups.flatMap((g) =>
+      Array.from({ length: Math.ceil(g.places.length / 7) }, (_, n) => ({
+        ...g,
+        batch: g.places.slice(n * 7, n * 7 + 7),
+        anchor: 'base-' + g.id + (n ? '-' + n : ''),
+      })),
+    )
+    add(
+      'atlas overview',
+      'roteiros',
+      top('Roteiros da edição') +
+        '<div class="body"><h2>Qual é a sua base?</h2><p>Escolha sua base e toque na foto para ver os passeios da região.</p>' +
+        groups
+          .map((g) => {
+            const h = g.places.find((d) => d.id === g.hero) || g.places[0]
+            return (
+              '<a href="#base-' +
+              g.id +
+              '" class="area">' +
+              image(h.photos[0]) +
+              '<div><strong>' +
+              escape(g.name) +
+              '</strong><small>' +
+              g.places.length +
+              ' ' +
+              (g.places.length === 1 ? 'passeio' : 'passeios') +
+              '</small></div>' +
+              icon('ChevronRight') +
+              '</a>'
+            )
+          })
+          .join('') +
+        '</div><div class="nextline"><a class="button" href="#' +
+        data[0].id +
+        '">Começar pelas matérias ' +
+        icon('ArrowRight') +
+        '</a></div>',
+    )
+    for (const [i, g] of stops.entries()) {
+      const h = g.places.find((d) => d.id === g.hero) || g.places[0]
+      const more = stops[i + 1]
+      add(
+        'atlas base',
+        g.anchor,
+        top('Roteiro ' + pad(i + 1) + ' / ' + pad(stops.length)) +
+          '<div class="body"><div class="panorama" style="height:' +
+          (g.batch.length > 5 ? 84 : g.batch.length > 3 ? 145 : 212) +
+          'px">' +
+          image(h.photos[0]) +
+          '<span>' +
+          escape(trim(h)) +
+          '</span></div>' +
+          '<h2>' +
+          escape(g.name) +
+          '</h2><p>' +
+          escape(g.plan) +
+          '</p>' +
+          g.batch
+            .map(
+              (d) =>
+                '<a class="way" href="#' +
+                d.id +
+                '"><strong>' +
+                escape(trim(d)) +
+                '</strong><small>' +
+                escape(d.city) +
+                '</small>' +
+                icon('ChevronRight') +
+                '</a>',
+            )
+            .join('') +
+          '</div><div class="nextline"><a class="button" href="#' +
+          (more?.anchor || data[0].id) +
+          '">' +
+          (more ? 'Próximo roteiro' : 'Ler as matérias') +
+          icon('ArrowRight') +
+          '</a><a class="button light" href="' +
+          host +
+          '/roteiros/#' +
+          g.id +
+          '">No site ' +
+          icon('ArrowUpRight') +
+          '</a></div>',
+      )
+    }
   }
   if (park)
     add(

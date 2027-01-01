@@ -64,3 +64,22 @@ test('a coleta exige endereços de sites públicos', async () => {
 })
 test('dois serviços no mesmo endereço', () =>
   assert.equal(site.find((x) => x.id === 'casarao-do-vale')!.links.length, 2))
+
+import { routes } from '../packages/schemas/routes.ts'
+import { json } from '../packages/cli/io.ts'
+test('roteiros e mapa cobrem cada destino uma única vez', () => {
+  const map = json('content/categories/map.json')
+  for (const group of [site, geral, special]) {
+    assert.deepEqual(
+      routes(group)
+        .flatMap((r) => r.places.map((d) => d.id))
+        .sort(),
+      group.map((d) => d.id).sort(),
+    )
+    for (const d of group) assert.equal(map[d.city]?.length, 2, d.city)
+  }
+  if (ed('site').number === 3) {
+    assert.deepEqual([site.length, geral.length, special.length], [25, 21, 9])
+    assert.equal(new Set(site.map((x) => x.city)).size, 15)
+  }
+})

@@ -23,13 +23,15 @@ async function zone(server: string) {
     const address = (await new Resolver({ timeout: 2500, tries: 1 }).resolve4(server))[0]
     const resolver = new Resolver({ timeout: 3000, tries: 1 })
     resolver.setServers([address])
-    const [root, alias] = await Promise.all([
-      resolver.resolve4(domain),
-      resolver.resolveCname('www.' + domain),
+    // O proxy pode responder com endereços A em vez de expor o CNAME público.
+    const [root, www, alias] = await Promise.all([
+      resolver.resolve4(domain).catch(() => null),
+      resolver.resolve4('www.' + domain).catch(() => null),
+      resolver.resolveCname('www.' + domain).catch((err) => (err.code === 'ENODATA' ? [] : null)),
     ])
-    return { server, root, alias }
+    return { server, root, www, alias }
   } catch {
-    return { server, root: null, alias: null }
+    return { server, root: null, www: null, alias: null }
   }
 }
 async function probe(www: boolean) {

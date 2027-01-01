@@ -1,6 +1,13 @@
 import type { Photo } from '../schemas/catalog.ts'
 // A fotografia é identificada pelo conteúdo. O filtro de direitos sempre vem primeiro.
 const picks: Record<string, string[]> = {
+  'oceanic-aquarium': ['4114b9'],
+  unipraias: ['3aacd9'],
+  'vila-encantada': ['ebfcf3'],
+  fazzenda: ['fd7605'],
+  'aguas-de-palmas': ['068dad'],
+  'fluss-haus': ['500315'],
+  'zoo-pomerode': ['16f497'],
   'agua-show-park': ['60bf62', '25be76'],
   'arco-iris': ['d655d1', '286ecd'],
   multiparque: ['ddad79', '69332a'],
@@ -24,6 +31,7 @@ export function portrait(d: { id: string; photos: Photo[] }, park = false) {
   return (key && d.photos.find((p) => p.hash.startsWith(key))) || d.photos[+park] || d.photos[0]
 }
 const focal: Record<string, string> = {
+  '4114b9': '21% 29%',
   d476df: '48% 46%',
   '286ecd': '40% 49%',
   '60bf62': '69% 46%',

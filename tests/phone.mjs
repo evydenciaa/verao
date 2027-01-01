@@ -80,6 +80,27 @@ try {
   await page.waitForSelector('[data-pick="1"][aria-pressed="true"]')
   assert.equal(await page.locator('.stage .total').getAttribute('data-show'), '1')
   console.log('Galeria sem vídeo.')
+  await page.tap('.bar a[href="/roteiros/"]')
+  await page.tap('.trip-index a[href="#vale"]')
+  await page.waitForURL('**/roteiros/#vale')
+  await page.tap('[data-save="vila-encantada"]')
+  await page.tap('#vale .trip-stop a[href="/vila-encantada/"]')
+  await page.waitForSelector('.stage [data-save="vila-encantada"][aria-pressed="true"]')
+  await page.tap('.utility a[href="#rota"]')
+  await page.waitForURL('**/vila-encantada/#rota')
+  const position = await page.evaluate(() => ({
+    destination: document.querySelector('#rota').getBoundingClientRect().top,
+    nav: document.querySelector('.utility').getBoundingClientRect().bottom,
+  }))
+  assert(position.destination >= position.nav, 'A navegação não pode cobrir a seção')
+  await page.goto(url + '/explorar/?cidade=Pomerode&perfil=Natureza')
+  assert.equal(await page.locator('#results article:visible').count(), 1)
+  await page.tap('button[aria-label="Remover filtro Natureza"]')
+  assert.equal(await page.locator('#results article:visible').count(), 2)
+  await page.tap('#clear')
+  await page.fill('#q', 'dino')
+  assert(await page.locator('[data-id="vila-encantada"]').isVisible())
+  console.log('Roteiro, favorito, atalhos, filtros removíveis e busca por apelido.')
 } finally {
   await browser.close()
   server.close()

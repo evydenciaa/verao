@@ -31,7 +31,15 @@ function validate() {
 }
 async function buildWeb() {
   await allIssues()
-  const links = ['/', '/explorar/', '/guias/', '/sobre/', '/parques-aquaticos/', ...catalog().map(link)]
+  const links = [
+    '/',
+    '/explorar/',
+    '/roteiros/',
+    '/guias/',
+    '/sobre/',
+    '/parques-aquaticos/',
+    ...catalog().map(link),
+  ]
   put(
     '.cache/web/sitemap.xml',
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

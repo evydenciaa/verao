@@ -1,0 +1,69 @@
+---
+import { routes } from '../../../../packages/schemas/routes.ts'
+import { link, type Place } from '../../../../packages/schemas/catalog.ts'
+import Photo from './Photo.astro'
+import Icon from './Icon.astro'
+const plans = routes(Astro.props.all as Place[])
+---
+
+<div class="trips">
+  <span class="kicker">Santa Catarina · {plans.length} regiões</span>
+  <h1>Roteiros em família</h1>
+  <p class="sub">Escolha sua base e salve os passeios que combinam com a sua turma.</p>
+  <nav class="trip-index rail" aria-label="Ir à região">
+    {plans.map((r) => (
+      <a href={'#' + r.id}>{r.name}</a>
+    ))}
+  </nav>
+  <div class="trip-list">
+    {plans.map((r, i) => {
+      const main = r.places.find((x) => x.id === r.hero) || r.places[0]
+      return (
+        <section class="trip" id={r.id}>
+          <div class="trip-photo">
+            <Photo
+              p={main.photos[0]}
+              eager={i === 0}
+              defer={i > 0}
+              sizes="(max-width:700px) 94vw, 510px"
+            />
+            <div>
+              <span>
+                {String(i + 1).padStart(2, '0')} &nbsp; / &nbsp; {r.places.length}{' '}
+                {r.places.length === 1 ? 'passeio' : 'passeios'}
+              </span>
+              <h2>{r.name}</h2>
+            </div>
+            <button
+              class="round"
+              data-share={'/roteiros/#' + r.id}
+              aria-label={'Compartilhar roteiro de ' + r.name}
+            >
+              <Icon name="share-2" size={20} />
+            </button>
+          </div>
+          <p>{r.plan}</p>
+          {r.places.map((d) => (
+            <div class="trip-stop">
+              <a href={link(d)}>
+                <Photo p={d.photos[0]} sizes="75px" />
+                <div>
+                  <small>{d.city}</small>
+                  <strong>{d.name.replace('Parque Aquático ', '')}</strong>
+                </div>
+              </a>
+              <button
+                class="round"
+                data-save={d.id}
+                aria-pressed="false"
+                aria-label={'Salvar ' + d.name}
+              >
+                <Icon name="heart" />
+              </button>
+            </div>
+          ))}
+        </section>
+      )
+    })}
+  </div>
+</div>

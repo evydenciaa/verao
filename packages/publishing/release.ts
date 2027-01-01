@@ -1,5 +1,6 @@
 import { execFileSync, spawn } from 'node:child_process'
 import { pipeline } from 'node:stream/promises'
+import { isIPv4 } from 'node:net'
 import { homedir } from 'node:os'
 import { existsSync, cpSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -127,6 +128,9 @@ export async function deploy(id: string, rollback = false) {
   if (rollback && !existsSync(r.folder + '/deployment.json'))
     throw Error('A revisão não possui histórico de publicação')
   if (json(r.folder + '/approval.json', {}).id !== id) throw Error('Aprovação da edição ausente')
+  // Durante uma troca de DNS, permite verificar pela borda já conferida, mantendo TLS e o nome do site.
+  const edge = process.env.VERAO_EDGE_IP
+  if (edge && !isIPv4(edge)) throw Error('IPv4 de verificação inválido')
   const last = remote('status')
   if (!/^(none|[a-f0-9]{16})$/.test(last)) throw Error('Resposta inválida da origem')
   if (last === id) throw Error('Esta revisão já está no ar')
@@ -146,6 +150,9 @@ export async function deploy(id: string, rollback = false) {
         'curl',
         [
           '-fsS',
+          '--retry',
+          '2',
+          ...(edge ? ['--resolve', 'veraosc.com.br:443:' + edge] : []),
           '--max-time',
           '45',
           'https://veraosc.com.br/' + (p === 'index.html' ? '' : p) + '?rev=' + id,

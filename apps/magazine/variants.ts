@@ -18,7 +18,11 @@ export async function allIssues() {
   const chrome = await chromium.launch(browserOptions())
   try {
     for (const kind of ['geral', 'parques']) {
-      for (const task of jobs.filter((j) => j.kind === kind)) await pdf(kind, task.id, chrome)
+      const profiles = jobs.filter((j) => j.kind === kind)
+      // O miolo e as fotos já foram preparados pela edição principal.
+      // Limitar as páginas simultâneas evita abrir uma guia por destino.
+      for (let i = 0; i < profiles.length; i += 3)
+        await Promise.all(profiles.slice(i, i + 3).map((task) => pdf(kind, task.id, chrome)))
     }
   } finally {
     await chrome.close()

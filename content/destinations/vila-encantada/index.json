@@ -1,0 +1,107 @@
+{
+  "id": "vila-encantada",
+  "brand": "vila-encantada",
+  "name": "Vila Encantada",
+  "city": "Pomerode",
+  "address": "Rua Hermann Weege, 204 · Centro",
+  "category": "tematicos",
+  "site": "https://www.vilaencantada.com.br/",
+  "links": [
+    {
+      "label": "Comprar ingresso",
+      "url": "https://loja.vilaencantada.com.br/"
+    }
+  ],
+  "instagram": "vila_encantada",
+  "facebook": "ParqueVilaEncantada",
+  "whatsapp": "554733338882",
+  "video": "",
+  "caption": "",
+  "story": "Na Vila do Paleontólogo, as crianças tiram a areia aos poucos até surgir um fóssil. Depois da descoberta, há pontes suspensas para atravessar e jatos de água para se refrescar.",
+  "title": "Uma escavação em família",
+  "tip": "Perguntem pela oficina de réplicas em gesso logo na chegada. Se o grupo quiser diminuir o ritmo, procure a Sala do Silêncio ou a Vila do Bebê.",
+  "note": "Leve roupa para trocar depois da Vila do Calor. Consulte as restrições do circuito aéreo e quais oficinas estarão disponíveis na visita.",
+  "tags": [
+    "Crianças",
+    "Cultura",
+    "Adrenalina"
+  ],
+  "attractions": [
+    "Vila do Paleontólogo",
+    "Circuito aéreo",
+    "Oficina de fósseis",
+    "Vila do Bebê",
+    "Sala do Silêncio",
+    "Vila do Calor"
+  ],
+  "service": {
+    "hours": "De terça a domingo, das 9h às 18h. Em janeiro, julho e outubro, o parque anuncia abertura diária.",
+    "pricing": "Selecione a data na loja para conferir ingressos e condições de cada experiência.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://www.vilaencantada.com.br/"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "e3_9_7",
+      "alt": "Escavação na areia com pincel",
+      "source": "https://www.vilaencantada.com.br/assets/vila-paleontologo-01-Ev2hADGH.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "ebfcf3ad4856c52a1d9dcfa1266734027fa22f2d24486f950c1018f7ab5bc5eb"
+    },
+    {
+      "key": "e3_9_6",
+      "alt": "Passarelas e brinquedos do circuito aéreo",
+      "source": "https://www.vilaencantada.com.br/assets/circuito-aereo-01-DZ_k_o3k.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "42f621b33c0b7ac5bb7e2a24a1abd38cd4285af726f085b552c6ae17a2bddd3a"
+    },
+    {
+      "key": "e3_9_10",
+      "alt": "Réplica na oficina de fósseis",
+      "source": "https://www.vilaencantada.com.br/assets/oficina-fosseis-01-7iDdUx5X.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "eb622f8d95b5e95acc6ee363901424376cf3441108c79d6828dd1f3806aba3bc"
+    },
+    {
+      "key": "e3_9_12",
+      "alt": "Jatos na Vila do Calor",
+      "source": "https://www.vilaencantada.com.br/assets/vila-do-calor-01-DVs88Rcy.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "e98247dde0ec3bdc98781bd42db3447b3bdcc9c219c14009aafcbd965e4da70a"
+    },
+    {
+      "key": "e3_9_13",
+      "alt": "Sala do Silêncio",
+      "source": "https://www.vilaencantada.com.br/assets/sala-do-silencio-01-gskJhoJs.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "e54a4ba9efa13b4de4d9e7d72f2882a8315c8d4079db320db091d1c27f10963c"
+    },
+    {
+      "key": "e3_9_14",
+      "alt": "Espaço para bebês",
+      "source": "https://www.vilaencantada.com.br/assets/vila-do-bebe-DN8XdszN.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "4ee4b7cef0df7c7dbeed2b677cdec25ac79450049cf971d83cf951764b4d3201"
+    },
+    {
+      "key": "e3_9_17",
+      "alt": "Redes entre as árvores",
+      "source": "https://www.vilaencantada.com.br/assets/redario-01-iEwxK_Aj.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "93e1900c8791736292bb13907004e8361272f483fde096e7ae96e524f791fdc5"
+    }
+  ]
+}

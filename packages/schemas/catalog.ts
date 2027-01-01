@@ -3,6 +3,7 @@ import { json, dest, today, secret } from '../cli/io.ts'
 export const categories = {
   'parques-aquaticos': ['Parques aquáticos', 'Água', 'waves'],
   fazendas: ['Hotéis fazenda', 'Fazendas', 'tractor'],
+  hospedagem: ['Resorts', 'Resorts', 'hotel'],
   tematicos: ['Parques temáticos', 'Parques', 'ferris-wheel'],
   gastronomia: ['Onde comer', 'Comer', 'utensils'],
   natureza: ['Natureza e animais', 'Natureza', 'leaf'],
@@ -84,7 +85,22 @@ export function catalog(kind = 'site') {
   const ids = ed(kind).ids
   if (new Set(ids).size !== ids.length) throw Error('Destino duplicado')
   return ids.map((id) => {
-    const d = verify(schema.parse(json(dest(id) + 'index.json')))
+    const input = schema.parse(json(dest(id) + 'index.json'))
+    // O repositório continua reproduzível sem o arquivo privado de decisões da edição.
+    const records = json(secret(id) + '/evidence.json', {}).media
+    for (const p of input.photos) {
+      const record = records?.[p.hash]
+      if (
+        p.rights === 'review' &&
+        record?.basis === 'editorial' &&
+        record.source === p.source &&
+        record.proof &&
+        record.until >= today() &&
+        ['web', 'pdf', 'both'].includes(record.channel)
+      )
+        p.rights = record.channel
+    }
+    const d = verify(input)
     if (
       d.id !== id ||
       !ed('site').ids.includes(id) ||

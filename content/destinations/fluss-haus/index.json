@@ -1,0 +1,104 @@
+{
+  "id": "fluss-haus",
+  "brand": "fluss-haus",
+  "name": "Fluss Haus Land",
+  "city": "São Martinho",
+  "address": "Estrada Geral Vargem do Cedro, s/n · Vargem do Cedro",
+  "category": "gastronomia",
+  "site": "https://flusshaus.com.br/land/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://ingresso.flusshaus.com.br/pages/data/"
+    },
+    {
+      "label": "Reservar restaurante",
+      "url": "https://reservas.flusshaus.com.br/"
+    }
+  ],
+  "instagram": "flusshaus",
+  "facebook": "",
+  "whatsapp": "5548999820647",
+  "video": "",
+  "caption": "",
+  "story": "Na estrada de Vargem do Cedro, a visita reúne bolachas decoradas, jardins e café colonial. No espaço de brincar, as crianças encontram arvorismo e um domo de escalada.",
+  "title": "Uma parada para o café colonial",
+  "tip": "Reserve o restaurante antes de definir o trajeto. Deixe uma parte do passeio para conhecer a loja de bolachas e outra para explorar o jardim e o redário.",
+  "note": "A reserva do restaurante é obrigatória. Confira os acessos ao parque e à refeição e consulte as condições da estrada até Vargem do Cedro.",
+  "tags": [
+    "Crianças",
+    "Natureza",
+    "Descanso"
+  ],
+  "attractions": [
+    "Café colonial",
+    "Bolachas artesanais",
+    "Espaço de brincar",
+    "Redário",
+    "Jardins"
+  ],
+  "service": {
+    "hours": "Parque de terça a sexta, das 9h30 às 18h. Fins de semana e feriados nacionais até 19h. Fecha às segundas. Sem atendimento em 31/12/2026 e 01/01/2027.",
+    "pricing": "Consulte os ingressos do parque e o valor da refeição na reserva do restaurante.",
+    "until": "2027-01-07"
+  },
+  "sources": [
+    "https://flusshaus.com.br/land/",
+    "https://flusshaus.com.br/land/parque/",
+    "https://flusshaus.com.br/land/contato/"
+  ],
+  "checked": "2026-12-31",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "e3_5_1",
+      "alt": "Fachada entre os jardins",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2026/10/capa-home-scaled.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "50031568cb343662294ef4908b280f4c78bc1e67c32b07f6fbcbe9eadf507e59"
+    },
+    {
+      "key": "e3_5_4",
+      "alt": "Bolacha artesanal em formato de coração",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2026/04/bolacha.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "a33fd11f1bfbe17d3245500f34d88abaaffe2003b581a6ef06499506f18fe72f"
+    },
+    {
+      "key": "e3_5_3",
+      "alt": "Parede de escalada para crianças",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2026/06/rodolfo2.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "981e48278b93acff17fe2cc1d73f5151d4e70063a1c3101c70dbe13e3ed93d3b"
+    },
+    {
+      "key": "e3_5_15",
+      "alt": "Mesas do café colonial",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2023/08/gastro-01.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "98cc51f8273b618b683d94e9bab156356b73ef05793ee54b38fbc944a72f2c26"
+    },
+    {
+      "key": "e3_6_7",
+      "alt": "Passarela externa de madeira",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2024/06/externo_fh.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "0f70ec02eea9a50d2708b0b05977b2be3b054ce6a7c122a66a58f5e5761fb4d0"
+    },
+    {
+      "key": "e3_6_22",
+      "alt": "Escorregador entre as árvores",
+      "source": "https://flusshaus.com.br/land/wp-content/uploads/2023/08/land-12.jpg",
+      "credit": "Fluss Haus Land",
+      "rights": "review",
+      "hash": "63005bb70ad3926635aac29cde7173e4c87167bf98d186b277dbdaac83d3767d"
+    }
+  ]
+}

@@ -53,6 +53,8 @@ O selo de pesquisa indica consulta editorial. Cada selo adicional requer registr
 
 ### Mídia e vídeos
 
+Quando o editor autorizar expressamente a divulgação de uma seleção por conta própria, registre essa decisão por hash no mesmo arquivo privado, com `basis` igual a `editorial`, `source` idêntica à origem da ficha, referência da decisão em `proof`, canais e data de reavaliação em `until`. Marque separadamente se existe documento do titular. A decisão de Anderson não comprova uma licença de terceiros. Esse registro vale só para o conteúdo e a origem especificados. Sem ele, imagens em análise ficam na prova local. A retirada da peça por `withdrawn` sempre prevalece.
+
 O site oferece incorporação do YouTube sob demanda com link de saída. Os PDFs apontam ao vídeo. Confirme título, autoria e relação com a unidade. Links de redes sociais são pistas para pesquisa nos canais públicos ou nos ambientes autorizados. Não contorne restrições de plataforma. Para material próprio ou licenciado, coloque no arquivo privado `video-rights.json` as chaves `file` com caminho absoluto, `permission` verdadeira, `proof` e `until`. Use `pnpm guide video <id>` para amostragem de cenas e extração de voz com FFmpeg. Com `WHISPER_BIN` e `WHISPER_MODEL` locais, o comando também produz legendas de trabalho. Revise falas e minutagem. Não publique transcrições ou trilhas de terceiros.
 
 ### Provas e distribuição

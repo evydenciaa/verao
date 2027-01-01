@@ -6,6 +6,13 @@ import type { Place } from '../../../../packages/schemas/catalog.ts'
 const { d, wide = false, eager = false } = Astro.props as { d: Place; wide?: boolean; eager?: boolean }
 const cat = categories[d.category]
 const aliases: Record<string, string> = {
+  'oceanic-aquarium': 'aquário bc peixes vida marinha',
+  'vila-encantada': 'dino dinossauro dinossauros trilha fóssil',
+  'zoo-pomerode': 'zoológico bioparque animais',
+  unipraias: 'teleférico bondinho bc laranjeiras praia',
+  fazzenda: 'fazenda hotel fazenda all inclusive',
+  'aguas-de-palmas': 'resort praia hotel piscina coberta',
+  'fluss-haus': 'flusshaus café colonial restaurante comida alemã',
   'tamar-florianopolis': 'tartaruga tartarugas floripa',
   'herois-da-pizza-bc': 'BC jantar pizzaria restaurante',
   'casarao-do-vale': 'hotel fazenda fazendinha day use diária hospedagem',
@@ -33,6 +40,7 @@ const aliases: Record<string, string> = {
     d.story,
     d.address,
     ...d.tags,
+    d.tags.includes('Coberto') ? 'indoor chuva chover' : '',
     aliases[d.id],
     d.brand === 'wow' ? 'trampolim cama elástica indoor chuva' : '',
   ].join(' ')}

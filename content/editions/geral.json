@@ -1,5 +1,5 @@
 {
-  "number": 2,
+  "number": 3,
   "date": "2026-12-31",
   "ids": [
     "agua-show-park",
@@ -15,6 +15,13 @@
     "recanto-do-sol",
     "recanto-da-natureza",
     "bravura-park",
-    "cavera-country"
+    "cavera-country",
+    "oceanic-aquarium",
+    "unipraias",
+    "vila-encantada",
+    "fazzenda",
+    "aguas-de-palmas",
+    "fluss-haus",
+    "zoo-pomerode"
   ]
 }
