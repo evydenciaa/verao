@@ -1,0 +1,159 @@
+{
+  "id": "termas-piratuba",
+  "brand": "termas-piratuba",
+  "name": "Termas de Piratuba",
+  "city": "Piratuba",
+  "address": "Avenida Dezoito de Fevereiro, 2455",
+  "category": "parques-aquaticos",
+  "site": "https://termaspiratuba.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://termaspiratuba.com.br/ingressos"
+    },
+    {
+      "label": "Conhecer o parque",
+      "url": "https://termaspiratuba.com.br/sobre"
+    },
+    {
+      "label": "Falar com as Termas",
+      "url": "https://termaspiratuba.com.br/contato"
+    }
+  ],
+  "instagram": "termaspiratuba",
+  "facebook": "termaspiratuba",
+  "whatsapp": "554935530132",
+  "video": "Rza0lkiC5gk",
+  "caption": "Conheça as Termas de Piratuba",
+  "videoAuthor": "Termas Piratuba",
+  "story": "Uma perfuração em busca de petróleo encontrou água quente em Piratuba. Hoje são dois complexos de piscinas onde dá para alternar um mergulho ao ar livre, uma descida de tobogã e uma pausa na área coberta.",
+  "title": "O calor vem do chão",
+  "tip": "Combine um ponto de encontro em cada complexo e faça pausas para beber água e descansar fora da piscina.",
+  "note": "O ingresso de banho vale para o dia da compra. Confirme a disponibilidade dos espaços de churrasco antes de abrir a caixa térmica.",
+  "tags": [
+    "Descanso",
+    "Crianças",
+    "Coberto",
+    "Hospedagem"
+  ],
+  "attractions": [
+    "Piscinas termais cobertas e abertas",
+    "Tobogãs",
+    "Hidromassagem",
+    "Camping para barracas e trailers"
+  ],
+  "quick": [
+    "Alterne tobogãs e piscinas externas.",
+    "Procure as piscinas cobertas.",
+    "Leve documento com foto das crianças."
+  ],
+  "details": [
+    {
+      "title": "Um ingresso, dois complexos",
+      "body": "A entrada diária dá acesso às piscinas dos dois complexos. Veja onde ficam os tobogãs antes de escolher a base da turma. Algumas piscinas começam a esvaziar antes do encerramento."
+    },
+    {
+      "title": "Como organizar o churrasco",
+      "body": "Churrasqueiras e quiosques são distribuídos conforme a disponibilidade, com prioridade para campistas. Tenha uma segunda opção para o almoço."
+    },
+    {
+      "title": "Se a família quiser acampar",
+      "body": "O camping recebe barracas e trailers. Consulte a diária por pessoa e o que ela inclui. A regra infantil do camping é diferente da regra para banho."
+    },
+    {
+      "title": "Circulação entre áreas",
+      "body": "O parque informa rampas, elevadores e banheiros adaptados. Se a família usa cadeira de rodas, pergunte qual entrada facilita o acesso à piscina escolhida."
+    },
+    {
+      "title": "Como surgiu a água quente",
+      "body": "Em 1964, a perfuração encontrou água termal a 674 metros de profundidade. Compare a foto histórica da galeria com a paisagem das piscinas atuais.",
+      "video": "ahcs0bEOR0g"
+    },
+    {
+      "title": "Quando o tempo muda",
+      "body": "A estrutura combina áreas abertas e cobertas. Consulte quais piscinas estão em operação antes de organizar um dia de chuva.",
+      "video": "0Ukv2NBzN54"
+    }
+  ],
+  "service": {
+    "hours": "A bilheteria informa atendimento diário das 8h às 18h. Algumas piscinas são esvaziadas antes do fechamento.",
+    "pricing": "A partir de 13 anos, R$ 50. Dos 5 aos 12 anos, R$ 35 com documento com foto. Até 4 anos, entrada gratuita. Camping e quiosques têm regras próprias.",
+    "until": "2027-01-15"
+  },
+  "sources": [
+    "https://termaspiratuba.com.br/",
+    "https://termaspiratuba.com.br/sobre",
+    "https://termaspiratuba.com.br/ingressos",
+    "https://termaspiratuba.com.br/contato"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "termas-piratuba_d72ccf197bcad7",
+      "alt": "Piscinas, palmeiras e curvas dos tobogãs em Piratuba",
+      "source": "https://termaspiratuba.com.br/images/banner_o_parque1.jpg",
+      "credit": "Termas de Piratuba",
+      "rights": "review",
+      "hash": "d72ccf197bcad7fb8ff875242ce5faabfe5eac8b7ba327141bd30116350b7382"
+    },
+    {
+      "key": "termas-piratuba_e4e36e19128640",
+      "alt": "Desenho das piscinas visto de cima",
+      "source": "https://termaspiratuba.com.br/images/piscina3.png",
+      "credit": "Termas de Piratuba",
+      "rights": "review",
+      "hash": "e4e36e1912864013bced9a2569254e58959a81980306ae2b869c51e4aae978c7"
+    },
+    {
+      "key": "termas-piratuba_e15f0dd7a69498",
+      "alt": "Piscina em ambiente coberto",
+      "source": "https://termaspiratuba.com.br/images/piscina2.png",
+      "credit": "Termas de Piratuba",
+      "rights": "review",
+      "hash": "e15f0dd7a6949816e3adc46747baeef70469c694da3e625af50f8bbe9ec178bc"
+    },
+    {
+      "key": "termas-piratuba_71a49dc04773e7",
+      "alt": "Vapor subindo na superfície da água",
+      "source": "https://termaspiratuba.com.br/images/capa_parque_txt.png",
+      "credit": "Termas de Piratuba",
+      "rights": "review",
+      "hash": "71a49dc04773e73480845e1529a464f4a8f326c9af3f62eed4a065ac3bff5a44"
+    },
+    {
+      "key": "termas-piratuba_49ff7c938fc264",
+      "alt": "Piscina externa ao lado das árvores",
+      "source": "https://termaspiratuba.com.br/images/piscina1.png",
+      "credit": "Termas de Piratuba",
+      "rights": "review",
+      "hash": "49ff7c938fc2640c535ccaffd88da7cc03fcd3f47c86926134eb3410f4720255"
+    },
+    {
+      "key": "termas-piratuba_7eb488d02704be",
+      "alt": "Registro histórico da perfuração do poço termal",
+      "source": "https://termaspiratuba.com.br/images/historia/003.jpg",
+      "credit": "Termas de Piratuba",
+      "rights": "review",
+      "hash": "7eb488d02704beadf9fe6b4e8f237b5bbecfffaa858515e4c954db5a47958e86"
+    },
+    {
+      "key": "termas-piratuba_155ae8c8c2869b",
+      "alt": "Palmeiras ao entardecer",
+      "source": "https://termaspiratuba.com.br/images/capa_ingressos.png",
+      "credit": "Termas de Piratuba",
+      "rights": "review",
+      "hash": "155ae8c8c2869bbd750570c7053db270c735bac6007a0354f0c1c8f6bb68c675"
+    },
+    {
+      "key": "termas-piratuba_da372132f23d78",
+      "alt": "Os primeiros anos das termas no acervo do parque",
+      "source": "https://termaspiratuba.com.br/images/historia/001.jpg",
+      "credit": "Termas de Piratuba",
+      "rights": "review",
+      "hash": "da372132f23d78d7c21078b30ca068f462aef2f7a3497d28d46aa156061b54e5"
+    }
+  ]
+}

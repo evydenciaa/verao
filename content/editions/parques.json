@@ -1,5 +1,5 @@
 {
-  "number": 6,
+  "number": 7,
   "date": "2027-01-01",
   "ids": [
     "multiparque",
@@ -11,6 +11,8 @@
     "recanto-do-sol",
     "recanto-da-natureza",
     "cavera-country",
-    "salto-das-aguas"
+    "salto-das-aguas",
+    "junkes",
+    "termas-piratuba"
   ]
 }

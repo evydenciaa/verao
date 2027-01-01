@@ -35,3 +35,16 @@ test('a escolha principal não depende da ordem da galeria e há alternativa par
     assert.equal(alternate.photo, d.photos[0])
   }
 })
+
+import { assertFirstListing } from '../packages/cli/audit.ts'
+test('a ordem do sumário distingue as duas unidades da Heróis da Pizza', () => {
+  const bc = { id: 'bc', name: 'Heróis da Pizza', city: 'Balneário Camboriú' }
+  const floripa = { id: 'floripa', name: 'Heróis da Pizza Floripa', city: 'Florianópolis' }
+  const page = 'Heróis da Pizza Floripa Florianópolis 23 Heróis da Pizza Balneário Camboriú 35'
+  assertFirstListing(page, [floripa, bc])
+  assert.throws(() => assertFirstListing(page, [bc, floripa]), /Ordem/)
+  assert.throws(
+    () => assertFirstListing('Heróis da Pizza Floripa Florianópolis 23', [bc, floripa]),
+    /ausente/,
+  )
+})

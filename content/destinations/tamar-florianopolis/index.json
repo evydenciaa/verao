@@ -8,8 +8,12 @@
   "site": "https://www.tamar.org.br/centros_visitantes.php?cod=8",
   "links": [
     {
-      "label": "Planejar visita",
+      "label": "Ver ingressos",
       "url": "https://ingressosfloripa.tamar.org.br/"
+    },
+    {
+      "label": "Agendar Biólogo por um Dia",
+      "url": "https://bit.ly/tamarfloripa"
     }
   ],
   "instagram": "",
@@ -47,7 +51,7 @@
     },
     {
       "title": "Só para as crianças",
-      "body": "A versão infantil reúne até seis participantes de 6 a 12 anos. Pergunte pela disponibilidade, pela dinâmica do grupo e pelo kit da atividade."
+      "body": "A versão infantil do Biólogo por um Dia recebe até seis crianças de 6 a 12 anos por grupo. As atividades ocupam uma manhã ou tarde e incluem um kit. Use o link de agendamento para consultar as vagas antes de comprar a entrada."
     },
     {
       "title": "Como acontece a soltura",
@@ -55,13 +59,14 @@
     }
   ],
   "service": {
-    "hours": "Todos os dias, 9h30 às 18h. Há horários especiais no Natal e no Ano Novo.",
-    "pricing": "Inteira R$ 44 e meia R$ 22. Confira documentação, isenções e possíveis alterações.",
+    "hours": "Todos os dias das 9h30 às 18h. Em 1º de janeiro, das 13h às 18h.",
+    "pricing": "Inteira a R$ 44. Meia a R$ 22 para crianças a partir de 6 anos, estudantes e outros beneficiários. Gratuito até 5 anos e para moradores da Barra da Lagoa com comprovante. Leve a documentação.",
     "until": "2027-01-07"
   },
   "sources": [
     "https://www.tamar.org.br/centros_visitantes.php?cod=8",
-    "https://ingressosfloripa.tamar.org.br/"
+    "https://ingressosfloripa.tamar.org.br/",
+    "https://bit.ly/tamarfloripa"
   ],
   "checked": "2027-01-01",
   "badges": [

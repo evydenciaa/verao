@@ -12,6 +12,10 @@
       "url": "https://www.oceanicaquarium.com.br/ingressos"
     },
     {
+      "label": "Comparar passaportes",
+      "url": "https://www.passaportedadiversao.com.br/"
+    },
+    {
       "label": "Mapa do aquário",
       "url": "https://www.oceanicaquarium.com.br/explore-aquario"
     },
@@ -26,7 +30,7 @@
   ],
   "instagram": "oceanicaquarium",
   "facebook": "oceanicaquariumoficial",
-  "whatsapp": "",
+  "whatsapp": "554733117000",
   "video": "86qVkUo_eZY",
   "caption": "Um passeio pelos ambientes do aquário",
   "videoAuthor": "Oceanic Aquarium",
@@ -62,8 +66,8 @@
       "body": "São mais de 30 habitats. Escolham um peixe de cada ambiente e comparem a forma do corpo, das nadadeiras e da boca. O que muda quando ele se aproxima do fundo?"
     },
     {
-      "title": "O que fazer depois",
-      "body": "Se o grupo pretende visitar outras atrações de Balneário Camboriú, compare as opções de passaporte. Confira se o percurso até a próxima parada cabe no dia dos pequenos."
+      "title": "Quatro ou cinco passeios?",
+      "body": "O passaporte reúne o aquário, Aventura Jurássica, Aventura Pirata e Classic Car Show. A versão com cinco inclui o Space Adventure. Dá para usar uma entrada por atração em dias diferentes, até 12 meses após a compra. O cinema 3D incluso é o do Classic Car Show."
     },
     {
       "title": "A lancheira da lontra",
@@ -95,7 +99,9 @@
     "https://www.oceanicaquarium.com.br/contato",
     "https://www.oceanicaquarium.com.br/visitas-escolares",
     "https://linktr.ee/oceanicaquariumbc",
-    "https://www.instagram.com/oceanicaquarium/p/DgKweaDjNIu/"
+    "https://www.instagram.com/oceanicaquarium/p/DgKweaDjNIu/",
+    "https://www.passaportedadiversao.com.br/",
+    "https://ingresso.aventurajurassica.com.br/"
   ],
   "checked": "2027-01-01",
   "badges": [

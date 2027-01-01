@@ -1,0 +1,148 @@
+{
+  "id": "aventura-pirata",
+  "brand": "aventura-pirata",
+  "name": "Aventura Pirata",
+  "city": "Balneário Camboriú",
+  "address": "Avenida Atlântica, 4530 · Centro",
+  "category": "coberto",
+  "site": "https://aventurapirata.com.br/",
+  "links": [
+    {
+      "label": "Ver passaportes",
+      "url": "https://www.passaportedadiversao.com.br/"
+    },
+    {
+      "label": "Consultar o parque",
+      "url": "https://www.aventurapirata.com.br/"
+    }
+  ],
+  "instagram": "",
+  "facebook": "",
+  "whatsapp": "",
+  "video": "NE-DwyJvIYs",
+  "caption": "Conheça o Aventura Pirata",
+  "videoAuthor": "Oceanic Aquarium",
+  "story": "Na Avenida Atlântica, a família entra na história da tripulação do pirata Jack. Depois da caça ao tesouro, vale olhar as vitrines com calma e descobrir que objetos chegaram ao museu vindos do mar.",
+  "title": "O mistério das moedas",
+  "tip": "Antes da apresentação, peça a cada criança que imagine o que encontraria num naufrágio. No museu, comparem os palpites com as peças expostas.",
+  "note": "A loja indicada pelo parque pode abrir com a marca de outra atração do grupo. Antes de pagar, confirme que Aventura Pirata aparece entre os acessos.",
+  "tags": [
+    "Coberto",
+    "Espetáculos",
+    "Cultura",
+    "Crianças"
+  ],
+  "attractions": [
+    "Caça ao tesouro",
+    "Teatro interativo",
+    "Animatrônicos",
+    "Museu com achados do fundo do mar"
+  ],
+  "details": [
+    {
+      "title": "Quem quer entrar na história?",
+      "body": "A caça ao tesouro mistura teatro, personagens e efeitos especiais. Pergunte à criança se ela prefere participar da brincadeira ou assistir junto de um adulto."
+    },
+    {
+      "title": "Depois da aventura",
+      "body": "No museu, procurem as moedas e os recipientes de cerâmica. Escolham uma peça e imaginem para que servia a bordo antes de ler a identificação."
+    },
+    {
+      "title": "Sons e efeitos",
+      "body": "A experiência inclui personagens animados. Se a criança se assusta com sons repentinos, converse com a equipe sobre as cenas e as opções de saída."
+    },
+    {
+      "title": "Onde fica o cinema?",
+      "body": "O cinema 3D do passaporte é uma sessão no Classic Car Show. Para assistir, inclua o outro endereço no roteiro."
+    }
+  ],
+  "service": {
+    "hours": "O site informa abertura diária das 9h às 22h, com entrada até 21h. Confirme a próxima sessão antes de ir.",
+    "pricing": "O parque participa dos passaportes de quatro e cinco atrações. Para o ingresso avulso, confirme a modalidade na central do grupo pelo (47) 3311-7000.",
+    "until": "2027-01-15"
+  },
+  "sources": [
+    "https://aventurapirata.com.br/",
+    "https://www.flickr.com/photos/grupooceanic/albums/72177720334831909",
+    "https://www.passaportedadiversao.com.br/",
+    "https://www.aventurapirata.com.br/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "aventura-pirata_f7e24d8e0efd05",
+      "alt": "Pirata de chapéu aponta para o cenário iluminado",
+      "source": "https://live.staticflickr.com/65535/55412757612_e0cd2176ab_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "f7e24d8e0efd05079925220d45f22eb1364070b2d88834602f8b50210d554d39"
+    },
+    {
+      "key": "aventura-pirata_9f686b4e8cfe4a",
+      "alt": "Trajes e objetos de piratas na entrada da exposição",
+      "source": "https://live.staticflickr.com/65535/55413726311_c13c8e80ee_c.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "9f686b4e8cfe4af114980376b729fb22de3b5c21dc50096b856108f335066956"
+    },
+    {
+      "key": "aventura-pirata_53b1f647445b47",
+      "alt": "Figurinos no acervo da aventura",
+      "source": "https://live.staticflickr.com/65535/55413726301_594e1f5d0e_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "53b1f647445b47f99e9e91e79e3a70b6afa9630caf336d45946bd0dc44480b51"
+    },
+    {
+      "key": "aventura-pirata_1b0fd98708370a",
+      "alt": "O mar visto pela escotilha do cenário",
+      "source": "https://live.staticflickr.com/65535/55413835923_d2970f5c26_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "1b0fd98708370ac6b8e32c4fd0028d855435d4186e001804982bbec5370241cc"
+    },
+    {
+      "key": "aventura-pirata_a4825d4eb3ba7f",
+      "alt": "Jarras de cerâmica na exposição",
+      "source": "https://live.staticflickr.com/65535/55414134835_2240f2869a_c.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "a4825d4eb3ba7f2d3d060edcc45bfdc29b864283ee0308174b6480ba57aabae2"
+    },
+    {
+      "key": "aventura-pirata_6bc6daadd48d4b",
+      "alt": "Coleção de moedas antigas",
+      "source": "https://live.staticflickr.com/65535/55413920449_6036007389_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "6bc6daadd48d4beb743ede826bc691a4fe73c828c0aadc7ec4a969e75a5738aa"
+    },
+    {
+      "key": "aventura-pirata_ea0d02e1d5f3e5",
+      "alt": "Objetos nas vitrines do museu",
+      "source": "https://live.staticflickr.com/65535/55413895244_707223d392_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "ea0d02e1d5f3e51b261c19563bce540a6636edf9dfd8e1b950eb8695f6f1e8ea"
+    },
+    {
+      "key": "aventura-pirata_c643e1b3e3e353",
+      "alt": "Balcão e lembranças na saída",
+      "source": "https://live.staticflickr.com/65535/55412749372_c317bfef14_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "c643e1b3e3e353aac8e681efdd6261971ef92d2b0326bfa12d87a6189f6f1a3f"
+    },
+    {
+      "key": "aventura-pirata_6ce76cd3246630",
+      "alt": "Visitantes participam da experiência interativa",
+      "source": "https://live.staticflickr.com/65535/55412749862_e23df3b39a_c.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "6ce76cd324663008e36a02f120cbb0470a96fcc16934084a287e6cd9268fa19f"
+    }
+  ]
+}

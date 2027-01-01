@@ -14,6 +14,10 @@
     {
       "label": "Consultar atrações",
       "url": "https://www2.betocarrero.com.br/atracoes"
+    },
+    {
+      "label": "Dúvidas e agendamentos",
+      "url": "https://www.interno.betocarrero.com.br/duvidas-frequentes"
     }
   ],
   "instagram": "betocarrero",
@@ -35,7 +39,9 @@
     "FireWhip",
     "Castelo das Nações",
     "Espetáculos",
-    "Áreas temáticas"
+    "Áreas temáticas",
+    "Hot Wheels Epic Show",
+    "Madagascar Circus Show"
   ],
   "details": [
     {
@@ -47,8 +53,8 @@
       "body": "A bilheteria oferece passaportes de um ou dois dias. Se os filhos preferem atrações diferentes, vale separar um dia para os espetáculos e outro para os brinquedos favoritos."
     },
     {
-      "title": "Passaporte no celular",
-      "body": "Cadastre os passaportes e opcionais no BCW+. Veja quais atrações permitem agendamento e deixe os comprovantes salvos no celular de um segundo adulto."
+      "title": "Como usar a Fila Virtual",
+      "body": "Cadastre o passaporte no aplicativo BCW+. A Fila Virtual permite agendar até três brinquedos gratuitamente, conforme as vagas. Consulte a partir de cinco dias antes da visita. Fast Pass e Single Pass são pagos e também exigem agendamento."
     },
     {
       "title": "A hora da refeição",
@@ -59,6 +65,10 @@
       "body": "Veja a FireWhip em primeira pessoa para decidir se a turma quer encarar as curvas. Consulte as restrições de altura e uso indicadas pelo parque.",
       "author": "Beto Carrero World",
       "video": "cPX67_QMWHc"
+    },
+    {
+      "title": "Com bebê no parque",
+      "body": "É permitido levar o próprio carrinho. O parque também aluga carrinhos em quantidade limitada e pede caução. Localize o fraldário no mapa antes de começar o passeio."
     }
   ],
   "service": {
@@ -72,7 +82,8 @@
     "https://www2.betocarrero.com.br/passaportes",
     "https://www2.betocarrero.com.br/atracoes",
     "https://www.instagram.com/betocarrero/",
-    "https://www2.betocarrero.com.br/alimentacao"
+    "https://www2.betocarrero.com.br/alimentacao",
+    "https://www.interno.betocarrero.com.br/duvidas-frequentes"
   ],
   "checked": "2027-01-01",
   "badges": [

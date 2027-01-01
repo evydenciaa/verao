@@ -36,6 +36,7 @@ export const schema = z
     facebook: z.string().regex(/^[\w.]*$/),
     whatsapp: z.string().regex(/^(55\d{10,11})?$/),
     video: z.string().regex(/^([\w-]{11})?$/),
+    clip: url.refine((s) => new URL(s).pathname.endsWith('.mp4')).optional(),
     caption: z.string(),
     videoAuthor: text.optional(),
     story: text,
@@ -85,10 +86,11 @@ export const ed = (kind: string) =>
     .object({ number: z.number().int().positive(), date, ids: z.array(key).min(1) })
     .parse(json('content/editions/' + kind + '.json'))
 export function verify(d: Place) {
+  if (d.clip && (d.video || !d.videoAuthor)) throw Error('Confira a fonte do vídeo principal de ' + d.id)
   if (d.details?.some((topic) => topic.video) && (!d.video || !d.videoAuthor))
     throw Error('Informe o vídeo principal e o canal dos vídeos de ' + d.id)
   for (const t of d.details || []) {
-    if ((t.clip && t.video) || (t.author && !t.video) || (t.clip && !d.video))
+    if ((t.clip && t.video) || (t.author && !t.video) || (t.clip && !d.video && !d.clip))
       throw Error('Confira o formato e a autoria do vídeo em ' + d.id)
   }
   const approval = json(secret(d.id) + '/evidence.json', {})

@@ -1,0 +1,169 @@
+{
+  "id": "aventura-jurassica",
+  "brand": "aventura-jurassica",
+  "name": "Aventura Jurássica",
+  "city": "Balneário Camboriú",
+  "address": "Rua Aqueduto, 370 · Estados",
+  "category": "tematicos",
+  "site": "https://aventurajurassica.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://ingresso.aventurajurassica.com.br/"
+    },
+    {
+      "label": "Comparar passaportes",
+      "url": "https://www.passaportedadiversao.com.br/"
+    },
+    {
+      "label": "Explorar atrações",
+      "url": "https://aventurajurassica.com.br/index.php#atracoes"
+    }
+  ],
+  "instagram": "aventurajurassicaoficial",
+  "facebook": "",
+  "whatsapp": "554733117000",
+  "video": "cENM4HhIQUA",
+  "caption": "Um passeio pelo Aventura Jurássica",
+  "videoAuthor": "Oceanic Aquarium",
+  "story": "O pescoço de um gigante aparece acima da mata. Mais adiante, outro dinossauro se mexe e ruge. O circuito ao ar livre atravessa a Era Mesozoica com mais de cem animais em tamanho natural.",
+  "title": "Entre pegadas e rugidos",
+  "tip": "Convide cada criança a escolher um dinossauro de dentes afiados e outro de pescoço comprido. Comparem as escolhas diante da exposição de fósseis.",
+  "note": "Separe as atrações opcionais antes da compra. Pterolesa, DinoJipe e Dino Escalada estão entre as experiências cobradas à parte.",
+  "tags": [
+    "Crianças",
+    "Adrenalina",
+    "Natureza"
+  ],
+  "attractions": [
+    "Trilha dos dinossauros",
+    "Exposição de fósseis",
+    "Arvorismo",
+    "River Cave",
+    "Pterolesa opcional"
+  ],
+  "details": [
+    {
+      "title": "Como começar com os pequenos",
+      "body": "Alguns dinossauros se movem e fazem barulho. Observe o primeiro de longe com a criança e deixe que ela decida se quer chegar mais perto."
+    },
+    {
+      "title": "Um intervalo entre as trilhas",
+      "body": "Alternem os caminhos ao ar livre com a exposição de fósseis e o playground interno. Procurem a forma dos dentes e comparem com os bichos que viram na mata."
+    },
+    {
+      "title": "Por cima das árvores",
+      "body": "O arvorismo tem plataformas suspensas. Já a Pterolesa é um percurso aéreo de 130 metros até o vulcão. Confira limites e condições de uso com os monitores."
+    },
+    {
+      "title": "Uma volta na água",
+      "body": "No River Cave, os botes passam por uma caverna e giram durante o trajeto. Pergunte sobre restrições de embarque e proteja o celular de respingos."
+    },
+    {
+      "title": "Mais de um parque",
+      "body": "O passaporte do Grupo Oceanic permite distribuir as visitas em dias diferentes. Verifique se já tem a entrada desta unidade antes de comprar o avulso.",
+      "author": "Aventura Jurássica",
+      "video": "2_fElNOlRnM"
+    }
+  ],
+  "service": {
+    "hours": "O site do parque indica abertura diária das 9h às 20h, com entrada até 19h. Confira o calendário antes de sair.",
+    "pricing": "Consulte o ingresso individual e o passaporte. Na campanha de verão, confira nacionalidade, datas e lotes. Atrações opcionais são cobradas à parte.",
+    "until": "2027-01-15"
+  },
+  "sources": [
+    "https://aventurajurassica.com.br/",
+    "https://ingresso.aventurajurassica.com.br/",
+    "https://aventurajurassica.com.br/index.php#atracoes",
+    "https://www.passaportedadiversao.com.br/",
+    "https://aventurajurassica.com.br/imprensa.php",
+    "https://ingresso.aventurajurassica.com.br/produto/vitrine/avulso-avj-meia",
+    "https://www.flickr.com/photos/grupooceanic/albums/72177720334611042"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "aventura-jurassica_b12c3d8e242d28",
+      "alt": "Cabeça e dentes de um dinossauro acima das árvores",
+      "source": "https://live.staticflickr.com/65535/55385470369_e1fb67c0e9_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "b12c3d8e242d280f06b5cd7caecfa331628930ec6faed99a5d8bd0e215642eab"
+    },
+    {
+      "key": "aventura-jurassica_1e1954a7c8d4be",
+      "alt": "Família na ponte de acesso ao River Cave Adventure",
+      "source": "https://live.staticflickr.com/65535/55384356882_0bc9e4b8b9_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "1e1954a7c8d4bea4ead551358e89aacaf420db79a4ab9ba8aa975865ccac8226"
+    },
+    {
+      "key": "aventura-jurassica_8560636f2c3522",
+      "alt": "Dinossauros em meio à mata",
+      "source": "https://live.staticflickr.com/65535/55394419612_404ee4d768_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "8560636f2c3522956da57b0657803c2eef147d3b0ac2a4f154116b2c3ca58bf0"
+    },
+    {
+      "key": "aventura-jurassica_ff50758025ab54",
+      "alt": "Pescoço comprido diante das encostas",
+      "source": "https://live.staticflickr.com/65535/55385418083_fda4e59379_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "ff50758025ab54a3ef5d52633fbff0430595dce0ce9dd5942f754bc155eb4e78"
+    },
+    {
+      "key": "aventura-jurassica_e6baa46bee0478",
+      "alt": "Área de água cercada por árvores e passarelas",
+      "source": "https://live.staticflickr.com/65535/55577168713_31a2166aa2_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "e6baa46bee0478ec2e38ae29c1a25c90cce7ee6a1dd9fc537d0b2632be66222c"
+    },
+    {
+      "key": "aventura-jurassica_33798978e659bb",
+      "alt": "Dentes e peças da exposição",
+      "source": "https://live.staticflickr.com/65535/55391984477_c14f7381f8_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "33798978e659bbf219d84c81f5d15fcd2684e89e05b5e8c3d95787d952d9480a"
+    },
+    {
+      "key": "aventura-jurassica_eb0a0ec9bfa14d",
+      "alt": "Vulcão sob o céu de Balneário Camboriú",
+      "source": "https://live.staticflickr.com/65535/55384632982_0395090210_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "eb0a0ec9bfa14d7ff80bb3175dd41af58839c3a31fc0b938b4980bae26051689"
+    },
+    {
+      "key": "aventura-jurassica_1c85793adf6245",
+      "alt": "Mesa de investigação no espaço de descobertas",
+      "source": "https://live.staticflickr.com/65535/55391984467_8944cbccb4_c.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "1c85793adf62459b9a6c7363f56012ca774525802dbf8ccb54ddc3463225ff4b"
+    },
+    {
+      "key": "aventura-jurassica_1694bf12384249",
+      "alt": "Dinossauro entre as folhagens da trilha",
+      "source": "https://live.staticflickr.com/65535/55535792769_4e5f8933f2_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "1694bf12384249e80b6f02fdb6f67a8003c711357f7e971830a8f3f6edefd12d"
+    },
+    {
+      "key": "aventura-jurassica_fba3a3dd50e7e0",
+      "alt": "Mandíbula exposta na galeria",
+      "source": "https://live.staticflickr.com/65535/55384356432_2d711ea1fe_c.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "fba3a3dd50e7e04a9d47b4c1b663be1c6eb32a29e5cdff95d51572a5d19a4ab6"
+    }
+  ]
+}

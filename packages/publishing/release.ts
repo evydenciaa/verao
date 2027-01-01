@@ -2,7 +2,7 @@ import { execFileSync, spawn } from 'node:child_process'
 import { pipeline } from 'node:stream/promises'
 import { isIPv4 } from 'node:net'
 import { homedir } from 'node:os'
-import { existsSync, cpSync, readFileSync } from 'node:fs'
+import { existsSync, cpSync, readFileSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { vault, put, json, safe, sha } from '../cli/io.ts'
 import { digest, audit, tree } from '../cli/audit.ts'
@@ -13,7 +13,19 @@ export function rev(id?: string) {
   if (!/^[a-f0-9]{16}$/.test(key)) throw Error('Revisão desconhecida')
   return { id: key, folder: resolve(base, key), files: resolve(base, key, 'site') }
 }
+// Mesmos limites de recebimento de infra/receive.py. Uma edição por perfil
+// pode ocupar o espaço restante mesmo quando cada revista cabe sozinha.
+export function transferSize(sizes: number[]) {
+  if (sizes.length > 10000) throw Error('Mais de 10.000 arquivos na edição')
+  if (sizes.some((size) => size < 1 || size > 100_000_000))
+    throw Error('Arquivo vazio ou acima de 100 MB na edição')
+  const total = sizes.reduce((sum, size) => sum + size, 0)
+  if (total > 1024 ** 3)
+    throw Error('A edição ultrapassa o limite de 1 GiB da VPS em ' + (total - 1024 ** 3) + ' bytes')
+  return total
+}
 export async function snapshot() {
+  if (process.env.VERAO_RELEASE === '1') transferSize(tree('dist').map((file) => statSync(file).size))
   const hash = digest('dist'),
     r = rev(hash.id)
   const report = await audit('dist', r.folder)
@@ -54,6 +66,7 @@ export function checkRelease(id: string, rollback = false) {
     digest(r.files).id !== r.id
   )
     throw Error('Esta revisão não é publicável. Gere uma prova pública, confira direitos e integridade.')
+  transferSize(tree(r.files).map((file) => statSync(file).size))
   const pub = catalog().flatMap((x) => x.photos)
   for (const f of tree(r.files).filter((x) => x.includes('fotos'))) {
     const b = f.split(/[\\/]/).pop()!

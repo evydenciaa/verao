@@ -9,7 +9,7 @@
   "links": [
     {
       "label": "Ver ingressos",
-      "url": "https://lojacaverapark.com.br/ingresso"
+      "url": "https://ticket.nucleodeturismo.com.br/index.php?ticket_id=208e43f0e45c4c78cafadb83d2888cb6&acao=detalhes-produto&grupo=15&categoria=13"
     },
     {
       "label": "Consultar hospedagem",
@@ -18,14 +18,14 @@
   ],
   "instagram": "caveracountrypark",
   "facebook": "caveracountrypark",
-  "whatsapp": "5548996132019",
+  "whatsapp": "5548998414489",
   "video": "WcxwxwkutNo",
   "caption": "Caverá em Araranguá",
   "videoAuthor": "Lucas Lemos",
   "story": "Um castelo colorido se destaca entre os toboáguas do Caverá. Para quem chega de longe, a possibilidade de dormir no complexo muda a conta do percurso de ida e volta.",
   "title": "O castelo de Araranguá",
   "tip": "Intercale as descidas com uma volta pelas áreas externas. Se o grupo pretende ficar na região, compare as modalidades de hospedagem antes de montar o roteiro.",
-  "note": "Ao reservar uma diária, confirme quais acessos ao parque estão incluídos. O canal de hospedagem é diferente da bilheteria.",
+  "note": "Compre online pelo menos na véspera. Se reservarem hospedagem, confirmem quais acessos ao parque estão incluídos.",
   "tags": [
     "Hospedagem",
     "Crianças",
@@ -69,11 +69,15 @@
     {
       "title": "Piscina coberta",
       "body": "A galeria da hospedagem mostra uma piscina coberta. Confirme quem pode usá-la antes de contar com essa alternativa em caso de chuva."
+    },
+    {
+      "title": "Dá para comprar na estrada?",
+      "body": "A loja avisa que a compra online só pode ser usada a partir do dia seguinte. Se quiserem entrar hoje, falem com a bilheteria antes de sair. Para grupos de 12 pessoas ou mais, comparem as modalidades na loja."
     }
   ],
   "service": {
     "hours": "Confirme o calendário do parque com a recepção.",
-    "pricing": "A loja informa os lotes disponíveis. A hospedagem tem cotação própria.",
+    "pricing": "Ingresso individual a R$ 159,90 e meia a R$ 99 no lote consultado, com taxas à parte. A compra online só vale a partir do dia seguinte. Confira o lote e os documentos para meia-entrada.",
     "until": "2027-01-07"
   },
   "sources": [
@@ -82,7 +86,8 @@
     "https://lojacaverapark.com.br/ingresso",
     "https://reserva.nucleodeturismo.com.br/index.php?hotel_id=e369853df766fa44e1ed0ff613f563bd",
     "https://www.instagram.com/caveracountrypark/",
-    "https://www.caveracountry.com.br/contato"
+    "https://www.caveracountry.com.br/contato",
+    "https://ticket.nucleodeturismo.com.br/index.php?ticket_id=208e43f0e45c4c78cafadb83d2888cb6&acao=detalhes-produto&grupo=15&categoria=13"
   ],
   "checked": "2027-01-01",
   "badges": [

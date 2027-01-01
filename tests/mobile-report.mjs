@@ -58,7 +58,7 @@ const n = family.length
 const photos = qa.checked.reduce((n, d) => n + d.photos, 0)
 const movies = new Set(
   family
-    .flatMap((d) => [d.video, ...(d.details || []).map((item) => item.video || item.clip)])
+    .flatMap((d) => [d.video || d.clip, ...(d.details || []).map((item) => item.video || item.clip)])
     .filter(Boolean),
 )
 const tipCount = family.reduce((n, d) => n + (d.details?.length || 0), 0)

@@ -1,0 +1,188 @@
+{
+  "id": "cerro-azul",
+  "brand": "cerro-azul",
+  "name": "Cerro Azul Hotel Fazenda",
+  "city": "Capão Alto",
+  "address": "SC-390, km 261 · Coxilha Rica",
+  "category": "fazendas",
+  "site": "https://cerroazulhotelfazenda.com.br/",
+  "links": [
+    {
+      "label": "Ver pacotes",
+      "url": "https://cerroazulhotelfazenda.com.br/pacotes/"
+    },
+    {
+      "label": "Passeios rurais",
+      "url": "https://cerroazulhotelfazenda.com.br/experiencias/passeios-rurais/"
+    },
+    {
+      "label": "Conhecer as suítes",
+      "url": "https://cerroazulhotelfazenda.com.br/acomodacoes/suites-celeste/"
+    },
+    {
+      "label": "Ver gastronomia",
+      "url": "https://cerroazulhotelfazenda.com.br/gastronomia/"
+    }
+  ],
+  "instagram": "cerroazulhotelfazenda",
+  "facebook": "cerroazulhotelfazenda",
+  "whatsapp": "5547996642724",
+  "video": "",
+  "caption": "",
+  "story": "Na serra de Capão Alto, a família pode trocar o campo de golfe por uma trilha entre pomares e bosques. No caminho de volta, as janelas do salão deixam a paisagem entrar na hora do chá.",
+  "title": "Uma volta pela Coxilha Rica",
+  "tip": "Peça à equipe uma trilha compatível com a idade do menor e confirme o ponto de saída da cavalgada antes de se afastar da sede.",
+  "note": "A programação varia por pacote. Confira o que exige agendamento, a ocupação da suíte e as regras para animais antes de reservar.",
+  "tags": [
+    "Hospedagem",
+    "Natureza",
+    "Descanso",
+    "Crianças"
+  ],
+  "attractions": [
+    "Cavalgada acompanhada",
+    "Trilhas por pomares e bosques",
+    "Golfe rural",
+    "Carrinho de rolimã",
+    "Pesca e piscina na programação de verão"
+  ],
+  "details": [
+    {
+      "title": "Caminho curto ou cavalgada?",
+      "body": "As trilhas têm diferentes níveis de dificuldade. Os passeios a cavalo contam com acompanhamento da equipe. Consulte os limites de idade e escolha um trajeto que a turma consiga fazer junta."
+    },
+    {
+      "title": "O que entra na pensão completa",
+      "body": "O hotel inclui café da manhã, almoço, chá da tarde e jantar. Bebidas e itens extras são cobrados à parte. Combine eventuais adaptações de cardápio ao reservar."
+    },
+    {
+      "title": "Para quem gosta de jogos",
+      "body": "Golfe rural, beach tennis e arco e flecha aparecem entre as atividades. Confira com a recreação quais são indicadas para a idade das crianças."
+    },
+    {
+      "title": "Na mala de verão",
+      "body": "Para alternar a pesca, a piscina e os passeios no campo, separe roupa de banho, calçado fechado e uma troca para voltar à sede. Pergunte quais frutas estão na época."
+    },
+    {
+      "title": "Todos no mesmo quarto",
+      "body": "A categoria Celeste apresenta configurações de camas diferentes. Informe as idades e peça a confirmação da disposição das camas e do acesso ao quarto antes de fechar o pacote."
+    }
+  ],
+  "service": {
+    "hours": "A programação varia por período. Consulte a agenda de recreação e os horários de entrada e saída na reserva.",
+    "pricing": "Cotação por suíte, ocupação e pacote. A pensão completa inclui quatro refeições. Bebidas e consumos extras são cobrados à parte.",
+    "until": "2027-02-01"
+  },
+  "sources": [
+    "https://cerroazulhotelfazenda.com.br/",
+    "https://cerroazulhotelfazenda.com.br/pacotes/",
+    "https://cerroazulhotelfazenda.com.br/experiencias/jogos-rurais/",
+    "https://cerroazulhotelfazenda.com.br/experiencias/fazenda/",
+    "https://cerroazulhotelfazenda.com.br/experiencias/passeios-rurais/",
+    "https://cerroazulhotelfazenda.com.br/acomodacoes/suites-celeste/",
+    "https://cerroazulhotelfazenda.com.br/gastronomia/",
+    "https://cerroazulhotelfazenda.com.br/pacotes/verao-cerro-azul/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "cerro-azul_af09ef46afb742",
+      "alt": "Gramado e roda de bancos diante da casa da fazenda",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/MG_0599-1.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "af09ef46afb742e85e1488ebf36f9e3e01ef1998eec40172321669bdf80298f7"
+    },
+    {
+      "key": "cerro-azul_6f0e6e56b657a4",
+      "alt": "Luzes da sede refletidas na água ao anoitecer",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/MG_1689.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "6f0e6e56b657a40623408d34800cafbece6c051f965ddd21ac7c1148902ebdcf"
+    },
+    {
+      "key": "cerro-azul_d994e70e6df053",
+      "alt": "Animais no pasto da fazenda",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/MG_0896.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "d994e70e6df0534e15fad6ac493af2fdb9b334504f13ba198a126b70fbbd6a33"
+    },
+    {
+      "key": "cerro-azul_ecb88c10995f11",
+      "alt": "Salão com grandes janelas e estrutura de madeira",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/Co%CC%81pia-de-CerroAzul_0729_internet.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "ecb88c10995f11051103a862cd68b15e5c7f63aaccc43e8befef395705de8dfd"
+    },
+    {
+      "key": "cerro-azul_fb529f78858fbd",
+      "alt": "Prática de golfe no campo",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/MG_0683.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "fb529f78858fbde293b15cc12ee2135200912533c65283986f69a5b8e618f57b"
+    },
+    {
+      "key": "cerro-azul_00fce28e9c2650",
+      "alt": "Mesa de café com bolos e frutas",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/MG_1126.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "00fce28e9c2650ea0d87d174f10f7024656f1305e3601f285566eba8a2cdaf19"
+    },
+    {
+      "key": "cerro-azul_92819ae2883294",
+      "alt": "Sala de jogos com mesas de sinuca",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/Co%CC%81pia-de-PUB_b.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "92819ae28832949918972a50f6a7be1160dda344d5ad173d2d1c43f96185bd2d"
+    },
+    {
+      "key": "cerro-azul_4e1f625f601cf8",
+      "alt": "A varanda diante do campo",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/Co%CC%81pia-de-PISKE-1071.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "4e1f625f601cf8f21ac25e803075d354c2f8a8fc48de5b6a47be688abe963ae8"
+    },
+    {
+      "key": "cerro-azul_747f5078441fe7",
+      "alt": "O rebanho na pastagem",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/10/carlosalves_eventosemfotos-197.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "747f5078441fe715a5ab240295595f4b90ab7fbfe621e83cb1f948eb748c76b1"
+    },
+    {
+      "key": "cerro-azul_2daafec335f048",
+      "alt": "Carnes na churrasqueira",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/MG_1292.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "2daafec335f0485861078646612698880c64a3f9f7db9fa8d7ea59a8b2e4e518"
+    },
+    {
+      "key": "cerro-azul_faf2b88b9a3672",
+      "alt": "Quarto com cama de casal e cabeceira de madeira",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/Apto_13_1140-scaled.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "faf2b88b9a367232ee0c554bb277a313f80c19755029ccb64cdef2268691939a"
+    },
+    {
+      "key": "cerro-azul_c5bda99a930520",
+      "alt": "Pôr do sol na Coxilha Rica",
+      "source": "https://cerroazulhotelfazenda.com.br/wp-content/uploads/2022/08/MG_1032.jpg",
+      "credit": "Cerro Azul Hotel Fazenda",
+      "rights": "review",
+      "hash": "c5bda99a9305208409de0ea0f2ea89fe6911a8c5c6b60085870ace5074cc54f8"
+    }
+  ]
+}

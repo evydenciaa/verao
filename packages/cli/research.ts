@@ -65,6 +65,7 @@ export function inventory(id: string) {
   const publishedVideos = [raw?.video, ...(raw?.details || []).map((d: { video?: string }) => d.video)]
     .filter(Boolean)
     .map((video) => 'https://www.youtube.com/watch?v=' + video)
+  for (const t of [raw, ...(raw?.details || [])]) if (t?.clip) publishedVideos.push(t.clip)
   const videos = Array.from(new Set([...allVideos, ...publishedVideos]))
   const selectedPhotos = (raw?.photos || []).filter((p: { rights: string }) => p.rights !== 'withdrawn')
   const pending = !raw

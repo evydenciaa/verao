@@ -148,7 +148,7 @@ export function setupVideo(
     }
     play()
   }
-  trigger.onclick = () => show(trigger.dataset.video!, original)
+  trigger.onclick = () => show(trigger.dataset.video!, original, trigger.dataset.fileClip)
   for (const clip of document.querySelectorAll<HTMLAnchorElement>('a[data-clip],a[data-movie]')) {
     clip.onclick = (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
@@ -159,7 +159,8 @@ export function setupVideo(
   const topics = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-clip],a[data-movie]'))
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-film]')) {
     b.onclick = () => {
-      if (b.dataset.key === trigger.dataset.video) show(trigger.dataset.video!, original)
+      if (b.dataset.key === (trigger.dataset.fileClip || trigger.dataset.video))
+        show(trigger.dataset.video!, original, trigger.dataset.fileClip)
       else {
         const topic = topics.find((a) => (a.dataset.clip || a.dataset.movie) === b.dataset.key)
         if (topic) show(topic.dataset.clip || '', topic.dataset.caption!, topic.dataset.movie)

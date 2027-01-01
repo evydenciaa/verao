@@ -58,5 +58,17 @@
     "story": "No Saltinho, uma trilha até a cascata divide o roteiro com as curvas do Crocoloko. Vale para famílias que procuram um dia de parque em meio à vegetação da serra.",
     "tip": "Para quem prefere comer no parque, há buffet com tilápia e lanches na Kabana’s. A entrada de alimentos de fora é restrita. Consulte as exceções para bebês e dietas especiais.",
     "note": "Evite zíperes e botões na roupa de banho. Salve o ingresso antes da viagem e leve outra forma de pagamento para o caso de faltar sinal."
+  },
+  "junkes": {
+    "title": "Um dia com a turma",
+    "story": "Entre as pistas coloridas e a piscina Baby, o Junkes combina banho em família com quiosques para grupos.",
+    "tip": "A prainha muda de profundidade. Veja as placas antes de entrar com as crianças e fique junto delas na água.",
+    "note": "Escolha entre o buffet e a churrasqueira. Os quiosques pedem reserva antecipada."
+  },
+  "termas-piratuba": {
+    "title": "Banho termal no Oeste",
+    "story": "Águas naturalmente quentes, piscinas abertas e cobertas e tobogãs dão alternativas a quem viaja com várias gerações.",
+    "tip": "Antes de se instalar, escolha qual dos dois complexos tem as atrações favoritas das crianças.",
+    "note": "O camping recebe barracas e trailers. Consulte separadamente as condições de pernoite e de banho."
   }
 }

@@ -1,0 +1,147 @@
+{
+  "id": "classic-car-show",
+  "brand": "classic-car-show",
+  "name": "Classic Car Show",
+  "city": "Balneário Camboriú",
+  "address": "Avenida Normando Tedesco, 5720 · Centro",
+  "category": "coberto",
+  "site": "https://classiccarshow.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://ingresso.classiccarshow.com.br/"
+    },
+    {
+      "label": "Comparar passaportes",
+      "url": "https://www.passaportedadiversao.com.br/"
+    }
+  ],
+  "instagram": "classiccarshowbc",
+  "facebook": "",
+  "whatsapp": "554733117000",
+  "video": "9eEj6NykKtI",
+  "caption": "Uma volta pelo Classic Car Show",
+  "videoAuthor": "Oceanic Aquarium",
+  "story": "As décadas passam em ordem pelo salão. Entre um Cadillac e uma Ferrari, a brincadeira é encontrar um detalhe que sumiu dos carros de hoje e perguntar a quem já viu um modelo parecido na rua.",
+  "title": "O carro da memória",
+  "tip": "Escolham o carro favorito de cada geração e façam uma foto do detalhe que decidiu a escolha.",
+  "note": "A sessão de cinema do passaporte acontece neste endereço. Confira as sessões e a modalidade de ingresso antes de seguir para a próxima atração.",
+  "tags": [
+    "Coberto",
+    "Cultura",
+    "Crianças"
+  ],
+  "attractions": [
+    "Automóveis clássicos",
+    "Conversíveis e esportivos",
+    "Bar temático americano",
+    "Cinema 3D conforme ingresso"
+  ],
+  "details": [
+    {
+      "title": "Um jogo de observação",
+      "body": "Procurem faróis redondos, lanternas salientes e bancos inteiros. A ordem cronológica dos veículos ajuda a perceber como o desenho mudou de uma década para a outra."
+    },
+    {
+      "title": "O cinema tem movimento?",
+      "body": "A sessão em 3D reúne poltronas em movimento e efeitos sensoriais. Consulte as restrições com a equipe antes de entrar com os menores."
+    },
+    {
+      "title": "Para uma pausa",
+      "body": "O museu tem bar de temática americana, loja e fotos personalizadas. Verifique valores dos serviços antes de escolher as lembranças."
+    },
+    {
+      "title": "Se a família já tem passaporte",
+      "body": "Os pacotes de quatro e cinco parques incluem o Classic Car Show e uma sessão de cinema neste museu. Apresente o bilhete para conferir o acesso."
+    }
+  ],
+  "service": {
+    "hours": "O museu indica funcionamento diário das 10h às 22h, com entrada até 21h.",
+    "pricing": "Compare o ingresso da loja com o passaporte do Grupo Oceanic. Confira se a modalidade inclui cinema antes de pagar.",
+    "until": "2027-01-15"
+  },
+  "sources": [
+    "https://classiccarshow.com.br/",
+    "https://www.flickr.com/photos/grupooceanic/albums/72177720333640809",
+    "https://ingresso.classiccarshow.com.br/",
+    "https://www.passaportedadiversao.com.br/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "classic-car-show_010714a3a89cda",
+      "alt": "Conversível vermelho entre os clássicos do salão",
+      "source": "https://live.staticflickr.com/65535/55715324646_0edffac03f_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "010714a3a89cda76e60eda50d1bc23a14585c86622b647add62e328390278c68"
+    },
+    {
+      "key": "classic-car-show_d81f5eb5fa4d93",
+      "alt": "O volante e o painel do conversível em dois tons",
+      "source": "https://live.staticflickr.com/65535/55710880397_9af3154a63_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "d81f5eb5fa4d93a3789e137dd2c0514da51ee82a1869fe4d41c35d0dc17f5da4"
+    },
+    {
+      "key": "classic-car-show_96deaa5566fe1f",
+      "alt": "Carro vermelho junto às janelas do museu",
+      "source": "https://live.staticflickr.com/65535/55266256503_abff9ee69f_z.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "96deaa5566fe1faee57d1a2b7435c20f0c0e8a4e0c171651b63889b9b52144f2"
+    },
+    {
+      "key": "classic-car-show_0090f1d2498a04",
+      "alt": "Carro branco de faróis redondos e para-choque cromado",
+      "source": "https://live.staticflickr.com/65535/55712275870_fcdbda2118_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "0090f1d2498a04a9f345ef8cb6243737484e9f4b44dd63a2ba15cb95915072d6"
+    },
+    {
+      "key": "classic-car-show_98a238f822e4a9",
+      "alt": "Painel vermelho e branco visto do banco traseiro",
+      "source": "https://live.staticflickr.com/65535/55711990543_f219326989_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "98a238f822e4a9343ec24c9204ace1617b91c12d3c20086ccce4fdd90e90a902"
+    },
+    {
+      "key": "classic-car-show_8d959c0b464520",
+      "alt": "Interior do automóvel com bancos marrons e painel preto",
+      "source": "https://live.staticflickr.com/65535/55712275795_e3fa86c1f2_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "8d959c0b464520fb087c32705ea27dd95837bb6abb5fc69c7cee0ea041bbd5d0"
+    },
+    {
+      "key": "classic-car-show_494fc509644fb3",
+      "alt": "Detalhe da lanterna traseira",
+      "source": "https://live.staticflickr.com/65535/55711878151_912202285d.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "494fc509644fb3e97160e22ece5d96a43003244ce0d7547902c283b82d900d01"
+    },
+    {
+      "key": "classic-car-show_738e5494da55ee",
+      "alt": "O alinhamento dos carros no salão",
+      "source": "https://live.staticflickr.com/65535/55601899963_6777137207_c.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "738e5494da55ee7575b7e9278e112d328edab87e8575293fe201dacd007da9aa"
+    },
+    {
+      "key": "classic-car-show_bd5ada58393a5f",
+      "alt": "Entrada do museu de automóveis na Barra Sul",
+      "source": "https://live.staticflickr.com/65535/55266256473_f87379c5dc_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "bd5ada58393a5f04a6944b82af37c6487fe07e8e09b7e40709c4acac9949dfeb"
+    }
+  ]
+}

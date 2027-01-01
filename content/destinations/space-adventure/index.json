@@ -1,0 +1,157 @@
+{
+  "id": "space-adventure",
+  "brand": "space-adventure",
+  "name": "Space Adventure BC",
+  "city": "Balneário Camboriú",
+  "address": "Av. Dona Amélia Cherem Pio, 455 · Estados",
+  "category": "coberto",
+  "site": "https://spaceadventure.com.br/",
+  "links": [
+    {
+      "label": "Ingresso de BC",
+      "url": "https://ecommercebc.spaceadventure.com.br/produto/vitrine/space-ingresso-avulso-bc"
+    },
+    {
+      "label": "Comparar passaportes",
+      "url": "https://www.passaportedadiversao.com.br/"
+    },
+    {
+      "label": "Outras modalidades em BC",
+      "url": "https://ecommercebc.spaceadventure.com.br/produto/lista"
+    }
+  ],
+  "instagram": "spaceadventurebc",
+  "facebook": "",
+  "whatsapp": "",
+  "video": "",
+  "caption": "",
+  "story": "O que cabe numa cápsula espacial? A pergunta ganha escala ao lado das réplicas de foguetes. Mais de trezentos objetos das missões da NASA ajudam a contar como os astronautas chegaram à Lua.",
+  "title": "Uma missão até a Lua",
+  "tip": "Procurem um traje espacial e imaginem o que seria difícil fazer usando aquelas luvas. Depois, comparem o traje com os objetos pequenos das vitrines.",
+  "note": "A rede também opera em Canela. Confira a cidade no carrinho. Em alguns canais, o endereço da unidade catarinense aparece como Avenida das Flores, 455.",
+  "tags": [
+    "Coberto",
+    "Cultura",
+    "Crianças"
+  ],
+  "attractions": [
+    "Acervo das missões Mercury, Gemini e Apollo",
+    "Sala de comando",
+    "Réplicas de foguetes e cápsulas",
+    "Planetário opcional"
+  ],
+  "details": [
+    {
+      "title": "Primeiro, a exposição",
+      "body": "Comecem pela sala de comando e procurem as diferenças entre as missões Mercury, Gemini e Apollo. Escolham um objeto de cada fase para recordar o passeio."
+    },
+    {
+      "title": "O que fica fora do bilhete",
+      "body": "Os simuladores e a realidade virtual são cobrados separadamente na oferta avulsa consultada. O passaporte de cinco parques também deixa o planetário de fora."
+    },
+    {
+      "title": "Quando chove",
+      "body": "O espaço é coberto e climatizado. Para crianças sensíveis a sons ou projeções, pergunte quais salas imersivas podem ser contornadas."
+    },
+    {
+      "title": "Ingresso das crianças",
+      "body": "A bilheteria de Balneário Camboriú pede RG ou certidão de nascimento original para a cortesia infantil. As regras de grupo podem ser diferentes."
+    },
+    {
+      "title": "Como combinar com o aquário",
+      "body": "O Space Adventure faz parte do pacote de cinco parques. Se preferir o de quatro, reserve outro bilhete para a visita espacial."
+    }
+  ],
+  "service": {
+    "hours": "O site indica abertura diária. Confirme os horários de Balneário Camboriú diretamente com a unidade pelo (47) 3311-7000.",
+    "pricing": "A loja de SC anuncia o antecipado a R$ 79,90 a partir dos 5 anos e cortesia de 0 a 4 anos com documento original, exceto grupos. Confira extras e disponibilidade.",
+    "until": "2027-01-15"
+  },
+  "sources": [
+    "https://spaceadventure.com.br/",
+    "https://spaceadventure.com.br/contato/",
+    "https://spaceadventure.com.br/sobre/",
+    "https://www.flickr.com/photos/grupooceanic/albums/72177720333841836",
+    "https://ecommercebc.spaceadventure.com.br/produto/vitrine/space-ingresso-avulso-bc",
+    "https://www.passaportedadiversao.com.br/",
+    "https://ecommercebc.spaceadventure.com.br/produto/lista"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "space-adventure_a205d478a58d97",
+      "alt": "Trajes espaciais sob a iluminação azul da exposição em Santa Catarina",
+      "source": "https://live.staticflickr.com/65535/55693680241_f973cf76de_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "a205d478a58d97cd61adcf490da271429bf21ee7e3355c30a2fd0cc05bf85c5a"
+    },
+    {
+      "key": "space-adventure_9b23fac5393649",
+      "alt": "Veículo de exploração no cenário lunar sob luz violeta",
+      "source": "https://live.staticflickr.com/65535/55427040860_995d3a2975_c.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "9b23fac5393649a82a67b78eb6859568efef9b520b915fdba5cb324481d90a83"
+    },
+    {
+      "key": "space-adventure_cf0ba49d2d7d18",
+      "alt": "Traje espacial em vitrine",
+      "source": "https://live.staticflickr.com/65535/55522405554_d5a1d55a83_c.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "cf0ba49d2d7d18d3ec2f7c35cb270e80cb254b3d40fc5abb485cac70f433e8eb"
+    },
+    {
+      "key": "space-adventure_77c641af5c2ef9",
+      "alt": "Panorama do salão com as vitrines de exploração espacial",
+      "source": "https://live.staticflickr.com/65535/55614745637_3a37e59835_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "77c641af5c2ef93f9336ab3731a9b4384cea678d6a54a502617467dbd37b88cc"
+    },
+    {
+      "key": "space-adventure_1273e208fcb144",
+      "alt": "Equipamento de missão com emblema da NASA",
+      "source": "https://live.staticflickr.com/65535/55692619307_b4d6660600.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "1273e208fcb144ed338dcd79ae3fb71bc9b1dee8685209276b0b8ac8eec3ac5b"
+    },
+    {
+      "key": "space-adventure_a1b70639695e5a",
+      "alt": "Painel de imagens do acervo",
+      "source": "https://live.staticflickr.com/65535/55692619317_e9169c0f3e_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "a1b70639695e5ae72ecc8b283f7c3066f40afed166646b7f24e91dbb3a6d96fd"
+    },
+    {
+      "key": "space-adventure_787f05d37df46d",
+      "alt": "Objeto exposto sobre base iluminada",
+      "source": "https://live.staticflickr.com/65535/55693728248_0b4f86a57b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "787f05d37df46d9120a0667d6399c026ca2dccc09ef48fe39de81f87a3d3e326"
+    },
+    {
+      "key": "space-adventure_e366cc5cc302e0",
+      "alt": "Documento histórico em vitrine",
+      "source": "https://live.staticflickr.com/65535/55694024585_0cef23d176.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "e366cc5cc302e0788c31b9d33ab1fc3636c3321a013e9a2c943742179d34e09a"
+    },
+    {
+      "key": "space-adventure_1f2ce48b8b9956",
+      "alt": "Reconstituição de uma missão na superfície da Lua",
+      "source": "https://live.staticflickr.com/65535/55426644811_98335c7cbb_b.jpg",
+      "credit": "Grupo Oceanic",
+      "rights": "review",
+      "hash": "1f2ce48b8b9956f08f5c9d837aa74ea05f11df83ace22602e23fb842d638594d"
+    }
+  ]
+}

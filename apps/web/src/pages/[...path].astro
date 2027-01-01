@@ -98,9 +98,10 @@ const cities = [...new Set(group.map((x) => x.city))].sort((a, b) => a.localeCom
 const profiles = [...new Set(group.flatMap((x) => x.tags))]
 const mark = readFileSync(process.cwd() + '/packages/design-system/verao-sc.svg', 'utf8')
 const channels = d ? visitorChannels(d) : []
-const clips = d?.video
+const mainFilm = d?.video || d?.clip
+const clips = d && mainFilm
   ? [
-      { label: 'Conheça o destino', video: d.video, clip: '', author: d.videoAuthor || 'YouTube' },
+      { label: 'Conheça o destino', video: d.video, clip: d.clip, author: d.videoAuthor || 'YouTube' },
       ...(d.details || [])
         .filter((t) => t.clip || t.video)
         .map((t) => ({
@@ -114,6 +115,8 @@ const clips = d?.video
 const mastAbove =
   d &&
   [
+    'herois-da-pizza-floripa',
+    'aventura-jurassica',
     'dona-francisca',
     'vale-das-pedras',
     'dino-restaurante',
@@ -156,9 +159,11 @@ const fresh =
   d &&
   d.service.until >=
     new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(new Date())
+const passport = ['oceanic-aquarium', 'aventura-jurassica', 'aventura-pirata', 'classic-car-show', 'space-adventure']
+const combo = d && passport.includes(d.id)
 const more = d
   ? all
-      .filter((x) => x.id !== d.id && x.brand !== d.brand)
+      .filter((x) => x.id !== d.id && (combo ? passport.includes(x.id) : x.brand !== d.brand))
       .sort(
         (a, b) =>
           Number(b.city === d.city) - Number(a.city === d.city) ||
@@ -761,7 +766,7 @@ const collections: [string, string, Place[]][] = [
                           sizes="(min-width:900px) 550px, 100vw"
                         />
                       </button>
-                      {i === 0 && d.video && (
+                      {i === 0 && mainFilm && (
                         <button
                           class="opener trailer"
                           data-preview
@@ -800,8 +805,8 @@ const collections: [string, string, Place[]][] = [
               >
                 <Icon name="heart" />
               </button>
-              {d.video && (
-                <button class="video" data-video={d.video}>
+              {mainFilm && (
+                <button class="video" id="video" data-video={d.video} data-file-clip={d.clip}>
                   <Icon name="play" size={18} />
                   Ver vídeo
                 </button>
@@ -810,7 +815,7 @@ const collections: [string, string, Place[]][] = [
                 <button class="total" data-show="0" aria-label="Abrir galeria de fotos">
                   <Icon name="images" size={17} />
                   <span data-counter aria-live="polite">
-                    1 / {d.photos.length + (d.video ? 1 : 0)}
+                    1 / {d.photos.length + (mainFilm ? 1 : 0)}
                   </span>
                 </button>
               )}
@@ -828,7 +833,7 @@ const collections: [string, string, Place[]][] = [
                       >
                         <Photo p={p} thumb sizes="72px" />
                       </button>
-                      {i === 0 && d.video && (
+                      {i === 0 && mainFilm && (
                         <button data-pick="video" aria-label="Mostrar vídeo" aria-pressed="false">
                           <Photo p={posterFor(d)} thumb sizes="72px" />
                           <Icon name="play" size={24} />
@@ -1022,14 +1027,11 @@ const collections: [string, string, Place[]][] = [
                   </>
                 )}
               </div>
-              <p>
-                Confirme valores e horários para a data da visita no{' '}
-                <a class="text" href={actions[0]?.url || whatsapp || d.site}>
-                  canal de atendimento
-                </a>
-                .
-              </p>
-              {actions.slice(1).map((a) => (
+              <p>Confirme os valores e horários para a data da visita.</p>
+              {(!actions.length && whatsapp) && <a class="plan-link" href={whatsapp}>
+                Consultar pelo WhatsApp <Icon name="arrow-up-right" size={19} />
+              </a>}
+              {actions.map((a) => (
                 <a class="plan-link" href={a.url}>
                   {a.label} <Icon name="arrow-up-right" size={19} />
                 </a>
@@ -1145,8 +1147,8 @@ const collections: [string, string, Place[]][] = [
                     ?.replaceAll('-', ' ') || 'Início'}
                 </a>
               ))}
-              {d.video && (
-                <a class="text" href={'https://www.youtube.com/watch?v=' + d.video}>
+              {mainFilm && (
+                <a class="text" href={d.clip || 'https://www.youtube.com/watch?v=' + d.video}>
                   {d.videoAuthor || 'YouTube'} · {d.caption}
                 </a>
               )}
@@ -1221,7 +1223,7 @@ const collections: [string, string, Place[]][] = [
               </button>
             </div>
           </dialog>
-          {d.video && (
+          {mainFilm && (
             <dialog id="player" aria-label="Vídeo">
               <button class="round" data-close aria-label="Fechar">
                 <Icon name="x" />
@@ -1241,8 +1243,8 @@ const collections: [string, string, Place[]][] = [
                     <Icon name="refresh-cw" size={18} />
                     Tentar de novo
                   </button>
-                  <a href={'https://www.youtube.com/watch?v=' + d.video} target="_blank" rel="noopener">
-                    <Icon name="external-link" size={18} /> <span>Abrir no YouTube</span>
+                  <a href={d.clip || 'https://www.youtube.com/watch?v=' + d.video} target="_blank" rel="noopener">
+                    <Icon name="external-link" size={18} /> <span>{d.clip ? 'Abrir vídeo original' : 'Abrir no YouTube'}</span>
                   </a>
                 </div>
               </div>
@@ -1262,7 +1264,8 @@ const collections: [string, string, Place[]][] = [
       )}
       {d && (
         <section class="strip">
-          <h2>Mais passeios</h2>
+          <h2>{combo ? 'No mesmo passaporte' : 'Mais passeios'}</h2>
+          {combo && <p>Compare as atrações antes de escolher o combo. O Space Adventure entra só na opção de cinco passeios.</p>}
           <div class="rail">
             {more.map((x) => (
               <Card d={x} />

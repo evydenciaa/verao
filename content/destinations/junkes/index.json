@@ -1,0 +1,182 @@
+{
+  "id": "junkes",
+  "brand": "junkes",
+  "name": "Parque Aquático Junkes",
+  "city": "Antônio Carlos",
+  "address": "Rua Leopoldo Freiberger, 2800 · Louro",
+  "category": "parques-aquaticos",
+  "site": "https://parqueaquaticojunkes.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://parqueaquaticojunkes.com.br/ingressos"
+    },
+    {
+      "label": "Reservar quiosque",
+      "url": "https://wa.me/5548998552292"
+    },
+    {
+      "label": "Regras de entrada",
+      "url": "https://parqueaquaticojunkes.com.br/regulamento"
+    },
+    {
+      "label": "Piscinas e profundidades",
+      "url": "https://parqueaquaticojunkes.com.br/piscinas-e-toboaguas"
+    },
+    {
+      "label": "Conhecer os quiosques",
+      "url": "https://parqueaquaticojunkes.com.br/estrutura"
+    }
+  ],
+  "instagram": "parqueaquaticojunkesoficial",
+  "facebook": "",
+  "whatsapp": "5548998552292",
+  "video": "",
+  "clip": "https://parqueaquaticojunkes.com.br/manus-storage/hero-drone-loop_af2ce51f.mp4",
+  "caption": "Uma volta pelo parque vista do alto",
+  "videoAuthor": "Parque Aquático Junkes",
+  "story": "No vale do Louro, as pistas coloridas descem lado a lado. Quem viaja com irmãos de idades diferentes pode alternar as curvas do Caracol com uma pausa na prainha da Piscina da Frente.",
+  "title": "Do rasinho às curvas",
+  "tip": "Escolha uma referência perto da piscina infantil para os reencontros. Combine qual adulto acompanha cada criança antes de se dividir.",
+  "note": "Deixe vidro e caixas de som em casa. A equipe pode suspender o banho em caso de descargas elétricas.",
+  "tags": [
+    "Crianças",
+    "Descanso",
+    "Adrenalina"
+  ],
+  "attractions": [
+    "Piscina Baby",
+    "Toboágua Caracol",
+    "Descida de boia",
+    "Piscina Redonda",
+    "Quiosques com churrasqueira"
+  ],
+  "quick": [
+    "Experimente a descida de boia.",
+    "Faça uma pausa no restaurante coberto.",
+    "Reserve o quiosque com a equipe."
+  ],
+  "details": [
+    {
+      "title": "Qual piscina para cada fase?",
+      "body": "A Baby varia de 20 a 50 cm e a Infantil 1, de 40 a 70 cm. Na Piscina da Frente, a prainha começa rasa, mas o fundo chega a 1,80 m. Acompanhe os pequenos ao alcance do braço."
+    },
+    {
+      "title": "Buffet ou churrasco?",
+      "body": "O restaurante serve pratos do fogão a lenha. Para assar em família, reserve por WhatsApp um quiosque com mesa, pia e grelha. Confirme qual tamanho atende ao grupo."
+    },
+    {
+      "title": "O que entra na bolsa térmica",
+      "body": "O regulamento permite frutas, lanches e carnes para churrasco. Leve bebidas em latas ou embalagens plásticas descartáveis. Destilados de fora e chopeiras são proibidos."
+    },
+    {
+      "title": "Antes de pegar a boia",
+      "body": "Há opção individual e em dupla. Pergunte ao monitor em qual pista a dupla é permitida e espere a liberação para descer."
+    },
+    {
+      "title": "Como encontrar o parque",
+      "body": "Use o endereço do bairro Louro, em Antônio Carlos. Há estacionamento para carros e ônibus. Para grupos grandes, confirme a data diretamente com a equipe."
+    }
+  ],
+  "service": {
+    "hours": "De 1º a 10 de janeiro de 2027, o parque informa abertura diária das 8h30 às 18h. Os toboáguas operam das 9h às 17h30.",
+    "pricing": "De 4 a 8 de janeiro, R$ 50. Em 1º, 2, 3, 9 e 10 de janeiro, adulto a R$ 85 online ou R$ 80 em dinheiro na portaria. Até 4 anos, gratuito com documento. Consulte a tarifa para a data.",
+    "until": "2027-01-10"
+  },
+  "sources": [
+    "https://parqueaquaticojunkes.com.br/",
+    "https://parqueaquaticojunkes.com.br/piscinas-e-toboaguas",
+    "https://parqueaquaticojunkes.com.br/regulamento",
+    "https://parqueaquaticojunkes.com.br/estrutura",
+    "https://parqueaquaticojunkes.com.br/ingressos",
+    "https://parqueaquaticojunkes.com.br/galeria",
+    "https://parqueaquaticojunkes.com.br/videos",
+    "https://parqueaquaticojunkes.com.br/como-chegar"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "junkes_eeef29292bfe62",
+      "alt": "O complexo de piscinas entre a mata e os toboáguas",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/DJI_0029_eac64fa0.jpg",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "eeef29292bfe629dd400bba8db404ac423c2e19cfc0baa167c2f6baedbce40d7"
+    },
+    {
+      "key": "junkes_dc8f29cea22c19",
+      "alt": "Rampas paralelas vistas do alto da torre",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/DJI_0026_56301476.jpg",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "dc8f29cea22c193e2fcb935bf5c0169051f4b11678e4d0307804d4f49da51ec6"
+    },
+    {
+      "key": "junkes_16102226170136",
+      "alt": "Brinquedos e escorregadores na piscina rasa",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/media-002_6925d0ad.webp",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "16102226170136435249aa50a05968c7e7eaa9a59b77f4dc6b932d9cdd7b33c8"
+    },
+    {
+      "key": "junkes_2a19ba6ac2a20a",
+      "alt": "Piscinas vistas da varanda",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/media-007_dfaabb7a.webp",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "2a19ba6ac2a20aea1b040f19399778dd4edcb9f1e646dd71d948303cd0a7be7f"
+    },
+    {
+      "key": "junkes_a43adaa5fb3df3",
+      "alt": "Raia central e toboáguas ao fundo",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/media-014_871d74bd.webp",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "a43adaa5fb3df382be4934c04a4aca12138787b973ceee8f1eb2215489a7890d"
+    },
+    {
+      "key": "junkes_250d22f0a52299",
+      "alt": "Mesas de sinuca na área de jogos coberta",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/media-013_eeb2abb3.webp",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "250d22f0a5229928bec2460b00b50eb0ec9b74509eaf4ff52ddf12e6b6906755"
+    },
+    {
+      "key": "junkes_ca4fa1439b8465",
+      "alt": "Recipientes de molhos e acompanhamentos no balcão de refeições",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/media-123_ab5269f9.webp",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "ca4fa1439b8465ae597e2a65595eeb1f352b0262882b8328b537d6301de219b0"
+    },
+    {
+      "key": "junkes_7ed9a815ebea28",
+      "alt": "Vista aérea da chegada ao parque",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/60-segundos-junkes_265ce42a.jpg",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "7ed9a815ebea28ba4f40e1364a97067b0d65da3b0b19bd66d37d7352809e1671"
+    },
+    {
+      "key": "junkes_5a21fc48ad6844",
+      "alt": "O percurso das pistas coloridas",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/media-412_670597be.jpg",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "5a21fc48ad6844ea2949e8aff43b3cce2e646d2e8d5cf51fd671a1cee976df7b"
+    },
+    {
+      "key": "junkes_73610bca70bad3",
+      "alt": "Banhistas na piscina junto à mata",
+      "source": "https://parqueaquaticojunkes.com.br/manus-storage/media-021_6e8ed082.webp",
+      "credit": "Parque Aquático Junkes",
+      "rights": "review",
+      "hash": "73610bca70bad3c9dafdbefcd351fd1f5f448f117cb5cf808cc15a4cd006a4de"
+    }
+  ]
+}

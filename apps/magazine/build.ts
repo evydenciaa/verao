@@ -102,6 +102,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       quick,
       tags,
       video,
+      clip,
       coordinates,
     }) => ({
       id,
@@ -120,6 +121,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       quick,
       tags,
       video,
+      clip,
     }),
   )
   const engine = !featured && process.env.PRINT_ENGINE === 'vivliostyle' ? 'vivliostyle' : 'chromium'
@@ -162,7 +164,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     data.map((d) => (d.photos[0] === coverPhoto && d.photos[3] ? d.photos[3] : d.photos[0])),
   )
   const fileName = (p: Photo) =>
-    p.hash + (p === coverPhoto ? '-srgb3.jpg' : heroes.has(p) ? '-inner6.jpg' : '-detail6.jpg')
+    p.hash + (p === coverPhoto ? '-srgb3.jpg' : heroes.has(p) ? '-inner8.jpg' : '-detail8.jpg')
   async function printImage(p: Photo) {
     const f = folder + '/' + fileName(p)
     if (!existsSync(f))
@@ -170,13 +172,13 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
         .rotate()
         .toColourspace('srgb')
         .resize({
-          width: p === coverPhoto ? 1920 : heroes.has(p) ? 1000 : 640,
-          height: p === coverPhoto ? 1920 : heroes.has(p) ? 1100 : 720,
+          width: p === coverPhoto ? 1920 : heroes.has(p) ? 830 : 524,
+          height: p === coverPhoto ? 1920 : heroes.has(p) ? 930 : 594,
           fit: 'inside',
           withoutEnlargement: true,
         })
         .jpeg({
-          quality: p === coverPhoto ? 89 : heroes.has(p) ? 81 : 76,
+          quality: p === coverPhoto ? 89 : heroes.has(p) ? 78 : 72,
           mozjpeg: true,
           chromaSubsampling: p === coverPhoto ? '4:4:4' : '4:2:0',
         })
@@ -471,9 +473,9 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
         '">Guia prático ' +
         icon('ArrowRight') +
         '</a>' +
-        (d.video
-          ? '<a class="button light" href="https://www.youtube.com/watch?v=' +
-            d.video +
+        (d.video || d.clip
+          ? '<a class="button light" href="' +
+            (d.clip ? uri + '#video' : 'https://www.youtube.com/watch?v=' + d.video) +
             '">' +
             icon('Play') +
             ' Vídeo</a>'

@@ -893,3 +893,6 @@ h2 {
   color: #133e53;
   margin: 0;
 }
+
+.overview:has(.area:nth-of-type(7)) .area {height:53px}
+.overview:has(.area:nth-of-type(7)) .area img {height:44px;width:72px}

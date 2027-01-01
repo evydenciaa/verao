@@ -1,0 +1,151 @@
+{
+  "id": "herois-da-pizza-floripa",
+  "brand": "herois-da-pizza-floripa",
+  "name": "Heróis da Pizza Floripa",
+  "city": "Florianópolis",
+  "address": "Avenida Almirante Tamandaré, 375 · Coqueiros",
+  "category": "gastronomia",
+  "site": "https://heroisdapizza.com.br/florianopolis",
+  "links": [
+    {
+      "label": "Reservar mesa",
+      "url": "https://floripa.heroisdapizza.com.br/"
+    },
+    {
+      "label": "Dúvidas de Floripa",
+      "url": "https://heroisdapizza.com.br/florianopolis/duvidas-frequentes"
+    },
+    {
+      "label": "Conhecer os personagens",
+      "url": "https://heroisdapizza.com.br/florianopolis/nossos-personagens"
+    }
+  ],
+  "instagram": "heroisdapizza",
+  "facebook": "heroisdapizza",
+  "whatsapp": "",
+  "video": "2FjV-doi-1c",
+  "caption": "A experiência apresentada pelo QG de Florianópolis",
+  "videoAuthor": "HERÓIS DA PIZZA",
+  "story": "Em Coqueiros, os personagens dividem o salão com as pizzas. Entre uma fatia salgada e o crepe no palito, a turma pode acompanhar os números musicais e se preparar para uma foto com os heróis.",
+  "title": "A missão começa na mesa",
+  "tip": "Escolha Florianópolis na reserva e salve o endereço de Coqueiros. A unidade de Balneário Camboriú tem outro ingresso.",
+  "note": "Confira se o produto é apenas reserva de mesa. Nesse caso, o jantar é pago no local. Bebidas e serviço ficam fora do rodízio.",
+  "tags": [
+    "Crianças",
+    "Espetáculos",
+    "Coberto"
+  ],
+  "attractions": [
+    "Rodízio de pizzas doces e salgadas",
+    "Apresentações no salão",
+    "Espaços infantis",
+    "Missão dos Patrulheiros Galácticos"
+  ],
+  "details": [
+    {
+      "title": "Quem pode brincar?",
+      "body": "O QG indica dois espaços com monitoras para crianças de 2 a 8 anos. De 1 a 2 anos, a orientação é entrar com um adulto. Confirme o acompanhamento na recepção."
+    },
+    {
+      "title": "Como garantir a mesa",
+      "body": "A reserva antecipada vale para o primeiro turno. Depois, o atendimento segue a ordem de chegada. Deixe uma folga para chegar, pois atrasos podem cancelar a reserva."
+    },
+    {
+      "title": "Além da pizza",
+      "body": "O rodízio inclui massas, batata frita, polenta, saladas, crepes e mini churros. Para restrições alimentares, consulte a cozinha antes do jantar."
+    },
+    {
+      "title": "Um papel para as crianças",
+      "body": "Pergunte à equipe como participar da missão dos Patrulheiros Galácticos. Se os pequenos preferem observar, escolham juntos de onde assistir.",
+      "video": "4tz-9e2Kzjk"
+    },
+    {
+      "title": "Quando os heróis entram em cena",
+      "body": "A programação apresenta números curtos e o show da Hábata. Pergunte quais vão acontecer na sua sessão para alternar o salão com o espaço infantil."
+    }
+  ],
+  "service": {
+    "hours": "A loja de Floripa informa terça a domingo, das 18h30 às 23h. A página institucional menciona todos os dias. Confirme a segunda-feira no calendário antes de sair.",
+    "pricing": "A loja oferece reserva com jantar pago à parte. Consulte o rodízio e as condições para crianças na data escolhida.",
+    "until": "2027-01-15"
+  },
+  "sources": [
+    "https://heroisdapizza.com.br/florianopolis",
+    "https://heroisdapizza.com.br/florianopolis/contato",
+    "https://heroisdapizza.com.br/florianopolis/duvidas-frequentes",
+    "https://heroisdapizza.com.br/florianopolis/planne",
+    "https://heroisdapizza.com.br/florianopolis/nossos-personagens",
+    "https://heroisdapizza.com.br/florianopolis/valor-floripa",
+    "https://floripa.heroisdapizza.com.br/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "herois-da-pizza-floripa_3d0852c35111e2",
+      "alt": "Crianças à mesa sob as luzes do salão temático",
+      "source": "https://workspace.heroisdapizza.com.br/images/galeriafloripa/4.jpg?2",
+      "credit": "Heróis da Pizza Floripa",
+      "rights": "review",
+      "hash": "3d0852c35111e285c5b1f6caed4b4910b7e6c706d12e356a29dc23aef16c39c8"
+    },
+    {
+      "key": "herois-da-pizza-floripa_f0b41ad35323c6",
+      "alt": "Heróis reunidos sob as luzes do salão",
+      "source": "https://workspace.heroisdapizza.com.br/images/galeriafloripa/3.jpg?2",
+      "credit": "Heróis da Pizza Floripa",
+      "rights": "review",
+      "hash": "f0b41ad35323c690fa1654ebc7786693b9354577b975b85e769fefd4335bf747"
+    },
+    {
+      "key": "herois-da-pizza-floripa_d3c53eb6621bf1",
+      "alt": "Crianças posam ao lado dos personagens",
+      "source": "https://workspace.heroisdapizza.com.br/images/galeriafloripa/2.jpg?2",
+      "credit": "Heróis da Pizza Floripa",
+      "rights": "review",
+      "hash": "d3c53eb6621bf13e37e4273ad113a2cfacc49fb1c0715f0835e3838a6dc77e1a"
+    },
+    {
+      "key": "herois-da-pizza-floripa_024ed2aee6bad4",
+      "alt": "Encontro em família no salão temático",
+      "source": "https://workspace.heroisdapizza.com.br/images/galeriafloripa/8.jpg?2",
+      "credit": "Heróis da Pizza Floripa",
+      "rights": "review",
+      "hash": "024ed2aee6bad4591841be404c2d6218ea81b8439d4f8c74c883ad5d6e88370f"
+    },
+    {
+      "key": "herois-da-pizza-floripa_24a0cde9538134",
+      "alt": "Dois personagens posam no salão de Florianópolis",
+      "source": "https://workspace.heroisdapizza.com.br/images/galeriafloripa/6.jpg?2",
+      "credit": "Heróis da Pizza Floripa",
+      "rights": "review",
+      "hash": "24a0cde953813406a574195848568be9b1f630d99d659d6a78a63aef7a137ef3"
+    },
+    {
+      "key": "herois-da-pizza-floripa_7c58254d54eaf1",
+      "alt": "Uma pequena visitante recebe um herói na mesa",
+      "source": "https://workspace.heroisdapizza.com.br/images/galeriafloripa/5.jpg?2",
+      "credit": "Heróis da Pizza Floripa",
+      "rights": "review",
+      "hash": "7c58254d54eaf17bf7d0f61548393ccd1d4655fd300e5298595934f2b2d021d3"
+    },
+    {
+      "key": "herois-da-pizza-floripa_eed6b83ebfdfbf",
+      "alt": "Foto de lembrança com o personagem",
+      "source": "https://workspace.heroisdapizza.com.br/images/galeriafloripa/1.jpg?2",
+      "credit": "Heróis da Pizza Floripa",
+      "rights": "review",
+      "hash": "eed6b83ebfdfbfb23b9b52f60c46dd6dd5a1eb37bea40541ee87c6d5b30f467f"
+    },
+    {
+      "key": "herois-da-pizza-floripa_b13aa18da64c31",
+      "alt": "Uma criança ao lado de um personagem na mesa",
+      "source": "https://workspace.heroisdapizza.com.br/images/galeriafloripa/7.jpg?2",
+      "credit": "Heróis da Pizza Floripa",
+      "rights": "review",
+      "hash": "b13aa18da64c31f3b0eff354e1b18cf25a0f28a8522f0a7216d692beb3a61c42"
+    }
+  ]
+}

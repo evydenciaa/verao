@@ -33,8 +33,8 @@ try {
     await p.goto(url + '/' + d.id + '/')
     await p.evaluate(() => document.fonts.ready)
     const n = d.photos.length
-    assert.equal(await p.locator('.photos [data-pick]').count(), n + Number(!!d.video))
-    if (d.video && n > 1) assert.notEqual(d.photos[0].hash, posterFor(d).hash)
+    assert.equal(await p.locator('.photos [data-pick]').count(), n + Number(!!(d.video || d.clip)))
+    if ((d.video || d.clip) && n > 1) assert.notEqual(d.photos[0].hash, posterFor(d).hash)
     for (const w of devices) {
       await p.setViewportSize({ width: w, height: w === 320 ? 640 : 844 })
       const status = await p.evaluate(async () => {
@@ -95,7 +95,7 @@ try {
     await p.waitForSelector('#gallery:not([open])', { state: 'attached' })
     await p.waitForSelector('#album[open]')
     let videos = 0
-    if (d.video) {
+    if (d.video || d.clip) {
       await p.tap('[data-pane=movies]')
       videos = await p.locator('#movies button').count()
       const still = p.locator('#movies .film-photo img')
@@ -107,7 +107,8 @@ try {
       assert(await p.locator('#movies').evaluate((e) => e.scrollWidth <= e.clientWidth), d.id)
       assert.equal(
         videos,
-        new Set([d.video, ...(d.details || []).map((t) => t.video || t.clip)].filter(Boolean)).size,
+        new Set([d.video || d.clip, ...(d.details || []).map((t) => t.video || t.clip)].filter(Boolean))
+          .size,
       )
     }
     await p.tap('#album [data-close]')

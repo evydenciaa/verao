@@ -1,0 +1,167 @@
+{
+  "id": "mundo-novo",
+  "brand": "mundo-novo",
+  "name": "Parque Mundo Novo",
+  "city": "Urubici",
+  "address": "SC-110, km 34 · Cascata do Avencal",
+  "category": "natureza",
+  "site": "https://parquemundonovooficial.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://www.parquemundonovooficial.com.br/ingressos/parque"
+    },
+    {
+      "label": "Consultar elevador",
+      "url": "https://www.parquemundonovooficial.com.br/ingressos/elevador"
+    },
+    {
+      "label": "Ver o parque",
+      "url": "https://www.parquemundonovooficial.com.br/conheca-o-parque"
+    }
+  ],
+  "instagram": "",
+  "facebook": "",
+  "whatsapp": "5548933818975",
+  "video": "",
+  "clip": "https://www.parquemundonovooficial.com.br/videos/parque2.mp4",
+  "caption": "Conheça o parque e os mirantes",
+  "videoAuthor": "Parque Mundo Novo",
+  "story": "Em Urubici, acompanhe a linha da água até ela desaparecer no fundo do vale. Do alto, a família vê o paredão inteiro. Para mudar de perspectiva, há a opção de descer no elevador panorâmico.",
+  "title": "O Avencal de dois ângulos",
+  "tip": "Salve o código do ingresso no celular. Para chegar às trilhas, use a entrada na rodovia. O ponto de vendas no Centro fica em outro endereço.",
+  "note": "Confirme o funcionamento do elevador antes de sair. Se já comprou uma atividade da Natural Extremo, verifique se ela inclui a entrada no parque.",
+  "tags": [
+    "Natureza",
+    "Crianças",
+    "Descanso"
+  ],
+  "attractions": [
+    "Cascata do Avencal",
+    "Cachoeira Mundo Novo",
+    "Mirante de vidro",
+    "Balanço do Infinito",
+    "Elevador panorâmico opcional"
+  ],
+  "details": [
+    {
+      "title": "O que inclui a entrada",
+      "body": "O bilhete do parque dá acesso a cachoeiras, mirantes e trilhas. Leve calçado com boa aderência e combine as paradas com quem caminha mais devagar."
+    },
+    {
+      "title": "Elevador ou mirante?",
+      "body": "O elevador percorre 100 metros e tem ingresso próprio. O parque informa acesso para cadeiras de rodas ao elevador e ao mirante de vidro. Confirme o trajeto entre eles.",
+      "clip": "https://www.parquemundonovooficial.com.br/videos/elevador-home.mp4"
+    },
+    {
+      "title": "Documentos na mochila",
+      "body": "Leve comprovantes de idade e dos benefícios aplicáveis. Para a gratuidade de pessoas com TEA, o parque pede documentação na portaria."
+    },
+    {
+      "title": "Para quem leva o cachorro",
+      "body": "O parque aceita cães com guia curta e sob controle do tutor. Há condições específicas para algumas raças. Confira as regras antes da viagem."
+    },
+    {
+      "title": "Pausa na serra",
+      "body": "Há restaurante com buffet e opção de camping, inclusive para motorhomes. A hospedagem tem bilhete próprio. Confirme se a área infantil estará disponível.",
+      "clip": "https://www.parquemundonovooficial.com.br/videos/parque1.mp4"
+    }
+  ],
+  "service": {
+    "hours": "O parque indica visitação diária das 8h às 17h30. O portal informa que o elevador voltou a operar. Confirme no dia.",
+    "pricing": "Parque a R$ 60 e elevador a R$ 75, vendidos separadamente. Crianças até 10 anos completos têm gratuidade em ambos. Confira combos e documentação.",
+    "until": "2027-01-15"
+  },
+  "sources": [
+    "https://parquemundonovooficial.com.br/",
+    "https://www.parquemundonovooficial.com.br/conheca-o-parque",
+    "https://www.parquemundonovooficial.com.br/ingressos/parque",
+    "https://www.parquemundonovooficial.com.br/ingressos/elevador"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "mundo-novo_2ca71822fc2ded",
+      "alt": "A Cascata do Avencal atravessa o paredão da serra",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto1.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "2ca71822fc2dedc7866ef77f2b0a8c72ba6203b98ed3c21618ecf9a685d0e19d"
+    },
+    {
+      "key": "mundo-novo_3ce9aed3f6f717",
+      "alt": "Cachoeira entre a vegetação do parque",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto2.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "3ce9aed3f6f717edac52774e7d0510266cc0c13ea6e28ab7f6032896e6dff472"
+    },
+    {
+      "key": "mundo-novo_f3c021f450aff2",
+      "alt": "Balanço com vista para o vale",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto3.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "f3c021f450aff29d83840aa53978a3995bdf96d74419aad4f9487fd38fb3f905"
+    },
+    {
+      "key": "mundo-novo_3f0fee1f65315f",
+      "alt": "Réplica da Pedra Furada junto ao caminho",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto8.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "3f0fee1f65315f9592702c2d8cc69d8d5a4de36c4f625a331115e2b02f21f882"
+    },
+    {
+      "key": "mundo-novo_f2720bc0822bc2",
+      "alt": "Queda de água em meio à mata",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto6.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "f2720bc0822bc2877fa3105d55caddda68c8b78a46cd500aa483ab146f1fd7a5"
+    },
+    {
+      "key": "mundo-novo_416a4430e0a797",
+      "alt": "Mesas do restaurante do parque",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto10.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "416a4430e0a7970827f96ab59be751843b0d11834d653fb82556cfe14a0ebb68"
+    },
+    {
+      "key": "mundo-novo_dd81942334f291",
+      "alt": "Córrego entre pedras e vegetação",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto7.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "dd81942334f291ee600caeabd7ccd8c7c5fad27f60014a3abfb1cce85d4ef9da"
+    },
+    {
+      "key": "mundo-novo_4bb28ef81aa4ab",
+      "alt": "Área de camping com montanhas ao fundo",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto9.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "4bb28ef81aa4abff0ea19b936528b61cec0950217ac53d8a8bad62c763b1fe34"
+    },
+    {
+      "key": "mundo-novo_f143cb4c0a211c",
+      "alt": "Balanço de madeira junto ao mirante",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto12.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "f143cb4c0a211c934eceab1295250b7db6ef6e72e069c1741063cb0f3b00dad0"
+    },
+    {
+      "key": "mundo-novo_e78ddad32e9f6b",
+      "alt": "Ave de plumagem escura e azul entre as folhas",
+      "source": "https://www.parquemundonovooficial.com.br/fotos/conheca/foto5.png",
+      "credit": "Parque Mundo Novo",
+      "rights": "review",
+      "hash": "e78ddad32e9f6b073e9bfa528e63a547ae9a9a027d15691608d00687b76c28a7"
+    }
+  ]
+}

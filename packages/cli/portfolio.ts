@@ -68,10 +68,10 @@ export function portfolio(revision?: string) {
       .join('')
     const pics = d.photos.filter((p) => p.rights !== 'withdrawn' && existsSync(r.files + media(p, 240)))
     const videos = [
-      ...(d.video
+      ...(d.video || d.clip
         ? [
             {
-              url: 'https://www.youtube.com/watch?v=' + d.video,
+              url: d.clip || 'https://www.youtube.com/watch?v=' + d.video,
               label: yt.title || d.caption,
               author: d.videoAuthor,
             },

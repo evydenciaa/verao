@@ -108,7 +108,7 @@ try {
     url + '/guias/destaques/agua-show-park/verao-sc.pdf',
   )
   console.log('Compartilhamento simulado de arquivo e de link sem envio.')
-  const noVideo = edition().find((d) => !d.video && d.photos.length > 1)
+  const noVideo = edition().find((d) => !d.video && !d.clip && d.photos.length > 1)
   if (noVideo) {
     await page.goto(url + '/' + noVideo.id + '/')
     assert.equal(await page.locator('[data-preview]').count(), 0)

@@ -3,6 +3,15 @@ import { position } from './direction.ts'
 
 // Origem do recorte X/Y, capa, prévia do filme e início do álbum. A ordem das revistas é independente.
 export const webDirection: Record<string, [number, number, string, string, ...string[]]> = {
+  junkes: [50, 48, 'eeef29', 'dc8f29', '161022', '2a19ba', 'a43ada', '250d22'],
+  'termas-piratuba': [48, 47, 'd72ccf', 'e4e36e', 'e15f0d', '71a49d', '49ff7c', '7eb488'],
+  'cerro-azul': [50, 56, 'af09ef', '6f0e6e', 'd994e7', 'ecb88c', 'fb529f', '00fce2'],
+  'herois-da-pizza-floripa': [50, 38, '3d0852', 'f0b41a', 'd3c53e', '024ed2', '24a0cd', '7c5825'],
+  'aventura-jurassica': [95, 44, 'b12c3d', '1e1954', '856063', 'ff5075', 'e6baa4', '337989'],
+  'mundo-novo': [50, 44, '2ca718', '3ce9ae', 'f3c021', '3f0fee', 'f2720b', '416a44'],
+  'space-adventure': [30, 49, 'a205d4', '9b23fa', 'cf0ba4', '77c641', '1273e2', 'a1b706'],
+  'classic-car-show': [76, 50, '010714', 'd81f5e', '96deaa', '0090f1', '98a238', '8d959c'],
+  'aventura-pirata': [0, 44, 'f7e24d', '9f686b', '53b1f6', '1b0fd9', 'a4825d', '6bc6da'],
   zacarias: [52, 60, 'd28dbb', 'a8fd1f', '2221ff', 'a621e9', '6bbd3a', '58a68f'],
   'cavera-country': [57, 48, 'ce36a2', '94a588', '988f33', '767a05', 'ead87c', '62692b'],
   'cascata-carolina': [52, 42, '5e06d3', 'c4d449', '047334', '8d61ed', '5196b5', '5ec36a'],

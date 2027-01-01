@@ -20,6 +20,21 @@ export function digest(dir: string) {
     .sort(([a], [b]) => (a < b ? -1 : 1))
   return { id: sha(JSON.stringify(files)).slice(0, 16), files }
 }
+const compact = (s: string) => s.normalize('NFC').replace(/\s/g, '')
+// A diagramação abrevia prefixos do nome, nunca o sufixo de Boqueirão Hotel Fazenda.
+const short = (s: string) => compact(s.replace(/^(Parque Aquático |Hotel Fazenda )/, ''))
+export function assertFirstListing(txt: string, order: { name: string; city: string; id: string }[]) {
+  // Um nome pode ser o prefixo de outra unidade. A cidade completa a identificação.
+  const page = compact(txt)
+  const row = (place: (typeof order)[number]) => page.indexOf(short(place.name) + compact(place.city))
+  const first = row(order[0])
+  assert(first >= 0, 'Unidade ausente no sumário de ' + order[0].id)
+  for (const other of order.slice(1)) {
+    const at = row(other)
+    if (at >= 0) assert(at > first, 'Ordem de ' + order[0].id)
+  }
+}
+
 export async function inspectPdf(folder: string, kind: string, featured?: string) {
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
   const bytes = readFileSync(folder + '/guias/' + issuePath(kind, featured) + '.pdf')
@@ -35,9 +50,6 @@ export async function inspectPdf(folder: string, kind: string, featured?: string
     assert(bookmarks > 0, 'Sem marcadores em ' + issuePath(kind, featured))
   const order = issue(kind, featured)
   const list = order.map((d) => d.id)
-  const compact = (s: string) => s.normalize('NFC').replace(/\s/g, '')
-  // A diagramação abrevia prefixos do nome, nunca o sufixo de Boqueirão Hotel Fazenda.
-  const short = (s: string) => compact(s.replace(/^(Parque Aquático |Hotel Fazenda )/, ''))
   if (featured) assert.equal(list[0], featured)
   let clicks = 0
   const web = new Set<string>()
@@ -55,11 +67,7 @@ export async function inspectPdf(folder: string, kind: string, featured?: string
         compact(txt).includes(name),
         'Capa ou sumário de ' + featured + ' não contém o nome na página ' + i,
       )
-      if (i === 2)
-        for (const other of order.slice(1)) {
-          const at = compact(txt).indexOf(short(other.name))
-          if (at >= 0) assert(at > compact(txt).indexOf(name), 'Ordem de ' + featured)
-        }
+      if (i === 2) assertFirstListing(txt, order)
     }
     const links = (await pg.getAnnotations()).filter((a) => a.subtype === 'Link')
     assert(links.length > 0, 'Página sem navegação ' + i)

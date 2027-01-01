@@ -10,10 +10,6 @@
     {
       "label": "Reservar mesa",
       "url": "https://dguests.com/dinofloripa"
-    },
-    {
-      "label": "Ver cardápio",
-      "url": "https://dguests.com/cardapio/dinofloripa"
     }
   ],
   "instagram": "dinofloripa",
@@ -52,7 +48,7 @@
     },
     {
       "title": "O que pedir",
-      "body": "Abra o cardápio da unidade de Florianópolis. Veja com a equipe quais pratos podem ser divididos e confirme os ingredientes se houver restrição alimentar."
+      "body": "Peça o cardápio atualizado da unidade de Florianópolis pelo WhatsApp. Veja com a equipe quais pratos podem ser divididos e confirme os ingredientes se houver restrição alimentar."
     },
     {
       "title": "Uma turma grande",
@@ -75,7 +71,8 @@
     "https://www.instagram.com/dinofloripa/p/DcgkgrflJ2F/",
     "https://www.instagram.com/dinofloripa/p/Dai2XHQDzO3/",
     "https://www.instagram.com/dinofloripa/p/DaDtIqolp-e/",
-    "https://www.instagram.com/dinofloripa/p/DZqUxTDE-Z4/"
+    "https://www.instagram.com/dinofloripa/p/DZqUxTDE-Z4/",
+    "https://dguests.com/cardapio/dinofloripa"
   ],
   "checked": "2027-01-01",
   "badges": [

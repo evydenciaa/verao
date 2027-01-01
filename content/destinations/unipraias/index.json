@@ -10,11 +10,15 @@
     {
       "label": "Comprar ingresso",
       "url": "https://loja.unipraias.com.br/"
+    },
+    {
+      "label": "Regras da torre panorâmica",
+      "url": "https://www.unipraias.com.br/atracao/super-gyro-tower-torre-panoramica"
     }
   ],
   "instagram": "unipraias",
   "facebook": "unipraias",
-  "whatsapp": "",
+  "whatsapp": "554734047630",
   "video": "9KiosvdCFmg",
   "caption": "Travessia de bondinho entre as duas praias",
   "videoAuthor": "Parque Unipraias",
@@ -33,7 +37,8 @@
     "Fantástica Floresta",
     "Trenó Youhooo!",
     "ZipRider",
-    "Estação Laranjeiras"
+    "Estação Laranjeiras",
+    "Super Gyro Tower"
   ],
   "details": [
     {
@@ -55,6 +60,10 @@
     {
       "title": "Na volta da praia",
       "body": "O bilhete de ida e volta vale para o mesmo dia. Separe uma troca de roupa e confirme o último embarque antes de ir para a areia."
+    },
+    {
+      "title": "Outra vista do Morro da Aguada",
+      "body": "Na Super Gyro Tower, a cabine sobe 59 metros e todos viajam sentados. A torre tem ingresso à parte. Crianças menores de 6 anos precisam de um adulto. Façam essa parada antes da praia, pois não é permitido embarcar em trajes de banho."
     }
   ],
   "service": {
@@ -72,7 +81,8 @@
     "https://www.unipraias.com.br/estacao/barra-sul",
     "https://www.unipraias.com.br/atracao/bondinho",
     "https://www.instagram.com/unipraias/",
-    "https://www.unipraias.com.br/historia"
+    "https://www.unipraias.com.br/historia",
+    "https://www.unipraias.com.br/atracao/super-gyro-tower-torre-panoramica"
   ],
   "checked": "2027-01-01",
   "badges": [
