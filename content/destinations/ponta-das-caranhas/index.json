@@ -15,8 +15,9 @@
   "instagram": "pontadascaranhas",
   "facebook": "pontadascaranhas",
   "whatsapp": "554832323076",
-  "video": "",
-  "caption": "",
+  "video": "9Tz0nQrKfJk",
+  "caption": "Um almoço na lagoa em 2021",
+  "videoAuthor": "roteiro com criança",
   "story": "De um lado da mesa, peixes e camarões. Do outro, a Lagoa da Conceição. O restaurante tem parquinho, um trecho de areia para brincar e um salão com aquário marinho.",
   "title": "Almoço à beira da lagoa",
   "tip": "Peça uma mesa perto de onde as crianças vão brincar. Se o vento apertar, o salão tem janelas de frente para a lagoa e um aquário para observar de perto.",
@@ -46,6 +47,10 @@
     {
       "title": "Chegada e reservas",
       "body": "A casa informa estacionamento fechado com acesso ao restaurante e recebe animais de estimação. Use o nome do restaurante na rota e confirme a entrada pelo WhatsApp."
+    },
+    {
+      "title": "Quando o vento muda",
+      "body": "Para continuar de olho na lagoa em dia de vento, peça uma mesa no salão com janelas. O aquário é outra parada para observar os peixes sem ir ao trapiche."
     }
   ],
   "service": {

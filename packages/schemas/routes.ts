@@ -33,6 +33,14 @@ const regions = [
     ],
   },
   {
+    id: 'serra',
+    name: 'Caminhos da Serra',
+    hero: 'salto-das-aguas',
+    cities: ['Alfredo Wagner', 'Lages'],
+    plan: 'Separe um dia para o parque em Alfredo Wagner. Em outra etapa da viagem, conheça a rotina da fazenda em Lages.',
+    stops: ['salto-das-aguas', 'boqueirao'],
+  },
+  {
     id: 'sul',
     name: 'Sul de Santa Catarina',
     hero: 'fluss-haus',
@@ -46,7 +54,7 @@ const regions = [
     hero: 'wow-joinville',
     cities: ['Joinville', 'Jaraguá do Sul'],
     plan: 'Em Joinville, combine os trampolins com o rodízio do Guardiões da Selva. Separe outro dia para a fazendinha em Jaraguá do Sul.',
-    stops: ['wow-joinville', 'guardioes-da-selva', 'vale-das-pedras'],
+    stops: ['wow-joinville', 'guardioes-da-selva', 'dona-francisca', 'vale-das-pedras'],
   },
 ]
 export function routes(list: Place[]) {

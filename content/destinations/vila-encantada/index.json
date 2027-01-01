@@ -15,8 +15,9 @@
   "instagram": "vila_encantada",
   "facebook": "ParqueVilaEncantada",
   "whatsapp": "554733338882",
-  "video": "",
-  "caption": "",
+  "video": "GZ5BeULQ6jc",
+  "caption": "Oficinas e aventuras na Vila Encantada",
+  "videoAuthor": "Vila Encantada",
   "story": "Na Vila do Paleontólogo, as crianças tiram a areia aos poucos até surgir um fóssil. Depois da descoberta, há pontes suspensas para atravessar e jatos de água para se refrescar.",
   "title": "Uma escavação em família",
   "tip": "Perguntem pela oficina de réplicas em gesso logo na chegada. Se o grupo quiser diminuir o ritmo, procure a Sala do Silêncio ou a Vila do Bebê.",
@@ -34,15 +35,42 @@
     "Sala do Silêncio",
     "Vila do Calor"
   ],
+  "details": [
+    {
+      "title": "Caça ao Fóssil Perdido",
+      "body": "Com um mapa e a ajuda dos monitores, as crianças percorrem a Vila em busca de pistas. Consulte a saída da próxima expedição na chegada para encaixá-la entre as brincadeiras."
+    },
+    {
+      "title": "Bebês e pausas",
+      "body": "Para brincar no ritmo dos menores, procure a Vila do Bebê. Se a criança precisar dormir ou alguém quiser um pouco de sossego, pergunte pela Sala do Silêncio."
+    },
+    {
+      "title": "Pontes, redes e túneis",
+      "body": "O circuito aéreo tem obstáculos em diferentes níveis de dificuldade. Peça à equipe uma indicação de percurso antes de subir em família."
+    },
+    {
+      "title": "Uma lembrança de gesso",
+      "body": "Na Oficina de Fósseis as crianças usam moldes para criar réplicas. Pergunte quanto tempo a peça leva para secar e combine onde retirar antes de ir embora."
+    },
+    {
+      "title": "Leve uma muda seca",
+      "body": "Na Vila do Calor, os jatos de água saem do chão. Deixe a toalha por perto e uma sacola separada para guardar as roupas molhadas."
+    }
+  ],
   "service": {
     "hours": "De terça a domingo, das 9h às 18h. Em janeiro, julho e outubro, o parque anuncia abertura diária.",
     "pricing": "Selecione a data na loja para conferir ingressos e condições de cada experiência.",
     "until": "2027-01-07"
   },
   "sources": [
-    "https://www.vilaencantada.com.br/"
+    "https://www.vilaencantada.com.br/",
+    "https://www.instagram.com/vila_encantada/",
+    "https://www.vilaencantada.com.br/programacao",
+    "https://www.vilaencantada.com.br/vila-encantada",
+    "https://www.vilaencantada.com.br/perguntas-frequentes",
+    "https://www.vilaencantada.com.br/atracoes"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -62,6 +90,30 @@
       "credit": "Vila Encantada",
       "rights": "review",
       "hash": "42f621b33c0b7ac5bb7e2a24a1abd38cd4285af726f085b552c6ae17a2bddd3a"
+    },
+    {
+      "key": "vila-encantada_f678d1a36c14ea",
+      "alt": "Crianças escavando a areia ao redor dos fósseis",
+      "source": "https://www.vilaencantada.com.br/assets/caca-fossil-perdido-06-DYG7w4XH.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "f678d1a36c14ea887e51f17fe077fa7f90eab11dd54b987c587b55629eab3f7d"
+    },
+    {
+      "key": "vila-encantada_e0c6981962c1fc",
+      "alt": "Redes suspensas do circuito aéreo",
+      "source": "https://www.vilaencantada.com.br/assets/circuito-sinuoso-01-BEkD0ubN.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "e0c6981962c1fcfff0194724304a5bfbe46b8dcaf80198d44b5c9831910d4f30"
+    },
+    {
+      "key": "vila-encantada_1f28c610aeaca0",
+      "alt": "Mergulho nas bolinhas verdes e brancas",
+      "source": "https://www.vilaencantada.com.br/assets/vila-das-bolinhas-D-VKcKhg.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "1f28c610aeaca0193038f95153f392c2660ea337361636f6e64710e99bc46be6"
     },
     {
       "key": "e3_9_10",
@@ -102,6 +154,62 @@
       "credit": "Vila Encantada",
       "rights": "review",
       "hash": "93e1900c8791736292bb13907004e8361272f483fde096e7ae96e524f791fdc5"
+    },
+    {
+      "key": "vila-encantada_b6efca56f8e305",
+      "alt": "Pequenos exploradores na Vila Encantada",
+      "source": "https://www.vilaencantada.com.br/assets/caca-fossil-perdido-01-Ckl_scMU.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "b6efca56f8e305e507aaca63cc38a248c088cf477bfb6a04fc9aaad88d7dbcb5"
+    },
+    {
+      "key": "vila-encantada_da0814919ab205",
+      "alt": "Dinossauro ao lado dos visitantes",
+      "source": "https://www.vilaencantada.com.br/assets/exploracao-dinossauros-01-BFyAvDCz.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "da0814919ab205f598a6091c17a4c6e6a0b097f839e66a3ab9555ac91bc14af3"
+    },
+    {
+      "key": "vila-encantada_1f578e3dce671d",
+      "alt": "Mascote Darwin entre as casas da Vila",
+      "source": "https://www.vilaencantada.com.br/assets/darwin-mascote-BJhkC3i7.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "1f578e3dce671d49234cc6f3a19ca3c6e5ee07f93e7482df46b49d2cdf610027"
+    },
+    {
+      "key": "vila-encantada_beaed7db17d42d",
+      "alt": "Encontro com o mascote",
+      "source": "https://www.vilaencantada.com.br/assets/darwin-01-CWIPtim_.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "beaed7db17d42dc1fecc44b687eb3dccf6292f95a7c990107a78708b557b2e17"
+    },
+    {
+      "key": "vila-encantada_9fbe7a10bfe8b3",
+      "alt": "Dinossauro entre as árvores",
+      "source": "https://www.vilaencantada.com.br/assets/tiranossauro-rex-B7iwB5Id.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "9fbe7a10bfe8b388cc2db1b29aafc41f56eb8a30f56a90cadcdb13e7e06ae00e"
+    },
+    {
+      "key": "vila-encantada_c1a40aaaccad24",
+      "alt": "Refeição em família na área externa",
+      "source": "https://www.vilaencantada.com.br/assets/dino-pizza-atendente-servindo-DPxYpwI0.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "c1a40aaaccad24317aa5cfe13f88dd02658b383d45e4cca2a458918498e1d4a7"
+    },
+    {
+      "key": "vila-encantada_98333912abc906",
+      "alt": "Equipe recebe família na entrada",
+      "source": "https://www.vilaencantada.com.br/assets/combo-parabens-Bxm8dbAV.webp",
+      "credit": "Vila Encantada",
+      "rights": "review",
+      "hash": "98333912abc906aa55c04495192aff74ea0296c171c907bb5c5ddb3689139f7e"
     }
   ]
 }

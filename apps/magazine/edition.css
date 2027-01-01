@@ -867,3 +867,49 @@ h2 {
 .stamp {
   z-index: 2;
 }
+
+.overview:has(.area:nth-of-type(6)) .area {
+  height: 61px;
+}
+.overview:has(.area:nth-of-type(6)) .area img {
+  height: 50px;
+  width: 78px;
+}
+.field .bleed {
+  height: 260px;
+  margin-bottom: 5px;
+}
+.intro.field h2 {
+  font-size: 32px;
+  margin: 6px 0 8px;
+}
+.field .step {
+  display: flex;
+  gap: 12px;
+  border-top: 1px solid #c6e7ec;
+  padding: 7px 0;
+  align-items: flex-start;
+}
+.field .step b {
+  font: 800 14px/28px Display;
+  color: #004971;
+  background: #dff7ff;
+  border-radius: 10px;
+  min-width: 30px;
+  text-align: center;
+}
+.field .step:last-child b {
+  background: #ffda35;
+  color: #003654;
+}
+.field .step strong {
+  display: block;
+  color: #003654;
+  font: 800 15px/1.1 Display;
+  margin-bottom: 3px;
+}
+.field .step p {
+  font: 500 14px/1.28 Jakarta;
+  color: #133e53;
+  margin: 0;
+}

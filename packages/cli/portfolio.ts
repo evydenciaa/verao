@@ -67,9 +67,30 @@ export function portfolio(revision?: string) {
       )
       .join('')
     const pics = d.photos.filter((p) => p.rights !== 'withdrawn' && existsSync(r.files + media(p, 240)))
-    const video = d.video
-      ? visit('https://www.youtube.com/watch?v=' + d.video, yt.title || d.caption)
-      : 'Sem vídeo selecionado'
+    const videos = [
+      ...(d.video
+        ? [
+            {
+              url: 'https://www.youtube.com/watch?v=' + d.video,
+              label: yt.title || d.caption,
+              author: d.videoAuthor,
+            },
+          ]
+        : []),
+      ...(d.details || [])
+        .filter((t) => t.clip || t.video)
+        .map((t) => ({
+          url: t.clip || 'https://www.youtube.com/watch?v=' + t.video,
+          label: t.title,
+          author: t.clip ? d.name : t.author || d.videoAuthor,
+        })),
+    ]
+    const mediaList = videos
+      .map((x) => '<li>' + visit(x.url, x.label) + ' · ' + esc(x.author || 'Conferir autoria') + '</li>')
+      .join('')
+    const tips = (d.details || [])
+      .map((t) => '<li><strong>' + esc(t.title) + '</strong><p>' + esc(t.body) + '</p></li>')
+      .join('')
     return (
       '<article id="' +
       d.id +
@@ -131,9 +152,18 @@ export function portfolio(revision?: string) {
             '</small></a>',
         )
         .join('') +
-      '</div><p>' +
-      video +
-      '</p></details></div></article>'
+      '</div></details>' +
+      '<details><summary>Vídeos · ' +
+      videos.length +
+      '</summary>' +
+      (videos.length ? '<ol>' + mediaList + '</ol>' : '<p>Sem vídeo selecionado</p>') +
+      '</details><details><summary>Dicas para a família · ' +
+      (d.details?.length || 0) +
+      '</summary>' +
+      (d.quick ? '<p>' + d.quick.map(esc).join(' · ') + '</p>' : '') +
+      '<ol>' +
+      tips +
+      '</ol></details></div></article>'
     )
   })
   const proof = r.folder + '/capas.html'

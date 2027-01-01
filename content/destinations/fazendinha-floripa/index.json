@@ -15,8 +15,9 @@
   "instagram": "fazendinhafloripa",
   "facebook": "",
   "whatsapp": "5548991787410",
-  "video": "",
-  "caption": "",
+  "video": "GEgJJANRf00",
+  "caption": "A Fazendinha pelo olhar de uma visitante",
+  "videoAuthor": "Vitória Daitx | Emagrecimento • Lifestyle",
   "story": "Em Santo Antônio de Lisboa, o almoço pode começar com uma volta para ver os bichos. Depois, a família escolhe entre carnes na brasa, massas, pizzas e um café no jardim.",
   "title": "Da brasa ao jardim",
   "tip": "Escolham juntos onde sentar antes de pedir. Compare a brasa do Bem Brazza com as massas da Olivia Cucina e guarde espaço para uma pausa no Café Quintal.",
@@ -45,6 +46,10 @@
     {
       "title": "Para encaixar no roteiro",
       "body": "Combine o almoço com uma caminhada pela orla de Santo Antônio de Lisboa. O restaurante fica na rodovia, então planeje também o deslocamento até a orla."
+    },
+    {
+      "title": "Do parquinho à mesa",
+      "body": "Se os pequenos quiserem brincar enquanto o pedido é preparado, escolham uma mesa próxima ao parquinho. Revezem o acompanhamento e combinem quando todos vão se reunir."
     }
   ],
   "service": {
@@ -77,6 +82,14 @@
       "credit": "Fazendinha Floripa",
       "rights": "review",
       "hash": "32a8ffd76306c078bdc8a769b02f0ef93f9069466e8c6369880fe15760b8a23a"
+    },
+    {
+      "key": "fazendinha-floripa_fb1094b74e53e3",
+      "alt": "Pratos e bebida servidos na mesa",
+      "source": "https://www.fazendinhafloripa.com.br/assets/drinks-CucrRw1U.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "fb1094b74e53e34c4af33bda9c3e352c93b492b0d93827e85b603562a55d62b3"
     },
     {
       "key": "fazendinha-floripa_41bc8047c5d898",
@@ -117,6 +130,14 @@
       "credit": "Fazendinha Floripa",
       "rights": "review",
       "hash": "bb9e977057ea07aabe108fc80231e905cd996de78dcbda7c8d5719bd15b4fe0a"
+    },
+    {
+      "key": "fazendinha-floripa_434545feb815f8",
+      "alt": "Visitante no corredor entre os prédios",
+      "source": "https://www.fazendinhafloripa.com.br/assets/prato-fino-CvftAJUH.webp",
+      "credit": "Fazendinha Floripa",
+      "rights": "review",
+      "hash": "434545feb815f83036a36b4b699644324fe52b6648346960bc28180a338c8363"
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "id": "cascata-carolina",
-  "category": "parques-aquaticos",
+  "brand": "cascata-carolina",
   "name": "Cascata Carolina",
   "city": "Gaspar",
   "address": "Rua Antônio Schmitz, 3000 · Belchior Alto",
-  "brand": "cascata-carolina",
+  "category": "parques-aquaticos",
   "site": "https://cascatacarolina.com.br/",
   "links": [
     {
@@ -17,12 +17,13 @@
     }
   ],
   "instagram": "cascatacarolina",
-  "whatsapp": "554733978000",
   "facebook": "cascatacarolina",
-  "video": "xxsaeL9Io0U",
-  "caption": "Um passeio pela Cascata Carolina",
+  "whatsapp": "554733978000",
+  "video": "0icH14l2ra4",
+  "caption": "Piscinas e áreas de lazer do Cascata Carolina",
+  "videoAuthor": "Parque Aquático Cascata Carolina",
   "story": "Já imaginou ver o desenho de Santa Catarina de dentro de uma piscina? Essa é uma das pistas para explorar o parque de Gaspar, que também reserva uma trilha entre as árvores.",
-  "title": "Um mergulho no verde",
+  "title": "Água e mata em Gaspar",
   "tip": "Escolha uma parte do passeio fora da água. A trilha muda o ritmo do dia e abre espaço para observar a mata. Na volta, a piscina infantil reúne os pequenos.",
   "note": "Veja as regras da trilha e das atrações antes da visita. Quem vai em grupo pode consultar a disponibilidade de quiosques pelo canal do parque.",
   "tags": [
@@ -32,10 +33,49 @@
   ],
   "attractions": [
     "Piscina Santa Catarina",
-    "Trilha ecológica",
-    "Toboáguas",
-    "Ponte do Rio que Cai",
-    "Espaço infantil"
+    "Escorregadores em pistas paralelas",
+    "Piscina infantil e chafarizes",
+    "Trilha na mata",
+    "Quiosques e área de descanso"
+  ],
+  "quick": [
+    "Dois escorregadores lado a lado e chafarizes.",
+    "Um intervalo no gramado ou na trilha.",
+    "Separe roupa de banho sem metais."
+  ],
+  "details": [
+    {
+      "title": "Onde começar com crianças",
+      "body": "Comece pelos chafarizes da piscina infantil e reconheça a saída dos escorregadores. Na piscina Santa Catarina, confirme a profundidade em cada trecho."
+    },
+    {
+      "title": "Um passeio entre as árvores",
+      "body": "Leve calçado para o trecho de mata e confirme se a trilha está liberada. Combine a volta ao gramado para reunir quem ficou nas piscinas.",
+      "author": "Parque Aquático Cascata Carolina",
+      "video": "6gBbXOxQUgI"
+    },
+    {
+      "title": "O que pode entrar",
+      "body": "O parque permite água, frutas, papinhas infantis e alimentação para restrições mediante comprovação. Consulte a equipe se for levar algo fora dessa lista."
+    },
+    {
+      "title": "Quiosque para o grupo",
+      "body": "O parque oferece reserva separada de quiosques. Antes de fechar, confira capacidade, equipamento e quais alimentos podem ser levados para esse espaço."
+    },
+    {
+      "title": "Roupa para as piscinas",
+      "body": "O regulamento pede traje de banho e veta jeans, zíperes e botões metálicos. Separe roupa seca para o carro e uma bolsa para as peças molhadas."
+    },
+    {
+      "title": "Portaria e crianças",
+      "body": "O estacionamento fica ao lado da entrada. Tenha os documentos das crianças à mão para comprovar a idade na bilheteria."
+    },
+    {
+      "title": "O parque pela TV Gaspar",
+      "body": "Use a reportagem para conhecer o ambiente. Confira com o parque quais piscinas e atividades estarão disponíveis na data da viagem.",
+      "author": "TV GASPAR",
+      "video": "xxsaeL9Io0U"
+    }
   ],
   "service": {
     "hours": "A página da piscina Santa Catarina indica 9h às 17h30 para a atração. Consulte os dias de abertura.",
@@ -48,9 +88,14 @@
     "https://loja.multiclubes.com.br/cascatacarolina/ingressos/site",
     "https://loja.multiclubes.com.br/cascatacarolina/ingressos/quiosques",
     "https://cascatacarolina.com.br/atracoes/",
-    "https://www.instagram.com/cascatacarolina/"
+    "https://www.instagram.com/cascatacarolina/",
+    "https://cascatacarolina.com.br/onde-hospedar/",
+    "https://cascatacarolina.com.br/estrutura/",
+    "https://cascatacarolina.com.br/roteiros/",
+    "https://cascatacarolina.com.br/normas/",
+    "https://cascatacarolina.com.br/perguntas-frequentes/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -70,6 +115,30 @@
       "credit": "Cascata Carolina",
       "rights": "review",
       "hash": "abc10ac08a555daae22e30523ec0e0002f4112631a64d5e15cd5f24ffbf2446f"
+    },
+    {
+      "key": "cascata-carolina_bffc09dceab277",
+      "alt": "Crianças na chegada dos toboáguas",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00050.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "bffc09dceab277046e09c26a9de2fc4bd0933593f5979a1b76f679f97140bcb4"
+    },
+    {
+      "key": "cascata-carolina_5196b5afc62268",
+      "alt": "Família junto às pedras do riacho",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00193.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "5196b5afc6226898a9f78604ccf319f9b59b2a57d80bd2076f15dfe8ec61bec5"
+    },
+    {
+      "key": "cascata-carolina_b5a2854a890506",
+      "alt": "Brincadeira com água na piscina",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00150-1.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "b5a2854a8905067b59a378f46b0a5f715676f5a7fb8c3117184a4b7ffd7d7e50"
     },
     {
       "key": "2_z19",
@@ -94,7 +163,70 @@
       "credit": "Cascata Carolina",
       "rights": "review",
       "hash": "047334bf25d3748f68acd54e83efce81918d107ff9641634ae8e5a4e9b9196a4"
+    },
+    {
+      "key": "cascata-carolina_a6897058949119",
+      "alt": "Família no gramado entre guarda-sóis",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00261-1.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "a6897058949119a5af9e0ca78fc608396ade1ec63eebb3401d6baa1a36d37e48"
+    },
+    {
+      "key": "cascata-carolina_5ec36a698aa1a4",
+      "alt": "Almoço em família à mesa",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00128.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "5ec36a698aa1a470a6fbf673bba0776961d97d51227658f34518c4127457f83e"
+    },
+    {
+      "key": "cascata-carolina_bc371b71f9b88e",
+      "alt": "Armários para guardar os pertences",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00023-1.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "bc371b71f9b88ea0bbd96410da0cfbf0e6cca13bf2e5988214b2744a9a860d1a"
+    },
+    {
+      "key": "cascata-carolina_bb3584255afb0a",
+      "alt": "Balcão de refeições",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00176.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "bb3584255afb0ae106394988d5c88ff5058dd1ad68f5947796aca389df053db2"
+    },
+    {
+      "key": "cascata-carolina_8679ebd42c535c",
+      "alt": "Equipe de guarda-vidas à beira da piscina",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00212-2.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "8679ebd42c535c8be907e161f518b1c3de5245e7fa18f2ab9501f5b28449f9a0"
+    },
+    {
+      "key": "cascata-carolina_cc9b53aaf10777",
+      "alt": "Família preparando o churrasco",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00147.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "cc9b53aaf10777638f3a9f09b06d27e6bb5971301c7391e464bb4323bdad2ccb"
+    },
+    {
+      "key": "cascata-carolina_8d61ed4dd7383b",
+      "alt": "Chegada da descida no escorregador amarelo",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00041.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "8d61ed4dd7383b73bc72a8db4e29973dc5da3f5019b7c587e13b779c2b6d9222"
+    },
+    {
+      "key": "cascata-carolina_87c4f618f64c76",
+      "alt": "Quiosque de madeira junto à mata",
+      "source": "https://cascatacarolina.com.br/wp-content/uploads/2023/02/00006-1365x2048.jpg",
+      "credit": "Cascata Carolina",
+      "rights": "review",
+      "hash": "87c4f618f64c7625eec42195470dfbb2945b31b679e65fddf99e0db9d069528f"
     }
-  ],
-  "videoAuthor": "TV GASPAR"
+  ]
 }

@@ -1,10 +1,10 @@
 {
   "id": "cavera-country",
-  "category": "parques-aquaticos",
+  "brand": "cavera-country",
   "name": "Caverá Country Park",
   "city": "Araranguá",
   "address": "Rodovia ARA-227, km 5 · Lagoa da Serra",
-  "brand": "cavera-country",
+  "category": "parques-aquaticos",
   "site": "https://www.caveracountry.com.br/",
   "links": [
     {
@@ -17,12 +17,13 @@
     }
   ],
   "instagram": "caveracountrypark",
-  "whatsapp": "5548996132019",
   "facebook": "caveracountrypark",
+  "whatsapp": "5548996132019",
   "video": "WcxwxwkutNo",
   "caption": "Caverá em Araranguá",
+  "videoAuthor": "Lucas Lemos",
   "story": "Um castelo colorido se destaca entre os toboáguas do Caverá. Para quem chega de longe, a possibilidade de dormir no complexo muda a conta do percurso de ida e volta.",
-  "title": "Uma pausa no sul do estado",
+  "title": "O castelo de Araranguá",
   "tip": "Intercale as descidas com uma volta pelas áreas externas. Se o grupo pretende ficar na região, compare as modalidades de hospedagem antes de montar o roteiro.",
   "note": "Ao reservar uma diária, confirme quais acessos ao parque estão incluídos. O canal de hospedagem é diferente da bilheteria.",
   "tags": [
@@ -31,10 +32,44 @@
     "Descanso"
   ],
   "attractions": [
-    "Piscinas",
-    "Toboáguas",
-    "Castelo",
-    "Hotel e pousada"
+    "Piscinas ao ar livre",
+    "Toboáguas e boias",
+    "Castelo e brinquedos temáticos",
+    "Áreas externas arborizadas",
+    "Hotel, pousada e outras acomodações"
+  ],
+  "quick": [
+    "Torre com escorregadores e área infantil.",
+    "Pausa no gramado entre as piscinas.",
+    "Confira a diferença entre diária e ingresso."
+  ],
+  "details": [
+    {
+      "title": "Como reconhecer o parque",
+      "body": "Use a fachada do castelo como ponto de referência. Antes de subir à torre, observe onde terminam as pistas e combine o reencontro com as crianças."
+    },
+    {
+      "title": "Uma volta vista do alto",
+      "body": "O vídeo aéreo ajuda a localizar os blocos do complexo e as áreas de água. Pergunte na chegada quais piscinas e descidas operam no dia.",
+      "author": "LVP Drones",
+      "video": "71zhNKOxv3I"
+    },
+    {
+      "title": "Vale passar a noite?",
+      "body": "O site mostra hotel, pousada, casarão e acomodações em contêiner. Compare a quantidade de camas, a distância até as piscinas e a entrada no parque em cada proposta."
+    },
+    {
+      "title": "Com crianças pequenas",
+      "body": "A área infantil tem brinquedos coloridos com formas de animais. Consulte profundidades, restrições de altura e uso de boia antes de escolher onde ficar."
+    },
+    {
+      "title": "Visita em grupo",
+      "body": "A loja separa ingressos individuais e de grupo. Informe as idades e o tamanho da turma e confirme se todos precisam chegar juntos."
+    },
+    {
+      "title": "Piscina coberta",
+      "body": "A galeria da hospedagem mostra uma piscina coberta. Confirme quem pode usá-la antes de contar com essa alternativa em caso de chuva."
+    }
   ],
   "service": {
     "hours": "Confirme o calendário do parque com a recepção.",
@@ -46,9 +81,10 @@
     "https://ticket.nucleodeturismo.com.br/index.php?acao=detalhes-produto&categoria=21&grupo=26&ticket_id=208e43f0e45c4c78cafadb83d2888cb6",
     "https://lojacaverapark.com.br/ingresso",
     "https://reserva.nucleodeturismo.com.br/index.php?hotel_id=e369853df766fa44e1ed0ff613f563bd",
-    "https://www.instagram.com/caveracountrypark/"
+    "https://www.instagram.com/caveracountrypark/",
+    "https://www.caveracountry.com.br/contato"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -68,6 +104,30 @@
       "credit": "Caverá Country Park",
       "rights": "review",
       "hash": "94a58883bb971a503571e87bdc045ca31479cabebfb7f2d0ee69b3efcfa6153e"
+    },
+    {
+      "key": "cavera-country_193d1aec7adc4e",
+      "alt": "Vista das piscinas e brinquedos infantis",
+      "source": "https://www.caveracountry.com.br/images//3-6351044955-5137829640.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "193d1aec7adc4ef3d44e48bd764a30027cfd7d04e968d8bd764e95a7e6bb20cb"
+    },
+    {
+      "key": "cavera-country_988f336da7d464",
+      "alt": "Boia na curva do toboágua vermelho",
+      "source": "https://www.caveracountry.com.br/images//03-1874331138-3270500036.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "988f336da7d464a54fa65bcd1e34d42b8cca0515b7b8b3d21a6168f1096a69ae"
+    },
+    {
+      "key": "cavera-country_197da5208d4c8e",
+      "alt": "Figuras de animais na piscina infantil",
+      "source": "https://www.caveracountry.com.br/images//img-2060-6347976238-2214260390.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "197da5208d4c8e74aa0a4214f9ffdceeb4d82a8f66c18a8c4067d75c3eec05d8"
     },
     {
       "key": "1_26",
@@ -92,7 +152,78 @@
       "credit": "Caverá Country Park",
       "rights": "review",
       "hash": "767a05b7852cfa852cb5b5e971a3a9bc447848d9e842f839d1200d09351b7e26"
+    },
+    {
+      "key": "cavera-country_62692b5a746a50",
+      "alt": "Piscina coberta da hospedagem",
+      "source": "https://www.caveracountry.com.br/images//piscina-termica-hotel-3774302550.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "62692b5a746a502417b0e1b15d854cf9f1d892cc24b08f0e828a08022c497f23"
+    },
+    {
+      "key": "cavera-country_ead87c869f2363",
+      "alt": "Fachada colorida do complexo",
+      "source": "https://www.caveracountry.com.br/images//castelo-969896777.png",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "ead87c869f2363707b3f76e80fe836b2db63c38643bee10d4ba802a11a433ad7"
+    },
+    {
+      "key": "cavera-country_9fae8454c720ab",
+      "alt": "Vista do parque a partir das pistas",
+      "source": "https://www.caveracountry.com.br/images//cavera7-2--4825717802-1--2403964009.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "9fae8454c720ab664a648edd4ec21a902eb426b898308b1d3e60870945c6f5de"
+    },
+    {
+      "key": "cavera-country_4e5bc3d68bda58",
+      "alt": "Mascote junto à área infantil",
+      "source": "https://www.caveracountry.com.br/images//1234-5799730042-9756043534.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "4e5bc3d68bda5872c7690cba0b3fdeaa50f353d78737e30d05b26a545f61d357"
+    },
+    {
+      "key": "cavera-country_c6cee1e9e0c26c",
+      "alt": "Torre de escorregadores",
+      "source": "https://www.caveracountry.com.br/images//4-2--5331687466-8075410402.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "c6cee1e9e0c26c5f5ee7870ae862a962198416539fc638d1d475d92ff1a0ab9a"
+    },
+    {
+      "key": "cavera-country_97a2e368220440",
+      "alt": "Quarto com vista para o jardim",
+      "source": "https://www.caveracountry.com.br/images//img-0537-5436137900.JPG",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "97a2e368220440bf75d78c599cbfccbd03e33cff5060643163536eddd8b59ff5"
+    },
+    {
+      "key": "cavera-country_f01a6b3ea488ff",
+      "alt": "Passarela sombreada entre as palmeiras",
+      "source": "https://www.caveracountry.com.br/images//fotos-atualizadas-caver-4--6690287725.png",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "f01a6b3ea488ffb7ffc3a5e5f0993e6e4100405e7d0804d753345047154dc1cd"
+    },
+    {
+      "key": "cavera-country_fa79c10c5da2c8",
+      "alt": "Caminho externo junto à piscina",
+      "source": "https://www.caveracountry.com.br/images//fotos-atualizadas-caver-3--939186345.png",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "fa79c10c5da2c814248493c280cb539bd32af36e71f8f8f38dceeda94e596b32"
+    },
+    {
+      "key": "cavera-country_3f906b75be0364",
+      "alt": "Brinquedos temáticos entre as árvores",
+      "source": "https://www.caveracountry.com.br/images//img-0123-7362162987-461874878.jpg",
+      "credit": "Caverá Country Park",
+      "rights": "review",
+      "hash": "3f906b75be0364a81022f5c8bcf42528cd4dc009f6d0ad19b7900661a72b78b6"
     }
-  ],
-  "videoAuthor": "Lucas Lemos"
+  ]
 }

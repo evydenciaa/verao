@@ -1,10 +1,10 @@
 {
   "id": "bravura-park",
-  "category": "tematicos",
+  "brand": "bravura-park",
   "name": "Bravura Park",
   "city": "Tijucas",
   "address": "BR-101, km 171 · acesso pela marginal",
-  "brand": "bravura-park",
+  "category": "tematicos",
   "site": "https://bravurapark.com.br/",
   "links": [
     {
@@ -13,10 +13,11 @@
     }
   ],
   "instagram": "bravurapark",
-  "whatsapp": "554830363777",
   "facebook": "bravurapark",
+  "whatsapp": "554830363777",
   "video": "xVlklcAGQrs",
   "caption": "Conheça o Bravura Park",
+  "videoAuthor": "Novos Horizontes por Peterson e Amanda",
   "story": "O tamanho dos veículos chama atenção logo de perto. Em Tijucas, o acervo militar divide o passeio com atividades de aventura como tirolesa e arvorismo.",
   "title": "Aventura sobre rodas",
   "tip": "Antes de escolher o passaporte, faça uma lista das atividades que cada pessoa quer experimentar. A visita ao museu pode ser o ponto de encontro entre uma aventura e outra.",
@@ -27,10 +28,30 @@
     "Crianças"
   ],
   "attractions": [
-    "Museu militar",
-    "Comboio",
-    "Tirolesa",
-    "Arvorismo"
+    "Museu e acervo de viaturas",
+    "Campo de Blindados",
+    "Patrulha Aerobarco",
+    "Tirolesa Paraquedista",
+    "Arvorismo Tático",
+    "Escalada e Mundo do Dudinha"
+  ],
+  "details": [
+    {
+      "title": "No museu com as crianças",
+      "body": "O acervo reúne 192 viaturas, além de outros objetos históricos. Escolham duas de tamanhos diferentes e procurem pistas sobre o terreno em que circulavam."
+    },
+    {
+      "title": "Quem pode andar no blindado?",
+      "body": "O parque indica altura mínima de 1,20 m nos bancos externos e 1,45 m nos internos, com limite de 120 kg. Menores de 12 anos precisam de acompanhante. Confirme no embarque."
+    },
+    {
+      "title": "Entre as torres",
+      "body": "A tirolesa exige ao menos 1,20 m e o arvorismo, 1,40 m. Ambos indicam limite de 110 kg. Consulte os monitores antes de escolher o passaporte."
+    },
+    {
+      "title": "Patrulha na água",
+      "body": "O aerobarco exige colete e altura mínima de 1,20 m. Menores de 12 anos vão acompanhados. Consulte a distribuição nos bancos e os limites de peso com a equipe."
+    }
   ],
   "service": {
     "hours": "Em dias de abertura, 10h às 18h durante a semana e até 19h no fim de semana. Atenção às exceções no calendário de férias, inclusive 31/12 e 01/01.",
@@ -39,9 +60,12 @@
   },
   "sources": [
     "https://bravurapark.com.br/",
-    "https://bravurapark.com.br/ingressos"
+    "https://bravurapark.com.br/ingressos",
+    "https://bravurapark.com.br/atracoes",
+    "https://bravurapark.com.br/o-parque",
+    "https://www.instagram.com/bravurapark/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -61,6 +85,30 @@
       "credit": "Bravura Park",
       "rights": "review",
       "hash": "294b6fc4657fc4da9f46fd816ee5c0528bd205157894d2b3034f1aeeecd115c9"
+    },
+    {
+      "key": "bravura-park_6a6f42b24a7c68",
+      "alt": "Passeio em veículo aberto",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/blindados-5.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "6a6f42b24a7c68ffabcf1780bd064a0674c968a9be1065a62e62be29f7906ba2"
+    },
+    {
+      "key": "bravura-park_7d541a0f7815bc",
+      "alt": "Salão do museu com veículos antigos",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/acervo-9.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "7d541a0f7815bc8fed2cf56156982cc34eb60bdbd005023c60c5106aa414f893"
+    },
+    {
+      "key": "bravura-park_efd9be0cb59851",
+      "alt": "Circuito de obstáculos suspensos",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/arvorismo-4-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "efd9be0cb59851bbd8061d1a844b053e1b6f803033499343de55f5438bc8e8ca"
     },
     {
       "key": "7_4",
@@ -85,7 +133,62 @@
       "credit": "Bravura Park",
       "rights": "review",
       "hash": "49292f10dc3854014f445350d35a823e1034d982074d1489e99478e3f54e37bb"
+    },
+    {
+      "key": "bravura-park_018cb2139d673e",
+      "alt": "Blindado na área externa",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/blindados-2.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "018cb2139d673edb1d7d67f8d6dbece7093bb8c654fb93ee2794811c3e3e4c47"
+    },
+    {
+      "key": "bravura-park_b56b2ae7bf3bf1",
+      "alt": "Visitantes observando fotografias",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/acervo-10.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "b56b2ae7bf3bf14bbd10139770f4004bf899652fee8b017f0d904f82eabedc17"
+    },
+    {
+      "key": "bravura-park_0674cd9e737a7d",
+      "alt": "Objetos expostos no museu",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/acervo-11.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "0674cd9e737a7da545d3699506fb3cdd44e8b4077c7fefee8fefa616f3e4a2c3"
+    },
+    {
+      "key": "bravura-park_403338a9e6875e",
+      "alt": "Paredão de escalada",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/escalada-1-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "403338a9e6875efa1d535426a817c34fe45dd39c9383e731564593b89e2ea430"
+    },
+    {
+      "key": "bravura-park_ae0acc8edd8429",
+      "alt": "Pista de kart",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/dudinha-blindado-2-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "ae0acc8edd84295c7bf93fd92b175dcbfe64c52fefe8f6695437d897c110523d"
+    },
+    {
+      "key": "bravura-park_fddfaf1ec26f80",
+      "alt": "Passeio de barco com hélice",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/aerobarco-4-640.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "fddfaf1ec26f8074ddc8d223d25c423cdce7edac003ceec7e9b8f9011cab6904"
+    },
+    {
+      "key": "bravura-park_4bfc276fb186d3",
+      "alt": "Galeria histórica",
+      "source": "https://bravurapark.com.br/assets/img/atracoes/acervo-2.webp",
+      "credit": "Bravura Park",
+      "rights": "review",
+      "hash": "4bfc276fb186d377d68f30c1698147fd328198e031b00c50a3dc9d2e40585fea"
     }
-  ],
-  "videoAuthor": "Novos Horizontes por Peterson e Amanda"
+  ]
 }

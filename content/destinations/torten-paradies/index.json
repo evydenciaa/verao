@@ -15,8 +15,9 @@
   "instagram": "tortenparadies",
   "facebook": "TortenParadiesOficial",
   "whatsapp": "",
-  "video": "",
-  "caption": "",
+  "video": "gQX8cmsd46Y",
+  "caption": "Doces da confeitaria na 15ª Osterfest",
+  "videoAuthor": "TVJP Jornal de Pomerode",
   "story": "Depois dos bichos do Zoo ou dos dinossauros da Vila Encantada, procure as cucas da Torten Paradies no Centro. Há também biscoitos pintados à mão e sorvetes artesanais.",
   "title": "Uma fatia de Pomerode",
   "tip": "Dividam uma fatia de cuca e uma de Apfelstrudel, o folhado de maçã. Se o calor pedir sorvete, procure o sabor de strudel no balcão.",
@@ -40,6 +41,14 @@
     {
       "title": "Quando a pausa vira almoço",
       "body": "O buffet muda ao longo da semana e pode incluir massas caseiras, pratos típicos e saladas. Para experimentar o café colonial, consulte o serviço da data."
+    },
+    {
+      "title": "Qual cuca escolher?",
+      "body": "Entre as opções da confeitaria estão as de farofa, banana e nozes. Quem prefere um sabor salgado pode perguntar pela de linguiça. Consulte o que saiu da cozinha no dia."
+    },
+    {
+      "title": "Uma receita de Pomerode",
+      "body": "O vídeo mostra a participação da Torten na Osterfest. Se alguma sobremesa chamar a atenção das crianças, confira se ela faz parte do balcão da loja ou de uma edição da festa."
     }
   ],
   "service": {
@@ -73,6 +82,22 @@
       "credit": "Torten Paradies",
       "rights": "review",
       "hash": "8edc0ee23cb704749627ad04bc5533c5a647de0abd9c4c3e14b5a5aa2c7219e2"
+    },
+    {
+      "key": "torten-paradies_c3fa69295b560e",
+      "alt": "Torta de chocolate e frutas",
+      "source": "https://torten.com.br/img/cardapio/confeitaria/2.jpg?v=1",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "c3fa69295b560e3857d3901932782fc65651651b3d60174175ebf086aa73c5a1"
+    },
+    {
+      "key": "torten-paradies_79939159ecc71f",
+      "alt": "Sorvete de frutas vermelhas",
+      "source": "https://torten.com.br/img/cardapio/sorvetes/4.jpg",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "79939159ecc71f4d1bcae2257113007e1d59225a980a6d975ff6f8b28cd44d13"
     },
     {
       "key": "torten-paradies_0f8620c207d8ba",
@@ -137,6 +162,22 @@
       "credit": "Torten Paradies",
       "rights": "review",
       "hash": "a4eb57654814da9e1000742449e953a6d4c106d48c870916da7a3a2a82011c9c"
+    },
+    {
+      "key": "torten-paradies_27cb20ad494539",
+      "alt": "Prato do almoço com salada e acompanhamentos",
+      "source": "https://torten.com.br/img/cardapio/almoco/4.jpg",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "27cb20ad494539f2dc4e2678f87f7451124f0a3116792f68f709e9d5bd6befb8"
+    },
+    {
+      "key": "torten-paradies_c57228e023d29b",
+      "alt": "Torta com cobertura de chocolate",
+      "source": "https://torten.com.br/img/cardapio/confeitaria/7.jpg?v=1",
+      "credit": "Torten Paradies",
+      "rights": "review",
+      "hash": "c57228e023d29be7705584e7e5eab22112d719ca00ea89b889a4793c8b1652e2"
     }
   ]
 }

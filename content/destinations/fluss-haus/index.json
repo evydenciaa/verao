@@ -19,8 +19,9 @@
   "instagram": "flusshaus",
   "facebook": "",
   "whatsapp": "5548999820647",
-  "video": "",
-  "caption": "",
+  "video": "5RiAHHJmZyM",
+  "caption": "Uma visita a Vargem do Cedro",
+  "videoAuthor": "Cotidiano SC",
   "story": "Na estrada de Vargem do Cedro, a visita reúne bolachas decoradas, jardins e café colonial. No espaço de brincar, as crianças encontram arvorismo e um domo de escalada.",
   "title": "Uma parada para o café colonial",
   "tip": "Reserve a refeição com antecedência. Entre a loja e o lago, proponha um desafio às crianças. Quem encontra primeiro o navio Maria Therezia?",
@@ -50,6 +51,10 @@
     {
       "title": "Para gastar energia",
       "body": "Na vila de casas nas árvores há atividades de arvorismo. O Espaço de Brincar reúne escorregador, domo de escalada e redário. Confirme as regras de cada brinquedo com a equipe."
+    },
+    {
+      "title": "Dois programas no mesmo lugar",
+      "body": "Antes de pegar a estrada, confira se a reserva inclui só o café colonial ou também o parque. Se forem fazer os dois, deixem uma folga para caminhar pelo bosque entre as paradas."
     }
   ],
   "service": {
@@ -60,7 +65,10 @@
   "sources": [
     "https://flusshaus.com.br/land/",
     "https://flusshaus.com.br/land/parque/",
-    "https://flusshaus.com.br/land/contato/"
+    "https://flusshaus.com.br/land/contato/",
+    "https://flusshaus.com.br/land/faq/",
+    "https://www.instagram.com/flusshaus/",
+    "https://www.flusshaus.com.br/"
   ],
   "checked": "2027-01-01",
   "badges": [

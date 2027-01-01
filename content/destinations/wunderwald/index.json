@@ -15,8 +15,9 @@
   "instagram": "restaurantewunderwald",
   "facebook": "155535447846990",
   "whatsapp": "5547991965221",
-  "video": "",
-  "caption": "",
+  "video": "9W8oWzWk5VQ",
+  "caption": "Uma visita ao Wunderwald em 2023",
+  "videoAuthor": "Viajando com a Cintia",
   "story": "Em Pomerode, o salão de madeira e os trajes típicos dão pistas da cozinha. O Eisbein, joelho de porco com pururuca, divide o cardápio com receitas italianas e frutos do mar.",
   "title": "Uma mesa alemã",
   "tip": "Mostre o cardápio antes de pedir. Pergunte quantas pessoas cada prato serve e escolha uma receita conhecida pelos pequenos junto com uma especialidade alemã.",
@@ -39,6 +40,16 @@
     {
       "title": "Com música ou mais sossego",
       "body": "A casa anuncia música alemã ao vivo em fins de semana e feriados. Confirme a apresentação. Se o som incomodar os pequenos, pergunte sobre uma mesa mais distante."
+    },
+    {
+      "title": "Se alguém preferir outro sabor",
+      "body": "Além de receitas alemãs, a casa oferece cozinha italiana e frutos do mar. Verifique as porções com a equipe antes de pedir pratos diferentes para compartilhar."
+    },
+    {
+      "title": "Um detalhe para procurar",
+      "body": "Que tal observar os trajes típicos dos garçons e a decoração colonial? Peça às crianças que escolham um objeto do salão e imaginem como era usado.",
+      "author": "Vista Móvel",
+      "video": "yiRPJrf-KSY"
     }
   ],
   "service": {

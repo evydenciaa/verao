@@ -35,6 +35,28 @@
     "ZipRider",
     "Estação Laranjeiras"
   ],
+  "details": [
+    {
+      "title": "Da Barra Sul à praia",
+      "body": "Na subida, escolham uma referência na orla. Desçam na Estação Mata Atlântica, procurem o mesmo ponto do mirante e continuem de bondinho até Laranjeiras.",
+      "author": "Parque Unipraias",
+      "video": "sMRMXkeILyE"
+    },
+    {
+      "title": "Uma pausa na Fantástica Floresta",
+      "body": "O trem suspenso muda a perspectiva do passeio entre as árvores. Consulte o acesso à atração e os requisitos para embarcar com os menores antes de sair da estação.",
+      "author": "Parque Unipraias",
+      "video": "XRLKzD3rMIo"
+    },
+    {
+      "title": "Quem controla o trenó?",
+      "body": "No Youhooo!, o visitante usa o freio ao longo de 710 metros. É possível descer em dupla, com ingresso individual. Confirme as condições para a criança e o acompanhante."
+    },
+    {
+      "title": "Na volta da praia",
+      "body": "O bilhete de ida e volta vale para o mesmo dia. Separe uma troca de roupa e confirme o último embarque antes de ir para a areia."
+    }
+  ],
   "service": {
     "hours": "Veja a programação no site e confirme o último embarque de volta na estação.",
     "pricing": "Bondinho a R$ 88 dos 11 aos 59 anos e R$ 44 de 6 a 10 anos. Até 5 anos, gratuito com documento. Consulte a tarifa sênior e os valores das atrações extras.",
@@ -48,9 +70,11 @@
     "https://www.unipraias.com.br/atracao/youhooo",
     "https://www.unipraias.com.br/atracao/mirantes-bc-e-incrivel-daqui",
     "https://www.unipraias.com.br/estacao/barra-sul",
-    "https://www.unipraias.com.br/atracao/bondinho"
+    "https://www.unipraias.com.br/atracao/bondinho",
+    "https://www.instagram.com/unipraias/",
+    "https://www.unipraias.com.br/historia"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -70,6 +94,30 @@
       "credit": "Parque Unipraias",
       "rights": "review",
       "hash": "c75f66754429ba898dd0bb0238cd1ca68ef3598a5c79bd176e11173a39b3f2cc"
+    },
+    {
+      "key": "unipraias_fe28bc79d6ec11",
+      "alt": "Trem na floresta",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_620aac4a4aaea0_42197080.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "fe28bc79d6ec1119823226de590a67001c6c432cda97ce7f014d70453cac0607"
+    },
+    {
+      "key": "unipraias_e04d5b13eb8049",
+      "alt": "Trenó em dupla entre as árvores",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_620aae1ceece60_70102738.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "e04d5b13eb804994d09ba1d9b13026de73fbc7649c815ca4d1a1edeec78e0910"
+    },
+    {
+      "key": "unipraias_faf085f31f2c61",
+      "alt": "Grupo no mirante com vista de Balneário Camboriú",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_6390d689510000_69519764.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "faf085f31f2c6126243181c4ceeeed5f0c689a8555a75650f9b4ecb783a76f0e"
     },
     {
       "key": "ext3_1_5",
@@ -102,6 +150,38 @@
       "credit": "Parque Unipraias",
       "rights": "review",
       "hash": "a68108c9ca3e7bf2825956dcfafc1b20edb7f456776385bb571da444d8102ebc"
+    },
+    {
+      "key": "unipraias_1626b9f06cb764",
+      "alt": "Passarela de observação junto à mata",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_5df0314d93acf0_82579032.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "1626b9f06cb764a4ec4bc8200b7507aa5c216f32d154ce4b48a0ea9599bf7ef8"
+    },
+    {
+      "key": "unipraias_fdb865564b0248",
+      "alt": "Mata Atlântica no alto do morro",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_5df031609b4857_69644268.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "fdb865564b0248dbea454697f89b2fd7e3415129115e97196f03ae685e5e8695"
+    },
+    {
+      "key": "unipraias_3f387cadb5d3fb",
+      "alt": "Pôr do sol visto do mirante",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_6390d6e6adcf95_21867579.jpeg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "3f387cadb5d3fb95c4f1f0e6abc3c829e4032c6c8d3cee795d72cf6d1d311af9"
+    },
+    {
+      "key": "unipraias_1701ae842c5808",
+      "alt": "Cabines passando sobre a mata",
+      "source": "https://www.unipraias.com.br/assets/img/uploaded/img_684dae40c74141_04712632.jpg",
+      "credit": "Parque Unipraias",
+      "rights": "review",
+      "hash": "1701ae842c58087ee82eb5710c1d000d452927a8b5ab7e27f15679385a39baab"
     }
   ]
 }

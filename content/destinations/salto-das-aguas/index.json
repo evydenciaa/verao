@@ -1,0 +1,228 @@
+{
+  "id": "salto-das-aguas",
+  "brand": "salto-das-aguas",
+  "name": "Parque Aquático Salto das Águas",
+  "city": "Alfredo Wagner",
+  "address": "Rodovia SC-350 · Saltinho",
+  "category": "parques-aquaticos",
+  "site": "https://saltodasaguas.com.br/",
+  "links": [
+    {
+      "label": "Ver ingressos",
+      "url": "https://saltodasaguas.com.br/loja/"
+    },
+    {
+      "label": "Atrações",
+      "url": "https://saltodasaguas.com.br/atracoes/"
+    },
+    {
+      "label": "Dúvidas frequentes",
+      "url": "https://saltodasaguas.com.br/duvidas-frequentes/"
+    }
+  ],
+  "instagram": "saltodasaguas",
+  "facebook": "Salto.Das.Aguas",
+  "whatsapp": "5548998052374",
+  "video": "LZeATg6Gihk",
+  "caption": "Um passeio no Salto das Águas",
+  "videoAuthor": "Restaurante Salto das Águas",
+  "story": "No Saltinho, a missão começa no convés do Navio Pirata. Depois de procurar o tesouro, a turma pode escolher entre o circuito de boias, os toboáguas e uma caminhada até a cascata.",
+  "title": "Um navio na serra",
+  "tip": "Comecem pelo navio e combinem onde se encontrar depois das descidas. Se os pequenos ficarem no Estreito do Náufrago, mantenha um adulto por perto.",
+  "note": "A conexão de celular pode falhar. Salve os ingressos e o caminho antes da viagem. Consulte as regras de alimentação e de trajes.",
+  "tags": [
+    "Crianças",
+    "Adrenalina",
+    "Natureza"
+  ],
+  "attractions": [
+    "Navio Pirata",
+    "Estreito do Náufrago",
+    "Crocoloko e Acqua Boat",
+    "Vertigem e Águia da Montanha",
+    "Bote Pirata",
+    "Tobovaso da Serpente",
+    "Trilha da Cascata"
+  ],
+  "quick": [
+    "Do convés do navio às curvas do Crocoloko.",
+    "Piscina de bebês no Estreito do Náufrago.",
+    "Salve o mapa e os ingressos no celular."
+  ],
+  "details": [
+    {
+      "title": "Onde começar com os pequenos",
+      "body": "No Estreito do Náufrago, procurem o polvo e os escorregadores. Há uma piscina para bebês. Com os maiores, subam ao convés do Navio Pirata e procurem a sala dos tesouros."
+    },
+    {
+      "title": "Boia ou caminhada?",
+      "body": "O Crocoloko tem 200 metros de percurso. Para mudar de cenário, leve calçado para a Trilha da Cascata. Antes de subir nos brinquedos, confira os limites de cada um."
+    },
+    {
+      "title": "O que pode entrar",
+      "body": "O parque restringe alimentos e bebidas de fora. Abre exceção para mamadeiras, papinhas e alimentação especial comprovada. Combine essa última com a equipe antes da viagem."
+    },
+    {
+      "title": "Uma pausa para comer",
+      "body": "No restaurante, procure a tilápia no buffet. Para um lanche, a Kabana’s serve pastéis e sorvetes. Consulte a disponibilidade de pergolados para juntar a turma."
+    },
+    {
+      "title": "Roupa de banho e pertences",
+      "body": "Evite acessórios, botões e zíperes nas peças de banho. Consulte a disponibilidade de guarda-volumes e leve uma alternativa de pagamento caso falte sinal."
+    },
+    {
+      "title": "Se decidirem dormir na região",
+      "body": "O parque não oferece pernoite. Veja as opções de pousadas indicadas no site e confira a distância pela estrada até a entrada."
+    }
+  ],
+  "service": {
+    "hours": "Temporada de novembro a março. Consulte as datas de abertura na loja antes de viajar.",
+    "pricing": "Até 3 anos, entrada gratuita. De 4 a 12, meia. A partir de 13, inteira. Leve documento e confira as condições da data.",
+    "until": "2027-01-08"
+  },
+  "sources": [
+    "https://saltodasaguas.com.br/",
+    "https://saltodasaguas.com.br/contato/",
+    "https://saltodasaguas.com.br/atracoes/",
+    "https://saltodasaguas.com.br/loja/",
+    "https://saltodasaguas.com.br/alimentacao/",
+    "https://saltodasaguas.com.br/home/o-parque/atracoes/",
+    "https://saltodasaguas.com.br/duvidas-frequentes/",
+    "https://saltodasaguas.com.br/hospedagem/",
+    "https://saltodasaguas.com.br/home/o-parque/"
+  ],
+  "checked": "2027-01-01",
+  "badges": [
+    "pesquisa"
+  ],
+  "photos": [
+    {
+      "key": "salto-das-aguas_bfd5842bed4e2e",
+      "alt": "Boia amarela em uma das descidas do parque",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-dsc06736-319a5.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "bfd5842bed4e2e7d056b6acbf445ea91802a3420ee434ee4f7a557f806a5356c"
+    },
+    {
+      "key": "salto-das-aguas_f9a168035aeb78",
+      "alt": "Serpente na chegada do toboágua",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-dji_0015-2294a.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "f9a168035aeb784793c5149baa14301294057f487bbf2991b1a2ebfd0d258a7f"
+    },
+    {
+      "key": "salto-das-aguas_86d3cda29cb16f",
+      "alt": "Buffet de comida caseira",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-alimentacao-8-bfe33.png",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "86d3cda29cb16f133d08d28a770a85b69a1f388b594cac8a1d564bad41bd84a3"
+    },
+    {
+      "key": "salto-das-aguas_dfa845beac6d9d",
+      "alt": "Pista que sai da boca do pirata",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-dsc_0153-fa081.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "dfa845beac6d9ddd0e0af144e775428528cd6f6cf2b0beb8ed1df1af5c28c1eb"
+    },
+    {
+      "key": "salto-das-aguas_b372c2e259745f",
+      "alt": "Vista de dentro do castelo de água",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-gopr0718-b9b06.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "b372c2e259745f85bc0f5e57427e8fda52ab767f16e8b2f47d5b5b1c45043ccb"
+    },
+    {
+      "key": "salto-das-aguas_5d0d4dc5209ba9",
+      "alt": "Visitante no escorregador azul",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-salto-das-guas-73-26d89.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "5d0d4dc5209ba92de9b962139fe3fb6dc18478f130bb38d5710b243d21998d19"
+    },
+    {
+      "key": "salto-das-aguas_c305ad74ba8c27",
+      "alt": "Canal azul entre as árvores",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-gopr0744-c7267.jpeg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "c305ad74ba8c271f3c4db09f5b81974d505a9f1efb8bca5e22e5cd3a0e4e37f7"
+    },
+    {
+      "key": "salto-das-aguas_6d96b11f67de7c",
+      "alt": "Curva do canal sob a vegetação",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-gopr0753-81a54.jpeg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "6d96b11f67de7c185bf1ace54ae12f2764b86558243728d2dc6ef05a50ffd4e5"
+    },
+    {
+      "key": "salto-das-aguas_ef4cd10db98056",
+      "alt": "Boca do crocodilo na pista",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-gopr0685-046ea.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "ef4cd10db9805624cccbbcad586ead668b1f3afc578b0a9e00b5f9662034b8be"
+    },
+    {
+      "key": "salto-das-aguas_aa31203eece43f",
+      "alt": "Chegada no escorregador",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-salto-das-guas-162-506d9.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "aa31203eece43f937e3d6514f09953b7329a4410dd6208e26e8224cb26906c8b"
+    },
+    {
+      "key": "salto-das-aguas_26a9f646e526a7",
+      "alt": "Figura na torre do Vertigem",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-vertigem-3-cdece.jpeg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "26a9f646e526a73e555f2c721b451e764ad456e57031d20f2d501706f02ac449"
+    },
+    {
+      "key": "salto-das-aguas_b51ae8e69b7921",
+      "alt": "Saída da pista com a águia",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-dji_0026-e1bcf.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "b51ae8e69b7921a395b4d5a709ee76df17e64b663fb8f87b86c726169fadb14e"
+    },
+    {
+      "key": "salto-das-aguas_411dfb40e78bdb",
+      "alt": "Boia coletiva na pista do pirata",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-dsc06728-2812f.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "411dfb40e78bdbf254e2e726b26c09c47cbd386f83092b65ef36c914444d1328"
+    },
+    {
+      "key": "salto-das-aguas_bd156fee031c2d",
+      "alt": "Piscina cercada pela serpente",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-atracoes-dji_0005-a14a6.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "bd156fee031c2dad1f70d693a77c40a69dd057b687983022a3b9563a53669e84"
+    },
+    {
+      "key": "salto-das-aguas_a4c7b6ece7273c",
+      "alt": "Balcão da lanchonete",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-alimentacao-kabanasss-1200x500-12dec.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "a4c7b6ece7273c2f0fd48217eb522fccc061770e2a9be84934ee8d1db8813145"
+    },
+    {
+      "key": "salto-das-aguas_6886903cf0117d",
+      "alt": "Porção de peixe e limão",
+      "source": "https://saltodasaguas.com.br/wp-content/uploads/2022/11/grande-alimentacao-isca_de_peixe-1156x600-8db52.jpg",
+      "credit": "Parque Aquático Salto das Águas",
+      "rights": "review",
+      "hash": "6886903cf0117d1d0990d6826179b48a3aa1747cb924cac08c8db3b607c317d2"
+    }
+  ]
+}

@@ -44,6 +44,43 @@
     "Piscina aquecida",
     "Rampa das Araras"
   ],
+  "quick": [
+    "Procurem as araras e o crocodilo.",
+    "Uma volta de boia no Rio Lento.",
+    "Confira as profundidades e leve documento."
+  ],
+  "details": [
+    {
+      "title": "Siga os bichos",
+      "body": "Comece com uma caça aos animais. Aponte a iguana, procure a passarela da baleia e descubra de onde saem os escorregadores das araras."
+    },
+    {
+      "title": "No Rio Lento",
+      "body": "O complexo tem piscina, toboágua e um navio pirata. A profundidade máxima informada é de 1 m. Use as boias como apoio e acompanhe as crianças de perto."
+    },
+    {
+      "title": "Quando chegam as ondas",
+      "body": "Na piscina de ondas a profundidade chega a 1,60 m. Observe o movimento antes de entrar. Para os menores, escolha uma área compatível com a altura."
+    },
+    {
+      "title": "Se o tempo mudar",
+      "body": "O parque também apresenta uma piscina aquecida. Pergunte quais áreas cobertas e brinquedos estarão disponíveis na data escolhida."
+    },
+    {
+      "title": "Altura e documentos",
+      "body": "O acesso de quem mede menos de 1 m depende da atração. Leve documento para comprovar a idade da criança e consulte o monitor sobre as regras de cada pista."
+    },
+    {
+      "title": "Lanches e pertences",
+      "body": "A página de informações proíbe a entrada com comida e bebida. Há lanchonetes, lojas e guarda-volumes. Confirme com o parque as necessidades alimentares especiais."
+    },
+    {
+      "title": "Visão geral do parque",
+      "body": "Veja como as piscinas e os escorregadores se distribuem pelos Ingleses. A gravação é de um visitante. Consulte o parque para conferir a operação atual.",
+      "author": "Status Viajante",
+      "video": "idrRm4lfo5k"
+    }
+  ],
   "service": {
     "hours": "O parque informa funcionamento das 10h às 18h. Consulte os dias de abertura no calendário de ingressos.",
     "pricing": "Na temporada 2026/27, a bilheteria informa inteira de R$ 150 e meia infantil ou estudantil de R$ 75, com comprovante. Confira as condições por data. Estacionamento de carro e guarda-volumes custam R$ 30 cada. O parque anuncia cortesia para menores de um ano e aniversariantes no dia. Consulte os comprovantes exigidos.",
@@ -56,9 +93,17 @@
     "https://www.aguashowpark.com.br/atra%C3%A7%C3%B5es",
     "https://www.aguashowpark.com.br/complexo-do-rio-lento",
     "https://www.aguashowpark.com.br/piscina-de-ondas",
-    "https://ingressos.aguashowpark.com.br/"
+    "https://ingressos.aguashowpark.com.br/",
+    "https://www.aguashowpark.com.br/tobo%C3%A1gua-da-b%C3%B3ia",
+    "https://www.aguashowpark.com.br/tobo%C3%A1gua-dos-macacos",
+    "https://www.aguashowpark.com.br/tobo%C3%A1gua-da-nave",
+    "https://www.aguashowpark.com.br/tobog%C3%A3-das-%C3%A1guias",
+    "https://www.aguashowpark.com.br/tobog%C3%A3-do-tigre",
+    "https://www.aguashowpark.com.br/tobog%C3%A3-da-%C3%A1guia",
+    "https://www.aguashowpark.com.br/misterio-nas-aguas-voce-conhece-a-lenda-da-piscina-de-ondas-do-agua-show",
+    "https://www.aguashowpark.com.br/piscina-aquecida"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -78,6 +123,30 @@
       "credit": "Água Show Park",
       "rights": "review",
       "hash": "bbadd08f5760cf429135d7a030be0552b3c3bc82cb8f70743b1423b27e34c4ba"
+    },
+    {
+      "key": "agua-show-park_06858ad75505e9",
+      "alt": "Boia vermelha entre as curvas azuis",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/imagem_2024-04-08_151410157-1920w.png",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "06858ad75505e9677f1eade08ad246e5b9a9510bfb37613ec5c8b7f0ce253686"
+    },
+    {
+      "key": "agua-show-park_2e9c9fb03b808c",
+      "alt": "Polvo gigante entre os brinquedos",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/IMG_2133-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "2e9c9fb03b808cd75a45ae146f81ff6a350c7c1fb7fbae9fe4869df7b7e12959"
+    },
+    {
+      "key": "agua-show-park_5cbf6d56a7cc3f",
+      "alt": "Descida pela boca do animal",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/Vista-do-Macaco_1200-%281%29-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "5cbf6d56a7cc3f7f7811e03e514b0fa25e91f66ad436ba03812ee0696d99a7c8"
     },
     {
       "key": "agua-show-park_60bf62855a1799",
@@ -113,35 +182,115 @@
     },
     {
       "key": "sc4_1_73",
-      "hash": "595d2079958644751741fa616302ec3c580330fc585c2f01c83899cda22220fe",
+      "alt": "Família em uma boia amarela na curva do toboágua azul",
       "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/IMG_5525-capa-1-e1511542778552-1920w.jpg",
       "credit": "Água Show Park",
       "rights": "review",
-      "alt": "Família em uma boia amarela na curva do toboágua azul"
+      "hash": "595d2079958644751741fa616302ec3c580330fc585c2f01c83899cda22220fe"
     },
     {
       "key": "sc4_1_71",
-      "hash": "1d5998e344013688b5b25347aec05d7d72a56f866d3131534867a41813ee5b80",
+      "alt": "Piscina com barco e escorregadores infantis",
       "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/DSC_5011_mago-1920w.jpg",
       "credit": "Água Show Park",
       "rights": "review",
-      "alt": "Piscina com barco e escorregadores infantis"
+      "hash": "1d5998e344013688b5b25347aec05d7d72a56f866d3131534867a41813ee5b80"
     },
     {
       "key": "sc4_1_36",
-      "hash": "cd70b32349d43bfc393de06c76caa9b80f435faf7a8af045a310bd19ff0821d4",
+      "alt": "Descida pelo toboágua em dupla",
       "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/JSOM3771-1920w.jpg",
       "credit": "Água Show Park",
       "rights": "review",
-      "alt": "Descida pelo toboágua em dupla"
+      "hash": "cd70b32349d43bfc393de06c76caa9b80f435faf7a8af045a310bd19ff0821d4"
     },
     {
       "key": "sc4_1_80",
-      "hash": "3bc77a26d4ef7d21f16db86dc2256d6a21275583f26227a7d5f5d101dbae78de",
+      "alt": "Brinquedos na água entre as árvores",
       "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/DSC_9106-1920w.jpg",
       "credit": "Água Show Park",
       "rights": "review",
-      "alt": "Brinquedos na água entre as árvores"
+      "hash": "3bc77a26d4ef7d21f16db86dc2256d6a21275583f26227a7d5f5d101dbae78de"
+    },
+    {
+      "key": "agua-show-park_557edb1d2ca58d",
+      "alt": "Família na água diante do polvo gigante",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/JSOM2599-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "557edb1d2ca58d90c3505b3dc3617276c78a19a909f51f73e96e3c1ce6960682"
+    },
+    {
+      "key": "agua-show-park_c9897a6a654323",
+      "alt": "Curvas vermelhas e amarelas",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/s3_DSC_0070-e1511526135962-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "c9897a6a6543231f55cacadabf8cefce4404b8a278fbdcf2bb9caaa327dbeefd"
+    },
+    {
+      "key": "agua-show-park_c95187582ffcb3",
+      "alt": "Descida em dupla com respingos",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/imagem_2024-04-08_150934302-1920w.png",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "c95187582ffcb380a0d87578f1c415732d03860d1114c582860422727c660bae"
+    },
+    {
+      "key": "agua-show-park_ffaf9d71da8729",
+      "alt": "Brinquedos na piscina coberta",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/imagem_2024-04-15_141130240-1920w.png",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "ffaf9d71da87297c41b95beaf1ee9e53fbc3c7134b670df66294852de2bceae9"
+    },
+    {
+      "key": "agua-show-park_1b489f16ff85f5",
+      "alt": "Piscina junto à vegetação",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/imagem_2024-04-15_111240793-1920w.png",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "1b489f16ff85f509a27a5db9b9827ea02892764f7a8826399eaf8320cb26dfbb"
+    },
+    {
+      "key": "agua-show-park_21694d0fb77a7b",
+      "alt": "Tigre cenográfico na entrada da atração",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/DSC_8944-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "21694d0fb77a7b58575d91233d419ee1dfc0a79e513ae28480490e6f281cacd0"
+    },
+    {
+      "key": "agua-show-park_9d72af72dab3f1",
+      "alt": "Escorregador com tema de flor",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/imagem_2024-04-08_171347317-1920w.png",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "9d72af72dab3f1e0ac64690c3a900d0dec20e2673f35888652d1e49d7d8b5034"
+    },
+    {
+      "key": "agua-show-park_091c5b1ad8cf15",
+      "alt": "Araras junto às pistas azuis",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/DSC_9074-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "091c5b1ad8cf153031b52034ab93791f6dd50e3855a95174ac847ad0760d1c96"
+    },
+    {
+      "key": "agua-show-park_b2a0df21d433bf",
+      "alt": "Pistas na mata",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/IMG_5643-e1511521044820-f2d5451a-1920w.jpg",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "b2a0df21d433bfd3e4929ed425f3fa9e8b85cda05d399c808ce852081fcdb1b0"
+    },
+    {
+      "key": "agua-show-park_630d142ae1a3c0",
+      "alt": "Torre com escorregadores infantis",
+      "source": "https://irp.cdn-website.com/48fae83b/dms3rep/multi/opt/imagem_2024-04-08_151718971-1920w.png",
+      "credit": "Água Show Park",
+      "rights": "review",
+      "hash": "630d142ae1a3c085346de3af0730b4c2511d7fc7dd3af8a7b513476145e804f5"
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "id": "wow-joinville",
-  "category": "coberto",
+  "brand": "wow",
   "name": "WoW Park · Garten Shopping",
   "city": "Joinville",
   "address": "Av. Rolf Wiest, 333 · Loja 146 · Bom Retiro",
-  "brand": "wow",
+  "category": "coberto",
   "site": "https://wowpark.com.br/unidade/joinville-sc-garten-shopping",
   "links": [
     {
@@ -13,10 +13,11 @@
     }
   ],
   "instagram": "wow.park",
-  "whatsapp": "558001455000",
   "facebook": "wowpark.oficial",
-  "video": "",
-  "caption": "",
+  "whatsapp": "558001455000",
+  "video": "D68onZdOtKo",
+  "caption": "Um passeio no Garten Shopping",
+  "videoAuthor": "Wow Park",
   "story": "Em Joinville, teste a pontaria entre uma sequência de saltos e outra. A unidade do Garten também reúne escalada e uma piscina de espumas.",
   "title": "Basquete com impulso",
   "tip": "Escolha a duração da sessão conforme o ritmo da turma. Consulte as regras de acompanhamento para crianças antes de selecionar os ingressos.",
@@ -32,6 +33,26 @@
     "Parede de escalada",
     "Basquete"
   ],
+  "details": [
+    {
+      "title": "No Garten Shopping",
+      "body": "Quem gosta de bola pode procurar o basquete entre as sessões de saltos. Para uma atividade diferente, pergunte pela parede de escalada."
+    },
+    {
+      "title": "Quando o adulto entra junto",
+      "body": "A rede recebe crianças a partir de 2 anos. Até os 4 anos e 11 meses, um adulto deve acompanhar a criança dentro da área de atividades.",
+      "author": "Wow Park",
+      "video": "8tp5FSKc0pw"
+    },
+    {
+      "title": "Quais meias levar?",
+      "body": "Todos que entram na área do parque precisam usar meias antiderrapantes. É possível levar as de casa se atenderem aos requisitos da equipe."
+    },
+    {
+      "title": "Antes de sair de casa",
+      "body": "A reserva online garante a sessão. Para comprar na unidade, consulte a disponibilidade e deixe tempo para a orientação antes dos saltos."
+    }
+  ],
   "service": {
     "hours": "Segunda a sexta, 13h às 22h. Sábado, 10h às 22h. Domingos e feriados, 11h às 20h.",
     "pricing": "Confirme o valor pela duração da sessão.",
@@ -41,7 +62,7 @@
     "https://wowpark.com.br/unidade/joinville-sc-garten-shopping",
     "https://www.wowpark.com.br/duvidas-frequentes"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -69,6 +90,62 @@
       "credit": "WoW Park · Garten Shopping",
       "rights": "review",
       "hash": "c13983ec4539a75842f22c7dd44bd102bacdfbe0d746be0748b024c6a835fc21"
+    },
+    {
+      "key": "wow-joinville_8e20ab884dbc76",
+      "alt": "Trampolins do Free Jump",
+      "source": "https://wowpark.com.br/admin/image/unidade_brinquedo/3/3-2thumb.jpg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "8e20ab884dbc76daafbd1b5ae432d2b5b8f48e819527f7173a8a2215a4c4ed01"
+    },
+    {
+      "key": "wow-joinville_e4e2cb842b1633",
+      "alt": "Desafio Ninja",
+      "source": "https://wowpark.com.br/admin/image/unidade_brinquedo/7/7-1thumb.jpg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "e4e2cb842b1633f82d98748064a8370c8c268fb734832ecb5af4b5787f170a35"
+    },
+    {
+      "key": "wow-joinville_eade42d3646e76",
+      "alt": "Piscina de espumas",
+      "source": "https://wowpark.com.br/admin/image/unidade_brinquedo/2/2-2thumb.jpg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "eade42d3646e7675202d4c6b86e0b8ed831c2903c447c0665123ca8bd801b6d7"
+    },
+    {
+      "key": "wow-joinville_5d4892560f0ef4",
+      "alt": "Cesta de basquete sobre o trampolim",
+      "source": "https://wowpark.com.br/admin/image/unidade_brinquedo/4/4-1thumb.jpg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "5d4892560f0ef42e001f0c8e34c8856deba3bd9cfce50a802026c965591b1f48"
+    },
+    {
+      "key": "wow-joinville_67c0b48f24e669",
+      "alt": "Batalha de equilíbrio",
+      "source": "https://wowpark.com.br/admin/image/unidade_brinquedo/6/6-1thumb.jpg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "67c0b48f24e669ce726df39fa946b658969709631c08e5489159b94861dc9539"
+    },
+    {
+      "key": "wow-joinville_356678e468eb4c",
+      "alt": "Parede de escalada",
+      "source": "https://wowpark.com.br/admin/image/unidade_brinquedo/1/1-5thumb.jpg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "356678e468eb4c9144a7aabeb961a0780502198c4bb6fec3a9c19548249aa13d"
+    },
+    {
+      "key": "wow-joinville_2817b3b442f431",
+      "alt": "Percurso de obstáculos",
+      "source": "https://wowpark.com.br/admin/image/unidade_brinquedo/8/8-1thumb.jpg",
+      "credit": "WoW Park · Garten Shopping",
+      "rights": "review",
+      "hash": "2817b3b442f431e06b82ea1379231dbc87fafc738ec376d49695a19542464223"
     }
   ]
 }

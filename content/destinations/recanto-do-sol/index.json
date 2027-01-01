@@ -39,6 +39,37 @@
     "Churrasqueiras para alugar",
     "Chalés"
   ],
+  "quick": [
+    "Escolham uma pista suave antes das curvas.",
+    "Uma pausa no chalé para quem vai dormir.",
+    "A tirolesa é uma atividade opcional."
+  ],
+  "details": [
+    {
+      "title": "Dia de parque ou estadia",
+      "body": "A pousada anuncia pacote com duas entradas por pessoa em dias de parque, cesta de café, almoço e tirolesa. Confira as condições do chalé escolhido."
+    },
+    {
+      "title": "A primeira descida",
+      "body": "Há toboáguas sinuosos e pistas mais suaves. Antes da fila, procure o fim da pista e combine quem vai esperar a criança na saída, conforme a orientação da equipe."
+    },
+    {
+      "title": "Como funciona a tirolesa",
+      "body": "A travessia é opcional para quem compra o ingresso comum. Verifique no local os limites de participação e as condições de operação."
+    },
+    {
+      "title": "Chalé para a família",
+      "body": "Entre as opções divulgadas há chalé com dois quartos, cozinha equipada e banheira. Confira a distribuição das camas e o que levar para cozinhar."
+    },
+    {
+      "title": "Chegada e ingresso",
+      "body": "O endereço é no Rio Farias, em Antônio Carlos. A loja pede compra com antecedência. Confira o calendário antes de sair e leve os comprovantes das meias-entradas."
+    },
+    {
+      "title": "Almoço perto das piscinas",
+      "body": "O parque oferece churrasqueiras para locação. Pergunte sobre mesas, grelha, utensílios e alimentos permitidos ao reservar."
+    }
+  ],
   "service": {
     "hours": "No verão, de terça a domingo. O Instagram informa 8h30 às 18h e a loja indica 8h às 18h no fim de semana. Confirme a abertura pelo WhatsApp.",
     "pricing": "Inteira de R$ 100 e meia de R$ 50 com comprovante. Até 4 anos, entrada gratuita. A loja exige ao menos 24 horas de antecedência. Tirolesa à parte, anunciada a R$ 25.",
@@ -52,7 +83,7 @@
     "https://parquerecantodosol.com.br/contato/",
     "https://reservas.parquerecantodosol.com.br/entrada-parque-aquatico-recanto-do-sol"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -72,6 +103,30 @@
       "credit": "Parque Aquático Recanto do Sol",
       "rights": "review",
       "hash": "d476df542cb94dff75f11411f44810b8f9100ccce7fac1a116ddefc80c595cb4"
+    },
+    {
+      "key": "recanto-do-sol_87b455166dcfca",
+      "alt": "Chafariz e piscina em frente aos morros",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2024/06/parquerecantodosol-2.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "87b455166dcfcab0c4b0c9e3365eff4c5ab8d0cb3648887a22995cc19f1a0cb8"
+    },
+    {
+      "key": "recanto-do-sol_e0027f706ea276",
+      "alt": "Rampa azul vista do alto",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2024/06/parquerecantodosol-4.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "e0027f706ea2766aa338a45e281904006b6e5200ea5cddfc0279b2fe429e4477"
+    },
+    {
+      "key": "recanto-do-sol_8abfff9b0fd891",
+      "alt": "Área de areia junto às árvores",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/parquerecantodosol-15.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "8abfff9b0fd8910b46f8a7d8c8cfbf0cfef7ace57ee9075c92c7cf19eaa0884a"
     },
     {
       "key": "recanto-do-sol_9feef26f07bf11",
@@ -104,6 +159,46 @@
       "credit": "Parque Aquático Recanto do Sol",
       "rights": "review",
       "hash": "40d414d358caabf30a7aabb19e6ab66557c88cf9cba3b4d6ca6177ce0efe14e1"
+    },
+    {
+      "key": "recanto-do-sol_c2d0ba8b488c9e",
+      "alt": "Escorregador ao lado das palmeiras",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2024/06/parquerecantodosol-7.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "c2d0ba8b488c9ed6c251bf535ec4c1948073a4481e4168354dafd7030b624ee2"
+    },
+    {
+      "key": "recanto-do-sol_aacdd3794e96f6",
+      "alt": "Caminho sombreado para os chalés",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/parquerecantodosol-18.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "aacdd3794e96f682a40054d6dca758d245e64f6f8e47002ddc75bca314c877b8"
+    },
+    {
+      "key": "recanto-do-sol_c5086306ce7327",
+      "alt": "Cozinha de uma acomodação",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/parquerecantodosol-20.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "c5086306ce7327d3ff1bb131b1dc7b74e6a6a9d11aa8fc429d3a62aa0f7ac273"
+    },
+    {
+      "key": "recanto-do-sol_4dfad9a133301d",
+      "alt": "Banheiro com boxe",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/parquerecantodosol-22.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "4dfad9a133301da0e7a4b657b46077225c38bfda15b9371827aea5ce9ddee96d"
+    },
+    {
+      "key": "recanto-do-sol_49214ba294eaa5",
+      "alt": "Varanda com vista para o gramado",
+      "source": "https://parquerecantodosol.com.br/wp-content/uploads/2025/11/Design-sem-nome-2-1.webp",
+      "credit": "Parque Aquático Recanto do Sol",
+      "rights": "review",
+      "hash": "49214ba294eaa54357c3ea6ac744271f90197f2837f25c50abb95df966180f38"
     }
   ]
 }

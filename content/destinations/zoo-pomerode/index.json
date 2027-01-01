@@ -15,8 +15,9 @@
   "instagram": "",
   "facebook": "ZoologicoPomerode",
   "whatsapp": "5547997501211",
-  "video": "",
-  "caption": "",
+  "video": "_6BKhOJloe4",
+  "caption": "Um passeio pelo Zoo Pomerode",
+  "videoAuthor": "Beatriz Fontana",
   "story": "O passeio pelo bioparque, no centro de Pomerode, aproxima as crianças dos projetos de conservação. Vale observar o que cada animal faz antes de procurar a placa com seu nome.",
   "title": "Um olhar de naturalista",
   "tip": "Escolham no mapa os recintos que mais chamam a atenção. Durante o percurso, comparem bicos, patas e pelagens. Que pistas dão sobre a alimentação de cada espécie?",
@@ -32,6 +33,27 @@
     "Projetos de conservação",
     "Cinema 7D"
   ],
+  "details": [
+    {
+      "title": "Quem foi Hermann Weege?",
+      "body": "O fundador do zoológico em 1932 também dá nome à rua da entrada. Aproveite a chegada para mostrar às crianças imagens dessa história e comparar com o bioparque de hoje.",
+      "author": "Zoo Pomerode",
+      "video": "2pGqAOsd_XQ"
+    },
+    {
+      "title": "A visita além dos recintos",
+      "body": "O Zoo participa de programas de conservação em parceria com outras instituições. Procurem uma espécie ameaçada e perguntem como os projetos ajudam a protegê-la."
+    },
+    {
+      "title": "Um jogo de observação",
+      "body": "Cada criança escolhe um animal para observar em silêncio. Depois conta como ele se desloca e descansa, sem dizer o nome. O restante da turma tenta adivinhar.",
+      "clip": "https://www.zoopomerode.com.br/video.mp4"
+    },
+    {
+      "title": "Para combinar com a Vila",
+      "body": "O segundo estacionamento fica na Rua dos Imigrantes, 250. Marque o ponto de retorno no celular antes de seguir a pé e reserve tempo para o lanche entre os dois passeios."
+    }
+  ],
   "service": {
     "hours": "Todos os dias, das 8h às 18h. Confirme a última entrada em feriados.",
     "pricing": "Consulte a loja do Zoo para ingressos e condições de meia-entrada. Verifique o acesso ao cinema separadamente.",
@@ -42,9 +64,11 @@
     "https://www.zoopomerode.com.br/o-zoo.php",
     "https://www.zoopomerode.com.br/projetos.php",
     "https://visitepomerode.com.br/pomerode/zoo-pomerode/",
-    "https://www.zoopomerode.com.br/educacao.php"
+    "https://www.zoopomerode.com.br/educacao.php",
+    "https://www.zoopomerode.com.br/bem-estar.php",
+    "https://www.zoopomerode.com.br/animais.php"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -64,6 +88,14 @@
       "credit": "Visite Pomerode",
       "rights": "review",
       "hash": "8f05573328cdb9440bd8eeb1fee2a41fe9ecbf7b9798831c00fba249f58cf5bb"
+    },
+    {
+      "key": "zoo-pomerode_886a317f3c9236",
+      "alt": "Grupo de visitantes no jardim",
+      "source": "https://www.zoopomerode.com.br/fotos/thumb/Imagens%20para%20not%C3%ADcias.jpg",
+      "credit": "Zoo Pomerode",
+      "rights": "review",
+      "hash": "886a317f3c9236fd7e45577588cb72d47175db179929c2251334a273db8c86f2"
     },
     {
       "key": "zoo3_0_15",
@@ -96,6 +128,14 @@
       "credit": "Visite Pomerode",
       "rights": "review",
       "hash": "536d86f4faa6a18e19a15920a794d483b00e9443161fb3bc6a5ba261435e8aa3"
+    },
+    {
+      "key": "zoo-pomerode_ac06f86aced517",
+      "alt": "Mascotes na área externa do Zoo",
+      "source": "https://www.zoopomerode.com.br/img/img_video.jpg",
+      "credit": "Zoo Pomerode",
+      "rights": "review",
+      "hash": "ac06f86aced517de8ae75424bda4e8321e2601141dc5e53d389bdc424b52cdbc"
     }
   ]
 }

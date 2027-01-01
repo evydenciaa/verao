@@ -1,10 +1,10 @@
 {
   "id": "cascaneia",
-  "category": "parques-aquaticos",
+  "brand": "cascaneia",
   "name": "Parque Aquático Cascanéia",
   "city": "Gaspar",
   "address": "Rua José Patrocínio Santos, 2355",
-  "brand": "cascaneia",
+  "category": "parques-aquaticos",
   "site": "https://www.cascaneia.com.br/",
   "links": [
     {
@@ -17,12 +17,13 @@
     }
   ],
   "instagram": "cascaneia",
-  "whatsapp": "554733081600",
   "facebook": "parqueaquaticocascaneia",
-  "video": "zUIMJpwyEOQ",
-  "caption": "Os toboáguas da Cascanéia",
+  "whatsapp": "554733081600",
+  "video": "qI7Fr9WSBPE",
+  "caption": "Um passeio pelo Cascanéia",
+  "videoAuthor": "Parque Aquático Cascanéia",
   "story": "Na Cascanéia, os nomes já dão assunto para o caminho. Entre Tornado, Desatino e Abismo, qual vai ser o primeiro? O lado mais tranquilo do parque passa pelo Jardim das Águas.",
-  "title": "Para quem coleciona descidas",
+  "title": "Das curvas à cachoeira",
   "tip": "Façam dois trajetos com os adultos, um pela Ilha Pirata e outro pelos toboáguas. Marquem o reencontro na piscina principal.",
   "note": "O estacionamento é gratuito. São permitidos água, um pouco de fruta, mamadeiras e papinhas. Confira a altura mínima por atração.",
   "tags": [
@@ -31,12 +32,63 @@
     "Hospedagem"
   ],
   "attractions": [
-    "Tornado",
-    "Desatino",
-    "Abismo",
-    "Ilha Pirata",
-    "Acqua Kids",
-    "Jardim das Águas"
+    "Acqua Kids e baldão",
+    "Jardim das Águas",
+    "Ilha Pirata e Zuum",
+    "Tornado e Karacol",
+    "Desatino, Abismo e Kamikaze",
+    "Rampão e Toboloko",
+    "Balanço Yoop",
+    "Trilha da cachoeira e jogos"
+  ],
+  "quick": [
+    "Tornado e Karacol para quem gosta de curvas.",
+    "Piscina rasa e sombra no Jardim das Águas.",
+    "Confira o traje e os limites de cada pista."
+  ],
+  "details": [
+    {
+      "title": "Com os pequenos",
+      "body": "No Jardim das Águas há uma piscina de 40 cm e sombra para descansar. No Acqua Kids, avise a criançada antes de chegar perto do baldão. Ele vira de uma vez!",
+      "clip": "https://www.cascaneia.com.br/videos/balde.mp4"
+    },
+    {
+      "title": "Qual descida escolher?",
+      "body": "O Tornado faz curvas por 89 metros. Já o Karacol percorre 150 metros. Antes de subir, confira as regras de altura e a posição de descida com o monitor.",
+      "clip": "https://www.cascaneia.com.br/videos/tornado.mp4"
+    },
+    {
+      "title": "Para quem gosta de altura",
+      "body": "O Abismo tem uma queda de 14 metros. Para quem prefere observar, combinem um ponto de reencontro junto à piscina principal aquecida.",
+      "clip": "https://www.cascaneia.com.br/videos/abismo.mp4"
+    },
+    {
+      "title": "Em grupo no Toboloko",
+      "body": "São 250 metros de percurso, com passagem subterrânea. Pergunte ao monitor quantas pessoas podem sair juntas e como organizar a turma.",
+      "clip": "https://www.cascaneia.com.br/videos/toboloko.mp4"
+    },
+    {
+      "title": "Lanche e água",
+      "body": "O parque abre exceção para água, pequenas porções de frutas, mamadeiras e papinhas. Para as outras refeições, há restaurante e lanchonetes."
+    },
+    {
+      "title": "Trilha e pausa em terra firme",
+      "body": "Guarde um calçado para a trilha da cachoeira. Se a turma já cansou da água, procure a sala de jogos ou o campo de futebol."
+    },
+    {
+      "title": "Se o tempo fechar",
+      "body": "O parque informa que pode abrir mesmo com chuva. Raios ou ventos fortes podem suspender atividades. Consulte a operação antes de pegar a estrada."
+    },
+    {
+      "title": "Na mochila",
+      "body": "Escolha roupa de banho sem peças rígidas. Deixe objetos de valor em casa e confira com a equipe as regras do guarda-volumes. O estacionamento fica junto à entrada."
+    },
+    {
+      "title": "Uma prévia das descidas",
+      "body": "Veja o percurso dos toboáguas antes de escolher. Confira a sinalização e as orientações atuais da equipe antes de entrar nas pistas.",
+      "author": "Gezen Adam",
+      "video": "zUIMJpwyEOQ"
+    }
   ],
   "service": {
     "hours": "Em dias de abertura, das 9h às 18h. Toboáguas das 10h às 17h. Consulte as exceções.",
@@ -51,9 +103,12 @@
     "https://www.cascaneia.com.br/atracoes",
     "https://www.instagram.com/cascaneia/",
     "https://www.cascaneia.com.br/contato",
-    "https://cascaneia.com.br/reembolso"
+    "https://cascaneia.com.br/reembolso",
+    "https://www.cascaneia.com.br/post/excursao-em-parque-aquatico-tudo-o-que-voce-precisa-saber",
+    "https://www.cascaneia.com.br/perguntas",
+    "https://www.cascaneia.com.br/mapa-do-parque"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -73,6 +128,30 @@
       "credit": "Parque Aquático Cascanéia",
       "rights": "review",
       "hash": "21db6cbf9a8042837cea47ce280eec141699c661db30394ff709bccad36f2bbd"
+    },
+    {
+      "key": "cascaneia_671df5635805ef",
+      "alt": "Escorregadores do Acqua Kids",
+      "source": "https://www.cascaneia.com.br/img/acqua-kids-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "671df5635805ef905736511cdf08131a39fe78be6cb04f57467275c75e4922da"
+    },
+    {
+      "key": "cascaneia_27dc2563453490",
+      "alt": "Queda de água no Jardim das Águas",
+      "source": "https://www.cascaneia.com.br/img/jardim-das-aguas-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "27dc256345349013adc4736bae79360a9a0f9e21661f6d1f0b14c7ea4150127e"
+    },
+    {
+      "key": "cascaneia_2612503989df34",
+      "alt": "Banho na cachoeira ao fim da trilha",
+      "source": "https://www.cascaneia.com.br/img/cachoeira-trilha-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "2612503989df34b4facb30c40d0624964ea7a77a5612f3efc63a91fd7add2696"
     },
     {
       "key": "3_x148",
@@ -97,7 +176,78 @@
       "credit": "Parque Aquático Cascanéia",
       "rights": "review",
       "hash": "7ce071c454e886e60b9fb09fd246fdec6f381de5a21005a97afe942c70a3f2ec"
+    },
+    {
+      "key": "cascaneia_8669ac87ffee95",
+      "alt": "Banho coletivo na piscina",
+      "source": "https://www.cascaneia.com.br/uploads/imagens/800x600_60_3684280423175036.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "8669ac87ffee95f2721779843bd75c3144c05a7289b1721eda9e9f6d777ef5d2"
+    },
+    {
+      "key": "cascaneia_8319e32367bfa2",
+      "alt": "Balanço Yoop em movimento",
+      "source": "https://www.cascaneia.com.br/img/yoop-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "8319e32367bfa2d32dca92211eee1185421511cc89436cb3cc32d7c381b0287e"
+    },
+    {
+      "key": "cascaneia_5341c63531a6d2",
+      "alt": "Descida entre as árvores",
+      "source": "https://www.cascaneia.com.br/img/desatino-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "5341c63531a6d2ba70bb41b937b85ef567721988623e0ac08b6680e8b8da7c40"
+    },
+    {
+      "key": "cascaneia_cad1b67c27a053",
+      "alt": "Boia na pista de água",
+      "source": "https://www.cascaneia.com.br/img/tchibum-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "cad1b67c27a0534b463a509767a7291dab0cf504305405a1ca25ef4d3f3a9808"
+    },
+    {
+      "key": "cascaneia_1d2a203e09d67f",
+      "alt": "Mesa de pebolim",
+      "source": "https://www.cascaneia.com.br/img/sala-de-jogos-cascaneia-320.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "1d2a203e09d67fbe9d475599b5bb5fdb0c6022312ac615a31a4fd4fc05cda168"
+    },
+    {
+      "key": "cascaneia_7f309ef79aa4ec",
+      "alt": "Curva vermelha do Kamikaze",
+      "source": "https://www.cascaneia.com.br/img/kamikaze-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "7f309ef79aa4ecc3a831a4033fbee2c0d44b18e736b991277116b80cf8815a5d"
+    },
+    {
+      "key": "cascaneia_fee2641b6afe05",
+      "alt": "Escorregador da Rampinha",
+      "source": "https://www.cascaneia.com.br/img/rampinha-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "fee2641b6afe05f9e7ac2d14471a0316c4ca936ce1ea823bdc4bee6c5b5e1483"
+    },
+    {
+      "key": "cascaneia_1485ad42ee54ef",
+      "alt": "Saída do Toboloko",
+      "source": "https://www.cascaneia.com.br/img/toboloko-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "1485ad42ee54efbba73f98132c55d3d154f01398aa7546f57d9d6b5e3685c20a"
+    },
+    {
+      "key": "cascaneia_c7ea2f56444252",
+      "alt": "Campo de futebol",
+      "source": "https://www.cascaneia.com.br/img/campo-de-futebol-cascaneia.jpg",
+      "credit": "Parque Aquático Cascanéia",
+      "rights": "review",
+      "hash": "c7ea2f56444252b989d2772267eb3989e32e1c450c73d9242835f9b5e4356b4c"
     }
-  ],
-  "videoAuthor": "Gezen Adam"
+  ]
 }

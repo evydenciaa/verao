@@ -46,6 +46,12 @@
     {
       "title": "Vai comemorar aniversário?",
       "body": "Avise a equipe sobre a comemoração. A casa usa um bolo cenográfico na hora dos parabéns e informa que é possível levar o próprio bolo. Confirme as condições para a data."
+    },
+    {
+      "title": "Jantar com espetáculo",
+      "body": "Veja como é o salão em uma visita à unidade de Balneário Camboriú. Para acompanhar o show, pergunte sobre a posição da mesa e a circulação dos personagens ao reservar.",
+      "author": "O Vendedor de Rua",
+      "video": "cgLFFsxghCw"
     }
   ],
   "service": {
@@ -57,7 +63,8 @@
     "https://heroisdapizza.com.br/balneario-camboriu",
     "https://heroisdapizza.com.br/balneario-camboriu/duvidas-frequentes",
     "https://bc.heroisdapizza.com.br/",
-    "https://heroisdapizza.com.br/balneario-camboriu/lojas"
+    "https://heroisdapizza.com.br/balneario-camboriu/lojas",
+    "https://www.instagram.com/heroisdapizza/"
   ],
   "checked": "2027-01-01",
   "badges": [

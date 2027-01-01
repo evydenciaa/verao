@@ -19,8 +19,8 @@
   "instagram": "hotelfazendavaledaspedrassc",
   "facebook": "hotelfazendavaledaspedrassc",
   "whatsapp": "5547997024000",
-  "video": "56xkKdeVbl0",
-  "caption": "Por dentro do apartamento Standard sem hidro",
+  "video": "pi5NQXtFaY4",
+  "caption": "Conheça o Vale das Pedras",
   "videoAuthor": "Hotel Fazenda Vale das Pedras",
   "story": "No vale de Jaraguá do Sul, os pequenos podem ver coelhos e ovelhas na fazendinha e procurar sons na trilha. O passeio cabe em um dia, com direito a mergulho na piscina térmica.",
   "title": "Bichos, bosque e piscina",
@@ -57,6 +57,24 @@
       "title": "Acomodação acessível",
       "body": "O canal do hotel apresenta a categoria Super Luxo PNE. Veja o espaço no vídeo e confirme com a equipe medidas, banheiro e trajeto até as áreas de lazer.",
       "video": "f_HVUSAIdyA"
+    },
+    {
+      "title": "O que inclui a pensão completa",
+      "body": "São quatro refeições, com bebidas servidas dentro do restaurante nos períodos indicados. Em caso de restrições alimentares, combine os detalhes com a cozinha antes da reserva."
+    },
+    {
+      "title": "Passeio entre as árvores",
+      "body": "Na Trilha dos Sons, façam uma pausa e contem quantos ruídos diferentes conseguem distinguir. Sigam para o Bosque da Borboleta Bela e procurem o pomar."
+    },
+    {
+      "title": "Viagem com animais",
+      "body": "O hotel informa que não aceita pets, tanto na hospedagem quanto no day use. Organize os cuidados com o animal antes de fechar o pacote."
+    },
+    {
+      "title": "Dentro do Standard",
+      "body": "O vídeo mostra a configuração sem hidromassagem. Observe as camas e pergunte quais combinações de hóspedes e berço cabem no quarto.",
+      "author": "Hotel Fazenda Vale das Pedras",
+      "video": "56xkKdeVbl0"
     }
   ],
   "service": {
@@ -95,12 +113,20 @@
       "hash": "5e1787abfb961406d2ac2b239236b192e032fdf5a6ce57e407f0711b1c2dc4dc"
     },
     {
-      "key": "vale-das-pedras_dbe2db291a10be",
-      "alt": "Criança no paredão de escalada",
-      "source": "https://hotelvaledaspedras.com.br/manus-storage/238_4d3e4564.png",
+      "key": "vale-das-pedras_3216717ec5e40a",
+      "alt": "Piscinas externas vistas de cima",
+      "source": "https://hotelvaledaspedras.com.br/manus-storage/public/piscinas-externas-vista-aerea_39d70f1a.png",
       "credit": "Hotel Fazenda Vale das Pedras",
       "rights": "review",
-      "hash": "dbe2db291a10be0c477ae9add010eb55474b283ebab312fc7b35d336a6a52f3e"
+      "hash": "3216717ec5e40a9e7a0cf69967f3cc26dbb03796a80ffe3d7d8a04ace5d89851"
+    },
+    {
+      "key": "vale-das-pedras_11b0366b594244",
+      "alt": "Piscina térmica coberta",
+      "source": "https://hotelvaledaspedras.com.br/manus-storage/96_51e7ed6c.png",
+      "credit": "Hotel Fazenda Vale das Pedras",
+      "rights": "review",
+      "hash": "11b0366b594244581607b711844f0746752f264728a5f961a06947a6e1e70aa6"
     },
     {
       "key": "vale-das-pedras_576ac874380161",
@@ -109,6 +135,22 @@
       "credit": "Hotel Fazenda Vale das Pedras",
       "rights": "review",
       "hash": "576ac874380161fc8abf0486e1c0b48a2cbd0fea40d50205b42659ea237f90fc"
+    },
+    {
+      "key": "vale-das-pedras_7b1caf81a9302a",
+      "alt": "Buffet da hospedagem",
+      "source": "https://hotelvaledaspedras.com.br/manus-storage/buffet-gastronomia-01_2d7a54ef.jpg",
+      "credit": "Hotel Fazenda Vale das Pedras",
+      "rights": "review",
+      "hash": "7b1caf81a9302ad9f235f03a94c16ac186442b53f0fe4bd99f306482a4f82407"
+    },
+    {
+      "key": "vale-das-pedras_dbe2db291a10be",
+      "alt": "Criança no paredão de escalada",
+      "source": "https://hotelvaledaspedras.com.br/manus-storage/238_4d3e4564.png",
+      "credit": "Hotel Fazenda Vale das Pedras",
+      "rights": "review",
+      "hash": "dbe2db291a10be0c477ae9add010eb55474b283ebab312fc7b35d336a6a52f3e"
     },
     {
       "key": "vale-das-pedras_e99fb10c08a3e5",
@@ -141,6 +183,38 @@
       "credit": "Hotel Fazenda Vale das Pedras",
       "rights": "review",
       "hash": "5ec2d4f5d19ad8aa56cbdba322f3fa8d6ff474bd87ad35ad1b8733fd2b0b544c"
+    },
+    {
+      "key": "vale-das-pedras_c6c8816c1512f3",
+      "alt": "Pizza servida no hotel",
+      "source": "https://hotelvaledaspedras.com.br/manus-storage/pizza_a8ae3812.png",
+      "credit": "Hotel Fazenda Vale das Pedras",
+      "rights": "review",
+      "hash": "c6c8816c1512f3e8078a70d88eced63c94e7ed796039ec3cf6a87e4b6b16811f"
+    },
+    {
+      "key": "vale-das-pedras_e64daae31c4738",
+      "alt": "Mesa de sobremesas",
+      "source": "https://hotelvaledaspedras.com.br/manus-storage/saladas_584f02c1.png",
+      "credit": "Hotel Fazenda Vale das Pedras",
+      "rights": "review",
+      "hash": "e64daae31c4738544355b2b7258a10899ae08840cf24ae259a8f4dec42ea4089"
+    },
+    {
+      "key": "vale-das-pedras_c4dbc9f2db7770",
+      "alt": "Quarto de casal",
+      "source": "https://hotelvaledaspedras.com.br/manus-storage/acomodacao-02-apartamento-familia_be605b3b.png",
+      "credit": "Hotel Fazenda Vale das Pedras",
+      "rights": "review",
+      "hash": "c4dbc9f2db7770027e65d53acd4a1598deb8056355c57b742221eb427ab9faee"
+    },
+    {
+      "key": "vale-das-pedras_16ef723b7d33dc",
+      "alt": "Apartamento com vista para o jardim",
+      "source": "https://hotelvaledaspedras.com.br/manus-storage/acomodacao-04-suite-familia-varanda_3a0cf676.png",
+      "credit": "Hotel Fazenda Vale das Pedras",
+      "rights": "review",
+      "hash": "16ef723b7d33dc42bc76780057c280f84c99a6907932deff0ed2284a20fa2522"
     }
   ]
 }

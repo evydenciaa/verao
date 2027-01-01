@@ -1,10 +1,10 @@
 {
   "id": "arco-iris",
-  "category": "parques-aquaticos",
+  "brand": "arco-iris",
   "name": "Parque Aquático Arco-Íris",
   "city": "Antônio Carlos",
   "address": "Rua Matias Petry Junior, 1600 · Guiomar",
-  "brand": "arco-iris",
+  "category": "parques-aquaticos",
   "site": "https://www.parqueaquaticoarcoiris.com.br/",
   "links": [
     {
@@ -13,12 +13,13 @@
     }
   ],
   "instagram": "parqueaquaticoarcoiris",
-  "whatsapp": "5548984469813",
   "facebook": "arcoirisparque",
+  "whatsapp": "5548984469813",
   "video": "vlZX_qgjr_Q",
   "caption": "Arrepius em movimento",
+  "videoAuthor": "Parque Aquático Arco-íris",
   "story": "Uma boia, dois lugares e um caminho cheio de curvas. O Tsunami é uma das opções para brincar em dupla na Grande Florianópolis. Os menores têm o Castelo Tibum para explorar.",
-  "title": "Curvas em boa companhia",
+  "title": "Da boia ao pedalinho",
   "tip": "Combine quem vai na boia antes de entrar na fila e confira as restrições. Para uma pausa, procure a área de mesas ou volte aos chafarizes com os pequenos.",
   "note": "O parque oferece churrasqueiras. Verifique a disponibilidade e o que pode entrar no local antes de preparar a bolsa térmica.",
   "tags": [
@@ -27,11 +28,52 @@
     "Economia"
   ],
   "attractions": [
-    "Tsunami",
-    "ToboÁguia",
-    "Tapete Mágico",
-    "Castelo Tibum",
-    "Piscina infantil"
+    "Castelo Tibum e piscina infantil",
+    "Arrepius e Papa Fila",
+    "Tsunami e ToboÁguia",
+    "Tapete Mágico e Aqua Surf",
+    "Pedalinhos no lago",
+    "Piscina Cascata",
+    "Churrasqueiras"
+  ],
+  "quick": [
+    "Castelo Tibum e boias no Arrepius.",
+    "Pedalinho no lago ou piscina com chafariz.",
+    "Confira a antecedência da compra online."
+  ],
+  "details": [
+    {
+      "title": "Um castelo para os pequenos",
+      "body": "O Castelo Tibum tem chafariz e uma descida infantil de boia individual. A piscina chega a 1 m de profundidade. Combine quem vai acompanhar a criança na água."
+    },
+    {
+      "title": "De dupla ou em turma?",
+      "body": "O Arrepius leva duas pessoas na boia. No Papa Fila, de três a dez participantes percorrem 280 metros. Confira as restrições de cada descida.",
+      "author": "Parque Aquático Arco-íris",
+      "video": "VLZg4O92pXM"
+    },
+    {
+      "title": "Perto do lago",
+      "body": "O passeio de pedalinho está incluído no ingresso. Para trocar as curvas dos toboáguas por uma pausa, confirme a fila e as condições do lago com o monitor."
+    },
+    {
+      "title": "Onde nadar",
+      "body": "A piscina semiolímpica é outra opção para quem gosta de nadar. Veja o espaço no vídeo e confira a profundidade antes de entrar.",
+      "author": "Parque Aquático Arco-íris",
+      "video": "hR99a9ukbJg"
+    },
+    {
+      "title": "O que levar para comer",
+      "body": "Alimentos, água, suco e refrigerante são permitidos. Bebidas alcoólicas e recipientes de vidro ficam de fora. O parque tem restaurante, sorveteria e lanchonete."
+    },
+    {
+      "title": "Reserva de churrasqueira",
+      "body": "Algumas áreas podem ser reservadas pelo site e outras dependem da ordem de chegada. Confira o equipamento de cada espaço e quantas pessoas ele acomoda."
+    },
+    {
+      "title": "Compra antecipada",
+      "body": "A venda online vai até a véspera da visita. Para entrar no mesmo dia, consulte diretamente a bilheteria."
+    }
   ],
   "service": {
     "hours": "O site indica atendimento diário das 9h às 18h na temporada. Confirme no calendário.",
@@ -42,9 +84,17 @@
     "https://www.parqueaquaticoarcoiris.com.br/",
     "https://www.parqueaquaticoarcoiris.com.br/contato",
     "https://www.parqueaquaticoarcoiris.com.br/ingressos",
-    "https://www.instagram.com/parqueaquaticoarcoiris/"
+    "https://www.instagram.com/parqueaquaticoarcoiris/",
+    "https://www.parqueaquaticoarcoiris.com.br/servicos",
+    "https://www.parqueaquaticoarcoiris.com.br/duvidas-frequentes",
+    "https://www.parqueaquaticoarcoiris.com.br/quiosques",
+    "https://www.parqueaquaticoarcoiris.com.br/atracoes",
+    "https://www.parqueaquaticoarcoiris.com.br/post/aniversariante-nao-paga-comemore-seu-aniversario-no-parque-aquatico-arco-iris",
+    "https://www.parqueaquaticoarcoiris.com.br/post/ferias-de-verao-na-grande-florianopolis-parque-aquatico-arco-iris-aberto-todos-os-dias",
+    "https://www.parqueaquaticoarcoiris.com.br/post/encerramento-do-ano-letivo-e-aqui-no-parque-aquatico-arco-iris",
+    "https://www.parqueaquaticoarcoiris.com.br/churrasqueiras"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -64,6 +114,30 @@
       "credit": "Parque Aquático Arco-Íris",
       "rights": "review",
       "hash": "286ecdf6fdd2f767c07388922d8b6e3e53f4c30bdfa5a1eacfa2c88e40c04090"
+    },
+    {
+      "key": "arco-iris_c77195ada4bb7b",
+      "alt": "Vista aérea do parque entre os morros",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Site-Asset/1na4iiafdrdw48gk/file/2026-10-09-imagens-entities-venue-venue-58yh2idomz8c0skk-cabanamap.webp?h=8ab00631a4207a2d3f4167dd568788e027a9810d&nmf=20261016153749",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "c77195ada4bb7bc6d7548e53245544c14f3877e46ddc1eeda8bc98ff836c7834"
+    },
+    {
+      "key": "arco-iris_645eaeb9bf9ba6",
+      "alt": "Boia coletiva na pista branca",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/4v9u4uageiyo8o88/file/tapete-magico.webp?h=bde40f275347aff29ceb37293ec9e2315184399d&nmf=20251009190134",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "645eaeb9bf9ba6366acd942b359b81080af70f74a3be857d6bc41c4821fe7217"
+    },
+    {
+      "key": "arco-iris_82f5d86a8f7453",
+      "alt": "Pedalinho no lago",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/1ko89427hpk0o0gk/file/pedalinhos.webp?h=df2dea10ded39c9d2ef8070fe4a9283add130ebc&nmf=20251009184359",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "82f5d86a8f7453b7dfb5a8d84a83c3bae855c959d342c15dd37c7c8380cd4960"
     },
     {
       "key": "4_12",
@@ -96,7 +170,86 @@
       "credit": "Parque Aquático Arco-Íris",
       "rights": "review",
       "hash": "7f60e56030b78e603b9738e12077eafd38715fedf557b802c15f7ab61ec4e2ba"
+    },
+    {
+      "key": "arco-iris_8bf3c64af0f0eb",
+      "alt": "Boias junto à rampa amarela",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/2y8m7dq1tds00w0k/file/castelo-tibum.webp?h=99c62bf1b140c88833d30c3f5f3c720db9e99cf2&nmf=20251009183756",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "8bf3c64af0f0ebb526657aba0a07204bbb0cd975b8730dcb65313574d35bb8b1"
+    },
+    {
+      "key": "arco-iris_ee528d29801576",
+      "alt": "Túnel infantil em formato de polvo",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/4q0nbm79bekg808w/file/piscina-infantil.webp?h=fd0c22cf857a614872fa7138a5f945ccd850b9b8&nmf=20251009184738",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "ee528d29801576426357977347ccd007a4b3d61f412ae147771fe454b7cb9b76"
+    },
+    {
+      "key": "arco-iris_1b2cfac84692f1",
+      "alt": "Mesas e churrasqueira coberta",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Site-Asset/45kwflbiu70gkc0w/file/2025-10-07-imagens-estrutura-para-eventos-estrutura-pra-eventos.webp?h=1ef97a217a2c70d99b53636a488c485323f04326&nmf=20251015073420",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "1b2cfac84692f119c00fc56e205c162d927004272fe5b1612c6c5cc287bd2e56"
+    },
+    {
+      "key": "arco-iris_09e05e090fd1e3",
+      "alt": "Saladas do buffet",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Site-Asset/pcqttn53jnk4cgok/file/2025-10-07-imagens-servicos-buffet-por-quilo-saladas.webp?h=5a7bec563a4c3ac3c7936c8922d5d1e626e4f15b&nmf=20251015073603",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "09e05e090fd1e32f255b2ee656f7ac9b76593a01aaecf9ebc039da3fe9452e39"
+    },
+    {
+      "key": "arco-iris_59bd4c833ced81",
+      "alt": "Pistas paralelas no meio da mata",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/782dznaq7zk8cog8/file/kamikase.webp?h=954e05fb6434425e7ba7ab9599fd27137e11f005&nmf=20251009192236",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "59bd4c833ced81c35c3d47b430a962b735e66060446ed0074388e56e62c2e241"
+    },
+    {
+      "key": "arco-iris_da69140f8a2d24",
+      "alt": "Travessia sobre a piscina",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/2vrlfcjnhq4g8kwk/file/ponte-do-rio-que-cai.webp?h=0db513f5ef165f4636d82e30db8c0b8bda74f9df&nmf=20251010145536",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "da69140f8a2d24c706bfedb07d9301766fdbc84d2358807601f79aaddf21c396"
+    },
+    {
+      "key": "arco-iris_d3aacdd611628d",
+      "alt": "Piscina com chafariz central",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/13juny1234m8g84k/file/piscina-redonda.webp?h=d8da74bb7706541e4cf56d0760b2ee34c93a9b6d&nmf=20251020212739",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "d3aacdd611628d5c0010abc6f832ba6c5b2505c74b53e07319b386cb95950543"
+    },
+    {
+      "key": "arco-iris_6611438ab2f063",
+      "alt": "Descida no Aqua Surf",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/2n0pwumt9oys8840/file/aqua-surf.webp?h=cce1fcb6a5ef6072cc61ee1eafb0e54c38ce7fe1&nmf=20251009182824",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "6611438ab2f063be11888fb98b638e3b2e352201a3776859b7d6fd14ccbc49ed"
+    },
+    {
+      "key": "arco-iris_371882f20175a0",
+      "alt": "Boia na curva da pista",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/2iyhkeqo8k6c08wg/file/arrepius.webp?h=6aca2c25ce11d95479bf8f5d675c5d7ba1bc33ba&nmf=20251009192330",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "371882f20175a0a502afaa279d5195a7558c870e9a15b4908e30f46a09d9b07b"
+    },
+    {
+      "key": "arco-iris_a1aa9b1d432dab",
+      "alt": "Vista do escorregador com túnel",
+      "source": "https://cdn.parqueaquaticoarcoiris.com.br/Venue-Ride-RideImage/1f7mdqb5i9ggcwwk/file/rampa-molhada.webp?h=0b024262feb6d657d9c66999eae737d57667449d&nmf=20251010145620",
+      "credit": "Parque Aquático Arco-Íris",
+      "rights": "review",
+      "hash": "a1aa9b1d432dab580c1e78c6dee2c81f5b50272cf37b562e58fa062ea1e98e0d"
     }
-  ],
-  "videoAuthor": "Parque Aquático Arco-íris"
+  ]
 }

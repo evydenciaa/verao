@@ -39,6 +39,39 @@
     "Sorveteria",
     "Restaurante"
   ],
+  "quick": [
+    "Procurem os tucanos na piscina infantil.",
+    "Sombra com cadeira e guarda-sol próprios.",
+    "O Tobolouco exige idade e peso compatíveis."
+  ],
+  "details": [
+    {
+      "title": "A boia do Tobolouco",
+      "body": "A descida é opcional, com pulseira própria. A idade mínima é 10 anos e a soma dos ocupantes da boia não pode passar de 300 kg. Confirme a composição com a equipe."
+    },
+    {
+      "title": "Animais e toboáguas",
+      "body": "A decoração da área infantil é inspirada na vida selvagem. Há dez toboáguas no parque, cada um com limite próprio de peso. Consulte os monitores antes de entrar.",
+      "author": "Toni Bernardi",
+      "video": "QcdTvwOV-64"
+    },
+    {
+      "title": "Lanches e água",
+      "body": "O regulamento permite água, sucos, frutas, bolachas e salgadinhos de pacote. Há exceção para restrições alimentares. Faça as refeições na praça de alimentação."
+    },
+    {
+      "title": "Onde montar a base",
+      "body": "Leve cadeiras de praia e guarda-sol. As mesas da praça são para refeições. Para bolsas, procure o guarda-volumes. Não há área de churrasqueiras."
+    },
+    {
+      "title": "Chegada pela portaria",
+      "body": "Retire a pulseira de acesso ao estacionamento. A do Tobolouco é outra e deve ser solicitada na bilheteria. Confirme os dias de funcionamento antes de sair."
+    },
+    {
+      "title": "Dentro das piscinas",
+      "body": "O parque avisa que a profundidade não permite mergulhos de cabeça. Acompanhe as crianças nas áreas de banho e siga as orientações dos salva-vidas."
+    }
+  ],
   "service": {
     "hours": "Confirme os dias e horários do parque pelo WhatsApp. A janela de 15h às 17h divulgada no site é específica do Tobolouco.",
     "pricing": "A tabela sem data indica R$ 120 a inteira, R$ 60 de 11 a 18 anos, PCD e idosos, R$ 50 de 5 a 10 anos e gratuidade até 4 anos. Tobolouco à parte por R$ 15. Confirme os valores antes de ir.",
@@ -55,7 +88,7 @@
     "https://www.parquerecantodanatureza.com.br/aviso",
     "https://www.facebook.com/parquerecantodanatureza/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],

@@ -83,3 +83,23 @@ test('roteiros e mapa cobrem cada destino uma única vez', () => {
     assert.equal(new Set(site.map((x) => x.city)).size, 15)
   }
 })
+
+test('a abertura prática tem três decisões e os vídeos usam uma fonte por tópico', () => {
+  const park = special.find((d) => d.id === 'cascaneia')!
+  assert.equal(park.quick?.length, 3)
+  assert(!schema.safeParse({ ...park, quick: ['Brincar', 'Pausa'] }).success)
+  const clip = park.details!.find((t) => t.clip)!
+  assert(clip?.clip)
+  assert.throws(() => verify({ ...park, details: [{ ...clip, video: park.video }] }))
+  assert.throws(() => verify({ ...park, video: '' }))
+  assert(
+    !schema.safeParse({ ...park, details: [{ ...clip, clip: 'https://example.org/pagina' }] }).success,
+  )
+  assert(
+    !schema.safeParse({ ...park, details: [{ ...clip, clip: 'http://example.org/filme.mp4' }] }).success,
+  )
+  assert(
+    schema.safeParse({ ...park, details: [{ ...clip, clip: 'https://example.org/filme.mp4?t=1' }] })
+      .success,
+  )
+})

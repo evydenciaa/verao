@@ -132,6 +132,16 @@ if (anchors.length) {
   )
   highlight()
 }
+function openTopic() {
+  if (!/^#dica-\d+$/.test(location.hash)) return
+  const topic = document.getElementById(location.hash.slice(1))
+  if (topic instanceof HTMLDetailsElement) {
+    topic.open = true
+    topic.scrollIntoView()
+  }
+}
+openTopic()
+window.addEventListener('hashchange', openTopic)
 if (location.hash === '#planejar') document.querySelector('#planejar')?.scrollIntoView()
 const back = $('.back')
 if (back && document.referrer.startsWith(location.origin + '/'))

@@ -852,23 +852,32 @@ const collections: [string, string, Place[]][] = [
             {d.details && (
               <section id="familia" class="family-tips">
                 <span class="kicker">Dicas para a família</span>
-                <h2>{d.category === 'gastronomia' ? 'Antes de pedir' : 'Planeje a estadia'}</h2>
+                <h2>
+                  {d.category === 'gastronomia'
+                    ? 'Antes de pedir'
+                    : ['hospedagem', 'fazendas'].includes(d.category)
+                      ? 'Planeje a estadia'
+                      : 'Planeje o passeio'}
+                </h2>
                 {d.details.map((item, n) => (
-                  <details open={n === 0}>
+                  <details id={'dica-' + (n + 1)} open={n === 0}>
                     <summary>
                       <span>{String(n + 1).padStart(2, '0')}</span>
                       {item.title}
                       <Icon name="chevron-down" size={20} />
                     </summary>
                     <p>{item.body}</p>
-                    {item.video && (
+                    {(item.video || item.clip) && (
                       <a
                         class="topic-video"
-                        href={'https://www.youtube.com/watch?v=' + item.video}
+                        href={item.clip || 'https://www.youtube.com/watch?v=' + item.video}
+                        data-movie={item.clip}
                         data-clip={item.video}
-                        data-caption={item.title + ' · ' + d.videoAuthor}
+                        data-caption={
+                          item.title + ' · ' + (item.clip ? d.name : item.author || d.videoAuthor)
+                        }
                       >
-                        <Icon name="circle-play" size={20} /> Ver vídeo do hotel
+                        <Icon name="circle-play" size={20} /> Assistir ao vídeo
                       </a>
                     )}
                   </details>
@@ -1062,7 +1071,7 @@ const collections: [string, string, Place[]][] = [
                     Tentar de novo
                   </button>
                   <a href={'https://www.youtube.com/watch?v=' + d.video} target="_blank" rel="noopener">
-                    <Icon name="external-link" size={18} /> Abrir no YouTube
+                    <Icon name="external-link" size={18} /> <span>Abrir no YouTube</span>
                   </a>
                 </div>
               </div>

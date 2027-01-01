@@ -44,18 +44,45 @@ export function setupVideo(
   const caption = dialog.querySelector<HTMLElement>('.film-info p')!
   const direct = dialog.querySelector<HTMLAnchorElement>('.film-info a')!
   const original = caption.textContent
+  let movie: string | undefined
   let active = trigger.dataset.video!
   let controller: Controller | undefined, timeout: number
   function stop() {
     clearTimeout(timeout)
     controller?.destroy()
     controller = undefined
+    const native = box.querySelector('video')
+    if (native) {
+      native.pause()
+      native.removeAttribute('src')
+      native.load()
+    }
     box.replaceChildren()
   }
   function play() {
     stop()
     retry.hidden = true
     status.textContent = 'Abrindo o vídeo…'
+    if (movie) {
+      const player = document.createElement('video')
+      player.controls = true
+      player.playsInline = true
+      player.setAttribute('aria-label', caption.textContent || 'Vídeo do destino')
+      player.onplaying = () => {
+        if (player.isConnected) status.textContent = ''
+      }
+      player.onerror = () => {
+        if (!player.isConnected) return
+        status.textContent = 'O vídeo não abriu. Tente novamente ou abra o arquivo original.'
+        retry.hidden = false
+      }
+      box.append(player)
+      player.src = movie
+      void player.play().catch(() => {
+        if (player.isConnected && !player.error) status.textContent = 'Toque no vídeo para começar.'
+      })
+      return
+    }
     const frame = document.createElement('iframe')
     frame.title = 'Vídeo de ' + document.querySelector('h1')!.textContent
     frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; web-share'
@@ -107,19 +134,21 @@ export function setupVideo(
       })
       .catch(() => update('Se necessário, toque no botão de reprodução do vídeo.', true))
   }
-  function show(id: string, label: string) {
+  function show(id: string, label: string, source?: string) {
+    movie = source
+    direct.querySelector('span')!.textContent = movie ? 'Abrir vídeo original' : 'Abrir no YouTube'
     active = id
     caption.textContent = label
-    direct.href = 'https://www.youtube.com/watch?v=' + id
+    direct.href = movie || 'https://www.youtube.com/watch?v=' + id
     open(dialog)
     play()
   }
   trigger.onclick = () => show(trigger.dataset.video!, original)
-  for (const clip of document.querySelectorAll<HTMLAnchorElement>('a[data-clip]')) {
+  for (const clip of document.querySelectorAll<HTMLAnchorElement>('a[data-clip],a[data-movie]')) {
     clip.onclick = (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       event.preventDefault()
-      show(clip.dataset.clip!, clip.dataset.caption!)
+      show(clip.dataset.clip || '', clip.dataset.caption!, clip.dataset.movie)
     }
   }
   retry.onclick = play

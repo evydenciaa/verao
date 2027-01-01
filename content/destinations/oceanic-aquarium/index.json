@@ -10,6 +10,10 @@
     {
       "label": "Ingressos",
       "url": "https://www.oceanicaquarium.com.br/ingressos"
+    },
+    {
+      "label": "Mapa do aquário",
+      "url": "https://www.oceanicaquarium.com.br/explore-aquario"
     }
   ],
   "instagram": "oceanicaquarium",
@@ -29,11 +33,30 @@
     "Cultura"
   ],
   "attractions": [
-    "Pinguins",
-    "Lontras",
+    "Pinguins e lontras",
     "Tubarões",
     "Capivaras",
-    "Ambientes de água doce"
+    "Habitats de água doce",
+    "Plataforma oceânica",
+    "Ambientes de água salgada"
+  ],
+  "details": [
+    {
+      "title": "Um mapa para os pequenos",
+      "body": "Antes de entrar, abra o mapa interativo e baixe a versão para consultar sem internet. Deixe uma criança guiar a turma até a área de água doce e outra procurar a plataforma oceânica."
+    },
+    {
+      "title": "Como se deslocar",
+      "body": "O aquário tem elevadores de livre acesso a todos os andares e placas em português, inglês e espanhol. Para organizar uma pausa com o carrinho, peça orientação na recepção."
+    },
+    {
+      "title": "Da água doce ao mar",
+      "body": "São mais de 30 habitats. Escolham um peixe de cada ambiente e comparem a forma do corpo, das nadadeiras e da boca. O que muda quando ele se aproxima do fundo?"
+    },
+    {
+      "title": "O que fazer depois",
+      "body": "Se o grupo pretende visitar outras atrações de Balneário Camboriú, compare as opções de passaporte. Confira se o percurso até a próxima parada cabe no dia dos pequenos."
+    }
   ],
   "service": {
     "hours": "Diariamente, das 8h às 21h. A página principal indica última entrada às 20h. Confirme antes de sair.",
@@ -44,9 +67,11 @@
     "https://www.oceanicaquarium.com.br/",
     "https://www.oceanicaquarium.com.br/ingressos",
     "https://www.oceanicaquarium.com.br/sobre-aquario",
-    "https://www.oceanicaquarium.com.br/explore-aquario"
+    "https://www.oceanicaquarium.com.br/explore-aquario",
+    "https://www.oceanicaquarium.com.br/faq",
+    "https://www.instagram.com/oceanicaquarium/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -68,6 +93,22 @@
       "hash": "4114b91dff625f958526e9b4aacc4302a201b51908f76d28bb4802142eb8ac3b"
     },
     {
+      "key": "oceanic-aquarium_657618f86b01b2",
+      "alt": "Grupo de pinguins na borda do tanque",
+      "source": "https://novo.oceanicaquarium.com.br/images/sobre-aquario/pinguins.png",
+      "credit": "Oceanic Aquarium",
+      "rights": "review",
+      "hash": "657618f86b01b2cf9c89a0da1be252874aeb20cfee88bc7d14c00a5d7f1b5fdc"
+    },
+    {
+      "key": "oceanic-aquarium_840a455f9725b9",
+      "alt": "Tubarão nadando no tanque",
+      "source": "https://novo.oceanicaquarium.com.br/images/home/tuba_background.png",
+      "credit": "Oceanic Aquarium",
+      "rights": "review",
+      "hash": "840a455f9725b90d89efba48a0a84beac057ef931fb41392ee49fd68f3ee6490"
+    },
+    {
       "key": "e3_0_18",
       "alt": "Capivara com melancia",
       "source": "https://novo.oceanicaquarium.com.br/images/sobre-aquario/20260113-resgate-capivara_1.png",
@@ -82,6 +123,14 @@
       "credit": "Oceanic Aquarium",
       "rights": "review",
       "hash": "bd6ba997b0aa7a3e6f91150e00c5b2a57c0c92f131f22cd056cc626acf29bb28"
+    },
+    {
+      "key": "oceanic-aquarium_8f2b79091825cd",
+      "alt": "Moreia sob iluminação azul",
+      "source": "https://novo.oceanicaquarium.com.br/images/sobre-aquario/moreia.png",
+      "credit": "Oceanic Aquarium",
+      "rights": "review",
+      "hash": "8f2b79091825cd03df49ff5ba6ba4c381da62fb2777e154e64150c075525ba17"
     }
   ]
 }

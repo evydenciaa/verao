@@ -1,10 +1,10 @@
 {
   "id": "tamar-florianopolis",
-  "category": "natureza",
+  "brand": "tamar-florianopolis",
   "name": "Projeto TAMAR",
   "city": "Florianópolis",
   "address": "Rua Professor Ademir Francisco, s/n · Barra da Lagoa",
-  "brand": "tamar-florianopolis",
+  "category": "natureza",
   "site": "https://www.tamar.org.br/centros_visitantes.php?cod=8",
   "links": [
     {
@@ -13,10 +13,11 @@
     }
   ],
   "instagram": "",
-  "whatsapp": "",
   "facebook": "",
+  "whatsapp": "",
   "video": "iliTfvgadMQ",
   "caption": "O centro de visitantes de Florianópolis",
+  "videoAuthor": "Rolê Aleatório",
   "story": "Na Barra da Lagoa, uma visita aos tanques transforma a curiosidade sobre o fundo do mar em conversa sobre conservação. Há aquários com animais da região e espaços de educação ambiental.",
   "title": "Olho no olho com as tartarugas",
   "tip": "Proponha um desafio de observação. Cada pessoa escolhe um detalhe do casco ou das nadadeiras para perguntar à equipe no fim da visita.",
@@ -33,6 +34,26 @@
     "Atividades educativas",
     "Biólogo por um Dia"
   ],
+  "details": [
+    {
+      "title": "Cinco tanques para observar",
+      "body": "O centro reúne quatro das cinco espécies de tartarugas marinhas encontradas no Brasil. Escolham duas e procurem diferenças no formato da cabeça e nos desenhos do casco.",
+      "author": "Experiências em SC",
+      "video": "7kbVBzRynk0"
+    },
+    {
+      "title": "Nos bastidores com a família",
+      "body": "O Biólogo por um Dia tem uma modalidade para todas as idades, em grupos de até dez pessoas. A experiência dura cerca de uma hora e meia e exige agendamento."
+    },
+    {
+      "title": "Só para as crianças",
+      "body": "A versão infantil reúne até seis participantes de 6 a 12 anos. Pergunte pela disponibilidade, pela dinâmica do grupo e pelo kit da atividade."
+    },
+    {
+      "title": "Como acontece a soltura",
+      "body": "Os animais resgatados voltam ao mar depois da alta veterinária. Algumas devoluções são abertas ao público com orientação de um monitor. Consulte a programação sem contar com uma data fixa."
+    }
+  ],
   "service": {
     "hours": "Todos os dias, 9h30 às 18h. Há horários especiais no Natal e no Ano Novo.",
     "pricing": "Inteira R$ 44 e meia R$ 22. Confira documentação, isenções e possíveis alterações.",
@@ -42,7 +63,7 @@
     "https://www.tamar.org.br/centros_visitantes.php?cod=8",
     "https://ingressosfloripa.tamar.org.br/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -62,6 +83,30 @@
       "credit": "Projeto TAMAR",
       "rights": "review",
       "hash": "4acc2a0d4b3916f288342899177f2d98bbfb2ab17cb6c2eb7d187f33d811393f"
+    },
+    {
+      "key": "tamar-florianopolis_642b05908e9d2a",
+      "alt": "Educadora apresenta material biológico",
+      "source": "https://www.tamar.org.br/fotos/Carretel4_.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "642b05908e9d2ab17aade4df82508ceb607f52d4cb715b7da9518a962b7d5c11"
+    },
+    {
+      "key": "tamar-florianopolis_6794491c230080",
+      "alt": "Programa Biólogo por um Dia",
+      "source": "https://www.tamar.org.br/fotos_news/images/fundacao_projeto_tamar_dia_bioday_2025_06.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "6794491c23008091308f65969a4b8e0b80b098379d81c4c7e3141aad4beb494b"
+    },
+    {
+      "key": "tamar-florianopolis_92df07a6447b9e",
+      "alt": "Soltura de tartaruga acompanhada pela equipe",
+      "source": "https://www.tamar.org.br/fotos/fundacao_projeto_tamar_floripa_galeria05.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "92df07a6447b9ee36fb10783e1f868a3e36221e99d43b5aa55c72e6eb2932194"
     },
     {
       "key": "9_23",
@@ -86,7 +131,54 @@
       "credit": "Projeto TAMAR",
       "rights": "review",
       "hash": "f5ec4cb1873d9bbebfd15ba7f004d2fbcd7b8abc3425d7d1ca10eeb5ba4ca1b8"
+    },
+    {
+      "key": "tamar-florianopolis_03381f39858412",
+      "alt": "Vista superior do tanque com tartarugas",
+      "source": "https://www.tamar.org.br/fotos/fundacao_projeto_tamar_floripa_galeria03.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "03381f398584125e18027d8447236fb1e37654f322a72bc7f79595ff9a356fa4"
+    },
+    {
+      "key": "tamar-florianopolis_8d9744c5c52680",
+      "alt": "Visita ao espaço de interpretação",
+      "source": "https://www.tamar.org.br/fotos_news/images/Espaco_tematico_.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "8d9744c5c526803def179d195733017237ebe5c005c5c57b422c591d4f410b26"
+    },
+    {
+      "key": "tamar-florianopolis_d04fd040e91eb8",
+      "alt": "Atividade de desenho",
+      "source": "https://www.tamar.org.br/fotos_news/images/fundacao_projeto_tamar_dia_espaco_infantil.JPG",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "d04fd040e91eb8a09062de1976b1a7f2e728634f5129600c3254c12d16453f6d"
+    },
+    {
+      "key": "tamar-florianopolis_b92255db8490e9",
+      "alt": "Auditório durante uma atividade educativa",
+      "source": "https://www.tamar.org.br/fotos/DN09_C_1201.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "b92255db8490e9a6ffa9646ec0c4ed581cfcf629465a73ec6990e4709ebb3d0e"
+    },
+    {
+      "key": "tamar-florianopolis_7eb27878a3ff57",
+      "alt": "Entrada do centro de visitantes",
+      "source": "https://www.tamar.org.br/fotos/Carretel3_.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "7eb27878a3ff577209b4b3552c8ef000c3840a555f6435037024fdef794733b8"
+    },
+    {
+      "key": "tamar-florianopolis_83ceb332d64e3c",
+      "alt": "Letreiro do Projeto TAMAR",
+      "source": "https://www.tamar.org.br/fotos/Carretel1_.jpg",
+      "credit": "Projeto TAMAR",
+      "rights": "review",
+      "hash": "83ceb332d64e3c86302820381451227e911b0aacecf9e8cd78a9bff8d66b89b0"
     }
-  ],
-  "videoAuthor": "Rolê Aleatório"
+  ]
 }

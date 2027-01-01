@@ -27,7 +27,7 @@
   "caption": "Um passeio pelas piscinas do Multiparque",
   "videoAuthor": "Viaja Brito",
   "story": "No Estaleirinho, a família pode ir da areia da praia artificial à correnteza do Rio Lento. Lá do alto, os cinco toboáguas da Torre Master dão uma pista de onde começa a aventura.",
-  "title": "Areia, boias e curvas",
+  "title": "A praia e o rio da turma",
   "tip": "Conheça a Ilha Candy com os pequenos e procure o Espaço Baby. Para quem já pode encarar descidas rápidas, o Maverick tem percurso de boia.",
   "note": "Leve os documentos das crianças para retirar as pulseiras. Mamadeiras e papinhas infantis são permitidas. Guarda-volumes e gazebos ficam fora do ingresso.",
   "tags": [
@@ -36,13 +36,53 @@
     "Descanso"
   ],
   "attractions": [
+    "Ilha Candy e Espaço Baby",
     "Praia artificial com ondas",
-    "Ilha Candy",
-    "Espaço Baby",
-    "Rio Lento",
-    "Torre Master",
-    "Maverick",
-    "Redário"
+    "Rio Lento adulto e infantil",
+    "Torre Master e cinco pistas",
+    "Maverick de boia",
+    "Gazebos e redário"
+  ],
+  "quick": [
+    "Ilha Candy com escorregadores e jatos.",
+    "Boias no Rio Lento ou areia na praia.",
+    "Meça a altura das crianças antes de ir."
+  ],
+  "details": [
+    {
+      "title": "Ilha Candy e Espaço Baby",
+      "body": "Para os toboáguas e o parquinho molhado da Ilha Candy, o mínimo é 1,05 m, com responsável. Conheça o Espaço Baby com os menores."
+    },
+    {
+      "title": "Dois trechos do Rio Lento",
+      "body": "No trecho infantil, a altura mínima é 1,05 m e a profundidade é 44 cm. No adulto, o mínimo é 1,20 m e a profundidade chega a 1 m.",
+      "clip": "https://cdn.multiparquesc.com.br/Site-Asset/6plrd8jbllgcgkc0/file/2026-08-31-videos-rio-lento.mp4?h=aa1ca24d980ca638a91179221b3302f487d59d31&nmf=20260831100445"
+    },
+    {
+      "title": "Praia com ondas",
+      "body": "A praia artificial tem areia e diferentes padrões de ondas. A ficha da atração indica altura mínima de 1,20 m. Confira a sinalização antes de entrar.",
+      "clip": "https://cdn.multiparquesc.com.br/Site-Asset/2qfyxsedbc2so4c0/file/2026-08-31-videos-praia-ondas.mp4?h=e736068f6775e35871a0d20e8f959a2ed76c3abf&nmf=20260831110610"
+    },
+    {
+      "title": "Torre Master e Maverick",
+      "body": "A torre tem cinco pistas. No Maverick há pesagem e limites diferentes para descida individual ou em dupla. Confirme a combinação com o monitor.",
+      "clip": "https://cdn.multiparquesc.com.br/Site-Asset/376i4yvp636sskc0/file/2026-08-31-videos-torre-master.mp4?h=d2e6c035f7a9a0a2b14649ca77704987a9e7ba09&nmf=20260831110542"
+    },
+    {
+      "title": "Pausa no gazebo",
+      "body": "Compare a sombra disponível no redário com a reserva de um gazebo para a família. Gazebo, estacionamento e guarda-volumes ficam fora do ingresso.",
+      "clip": "https://cdn.multiparquesc.com.br/Site-Asset/15iztqa0kcasg40g/file/2026-08-31-videos-gazebo.mp4?h=2118faf305e74bea97c001ab894bf9db086db4c6&nmf=20260831100426"
+    },
+    {
+      "title": "Lanche dos pequenos",
+      "body": "Mamadeiras e papinhas infantis são permitidas. Consulte as opções das lanchonetes e avise sobre restrições alimentares antes de pedir."
+    },
+    {
+      "title": "Mais uma volta pelo parque",
+      "body": "Se a família se dividir, marquem um encontro na areia antes de escolher a próxima atração. Veja a disposição das áreas neste passeio filmado por um visitante.",
+      "author": "Filme de Viagem",
+      "video": "8P1PkY_0n-4"
+    }
   ],
   "service": {
     "hours": "Das 9h às 18h nos dias de abertura. A loja informa que os toboáguas funcionam até 17h30. Confira a programação do dia.",
@@ -57,9 +97,14 @@
     "https://www.multiparquesc.com.br/contato",
     "https://www.multiparquesc.com.br/gastronomia",
     "https://ingressos.multiparquesc.com.br/produto/lista",
-    "https://www.multiparquesc.com.br/programacao"
+    "https://www.multiparquesc.com.br/programacao",
+    "https://www.multiparquesc.com.br/atracao-torre-master",
+    "https://www.multiparquesc.com.br/atracao-praia-artificial",
+    "https://www.multiparquesc.com.br/atracao-rio-lento",
+    "https://www.multiparquesc.com.br/atracao-maverick",
+    "https://www.multiparquesc.com.br/atracao-ilha-candy"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -79,6 +124,30 @@
       "credit": "Multiparque",
       "rights": "review",
       "hash": "a391f25e3db2942948f6c9d9161908da791df888d0493dfe111dc27ba999f232"
+    },
+    {
+      "key": "multiparque_35378cdebe1ea4",
+      "alt": "Boia coletiva na descida da torre",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/2dyxfchynocggo0s/file/2026-08-26-imagens-attractions-maverick-atracoes-maverick-4.webp?h=51ea8517e9f2fda196253ca8ef148ccf7ba8c7b9&nmf=20260826134637",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "35378cdebe1ea470438596fc5960aead469f8bd6679f02f9c1e1b185eb22e33f"
+    },
+    {
+      "key": "multiparque_c5432fe8a57a74",
+      "alt": "Brinquedos coloridos vistos de cima",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/4pl90j7cv2m8gksk/file/2026-08-26-imagens-attractions-ilha-candy-atracoes-ilha-candy-1.webp?h=f4f062392c98b8acb67902c0efa627f5fabdcfd9&nmf=20260826134612",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "c5432fe8a57a74c26b9b64df9d36747373b0e2c3f7fa852ac1da328f245d30e8"
+    },
+    {
+      "key": "multiparque_2a483a0e9a39eb",
+      "alt": "Curvas do rio vistas do alto",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/lphe8dttm5ckckgo/file/2026-08-26-imagens-attractions-rio-lento-atracoes-rio-lento-4.webp?h=a3ebc45bc5584ee92c91840a439a5b94bb1ec160&nmf=20260826134725",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "2a483a0e9a39eb63d55e2aa86e27c2da8f007e79d9de2192524c41603936cc87"
     },
     {
       "key": "multiparque_69332a1082fd60",
@@ -114,35 +183,91 @@
     },
     {
       "key": "sc4_0_40",
-      "hash": "cb603cf8583152e21a42a69efeb4a7f386973e640ac2f2d91ba8047504fff97d",
+      "alt": "Balde de água sobre as crianças na Ilha Candy",
       "source": "https://cdn.multiparquesc.com.br/Site-Asset/6xwpgjukuc8wc0co/file/2026-08-26-imagens-attractions-ilha-candy-atracoes-ilha-candy-4.webp?h=24ac02af867c368bcbb446e3243cdb6c01c212aa&nmf=20260826134620",
       "credit": "Multiparque",
       "rights": "review",
-      "alt": "Balde de água sobre as crianças na Ilha Candy"
+      "hash": "cb603cf8583152e21a42a69efeb4a7f386973e640ac2f2d91ba8047504fff97d"
     },
     {
       "key": "sc4_0_45",
-      "hash": "6cf600ad535a2589d0cb3729348f93491d5b1d2a5a0bf3182df904c6d215f093",
+      "alt": "Curvas da Torre Master ao lado da piscina",
       "source": "https://cdn.multiparquesc.com.br/Site-Asset/550k3x3jz4kck80s/file/2026-08-26-imagens-attractions-torre-master-atracoes-torre-master-1.webp?h=bc83ec29c9acfbeb46e0d951be4be445d9e9d79c&nmf=20260826134735",
       "credit": "Multiparque",
       "rights": "review",
-      "alt": "Curvas da Torre Master ao lado da piscina"
+      "hash": "6cf600ad535a2589d0cb3729348f93491d5b1d2a5a0bf3182df904c6d215f093"
     },
     {
       "key": "sc4_0_52",
-      "hash": "25a3b74f885ae7fffaba39228ad2e7a1495a890eccdf9e71ba9aa83d4082ed3d",
+      "alt": "Guarda-sóis coloridos na praia artificial",
       "source": "https://cdn.multiparquesc.com.br/Site-Asset/126csiyxd100cgww/file/2026-08-26-imagens-attractions-praia-artificial-atracoes-piscina-de-ondas-2.webp?h=9cf2941a0033f66efae882674bbdac328260e367&nmf=20260826134647",
       "credit": "Multiparque",
       "rights": "review",
-      "alt": "Guarda-sóis coloridos na praia artificial"
+      "hash": "25a3b74f885ae7fffaba39228ad2e7a1495a890eccdf9e71ba9aa83d4082ed3d"
     },
     {
       "key": "sc4_0_84",
-      "hash": "9f5181ee89ec616c36cdd6d539a1f3746b672750422d3f5dfb594c4d7d7c1748",
+      "alt": "Boia descendo a rampa do Maverick",
       "source": "https://cdn.multiparquesc.com.br/Site-Asset/1qszrl4b8668wko4/file/2026-08-26-imagens-attractions-maverick-atracoes-maverick-6.webp?h=7f975dc0f8b490a0e04af7c5bcf39f28d8cc41a7&nmf=20260826134642",
       "credit": "Multiparque",
       "rights": "review",
-      "alt": "Boia descendo a rampa do Maverick"
+      "hash": "9f5181ee89ec616c36cdd6d539a1f3746b672750422d3f5dfb594c4d7d7c1748"
+    },
+    {
+      "key": "multiparque_959c993b427432",
+      "alt": "Ondas avançando pela praia artificial",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/1hop8ke523noko80/file/2026-08-26-imagens-attractions-praia-artificial-praia-artificial-5.webp?h=2a7f07d982fac2f733cf0e31b35053b29e7ffe52&nmf=20260826134659",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "959c993b427432398cd94dc05a4953f0cf225f4a88bc249b6377e5c2135e5c12"
+    },
+    {
+      "key": "multiparque_0adb3e5c6c3257",
+      "alt": "Área de descanso ao lado da água",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/33bsdfcc4b6s8o4s/file/2026-08-26-imagens-gastronomy-bar-molhado-bar-molhado-1.webp?h=66e3229944776faaeff27190a149ef0bb620a377&nmf=20260826134847",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "0adb3e5c6c3257032c284a6ce8eacef27a4adc588b4a57d6c73602212a133a68"
+    },
+    {
+      "key": "multiparque_80af70611c19b4",
+      "alt": "Gazebos junto à piscina",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/1t8g2dei19j48co8/file/2026-08-26-imagens-attractions-gazebo-atracoes-gazebo-2.webp?h=bec8b2f92abace613571fc6fb48653c24236fe86&nmf=20260826134557",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "80af70611c19b426f0f1d322e01876f653dd5db55cbdee5ceb9fcfab43fe43a5"
+    },
+    {
+      "key": "multiparque_c23dde4e6023be",
+      "alt": "Mesas no espaço de alimentação",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/20r72cgvwq4kgw4g/file/2025-07-29-imagens-gastronomy-praca-de-alimentacao-6.webp?h=7afe420fd1a4c7d2cf68501bff8dbbe315944865&nmf=20251211160148",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "c23dde4e6023be2d92ba133ec637506556fde351be30f666d4c2077c7c54ab43"
+    },
+    {
+      "key": "multiparque_b104dab5fe3ff8",
+      "alt": "Saída das pistas roxa e laranja",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/222jz1ggqztw4cwc/file/2026-08-26-imagens-attractions-toboagua-atracoes-toboagua-1.webp?h=dc2a5bef5b1897a22e384ca2d5f4ae1b4cfa3e80&nmf=20260826134732",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "b104dab5fe3ff8729d2fb1fcaf1c7be10ac1cdbb5d80eb0d626fd6672ebed04e"
+    },
+    {
+      "key": "multiparque_724411c0d33818",
+      "alt": "Areia e água ao pé das torres",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/wa8bjxlm4e84s48k/file/2026-08-26-imagens-attractions-praia-artificial-atracoes-piscina-de-ondas-1.webp?h=49f2fe79c878ad4ca564a7dc4c63e4b8c93cd692&nmf=20260826134644",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "724411c0d3381829986f6e361ed502129679094553456e267b3db75442dc25ed"
+    },
+    {
+      "key": "multiparque_0e7596c2f8d198",
+      "alt": "Caminho entre o rio e o jardim",
+      "source": "https://cdn.multiparquesc.com.br/Site-Asset/7bnos7c6pb0g48go/file/2026-08-26-imagens-attractions-rio-lento-atracoes-rio-lento-6.webp?h=1c673a2f992f0654da90c7e78ab27c37a13c0a61&nmf=20260826134728",
+      "credit": "Multiparque",
+      "rights": "review",
+      "hash": "0e7596c2f8d198680018f2dbe167032fd3497ef6291b8440588f5564e1e99184"
     }
   ]
 }

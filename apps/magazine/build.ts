@@ -84,6 +84,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       title,
       photos,
       details,
+      quick,
       tags,
       video,
       coordinates,
@@ -99,7 +100,9 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       note,
       title,
       photos,
-      details,
+      // Só estes dois tópicos participam do miolo. Os demais são exclusivos do site.
+      details: details && details.length >= 4 && photos.length >= 5 ? details.slice(0, 2) : [],
+      quick,
       tags,
       video,
     }),
@@ -199,9 +202,21 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
   const coverName = escape(trim(cover))
   const framed =
     coverPhoto &&
-    ['068dad', '9163a8', '797234', '4114b9', 'ebfcf3', '16f497', '3aacd9', '9257d3', '60bf62'].includes(
-      coverPhoto.hash.slice(0, 6),
-    )
+    [
+      '576ac8',
+      '510119',
+      'bfd584',
+      '1a7f4d',
+      '068dad',
+      '9163a8',
+      '797234',
+      '4114b9',
+      'ebfcf3',
+      '16f497',
+      '3aacd9',
+      '9257d3',
+      '60bf62',
+    ].includes(coverPhoto.hash.slice(0, 6))
   const city = escape(cover.city)
   const stamp = park ? 'parques' : 'passeios'
   const strap = park ? 'Especial parques aquáticos' : 'Guia de férias em família'
@@ -432,10 +447,22 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       main = d.photos[0] === coverPhoto && d.photos[3] ? d.photos[3] : d.photos[0]
     if (main) await printImage(main)
     const first = d.story
+    const quick = d.quick
+      ?.map(
+        (line, n) =>
+          '<div class="step"><b>' +
+          pad(n + 1) +
+          '</b><div><strong>' +
+          ['Para brincar', 'Para desacelerar', 'Antes de sair'][n] +
+          '</strong><p>' +
+          escape(line) +
+          '</p></div></div>',
+      )
+      .join('')
     const head = d.title
     const uri = host + link(d)
     add(
-      'intro',
+      quick ? 'intro field' : 'intro',
       d.id,
       '<div class="bleed">' +
         image(main, 'full') +
@@ -453,9 +480,9 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
         escape(categories[d.category][0]) +
         ' · SC</div><h2>' +
         place +
-        '</h2><p>' +
-        escape(first) +
-        '</p></div><div class="nextline"><a class="button" href="#pratico-' +
+        '</h2>' +
+        (quick || '<p>' + escape(first) + '</p>') +
+        '</div><div class="nextline"><a class="button" href="#pratico-' +
         d.id +
         '">Guia prático ' +
         icon('ArrowRight') +
@@ -498,17 +525,18 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
         icon('Navigation') +
         ' Rota</a></div>',
     )
-    if (d.details && d.details.length >= 4) {
+    if (d.details && d.details.length >= 4 && d.photos.length >= 5) {
       const [first, second] = d.details
       const photos = d.photos.slice(4, 6)
       for (const photo of photos) await printImage(photo)
-      const more = second.video
-        ? '<a class="button light" href="https://www.youtube.com/watch?v=' +
-          second.video +
-          '">' +
-          icon('Play') +
-          ' Vídeo</a>'
-        : ''
+      const more =
+        second.video || second.clip
+          ? '<a class="button light" href="' +
+            (second.clip ? uri + '#dica-2' : 'https://www.youtube.com/watch?v=' + second.video) +
+            '">' +
+            icon('Play') +
+            ' Vídeo</a>'
+          : ''
       add(
         'practical family',
         'familia-' + d.id,

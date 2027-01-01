@@ -1,10 +1,10 @@
 {
   "id": "wow-florianopolis",
-  "category": "coberto",
+  "brand": "wow",
   "name": "WoW Park · Square SC",
   "city": "Florianópolis",
   "address": "Rodovia José Carlos Daux, 5500 · Sala 29C",
-  "brand": "wow",
+  "category": "coberto",
   "site": "https://wowpark.com.br/unidade/florianopolis-sc-square-sc-401",
   "links": [
     {
@@ -13,10 +13,11 @@
     }
   ],
   "instagram": "wow.park",
-  "whatsapp": "5548992094283",
   "facebook": "wowpark.oficial",
-  "video": "",
-  "caption": "",
+  "whatsapp": "5548992094283",
+  "video": "8tp5FSKc0pw",
+  "caption": "Regras de uso dos parques WoW",
+  "videoAuthor": "Wow Park",
   "story": "Na SC-401, o circuito do Square SC mistura trampolins, obstáculos e escalada. Uma opção coberta para encaixar no roteiro pela ilha.",
   "title": "Do salto ao parkour",
   "tip": "Escolha a duração da sessão conforme o ritmo da turma. Consulte as regras de acompanhamento para crianças antes de selecionar os ingressos.",
@@ -32,6 +33,24 @@
     "Parede de escalada",
     "Percurso Parkour"
   ],
+  "details": [
+    {
+      "title": "No Square SC",
+      "body": "Procurem o percurso de parkour e a parede de escalada. Antes de dividir a turma, combinem um ponto de encontro junto à saída da área de salto."
+    },
+    {
+      "title": "Quando o adulto entra junto",
+      "body": "A rede recebe crianças a partir de 2 anos. Até os 4 anos e 11 meses, um adulto deve acompanhar a criança dentro da área de atividades."
+    },
+    {
+      "title": "Quais meias levar?",
+      "body": "Todos que entram na área do parque precisam usar meias antiderrapantes. É possível levar as de casa se atenderem aos requisitos da equipe."
+    },
+    {
+      "title": "Antes de sair de casa",
+      "body": "A reserva online garante a sessão. Para comprar na unidade, consulte a disponibilidade e deixe tempo para a orientação antes dos saltos."
+    }
+  ],
   "service": {
     "hours": "Segunda a sexta, 14h às 22h. Fins de semana e feriados, 12h às 21h.",
     "pricing": "Confirme o valor pela duração da sessão.",
@@ -41,7 +60,7 @@
     "https://wowpark.com.br/unidade/florianopolis-sc-square-sc-401",
     "https://www.wowpark.com.br/duvidas-frequentes"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -77,6 +96,46 @@
       "credit": "WoW Park · Square SC",
       "rights": "review",
       "hash": "7b4586261d5eabf6346332384e493bfd5e281ff37a968680186d4b351dd0dec8"
+    },
+    {
+      "key": "wow-florianopolis_3507758197df33",
+      "alt": "Balcão de lanches da unidade",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/247md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "3507758197df339211b81f7da7cb2659d901641950b51c31cc2b0633417a6a9b"
+    },
+    {
+      "key": "wow-florianopolis_2f2754acbf0b73",
+      "alt": "Trave sobre a piscina de espuma",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/236md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "2f2754acbf0b73e982264d8b50240a724a95db75e032acaac2dba80d48634b38"
+    },
+    {
+      "key": "wow-florianopolis_32d6d5c4882b8b",
+      "alt": "Trampolins e rampas",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/244md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "32d6d5c4882b8bc42112f87eb5ecdd88f1c90a78366f9a1bc66f466a965e94b1"
+    },
+    {
+      "key": "wow-florianopolis_c3513fd8e6b8c7",
+      "alt": "Circuito com argolas",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/237md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "c3513fd8e6b8c774cdb7daedfc59e94d950be4334fb754168a328466be8aa951"
+    },
+    {
+      "key": "wow-florianopolis_edcff7297e618b",
+      "alt": "Escorregador sobre os cubos de espuma",
+      "source": "https://wowpark.com.br/admin/image/unidade/9/242md.jpg",
+      "credit": "WoW Park · Square SC",
+      "rights": "review",
+      "hash": "edcff7297e618bcb43918806b16200ce26cea46a6ca2df4b2913843dd9e95a04"
     }
   ]
 }

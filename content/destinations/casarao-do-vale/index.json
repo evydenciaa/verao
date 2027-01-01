@@ -64,6 +64,16 @@
     {
       "title": "Viagem com pet",
       "body": "Apenas algumas acomodações recebem um pet de até 10 kg por família ou reserva. Informe a equipe e leve a carteira de vacinação em dia. O day use não permite pets."
+    },
+    {
+      "title": "Uma volta em família",
+      "body": "O passeio de trator pode juntar quem preferiu os animais e quem saiu para brincar. Pergunte na chegada onde embarcar e se há limite de lugares.",
+      "author": "Hotel Fazenda Casarão do Vale",
+      "video": "QNtKstvkosk"
+    },
+    {
+      "title": "Para quem gosta de altura",
+      "body": "Antes de ir à torre de aventura ou à tirolesa, confira os requisitos com o monitor. Se os irmãos quiserem atividades diferentes, o pedalinho é outra opção para consultar."
     }
   ],
   "service": {
@@ -97,6 +107,30 @@
       "credit": "Hotel Fazenda Casarão do Vale",
       "rights": "review",
       "hash": "9163a8e8e261cae2716984403eb79806d128a20a7b5b61a055f0f2dec67b0683"
+    },
+    {
+      "key": "casarao-do-vale_be4d04aea26be7",
+      "alt": "Cavalo conduzido pela equipe",
+      "source": "https://www.casaraodovale.com.br/img/passeio-a-cavalo-infantil-guiado-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "be4d04aea26be780a43fd14b62169f7a2a7a0e86eea25d3b05490948f758e427"
+    },
+    {
+      "key": "casarao-do-vale_5e513534f0bbc2",
+      "alt": "Pedalinho branco em forma de cisne",
+      "source": "https://www.casaraodovale.com.br/img/pedalinho-lago-hotel-fazenda-casarao-do-vale-massaranduba-sc-02/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "5e513534f0bbc2a4e7ade982fbf0d36a6de0a7da4d8524fb199faff165290aac"
+    },
+    {
+      "key": "casarao-do-vale_04b25f0f94b616",
+      "alt": "Equipe de recreação em grupo",
+      "source": "https://www.casaraodovale.com.br/img/turma-recreacao-grupo-mascote-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "04b25f0f94b6160a535d3d6120fcfedf1ca4f49cb76b72a755924310772a9a21"
     },
     {
       "key": "5_20",
@@ -169,6 +203,46 @@
       "credit": "Hotel Fazenda Casarão do Vale",
       "rights": "review",
       "hash": "a0a90530e793e6ab19c13b87083940d44888068246006bf7ee40bc4982fbd863"
+    },
+    {
+      "key": "casarao-do-vale_b453ec88a9751e",
+      "alt": "Vista aérea da fazenda e dos lagos",
+      "source": "https://www.casaraodovale.com.br/img/vista-aerea-complexo-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/hero.webp",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "b453ec88a9751e8bca3e3aa9ddef6160b4e800667fe0b0ee5039ecaa68b885be"
+    },
+    {
+      "key": "casarao-do-vale_835189021c5dd8",
+      "alt": "Atividade de mira no gramado",
+      "source": "https://www.casaraodovale.com.br/img/tiro-com-arco-recreacao-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "835189021c5dd81eb617cabaddf3cbca52a6ec3edfbed66921b7cf7cc6aa60ed"
+    },
+    {
+      "key": "casarao-do-vale_cbf0903ecf4bac",
+      "alt": "Pescaria na margem",
+      "source": "https://www.casaraodovale.com.br/img/pesca-esportiva-lagoa-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "cbf0903ecf4bac8cba975052acb0c8437a0786ffe22b6d8bdabd26f8b566fafd"
+    },
+    {
+      "key": "casarao-do-vale_d6e1a1af14783f",
+      "alt": "Mesas do restaurante",
+      "source": "https://www.casaraodovale.com.br/img/costela-fogo-de-chao-churrasco-hotel-fazenda-casarao-do-vale-massaranduba-sc-02/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "d6e1a1af14783f5aeffad759b033199ba4e8b3c59e8e792bb53c53ce38353c5f"
+    },
+    {
+      "key": "casarao-do-vale_f45c55e55f043e",
+      "alt": "Quadriciclo no caminho da mata",
+      "source": "https://www.casaraodovale.com.br/img/passeio-quadriciclo-trilha-hotel-fazenda-casarao-do-vale-massaranduba-sc-01/card.jpg",
+      "credit": "Hotel Fazenda Casarão do Vale",
+      "rights": "review",
+      "hash": "f45c55e55f043eb71853bf87d058c9a4cac8d212fed30b756a421f97b62cdc5d"
     }
   ]
 }

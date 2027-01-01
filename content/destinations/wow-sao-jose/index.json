@@ -1,10 +1,10 @@
 {
   "id": "wow-sao-jose",
-  "category": "coberto",
+  "brand": "wow",
   "name": "WoW Park · Continente Shopping",
   "city": "São José",
   "address": "BR-101, km 211 · ML06 · Distrito Industrial",
-  "brand": "wow",
+  "category": "coberto",
   "site": "https://wowpark.com.br/unidade/sao-jose-sc-continente-shopping",
   "links": [
     {
@@ -13,10 +13,11 @@
     }
   ],
   "instagram": "wow.park",
-  "whatsapp": "5548991174131",
   "facebook": "wowpark.oficial",
-  "video": "",
-  "caption": "",
+  "whatsapp": "5548991174131",
+  "video": "8tp5FSKc0pw",
+  "caption": "Regras de uso dos parques WoW",
+  "videoAuthor": "Wow Park",
   "story": "No Continente Shopping, o passeio pode começar nos trampolins e terminar no circuito de obstáculos. A unidade fica em São José.",
   "title": "Diversão no continente",
   "tip": "Escolha a duração da sessão conforme o ritmo da turma. Consulte as regras de acompanhamento para crianças antes de selecionar os ingressos.",
@@ -32,6 +33,24 @@
     "Parede de escalada",
     "Desafio Ninja"
   ],
+  "details": [
+    {
+      "title": "No Continente Shopping",
+      "body": "Escolham entre o Desafio Ninja e a escalada após as camas elásticas. Confiram quais obstáculos os menores podem fazer com o adulto."
+    },
+    {
+      "title": "Quando o adulto entra junto",
+      "body": "A rede recebe crianças a partir de 2 anos. Até os 4 anos e 11 meses, um adulto deve acompanhar a criança dentro da área de atividades."
+    },
+    {
+      "title": "Quais meias levar?",
+      "body": "Todos que entram na área do parque precisam usar meias antiderrapantes. É possível levar as de casa se atenderem aos requisitos da equipe."
+    },
+    {
+      "title": "Antes de sair de casa",
+      "body": "A reserva online garante a sessão. Para comprar na unidade, consulte a disponibilidade e deixe tempo para a orientação antes dos saltos."
+    }
+  ],
   "service": {
     "hours": "Segunda a sexta, 12h às 22h. Sábado, 10h às 22h. Domingos e feriados, 11h às 21h.",
     "pricing": "Confirme o valor pela duração da sessão.",
@@ -41,7 +60,7 @@
     "https://wowpark.com.br/unidade/sao-jose-sc-continente-shopping",
     "https://www.wowpark.com.br/duvidas-frequentes"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -77,6 +96,46 @@
       "credit": "WoW Park · Continente Shopping",
       "rights": "review",
       "hash": "fcc0ed9fdacce020f89e3a829ba50f62cbd5ee295813a17b477f48faf79e1281"
+    },
+    {
+      "key": "wow-sao-jose_61067ff6931c9b",
+      "alt": "Batalha sobre os cubos de espuma",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/220md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "61067ff6931c9b6467b506d7791c5580f99b6b629df81020da445cd41295c923"
+    },
+    {
+      "key": "wow-sao-jose_bb3dd2309b9616",
+      "alt": "Obstáculos suspensos",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/224md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "bb3dd2309b9616c88c975d74ed56deee545216523f729f7fb5ccba6ff7a1b003"
+    },
+    {
+      "key": "wow-sao-jose_b4e546bebe3e34",
+      "alt": "Entrada com balões",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/235md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "b4e546bebe3e34f65752626a39ad67d037992c883885be1aa4bcbaa149054e44"
+    },
+    {
+      "key": "wow-sao-jose_dc3042ceeabbd4",
+      "alt": "Trampolim de basquete",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/228md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "dc3042ceeabbd4ab211b9113169a60fc4a4f9cce686244faf1ebfb5842f39bad"
+    },
+    {
+      "key": "wow-sao-jose_91432c914c5edb",
+      "alt": "Coluna acolchoada sobre os cubos",
+      "source": "https://wowpark.com.br/admin/image/unidade/8/218md.jpg",
+      "credit": "WoW Park · Continente Shopping",
+      "rights": "review",
+      "hash": "91432c914c5edb7c5e37a08be70b9165302d4cf5eb047f0e2afb08d627083e00"
     }
   ]
 }

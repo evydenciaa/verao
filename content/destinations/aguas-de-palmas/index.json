@@ -15,8 +15,9 @@
   "instagram": "aguasdepalmas",
   "facebook": "AguasdePalmas",
   "whatsapp": "5548984050406",
-  "video": "",
-  "caption": "",
+  "video": "Iu9Pxfnb38w",
+  "caption": "As áreas do resort em Governador Celso Ramos",
+  "videoAuthor": "Águas de Palmas Resort",
   "story": "Em Palmas, o transporte do resort leva os hóspedes até a praia. Se o tempo virar, a família ainda tem as piscinas cobertas e aquecidas e a programação de recreação.",
   "title": "Entre a praia e a piscina",
   "tip": "Comece pela praia com o transporte do resort. Na volta, consulte as atividades dos grupos Infantil e Teen e deixe tempo para encontrar os animais da fazendinha.",
@@ -54,6 +55,12 @@
     {
       "title": "Quarto perto da piscina",
       "body": "O bloco Caravelas fica próximo à recepção e às piscinas aquecidas. O executivo acomoda até três pessoas. Para quatro ou mais, consulte outros quartos ou combinações."
+    },
+    {
+      "title": "Um roteiro sem pressa",
+      "body": "Use o vídeo para localizar as áreas de água e escolher o caminho do quarto até as piscinas. Pergunte à recepção onde pegar o transporte para a praia de Palmas.",
+      "author": "Águas de Palmas Resort",
+      "video": "hQlCZx7FTOI"
     }
   ],
   "service": {
@@ -65,7 +72,11 @@
     "https://aguasdepalmas.com.br/",
     "https://aguasdepalmas.com.br/o-resort/",
     "https://aguasdepalmas.com.br/duvidas-frequentes/",
-    "https://aguasdepalmas.com.br/acomodacoes/bloco-caravelas/"
+    "https://aguasdepalmas.com.br/acomodacoes/bloco-caravelas/",
+    "https://aguasdepalmas.com.br/es/duvidas-frequentes/",
+    "https://aguasdepalmas.com.br/en/duvidas-frequentes/",
+    "https://www.instagram.com/aguasdepalmas/",
+    "https://www.aguasdepalmas.com.br/"
   ],
   "checked": "2027-01-01",
   "badges": [

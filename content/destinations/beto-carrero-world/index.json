@@ -1,10 +1,10 @@
 {
   "id": "beto-carrero-world",
-  "category": "tematicos",
+  "brand": "beto-carrero-world",
   "name": "Beto Carrero World",
   "city": "Penha",
   "address": "Praia de Armação · acesso ao parque",
-  "brand": "beto-carrero-world",
+  "category": "tematicos",
   "site": "https://www2.betocarrero.com.br/",
   "links": [
     {
@@ -17,10 +17,11 @@
     }
   ],
   "instagram": "betocarrero",
-  "whatsapp": "554732612222",
   "facebook": "",
-  "video": "cPX67_QMWHc",
-  "caption": "FireWhip em primeira pessoa",
+  "whatsapp": "554732612222",
+  "video": "3pXmk825PQI",
+  "caption": "O verão de 2027 no Beto Carrero",
+  "videoAuthor": "Beto Carrero World",
   "story": "Quem chega a Penha com uma lista comprida pode começar com uma pergunta simples. Qual é o espetáculo que ninguém quer perder? Use a resposta para organizar as voltas pelo parque.",
   "title": "Entre palcos e montanhas-russas",
   "tip": "Deixe cada pessoa escolher uma prioridade. Consulte o mapa e agrupe as atrações próximas, intercalando as filas com as apresentações do dia.",
@@ -36,6 +37,30 @@
     "Espetáculos",
     "Áreas temáticas"
   ],
+  "details": [
+    {
+      "title": "Como montar o dia",
+      "body": "No aplicativo BCW+, abra o mapa e confira as apresentações. Escolha um show e veja quais brinquedos ficam no caminho até ele. Evite cruzar o parque entre duas filas."
+    },
+    {
+      "title": "Um dia ou dois?",
+      "body": "A bilheteria oferece passaportes de um ou dois dias. Se os filhos preferem atrações diferentes, vale separar um dia para os espetáculos e outro para os brinquedos favoritos."
+    },
+    {
+      "title": "Passaporte no celular",
+      "body": "Cadastre os passaportes e opcionais no BCW+. Veja quais atrações permitem agendamento e deixe os comprovantes salvos no celular de um segundo adulto."
+    },
+    {
+      "title": "A hora da refeição",
+      "body": "Consulte a área de alimentação do site e as opções de combos. Combine o reencontro perto do restaurante escolhido antes de a turma se dividir."
+    },
+    {
+      "title": "Para quem gosta de velocidade",
+      "body": "Veja a FireWhip em primeira pessoa para decidir se a turma quer encarar as curvas. Consulte as restrições de altura e uso indicadas pelo parque.",
+      "author": "Beto Carrero World",
+      "video": "cPX67_QMWHc"
+    }
+  ],
   "service": {
     "hours": "O portal indica 10h às 20h. Confirme o calendário e os horários das atrações.",
     "pricing": "Os passaportes e opcionais dependem da data selecionada.",
@@ -45,9 +70,11 @@
     "https://www2.betocarrero.com.br/",
     "https://destino.betocarrero.com.br/como-chegar-ao-beto-carrero-world/",
     "https://www2.betocarrero.com.br/passaportes",
-    "https://www2.betocarrero.com.br/atracoes"
+    "https://www2.betocarrero.com.br/atracoes",
+    "https://www.instagram.com/betocarrero/",
+    "https://www2.betocarrero.com.br/alimentacao"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -69,13 +96,92 @@
       "hash": "9257d3397e2719def0aa4996f5bba1a4678ad97f444956b35069792eeb59a608"
     },
     {
+      "key": "beto-carrero-world_abe7c5d7a07c0f",
+      "alt": "Curva da montanha-russa com assentos suspensos",
+      "source": "https://destino.betocarrero.com.br/wp-content/uploads/2026/07/FireWhip-15-1536x1024.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "abe7c5d7a07c0f40c5c99f229c51259cf8f4a3ffcf1560438895ffb2f35a746f"
+    },
+    {
+      "key": "beto-carrero-world_e4decafe073676",
+      "alt": "Família em uma atração aquática",
+      "source": "https://blogdestino-wpfiles.s3.amazonaws.com/wp-content/uploads/2026/08/04095407/MONTANHA-RUSSA-DUM-DUM-2048x1366.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "e4decafe0736760ae67852c16382625256f69fa2f86d807ad4675f3c1e2040a1"
+    },
+    {
+      "key": "beto-carrero-world_162440b014d712",
+      "alt": "Crianças com lançadores na atração",
+      "source": "https://blogdestino-wpfiles.s3.amazonaws.com/wp-content/uploads/2026/08/21165323/NERF-SUPER-SOAKER-SPLASH-7-1-2048x1366.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "162440b014d712cac549cf3b2761cfd2954dfbbee8887c6f685d741ef8ee8c4c"
+    },
+    {
       "key": "6_8",
       "alt": "Visitantes na atração",
       "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-pass-1ou2dias-mob.jpg",
       "credit": "Beto Carrero World",
       "rights": "review",
       "hash": "94344140bcc0a1e3e92c8b729b29be1372f904d2cf32faf948cfd017f9e7e07b"
+    },
+    {
+      "key": "beto-carrero-world_750d496ad66375",
+      "alt": "Visitantes diante das atrações do parque",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-destaque-grupos.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "750d496ad66375a4f8a1782b59d49db572bbf9b81f114cd6f2891f79f337e382"
+    },
+    {
+      "key": "beto-carrero-world_95f32e157cdc4e",
+      "alt": "Barco cenográfico no lago",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-pass-combos-mob.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "95f32e157cdc4eccf8eaf640a05b1320c5628a3d0de12ec15770cf76e07f94db"
+    },
+    {
+      "key": "beto-carrero-world_ecf59f1c8ce7ef",
+      "alt": "Grupo em frente aos brinquedos",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-destaque-grupos-escolares.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "ecf59f1c8ce7effd44cb65f66c6917108b11504813e1ecc26d4770fa211b7839"
+    },
+    {
+      "key": "beto-carrero-world_c5e9a2f8468a05",
+      "alt": "Castelo iluminado durante o espetáculo",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-pass-viagem-mob.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "c5e9a2f8468a05475dd7d235a01d70815521cd65667e79c16923a5a4f8a81b71"
+    },
+    {
+      "key": "beto-carrero-world_1ec2d80cc09ec9",
+      "alt": "Torre de queda livre",
+      "source": "https://blogdestino-wpfiles.s3.amazonaws.com/wp-content/uploads/2026/08/18121034/REBULICO-4-scaled-e1787065927112.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "1ec2d80cc09ec96b36aa6518ccd3975f15e0ff703d374aa40e9cdf134f676ae4"
+    },
+    {
+      "key": "beto-carrero-world_6a136bb0a94379",
+      "alt": "Restaurante temático",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-destaque-alimentacao.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "6a136bb0a943792b57ae6884a0d5459cda6150462ab4238c8abb5d046b09b13a"
+    },
+    {
+      "key": "beto-carrero-world_65baf53e69c88d",
+      "alt": "Encontro de personagens e visitantes",
+      "source": "https://d353vpubtzx8k9.cloudfront.net/imagens/home-card-destaque-premium-tour.jpg",
+      "credit": "Beto Carrero World",
+      "rights": "review",
+      "hash": "65baf53e69c88d2b7f26919055fe67a8348b09f9ef35a3bb9f766ac07cd33f1d"
     }
-  ],
-  "videoAuthor": "Beto Carrero World"
+  ]
 }

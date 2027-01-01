@@ -35,8 +35,9 @@ export async function inspectPdf(folder: string, kind: string, featured?: string
     assert(bookmarks > 0, 'Sem marcadores em ' + issuePath(kind, featured))
   const order = issue(kind, featured)
   const list = order.map((d) => d.id)
-  const short = (s: string) =>
-    s.replace('Parque Aquático ', '').replace('Hotel Fazenda ', '').normalize('NFC').replace(/\s/g, '')
+  const compact = (s: string) => s.normalize('NFC').replace(/\s/g, '')
+  // A diagramação abrevia prefixos do nome, nunca o sufixo de Boqueirão Hotel Fazenda.
+  const short = (s: string) => compact(s.replace(/^(Parque Aquático |Hotel Fazenda )/, ''))
   if (featured) assert.equal(list[0], featured)
   let clicks = 0
   const web = new Set<string>()
@@ -51,13 +52,13 @@ export async function inspectPdf(folder: string, kind: string, featured?: string
     if (featured && (i === 1 || i === 2)) {
       const name = short(order[0].name)
       assert(
-        short(txt).includes(name),
+        compact(txt).includes(name),
         'Capa ou sumário de ' + featured + ' não contém o nome na página ' + i,
       )
       if (i === 2)
         for (const other of order.slice(1)) {
-          const at = short(txt).indexOf(short(other.name))
-          if (at >= 0) assert(at > short(txt).indexOf(name), 'Ordem de ' + featured)
+          const at = compact(txt).indexOf(short(other.name))
+          if (at >= 0) assert(at > compact(txt).indexOf(name), 'Ordem de ' + featured)
         }
     }
     const links = (await pg.getAnnotations()).filter((a) => a.subtype === 'Link')

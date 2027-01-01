@@ -1,10 +1,10 @@
 {
   "id": "wow-blumenau",
-  "category": "coberto",
+  "brand": "wow",
   "name": "WoW Park · Norte Shopping",
   "city": "Blumenau",
   "address": "BR-470, 3000 · Salto do Norte",
-  "brand": "wow",
+  "category": "coberto",
   "site": "https://wowpark.com.br/unidade/blumenau-sc-norte-shopping",
   "links": [
     {
@@ -13,10 +13,11 @@
     }
   ],
   "instagram": "wow.park",
-  "whatsapp": "5547992468926",
   "facebook": "wowpark.oficial",
-  "video": "",
-  "caption": "",
+  "whatsapp": "5547992468926",
+  "video": "8tp5FSKc0pw",
+  "caption": "Regras de uso dos parques WoW",
+  "videoAuthor": "Wow Park",
   "story": "No Norte Shopping, troque as vitrines pelo circuito de camas elásticas. A unidade também apresenta o Swing Ball e o Desafio Ninja.",
   "title": "Uma pausa para pular",
   "tip": "Escolha a duração da sessão conforme o ritmo da turma. Consulte as regras de acompanhamento para crianças antes de selecionar os ingressos.",
@@ -32,6 +33,24 @@
     "Parede de escalada",
     "Swing Ball"
   ],
+  "details": [
+    {
+      "title": "No Norte Shopping",
+      "body": "Depois dos trampolins, localizem o Swing Ball e o Desafio Ninja. Confira com o monitor qual circuito combina com a experiência de cada criança."
+    },
+    {
+      "title": "Quando o adulto entra junto",
+      "body": "A rede recebe crianças a partir de 2 anos. Até os 4 anos e 11 meses, um adulto deve acompanhar a criança dentro da área de atividades."
+    },
+    {
+      "title": "Quais meias levar?",
+      "body": "Todos que entram na área do parque precisam usar meias antiderrapantes. É possível levar as de casa se atenderem aos requisitos da equipe."
+    },
+    {
+      "title": "Antes de sair de casa",
+      "body": "A reserva online garante a sessão. Para comprar na unidade, consulte a disponibilidade e deixe tempo para a orientação antes dos saltos."
+    }
+  ],
   "service": {
     "hours": "Segunda a sexta, 12h às 22h. Sábado, 10h às 22h. Domingos e feriados, 11h às 21h.",
     "pricing": "Confirme o valor pela duração da sessão.",
@@ -39,9 +58,10 @@
   },
   "sources": [
     "https://wowpark.com.br/unidade/blumenau-sc-norte-shopping",
-    "https://www.wowpark.com.br/duvidas-frequentes"
+    "https://www.wowpark.com.br/duvidas-frequentes",
+    "https://www.instagram.com/wow.park/"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -77,6 +97,38 @@
       "credit": "WoW Park · Norte Shopping",
       "rights": "review",
       "hash": "939794f1e89e5b81cdab3f7c276a0dc0b376bd88af969f4b1050b0ff4cdc50b1"
+    },
+    {
+      "key": "wow-blumenau_c48ec2c80bee89",
+      "alt": "Circuito suspenso e piscina de cubos",
+      "source": "https://wowpark.com.br/admin/image/unidade/2/210md.jpg",
+      "credit": "WoW Park · Norte Shopping",
+      "rights": "review",
+      "hash": "c48ec2c80bee8948882ac0de4c2a0a203b6ee836035c03924e3bedb5f63222a7"
+    },
+    {
+      "key": "wow-blumenau_c2a9a4f5b1c818",
+      "alt": "Trave sobre a espuma",
+      "source": "https://wowpark.com.br/admin/image/unidade/2/213md.jpg",
+      "credit": "WoW Park · Norte Shopping",
+      "rights": "review",
+      "hash": "c2a9a4f5b1c8182c38c47a4cbec2cb2e825c5fccd305f2a95f7de66b29eb829b"
+    },
+    {
+      "key": "wow-blumenau_bcd319c13e1fde",
+      "alt": "Pista de salto em direção à parede",
+      "source": "https://wowpark.com.br/admin/image/unidade/2/212md.jpg",
+      "credit": "WoW Park · Norte Shopping",
+      "rights": "review",
+      "hash": "bcd319c13e1fde66aaa1e4a3bd5e6ddc9ffa5ffae925f66d045c78d7bea38e3a"
+    },
+    {
+      "key": "wow-blumenau_c1d88368507e1b",
+      "alt": "Trampolins rosa e azul",
+      "source": "https://wowpark.com.br/admin/image/unidade/2/216md.jpg",
+      "credit": "WoW Park · Norte Shopping",
+      "rights": "review",
+      "hash": "c1d88368507e1b306ed2a8c3a4d441f5563a8a8bae42d3fe61adce8f0fab295a"
     }
   ]
 }

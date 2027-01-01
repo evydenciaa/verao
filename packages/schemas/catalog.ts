@@ -44,12 +44,15 @@ export const schema = z
     note: text,
     tags: z.array(text).min(1),
     attractions: z.array(text).min(1),
+    quick: z.tuple([text, text, text]).optional(),
     details: z
       .array(
         z
           .object({
             title: text,
             body: text,
+            author: text.optional(),
+            clip: url.refine((s) => new URL(s).pathname.endsWith('.mp4')).optional(),
             video: z
               .string()
               .regex(/^[\w-]{11}$/)
@@ -84,6 +87,10 @@ export const ed = (kind: string) =>
 export function verify(d: Place) {
   if (d.details?.some((topic) => topic.video) && (!d.video || !d.videoAuthor))
     throw Error('Informe o vídeo principal e o canal dos vídeos de ' + d.id)
+  for (const t of d.details || []) {
+    if ((t.clip && t.video) || (t.author && !t.video) || (t.clip && !d.video))
+      throw Error('Confira o formato e a autoria do vídeo em ' + d.id)
+  }
   const approval = json(secret(d.id) + '/evidence.json', {})
   for (const s of d.badges)
     if (s !== 'pesquisa' && !approval[s]?.proof) throw Error(d.id + ' sem evidência de ' + s)

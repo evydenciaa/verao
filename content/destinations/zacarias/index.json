@@ -1,10 +1,14 @@
 {
   "id": "zacarias",
-  "category": "parques-aquaticos",
+  "brand": "zacarias",
   "name": "Parque Aquático Zacarias",
   "city": "Itajaí",
   "address": "Rua Zacarias Francisco Bernardes, 460 · Rio do Meio",
-  "brand": "zacarias",
+  "coordinates": [
+    -26.99518362,
+    -48.72047064
+  ],
+  "category": "parques-aquaticos",
   "site": "https://www.parqueaquaticozacarias.com.br/",
   "links": [
     {
@@ -17,12 +21,13 @@
     }
   ],
   "instagram": "parqueazacarias",
-  "whatsapp": "554733465034",
   "facebook": "parqueazacarias",
-  "video": "9yH6Y8aNNwU",
-  "caption": "Tobogã Gêmeos",
+  "whatsapp": "554733465034",
+  "video": "fJDnYaQK1co",
+  "caption": "Um dia de parque no Zacarias",
+  "videoAuthor": "Parque Aquático Zacarias",
   "story": "Entre a Ilha das Crianças e as curvas do Caracol, o Zacarias dá espaço para cada um encontrar seu ritmo. A piscina aquecida é uma boa parada para reunir a turma depois das descidas.",
-  "title": "Dia de parque, sem pressa",
+  "title": "Da ilha ao churrasco",
   "tip": "Quem gosta de velocidade pode começar pelas rampas. Para aproveitar com os pequenos, dê prioridade à ilha e reserve um intervalo para o lanche.",
   "note": "O ingresso e o quiosque têm escolhas separadas. Confira a capacidade da mesa e as regras para alimentos antes de levar o churrasco.",
   "tags": [
@@ -33,11 +38,50 @@
   ],
   "attractions": [
     "Ilha das Crianças",
-    "Piscina aquecida",
+    "Piscina aquecida e cascatas",
     "Toboágua Caracol",
     "Rampa da Boia",
-    "Tirolesa",
-    "Tobogã Gêmeos"
+    "Tobogã Gêmeos",
+    "Tirolesa de 300 metros",
+    "Quiosques com churrasqueira"
+  ],
+  "quick": [
+    "Ilha das Crianças e Toboágua Caracol.",
+    "Uma pausa na piscina aquecida.",
+    "Reserve o quiosque e leve a grelha."
+  ],
+  "details": [
+    {
+      "title": "Churrasco sem improviso",
+      "body": "Os quiosques têm pia, mesa, bancos, tomada e churrasqueira. Leve grelha, espetos e utensílios. Há uma loja terceirizada que aluga grelhas."
+    },
+    {
+      "title": "Uma base para o grupo",
+      "body": "Sem quiosque, procure mesas e espreguiçadeiras nas áreas comuns. Defina um ponto de reencontro antes de se dividir entre os brinquedos."
+    },
+    {
+      "title": "Da ilha às rampas",
+      "body": "Com os pequenos, explore a Ilha das Crianças. Quem já pode descer nas pistas pode comparar o Caracol com o Gêmeos. Confira os limites na entrada de cada um.",
+      "clip": "https://cdn.parquezacarias.com.br/Site-Asset/5tlpviy73yscwcog/file/2024-10-12-videos-banner-zacarias.mp4?h=c18842624beb542e130c92d9d81f048e9244b61b&nmf=20250211023256"
+    },
+    {
+      "title": "Comida de casa",
+      "body": "Alimentos e bebidas de fora são permitidos, exceto nas praças de alimentação. Deixe o vidro em casa. Há também cafeteria, hamburgueria, restaurante e sorveteria."
+    },
+    {
+      "title": "Tirolesa e extras",
+      "body": "A travessia de 300 metros é cobrada à parte. Confira as condições de participação e o ponto de saída antes de entrar na fila."
+    },
+    {
+      "title": "Acesso e deslocamento",
+      "body": "Há estacionamento gratuito. Alguns brinquedos têm escadas. Consulte o trajeto acessível e os documentos para ingresso de pessoa com deficiência e acompanhante."
+    },
+    {
+      "title": "Os Gêmeos em movimento",
+      "body": "Uma família mostra como é a descida no tobogã Gêmeos. Confira a altura mínima na entrada da atração antes de entrar na fila.",
+      "author": "Sonhos Planos e Ação",
+      "video": "9yH6Y8aNNwU"
+    }
   ],
   "service": {
     "hours": "Consulte o dia da visita no calendário da bilheteria.",
@@ -49,9 +93,15 @@
     "https://www.parqueaquaticozacarias.com.br/perguntas-frequentes",
     "https://www.parqueaquaticozacarias.com.br/ingressos",
     "https://www.parqueaquaticozacarias.com.br/quiosques",
-    "https://www.instagram.com/parqueazacarias/"
+    "https://www.instagram.com/parqueazacarias/",
+    "https://www.parqueaquaticozacarias.com.br/servicos",
+    "https://www.parqueaquaticozacarias.com.br/post/quiosques-do-zacarias-seu-cantinho-para-aproveitar-o-dia-com-ou-sem-churrasco",
+    "https://www.parqueaquaticozacarias.com.br/atracoes",
+    "https://www.parqueaquaticozacarias.com.br/post/um-novo-complexo-de-emocoes-esta-chegando-ao-parque-zacarias",
+    "https://www.parqueaquaticozacarias.com.br/post/os-bastidores-tecnicos-do-novo-complexo-de-toboaguas-do-parque-zacarias",
+    "https://www.parqueaquaticozacarias.com.br/termos-uso"
   ],
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "badges": [
     "pesquisa"
   ],
@@ -71,6 +121,30 @@
       "credit": "Parque Aquático Zacarias",
       "rights": "review",
       "hash": "52485d7c845477d2cdeb28adc8f340c1b3fd1fe0b4458a1f9e9343de35ec9f59"
+    },
+    {
+      "key": "zacarias_58a68fb12cd8e0",
+      "alt": "Torre dos toboáguas entre morros",
+      "source": "https://cdn.parquezacarias.com.br/Marketing-Post-PostImage/t0q2ob72t68o4s0s/file/os-bastidores-tecnicos-do-novo-complexo-de-toboaguas-do-parque-zacarias.webp?h=e1aed0d808725f630922a57760b847d62d740a67&nmf=20260519002124",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "58a68fb12cd8e0b036ad5e699c6e21ebd0121c8c3847983e6e3795288dc43d5d"
+    },
+    {
+      "key": "zacarias_09bd87a19f4f07",
+      "alt": "Crianças descendo no escorregador amarelo",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/2t0h86lrt0ow4ckg/file/2024-10-12-imagens-gallery-galeria-08.webp?h=771e566e4591b41896c45c2fe6b3e1c34d81fd6f&nmf=20251022163745",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "09bd87a19f4f076d191611aebeacf61f6fbea9a9be173ab902905049b96f2fd5"
+    },
+    {
+      "key": "zacarias_d28dbbb0dd2dcf",
+      "alt": "Crianças diante das quedas de água",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/211j1iohsz4040go/file/2024-10-12-imagens-gallery-galeria-04.webp?h=1604c703f3388e74ce7222eb93b185c92ca928a4&nmf=20251022163736",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "d28dbbb0dd2dcfe60a877981ee31115745b297f478798d46a24126a05e60db4d"
     },
     {
       "key": "0_1",
@@ -103,11 +177,78 @@
       "credit": "Parque Aquático Zacarias",
       "rights": "review",
       "hash": "1468a0d5ac7fd0f105431aefc33193a3a43b840514a7cdaf59033ada3e0d8309"
+    },
+    {
+      "key": "zacarias_b38f040930aa24",
+      "alt": "Vista aérea das piscinas e dos jardins",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/13cl9q611m1w4ckk/file/2024-10-12-imagens-about-us-about-us-header.webp?h=25fdf37c81dfabebaf0d394158fff14769b8cb0b&nmf=20251022163606",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "b38f040930aa240466f0c2b4adb2882a01458eae065defa59ad867a0513085ac"
+    },
+    {
+      "key": "zacarias_5b5181a6e56069",
+      "alt": "Pistas coloridas ao lado das piscinas",
+      "source": "https://cdn.parquezacarias.com.br/Marketing-Post-PostImage/5h3j7lufe7occ0ss/file/um-novo-complexo-de-emocoes-esta-chegando-ao-parque-zacarias.webp?h=5c0504c6d5749a29fdde96cb49fdf7b2e5e7de5d&nmf=20260516194118",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "5b5181a6e560693b2c8aab29b9f6f0eeff91b2adf32bac0ebd5736464f1359d4"
+    },
+    {
+      "key": "zacarias_0b3d08a65ddd4b",
+      "alt": "Mesas cobertas do quiosque",
+      "source": "https://cdn.parquezacarias.com.br/Marketing-Post-PostImage/5pggppyq2tgk8k0s/file/quiosques-do-zacarias-seu-cantinho-para-aproveitar-o-dia-com-ou-sem-churrasco.webp?h=63bdae88e3d7dbc09220e5aa60b69ec81443fdc0&nmf=20260906154812",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "0b3d08a65ddd4bb813b7165745a24170e0a17b2ddf80700792748154a19d2fef"
+    },
+    {
+      "key": "zacarias_57b6ce6f45513a",
+      "alt": "Família com sorvetes junto à piscina",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/42na0o2ighwks4sc/file/2024-10-12-imagens-services-zacs-bar.webp?h=5657f261f85fd464b389537d7ba4ab1de1abad15&nmf=20251022163817",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "57b6ce6f45513ad6fe6e41e0d3be756d18d4e34be373fd1d605c0395d1452ae3"
+    },
+    {
+      "key": "zacarias_2911369b295fcd",
+      "alt": "Pausa em meio à vegetação",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/1vx0rpq95n8k4ws0/file/2024-10-12-imagens-gallery-galeria-06.webp?h=5eee257b187a52d2027ada0e809fd5e6a530276f&nmf=20251022163741",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "2911369b295fcd1a4a74bca8b4d731b6fa07a92ec290ca15ee2bb92186f08ebd"
+    },
+    {
+      "key": "zacarias_5820b7a3caa8f3",
+      "alt": "Mascotes e visitantes",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/6l0xp5nsvjsw4oo4/file/2024-10-12-imagens-gallery-galeria-07.webp?h=d69739d8049baf403ad74455a5e7bf05403424da&nmf=20251022163743",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "5820b7a3caa8f34cdedbe88929017437f6b550ddef713800e09d9e603af359b7"
+    },
+    {
+      "key": "zacarias_0269ba19ac8801",
+      "alt": "Lanche em família no quiosque",
+      "source": "https://cdn.parquezacarias.com.br/Site-Asset/56xsaz0hx80s0sss/file/2024-10-12-imagens-services-quiosque-vo-maria.webp?h=f9c0dad5d9ed9fe6f95bf744326824da8d91a8d1&nmf=20251022163810",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "0269ba19ac8801edd632baf084eebc55ed7a8572aec96e2154174563b61d3367"
+    },
+    {
+      "key": "zacarias_a621e9ee914350",
+      "alt": "Criança no escorregador azul",
+      "source": "https://cdn.parquezacarias.com.br/Venue-Ride-RideImage/7mo4qvepi2o0g84o/file/toboagua-caracol.webp?h=5f1d0dde0bbc7005ef24de878565074605f7c798&nmf=20250305024157",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "a621e9ee91435099ec01580b8f3540e5a742cef18a67a7c3b84628e7aa2b4941"
+    },
+    {
+      "key": "zacarias_a4d3b70c7b1c52",
+      "alt": "Piscina aquecida vista de cima",
+      "source": "https://cdn.parquezacarias.com.br/Venue-Ride-RideImage/1gcrunr8zi00k8ko/file/piscina-aquecida.webp?h=12b7511bc69887ac1a080a2f74a5e9dab948805d&nmf=20250331135115",
+      "credit": "Parque Aquático Zacarias",
+      "rights": "review",
+      "hash": "a4d3b70c7b1c527e0d6ee55db351030a8328c5b2e59faad5235c57c72e927481"
     }
-  ],
-  "videoAuthor": "Sonhos Planos e Ação",
-  "coordinates": [
-    -26.99518362,
-    -48.72047064
   ]
 }
