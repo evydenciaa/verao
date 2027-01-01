@@ -23,7 +23,7 @@ import {
   validateEstimate,
   type Estimate,
 } from '../packages/publishing/transport.ts'
-import { checkChannels } from '../packages/publishing/release.ts'
+import { checkChannels, receiptMatches } from '../packages/publishing/release.ts'
 import { verifyHeaders } from '../packages/publishing/public-proof.ts'
 import { digest } from '../packages/cli/audit.ts'
 
@@ -78,4 +78,13 @@ test('confere os metadados de PDFs com mais de 25 MB', () => {
   verifyHeaders(h, f)
   assert.throws(() => verifyHeaders(h.replace('45000000', '1234'), f))
   assert.throws(() => verifyHeaders(h.replace('application/pdf', 'text/html'), f))
+})
+
+test('uma resposta perdida só permite recuperar o recibo da mesma troca concluída', () => {
+  const cap = { current: 'nova', history: ['nova', 'base', 'outra'], pending: null }
+  assert(receiptMatches(cap, 'nova', 'base'))
+  assert(!receiptMatches(cap, 'nova', 'outra'))
+  assert(!receiptMatches({ ...cap, pending: { id: 'nova', base: 'base' } }, 'nova', 'base'))
+  assert(!receiptMatches({ ...cap, current: 'outra' }, 'nova', 'base'))
+  assert(receiptMatches({ ...cap, history: ['nova'] }, 'nova', 'none'))
 })

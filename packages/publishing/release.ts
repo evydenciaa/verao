@@ -223,6 +223,55 @@ function manifestFor(id: string): string[][] {
   if (!m || sha(JSON.stringify(m.files)).slice(0, 16) !== id) return []
   return m.files
 }
+// Se o SSH caiu após a confirmação na VPS, finalize apenas o recibo privado.
+// A consulta de estado precisa demonstrar que esta mesma troca já terminou.
+export function receiptMatches(
+  cap: Pick<Capabilities, 'current' | 'pending' | 'history'>,
+  id: string,
+  previous: string,
+) {
+  return (
+    cap.current === id &&
+    !cap.pending &&
+    cap.history[0] === id &&
+    (cap.history[1] ?? 'none') === previous
+  )
+}
+async function recoverReceipt(
+  r: ReturnType<typeof rev>,
+  cap: Capabilities,
+  t: Transfer,
+  fingerprint: string,
+) {
+  const record = json(r.folder + '/progress.json', {})
+  if (
+    !['validado', 'confirmado'].includes(record.phase) ||
+    record.id !== r.id ||
+    record.summary?.fingerprint !== fingerprint ||
+    record.summary.base !== record.previous ||
+    !receiptMatches(cap, r.id, record.previous)
+  )
+    return
+  const file = r.folder + '/deployment.json'
+  const proof = record.proof ?? (await publicCheck(r.id, t.files, manifestFor(record.previous)))
+  const current = capabilities()
+  if (!receiptMatches(current, r.id, record.previous))
+    throw Error('A revisão ativa mudou antes da recuperação do recibo')
+  const result = {
+    ...record,
+    at: new Date().toISOString(),
+    rollback: record.rollback ?? false,
+    phase: 'confirmado',
+    proof,
+    history: current.history,
+    cleanup: current.cleanup,
+    freeAfter: current.freeBytes,
+    recovered: true,
+  }
+  put(file, result)
+  put(r.folder + '/progress.json', { ...result, phase: 'registrado' })
+  return result
+}
 export async function deploy(id: string, rollback = false, dryRun = false, wholeFiles = false) {
   const start = Date.now()
   const r = checkRelease(id, rollback)
@@ -276,19 +325,26 @@ export async function deploy(id: string, rollback = false, dryRun = false, whole
     missingItems: missing.length,
     headroomBytes: planned.freeBytes - planned.reserveBytes - planned.requiredBytes,
   }
-  if (dryRun || (planned.active && !cap.pending)) return { ...summary, dryRun }
+  if (dryRun) return { ...summary, dryRun }
+  if (planned.active && !cap.pending) {
+    const recovered = await recoverReceipt(r, cap, t, planned.fingerprint)
+    return { ...summary, dryRun, recoveredReceipt: !!recovered }
+  }
   if (!planned.fits) throw Error('Sem espaço para a montagem da revisão')
   if (rollback && !planned.assembled) throw Error('Recuperação ausente na VPS')
   let retries = 0,
     sentBytes = 0,
     controlBytes = body.length,
     confirmedBatches = 0
+  let proof: Awaited<ReturnType<typeof publicCheck>> | undefined
   const times: Record<string, number> = {}
   const progress = (phase: string) => {
     times[phase] = Date.now() - start
     put(r.folder + '/progress.json', {
       id,
       previous: last,
+      rollback,
+      proof,
       phase,
       sentBytes,
       retries,
@@ -339,7 +395,6 @@ export async function deploy(id: string, rollback = false, dryRun = false, whole
     }
   }
   progress('ativado')
-  let proof
   try {
     proof = await publicCheck(id, t.files, previous)
   } catch (err) {
@@ -360,7 +415,13 @@ export async function deploy(id: string, rollback = false, dryRun = false, whole
     if (now.pending?.id === id && now.pending.base === last) expect('confirm ' + key, id)
     else if (now.pending || now.history[0] !== id) throw error
   }
-  const final = capabilities()
+  let final: Capabilities
+  try {
+    final = capabilities()
+  } catch {
+    console.error('Confirmação recebida. Repetindo a consulta do histórico.')
+    final = capabilities()
+  }
   if (final.pending || final.current !== id || final.history[0] !== id)
     throw Error('Não foi possível confirmar a revisão ativa')
   progress('confirmado')
@@ -381,5 +442,6 @@ export async function deploy(id: string, rollback = false, dryRun = false, whole
     freeAfter: final.freeBytes,
   }
   put(r.folder + '/deployment.json', result)
+  progress('registrado')
   return result
 }

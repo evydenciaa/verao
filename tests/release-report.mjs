@@ -48,10 +48,21 @@ const pages = tests
 const audit = json(folder + 'audit.json')
 const checks = json(folder + 'paginas.json')
 assert.equal(checks.id, review.id)
+const space = json(folder + 'capacidade.json')
+const storage =
+  space?.id === review.id
+    ? '<p>O espaço ocupado pelas revisões na VPS passou de ' +
+      br(space.before / 1e9, 2) +
+      ' GB para ' +
+      br(space.after / 1e9, 2) +
+      ' GB. Durante a troca, a maior ocupação observada foi ' +
+      br(space.peak / 1e9, 2) +
+      ' GB, incluindo os arquivos temporários da transferência.</p>'
+    : ''
 const accepted = state.history.join(' · ')
 const first = tests[0].environment
 const delta = 100 * (1 - state.sentBytes / summary.bytes)
-const duration = br(state.times.confirmado / 1000, 1)
+const duration = br((state.times.confirmado ?? state.times.validado) / 1000, 1)
 function extra(name) {
   const saved = folder + name + '.json'
   let report = json(saved)
@@ -71,8 +82,8 @@ put(
 <section><h2>O que mudou na publicação</h2>
 <p>${br(summary.files)} arquivos na edição, com ${summary.reused} preservados no mesmo caminho, ${summary.added} novos, ${summary.changed} alterados e ${summary.removed} retirados.</p>
 <p>Somente por arquivos inteiros, seriam ${mb(summary.uniqueFileBytes)} de conteúdo único em relação à base. Por blocos, a previsão foi de ${mb(summary.transferBytes)}. O manifesto e os cabeçalhos somaram ${mb(state.controlBytes)} à parte. Esses totais não incluem SSH, TCP e as leituras de teste pelo site.</p>
-<p>O processo levou ${duration} s, com ${state.confirmedBatches} lote(s) e ${state.retries} retomada(s). A VPS exigiu até ${mb(summary.requiredBytes)} de folga adicional estimada antes da montagem e terminou com ${br(state.freeAfter / 1e9, 2)} GB livres no volume.</p>
-<p>Revisões protegidas <code>${accepted}</code>. Foram recolhidas ${state.cleanup?.removed.length || 0} versões. ${state.cleanup?.warning ? 'Conferir pendência na limpeza.' : 'Limpeza sem alerta.'}</p></section>
+<p>${state.times.confirmado ? 'O processo levou' : 'A validação pública terminou em'} ${duration} s, com ${state.confirmedBatches} ${state.confirmedBatches === 1 ? 'lote' : 'lotes'} e ${state.retries === 0 ? 'sem retomadas' : state.retries + ' retomada' + (state.retries === 1 ? '' : 's')}. ${state.recovered ? 'O recibo foi recuperado após consulta ao histórico da VPS. ' : ''}A VPS exigiu até ${mb(summary.requiredBytes)} de folga adicional estimada antes da montagem e terminou com ${br(state.freeAfter / 1e9, 2)} GB livres no volume.</p>
+${storage}<p>Revisões protegidas <code>${accepted}</code>. Foram recolhidas ${state.cleanup?.removed.length || 0} versões. ${state.cleanup?.warning ? 'Conferir pendência na limpeza.' : 'Limpeza sem alerta.'}</p></section>
 <section><h2>Celular antes e depois</h2><p>Medianas de três execuções por rota no Lighthouse ${first.version}, com cache vazio e rede simulada. ${first.screen.width} × ${first.screen.height} px. LCP mede a exibição do maior elemento, CLS mede deslocamentos de layout e TBT soma o tempo de bloqueio da página.</p>
 <div><table><thead><tr><th>Rota</th><th>Nota</th><th>Tráfego</th><th>LCP</th><th>CLS</th><th>TBT</th></tr></thead><tbody>${pages}</tbody></table></div><p><small>O ensaio não mede INP nem o percentil 75 de usuários reais. A pontuação pode variar conforme o aparelho e a rede.</small></p></section>
 <section><h2>Carregamento com o Caddy local</h2><div><table><thead><tr><th>Página</th><th>Primeira visita</th><th>Segunda visita</th></tr></thead><tbody>${visits
@@ -90,6 +101,6 @@ put(
     .join(
       '',
     )}</tbody></table></div><small>Emulação de 390 px, densidade 2×. O servidor e as condições diferem do Lighthouse.</small></section>
-<section><h2>Verificações</h2><p>${audit.pages} páginas em quatro larguras. ${checks.canonical} endereços principais com análise automática de acessibilidade. ${checks.findings.length} ocorrência(s) na varredura. ${list.length} listas e ${audit.socialImages} imagens sociais.</p><p>${audit.personalized} edições personalizadas e 2 principais verificadas localmente. Após a troca, ${state.proof.checks} testes de HTTPS, incluindo cabeçalhos de ${state.proof.pdfHeaders} revistas e comparação de conteúdo por SHA-256 em ${state.proof.verified.length} caminhos.</p><a href="auditoria.html">Desempenho por página</a> · <a href="auditoria-mobile.html">Revisão das fichas</a> · <a href="https://veraosc.com.br/explorar/">Abrir Explorar</a></section></html>`,
+<section><h2>Verificações</h2><p>${audit.pages} páginas em quatro larguras. ${checks.canonical} endereços principais com análise automática de acessibilidade. ${checks.findings.length ? 'Ocorrências na varredura ' + checks.findings.length : 'Nenhuma ocorrência registrada na varredura'}. ${list.length} listas e ${audit.socialImages} imagens sociais.</p><p>${audit.personalized} edições personalizadas e 2 principais verificadas localmente. Após a troca, ${state.proof.checks} testes de HTTPS, incluindo cabeçalhos de ${state.proof.pdfHeaders} revistas e comparação de conteúdo por SHA-256 em ${state.proof.verified.length} caminhos.</p><a href="auditoria.html">Desempenho por página</a> · <a href="auditoria-mobile.html">Revisão das fichas</a> · <a href="https://veraosc.com.br/explorar/">Abrir Explorar</a></section></html>`,
 )
 console.log(folder + 'publicacao.html')
