@@ -148,7 +148,7 @@ try {
   await p.goto(url + '/explorar/')
   await p.tap('[data-type-pick="gastronomia"]')
   const count = list.filter((d) => d.category === 'gastronomia').length
-  assert.equal(await p.locator('#results article:visible').count(), count)
+  assert.equal(Number(await p.getAttribute('#results', 'data-total')), count)
   await p.tap('#mapbtn')
   await p.waitForSelector('#map-cards a')
   assert.equal(await p.locator('#map-cards a').count(), count)
@@ -163,9 +163,9 @@ try {
   await p.waitForSelector('#map-cards a')
   assert.equal(await p.locator('#map-cards a').count(), inCity.length)
   await p.tap('#see-list')
-  assert.equal(await p.locator('#results article:visible').count(), inCity.length)
+  assert.equal(Number(await p.getAttribute('#results', 'data-total')), inCity.length)
   await p.tap('#clear')
-  assert.equal(await p.locator('#results article:visible').count(), list.length)
+  assert.equal(Number(await p.getAttribute('#results', 'data-total')), list.length)
   const result = { revision: digest('dist').id, devices, checked, failures }
   put('.review/quality/profiles.json', result)
   console.log(

@@ -1,3 +1,4 @@
+import { listingPaths, PAGE_SIZE } from '../../apps/web/src/pagination.ts'
 import sharp from 'sharp'
 import { chromium } from 'playwright'
 import { load } from 'cheerio'
@@ -8,7 +9,7 @@ import assert from 'node:assert/strict'
 import { browserOptions, put, sha } from './io.ts'
 import { serve } from './server.ts'
 import { edition, link } from '../schemas/catalog.ts'
-import { issue, issuePath, variants } from '../schemas/issues.ts'
+import { issue, issuePath, issueBatch } from '../schemas/issues.ts'
 export function tree(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((x) =>
     x.isDirectory() ? tree(join(dir, x.name)) : join(dir, x.name),
@@ -35,7 +36,7 @@ export function assertFirstListing(txt: string, order: { name: string; city: str
   }
 }
 
-export async function inspectPdf(folder: string, kind: string, featured?: string) {
+export async function inspectPdf(folder: string, kind: string, featured?: string, select = issue) {
   const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
   const bytes = readFileSync(folder + '/guias/' + issuePath(kind, featured) + '.pdf')
   const task = pdfjs.getDocument({ data: new Uint8Array(bytes), useSystemFonts: true })
@@ -48,7 +49,7 @@ export async function inspectPdf(folder: string, kind: string, featured?: string
   const bookmarks = countMarks(outline || [])
   if (featured || process.env.PRINT_ENGINE !== 'vivliostyle')
     assert(bookmarks > 0, 'Sem marcadores em ' + issuePath(kind, featured))
-  const order = issue(kind, featured)
+  const order = select(kind, featured)
   const list = order.map((d) => d.id)
   if (featured) assert.equal(list[0], featured)
   let clicks = 0
@@ -92,8 +93,17 @@ export async function audit(folder: string, report: string) {
   const pages = tree(folder).filter((f) => f.endsWith('.html')),
     errors: string[] = []
   const previews = new Set<string>()
-  const books = variants()
-  const profileByPath = new Map(edition().map((d) => [link(d), d.id]))
+  const batch = issueBatch()
+  const books = batch.jobs
+  const all = edition()
+  const listings = new Set(listingPaths(all))
+  const sitemap = readFileSync(join(folder, 'sitemap.xml'), 'utf8')
+  assert.equal(pages.length, 5 + all.length * 2 + listings.size)
+  for (const path of listings) {
+    assert(sitemap.includes('<loc>https://veraosc.com.br' + path + '</loc>'), path)
+    assert(existsSync(join(folder, path, 'index.html')), path)
+  }
+  const profileByPath = new Map(all.map((d) => [link(d), d.id]))
   for (const f of pages) {
     const html = readFileSync(f, 'utf8'),
       $ = load(html)
@@ -104,6 +114,19 @@ export async function audit(folder: string, report: string) {
     assert.equal(canonical.href, $('link[rel="canonical"]').attr('href'))
     assert(meta('title') && meta('description') && meta('image:alt'), f)
     assert.equal($('link[rel="icon"][href="/favicon.svg"]').length, 1)
+    if (listings.has(canonical.pathname)) {
+      const [route, page = '1'] = canonical.pathname.split('/pagina/')
+      const count = route.startsWith('/explorar')
+        ? all.length
+        : all.filter((d) => d.category === route.split('/').filter(Boolean).at(-1)).length
+      assert.equal(Number($('#results').attr('data-total')), count, f)
+      assert.equal(
+        $('#results article').length,
+        Math.min(PAGE_SIZE, count - (parseInt(page) - 1) * PAGE_SIZE),
+        f,
+      )
+      assert.equal(join(folder, canonical.pathname, 'index.html'), f)
+    }
     const unit = profileByPath.get(canonical.pathname)
     if (unit) {
       const expected = books
@@ -178,8 +201,8 @@ export async function audit(folder: string, report: string) {
   assert.equal(previews.size, profileByPath.size + 1)
   const pdfs = [await inspectPdf(folder, 'geral'), await inspectPdf(folder, 'parques')]
   const personalizadas = []
-  for (const { kind, id } of variants())
-    personalizadas.push({ id, ...(await inspectPdf(folder, kind, id)) })
+  for (const { kind, id } of books)
+    personalizadas.push({ id, ...(await inspectPdf(folder, kind, id, batch.issue)) })
   const { server, url } = await serve(folder)
   const browser = await chromium.launch(browserOptions()),
     screens = report + '/screens'
@@ -350,8 +373,8 @@ export async function audit(folder: string, report: string) {
         await page.click('#apply')
         await page.waitForTimeout(200)
         assert.equal(
-          await page.locator('#results article:visible').count(),
-          edition().filter((d) => d.city === 'Gaspar').length,
+          Number(await page.getAttribute('#results', 'data-total')),
+          all.filter((d) => d.city === 'Gaspar').length,
         )
         await page.click('#clear')
         await page.fill('#q', 'tartarugas')

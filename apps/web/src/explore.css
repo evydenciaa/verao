@@ -288,10 +288,37 @@ label:has([value='coberto']) {
   color: #36556c;
 }
 .on-map #results,
+.on-map .continuation,
+.on-map .previous-page,
 .on-map .criteria,
 .on-map .shortcuts,
 .on-map .count b {
   display: none;
+}
+.continuation {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.continuation:has(#progress:empty):has(#show-more[hidden]),
+#progress:empty {
+  display: none;
+}
+.continuation {
+  margin: 22px auto;
+}
+.previous-page {
+  display: inline-flex;
+  align-items: center;
+  color: #00626d;
+  min-height: 44px;
+  font-weight: 700;
+}
+#show-more {
+  min-height: 48px;
+  min-width: min(100%, 240px);
 }
 .on-map .count {
   min-height: 0;

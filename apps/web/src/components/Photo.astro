@@ -15,7 +15,7 @@ const sources = p ? sourcesFor(p, shape) : undefined
 
 {p ? (
   <img
-    src={shape === 'profile' ? leadPath(p, shape, 480) : media(p, defer || thumb ? 144 : 960)}
+    src={shape && !defer ? leadPath(p, shape, 480) : media(p, defer || thumb ? 144 : 960)}
     data-original={shape === 'profile' ? sourcesFor(p) : undefined}
     srcset={defer || thumb ? undefined : sources}
     data-hires={defer ? sources : undefined}

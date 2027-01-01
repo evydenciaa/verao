@@ -12,7 +12,7 @@
     "build": "pnpm guide prepare",
     "test": "tsx --test tests/*.test.ts",
     "check": "tsc --noEmit",
-    "auditar:mobile": "node --import tsx tests/page-audit.mjs && node --import tsx tests/mobile-quality.mjs && node --import tsx tests/quality-summary.mjs",
+    "auditar:mobile": "node --import tsx tests/listing-mobile.mjs && node --import tsx tests/page-audit.mjs && node --import tsx tests/mobile-quality.mjs && node --import tsx tests/quality-summary.mjs",
     "dev": "astro dev apps/web --host 127.0.0.1",
     "review": "pnpm guide preview"
   },

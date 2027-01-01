@@ -1,4 +1,16 @@
 /* A busca funciona sobre os destaques e no fluxo da listagem. */
+@media (max-width: 899px) {
+  html {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .search input { font-size: 16px; }
+  .bar a, .card .fav, .applied button, .row #clear, .row .see,
+  .map-results button, #city-strip button, .about-link, .tags a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .about-link, .tags a { display: inline-flex; align-items: center; }
+}
 .sr-only {
   position: absolute;
   width: 1px;

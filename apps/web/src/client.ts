@@ -1,4 +1,5 @@
 import { autocomplete, ranker, norm, type Item } from './search'
+import { listing } from './listing'
 import { setupVideo } from './video'
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 const many = (s: string) => Array.from(document.querySelectorAll<HTMLElement>(s))
@@ -12,29 +13,42 @@ try {
 } catch {
   temp = true
 }
-function tell(msg: string, undo?: () => void) {
+function tell(msg: string, undo?: () => void, label = 'Desfazer') {
   clearTimeout(notice)
   toast.hidden = false
   toast.innerText = msg
   if (undo) {
     const b = document.createElement('button')
-    b.innerText = 'Desfazer'
+    b.innerText = label
     b.onclick = undo
     toast.append(b)
   }
   notice = window.setTimeout(() => (toast.hidden = true), 4200)
 }
-const favs = many('[data-save]'),
-  cards = many('#results .card')
+function refreshNotice() {
+  if (!navigator.onLine) return
+  tell('Este conteúdo pode ter mudado.', () => location.reload(), 'Atualizar')
+}
+window.addEventListener(
+  'error',
+  (e) => {
+    const el = e.target
+    if (el instanceof HTMLImageElement && !el.srcset && el.src.startsWith(location.origin + '/fotos/'))
+      refreshNotice()
+  },
+  true,
+)
 function showSaved() {
-  for (const f of favs) f.setAttribute('aria-pressed', String(saved.includes(f.dataset.save!)))
+  for (const f of many('[data-save]'))
+    f.setAttribute('aria-pressed', String(saved.includes(f.dataset.save!)))
   if (document.body.dataset.screen === 'saved') {
+    const cards = many('#results .card')
     for (const c of cards) c.hidden = !saved.includes(c.dataset.id!)
     resultCount(cards.filter((c) => !c.hidden).length)
   }
 }
 function resultCount(n: number) {
-  $('#count').innerText = n + ' ' + (n === 1 ? 'destino' : 'destinos')
+  $('#count').textContent = n + ' ' + (n === 1 ? 'destino' : 'destinos')
   $('.empty').hidden = n !== 0
 }
 function toggle(id: string) {
@@ -51,17 +65,20 @@ function toggle(id: string) {
     has ? () => toggle(id) : undefined,
   )
 }
-favs.forEach(
-  (b) =>
-    (b.onclick = (e) => {
-      e.preventDefault()
-      toggle(b.dataset.save!)
-    }),
-)
+document.addEventListener('click', (e) => {
+  const button = (e.target as Element).closest<HTMLElement>('[data-save]')
+  if (button) {
+    e.preventDefault()
+    toggle(button.dataset.save!)
+  }
+})
 showSaved()
 window.addEventListener('pageshow', () => {
   try {
-    if (!temp) saved = JSON.parse(localStorage.getItem('verao.favorites') || '[]')
+    if (!temp) {
+      const value = JSON.parse(localStorage.getItem('verao.favorites') || '[]')
+      if (Array.isArray(value)) saved = value
+    }
   } catch {}
   showSaved()
 })
@@ -145,7 +162,7 @@ openTopic()
 window.addEventListener('hashchange', openTopic)
 if (location.hash === '#planejar') document.querySelector('#planejar')?.scrollIntoView()
 const back = $('.back')
-if (back && document.referrer.startsWith(location.origin + '/'))
+if (back && history.length > 1 && document.referrer.startsWith(location.origin + '/'))
   back.onclick = (e) => {
     e.preventDefault()
     history.back()
@@ -183,23 +200,44 @@ many('[data-close]').forEach((b) => (b.onclick = () => b.closest('dialog')?.clos
 const player = $<HTMLDialogElement>('#player')
 if (player) setupVideo(player, $('[data-video]'), openDialog)
 // As miniaturas permanecem visíveis mesmo sem JavaScript. A foto cheia só é solicitada perto da tela.
-if ('IntersectionObserver' in window) {
-  const photos = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting || e.intersectionRatio === 0) continue
-        const img = e.target as HTMLImageElement
-        img.srcset = img.dataset.hires!
-        delete img.dataset.hires
-        photos.unobserve(img)
-      }
-    },
-    { rootMargin: '50px 0px', threshold: 0.001 },
-  )
-  many('img[data-hires]').forEach((img) => photos.observe(img))
-} else
-  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-hires]'))
-    img.srcset = img.dataset.hires!
+function promote(img: HTMLImageElement, first = false) {
+  if (!img.dataset.hires) return
+  photos?.unobserve(img)
+  if (first) {
+    img.fetchPriority = 'high'
+    img.loading = 'eager'
+  }
+  img.addEventListener('error', () => img.removeAttribute('srcset'), { once: true })
+  img.srcset = img.dataset.hires
+  delete img.dataset.hires
+}
+const photos =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (entries) => {
+          for (const e of entries)
+            if (e.isIntersecting && e.intersectionRatio && e.target.isConnected)
+              promote(e.target as HTMLImageElement)
+        },
+        // Na abertura da Home a primeira faixa fica a poucos pixels da dobra.
+        // Espere o gesto de rolagem antes de baixar uma segunda cópia da capa.
+        { rootMargin: document.querySelector('#quick') ? '0px' : '50px 0px', threshold: 0.001 },
+      )
+    : undefined
+function observe(node: Element, first = false) {
+  for (const img of node.querySelectorAll<HTMLImageElement>('img[data-hires]')) {
+    if (first || !photos) promote(img, first)
+    else photos.observe(img)
+  }
+}
+function unobserve(node: Element) {
+  for (const img of node.querySelectorAll('img[data-hires]')) photos?.unobserve(img)
+}
+if (document.body.dataset.screen !== 'list') observe(document.body)
+window.addEventListener('pagehide', () => photos?.disconnect())
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) observe(document.body)
+})
 const preview = $('[data-preview]')
 if (preview) preview.onclick = () => $('[data-video]').click()
 // O navegador faz o gesto e o encaixe. A mesma posição comanda a faixa de miniaturas e os indicadores.
@@ -384,10 +422,12 @@ if (copyAddress)
     }
   }
 const form = document.querySelector<HTMLFormElement>('form.search')
-const items: Item[] = JSON.parse(form?.dataset.index || '[]')
+const items: Item[] = JSON.parse($('#search-index')?.textContent || '[]')
 const rank = ranker(items)
 const filters = $<HTMLDialogElement>('#filters')
+let allowed = new Set(items.map((item) => item.id))
 if (filters) {
+  const list = listing(observe, unobserve, (id) => saved.includes(id))
   const city = $<HTMLSelectElement>('#city'),
     q = $<HTMLInputElement>('#q'),
     params = new URLSearchParams(location.search)
@@ -403,32 +443,32 @@ if (filters) {
     mapbtn = $('#mapbtn'),
     listbtn = $('#listbtn')
   const picks = many('[data-type-pick]')
-  let shown: HTMLElement[] = []
+  let shown: Item[] = []
+  let changed = false
   function persist() {
     const url = new URL(location.href)
+    if (changed) url.pathname = $('#results').dataset.base!
     for (const key of ['categoria', 'perfil', 'q', 'cidade', 'modo']) {
       url.searchParams.delete(key)
       params.getAll(key).forEach((v) => url.searchParams.append(key, v))
     }
     if (params.get('modo') !== 'mapa') url.searchParams.delete('foco')
-    history.replaceState(history.state, '', url)
+    if (url.href !== location.href || (changed && history.state?.visit)) {
+      history.replaceState(changed ? { ...history.state, visit: undefined } : history.state, '', url)
+    }
   }
-  let draw: ((v: HTMLElement[]) => void) | undefined
-  function filter(apply: boolean) {
+  let draw: ((v: Item[]) => void) | undefined
+  function filter(apply: boolean, initial = false) {
     const chosen = (name: string) =>
       checks.filter((c) => c.name === name && c.checked).map((c) => c.value)
     const types = chosen('categoria'),
       tags = chosen('perfil')
-    const scored = new Map(rank(q.value).map((item, i) => [item.id, i]))
-    const visible = cards
-      .filter(
-        (c) =>
-          (!city.value || c.dataset.city === city.value) &&
-          (!types.length || types.includes(c.dataset.type!)) &&
-          (!tags.length || tags.some((t) => c.dataset.tags!.split('|').includes(t))) &&
-          scored.has(c.dataset.id!),
-      )
-      .sort((a, b) => scored.get(a.dataset.id!)! - scored.get(b.dataset.id!)!)
+    const visible = rank(q.value).filter(
+      (c) =>
+        (!city.value || c.city === city.value) &&
+        (!types.length || types.includes(c.category)) &&
+        (!tags.length || tags.some((t) => c.tags.includes(t))),
+    )
     $('#apply').toggleAttribute('disabled', !visible.length)
     $('#apply').innerText =
       'Ver ' + visible.length + (visible.length === 1 ? ' resultado' : ' resultados')
@@ -464,21 +504,19 @@ if (filters) {
         String(b.dataset.typePick ? types.includes(b.dataset.typePick) : !types.length),
       )
     shown = visible
+    allowed = new Set(visible.map((item) => item.id))
     for (const k of ['categoria', 'perfil', 'q', 'cidade']) params.delete(k)
     if (city.value) params.set('cidade', city.value)
     if (q.value) params.set('q', q.value)
     checks.filter((c) => c.checked).forEach((c) => params.append(c.name, c.value))
+    changed = !initial || !!(count || q.value)
     persist()
-    cards.forEach((c) => (c.hidden = !visible.includes(c)))
-    const grid = $('#results')
-    // Só reordenar se a busca mudou a sequência, preservando a ordem do teclado.
-    const current = Array.from(grid.children).filter((c) => !(c as HTMLElement).hidden)
-    if (visible.some((c, i) => current[i] !== c)) grid.append(...visible)
+    list.render(visible, changed, params.get('modo') === 'mapa')
     resultCount(visible.length)
     if (!maparea.hidden) draw?.(visible)
   }
   restore()
-  filter(true)
+  filter(true, true)
   for (const button of picks)
     button.onclick = () => {
       const key = button.dataset.typePick
@@ -532,6 +570,7 @@ if (filters) {
   }
   let loading: Promise<typeof import('./map')> | undefined
   async function view(map: boolean) {
+    list.mode(map)
     maparea.hidden = !map
     document.body.classList.toggle('on-map', map)
     mapbtn.setAttribute('aria-pressed', String(map))
@@ -552,10 +591,11 @@ if (filters) {
         $('#count').scrollIntoView({ block: 'nearest' })
       })
       draw(shown)
+      list.mapReady()
     } catch {
       loading = undefined
       void view(false)
-      tell('Mapa indisponível. Consulte as rotas nas fichas.')
+      tell('Mapa indisponível. Consulte as rotas nas fichas.', () => location.reload(), 'Atualizar')
     } finally {
       maparea.removeAttribute('aria-busy')
     }
@@ -564,5 +604,5 @@ if (filters) {
   mapbtn.onclick = () => void view(true)
   if (params.get('modo') === 'mapa') void view(true)
 }
-if (form) autocomplete(form, items, rank)
+if (form) autocomplete(form, items, rank, (id) => allowed.has(id))
 export {}

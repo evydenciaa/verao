@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs'
 import { load } from 'cheerio'
 import { chromium } from 'playwright'
 import { sha, browserOptions } from '../packages/cli/io.ts'
+import { publicHash } from '../packages/publishing/public-proof.ts'
 import { rev, originStatus } from '../packages/publishing/release.ts'
 
 const id = originStatus()
@@ -29,7 +30,7 @@ function curl(path, headers = false, www = false) {
       ...(ip ? ['--resolve', domain + ':443:' + ip] : []),
       'https://' + domain + path,
     ],
-    { maxBuffer: 25000000 },
+    { maxBuffer: 4 * 1024 ** 2 },
   )
 }
 const redirect = curl('/roteiros/?via=verao', true, true).toString()
@@ -41,13 +42,15 @@ for (const url of ['/perfis.html', '/crm.json', '/manifest.json', '/approval.jso
 for (const path of [
   'index.html',
   'roteiros/index.html',
+  'explorar/pagina/2/index.html',
+  'parques-aquaticos/index.html',
   'vila-encantada/index.html',
   'guias/verao-sc.pdf',
   'guias/parques-aquaticos.pdf',
   'guias/destaques/oceanic-aquarium/verao-sc.pdf',
 ]) {
   const route = '/' + path.replace(/index\.html$/, '')
-  assert.equal(sha(curl(route)), sha(readFileSync(files + '/' + path)), route)
+  assert.equal(await publicHash(route), sha(readFileSync(files + '/' + path)), route)
   const header = curl(route, true).toString()
   assert.match(header, /cf-ray:/i)
   if (path.endsWith('.pdf')) assert.match(header, /content-type: application\/pdf/i)

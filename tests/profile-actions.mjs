@@ -17,6 +17,10 @@ for (const d of list) {
       d.id + ' • ' + selector + ' • ' + url,
     )
   }
+  check(
+    'a',
+    d.category === 'parques-aquaticos' ? '/parques-aquaticos/' : '/categorias/' + d.category + '/',
+  )
   const channels = visitorChannels(d),
     wa = channels.find(([name]) => name === 'WhatsApp')?.[1]
   const actions = d.links.filter(

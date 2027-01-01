@@ -2,11 +2,15 @@ import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { json, put } from '../packages/cli/io.ts'
 import { rev } from '../packages/publishing/release.ts'
+import { priorityRoutes } from './mobile-routes.mjs'
 const base = '.review/quality/'
 const pages = json(base + 'pages.json')
 const reports = json(base + 'result.json')
 const routes = reports.filter((t) => t.scores.length)
-assert.equal(routes.length, 3)
+assert.deepEqual(
+  routes.map((r) => r.slug),
+  priorityRoutes,
+)
 assert(
   reports.every((r) => r.revision === pages.id),
   'Execute a auditoria inteira sobre a mesma versão.',
@@ -32,6 +36,8 @@ const rows = routes
       ' s</td><td>' +
       num(mid('cls'), 3) +
       '</td><td>' +
+      num(mid('tbt')) +
+      ' ms</td><td>' +
       kb(mid('bytes')) +
       '</td></tr>'
     )
@@ -42,9 +48,10 @@ const link = (t) =>
 const results = pages.measured.filter((r) => !r.path.startsWith('/destinos/'))
 const html = `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Auditoria mobile · Verão SC</title><style>${styles}</style>
 <header><b>VERÃO SC  /  ${pages.id}</b><h1>Como o guia abre no celular</h1>Auditoria em navegador local com tela e rede simuladas. A conexão e o aparelho de cada visitante podem mudar estes resultados.</header>
-<main><h2>Desempenho no Lighthouse</h2><div><table><tr><th>Página</th><th>Mediana</th><th>Três testes</th><th>LCP</th><th>CLS</th><th>Transferência</th></tr>${rows}</table></div>
+<main><h2>Desempenho no Lighthouse</h2><div><table><tr><th>Página</th><th>Mediana</th><th>Três testes</th><th>LCP</th><th>CLS</th><th>TBT</th><th>Transferência</th></tr>${rows}</table></div>
 <small>O LCP indica quando aparece o maior elemento visível. O CLS mede quanto a página muda de posição durante a abertura. Cada coluna usa a mediana das três execuções.</small>
-<h2>Leitura e navegação</h2><p>Foram testadas ${pages.checked} páginas nas larguras de 320, 390 e 430 pixels, com análise automática de acessibilidade em ${pages.canonical} endereços principais. A verificação inclui falhas de mídia, requisições externas e rolagem horizontal da página. Ocorrências registradas no teste de páginas por endereço — ${pages.findings.length}.</p>
+<small>TBT é o tempo total de bloqueio em laboratório. Dados de campo de LCP, INP e CLS indisponíveis. Safari no iPhone e Chrome no Android exigem conferência nos aparelhos.</small>
+<h2>Leitura e navegação</h2><p>Foram testadas ${pages.checked} páginas nas larguras de 320, 360, 390 e 430 pixels, com análise automática de acessibilidade em ${pages.canonical} endereços principais. A verificação inclui falhas de mídia, requisições externas e rolagem horizontal da página. Ocorrências registradas no teste de páginas por endereço — ${pages.findings.length}.</p>
 <h2>Prioridades para a próxima revisão</h2><p>Comece pelas páginas de maior transferência. Confira a foto principal e as miniaturas em ${results.slice(0, 3).map(link).join(', ')}. Antes de baixar a resolução, compare no celular a nitidez da foto em tela cheia.</p><p>Ao incluir novas unidades, teste o nome, o município e as categorias na busca. Abra o PDF pelo perfil e confirme se a primeira matéria corresponde à capa.</p>
 <details><summary>Abertura das ${results.length} páginas principais</summary><small>Leitura inicial dos recursos no navegador a 390 px e densidade 2×. A configuração desse teste difere da simulação do Lighthouse.</small><div><table><tr><th>Endereço</th><th>Transferência</th><th>Imagens no HTML</th></tr>${results.map((t) => '<tr><td>' + link(t) + '</td><td>' + kb(t.bytes) + '</td><td>' + t.imgs + '</td></tr>').join('')}</table></div></details></main></html>`
 put(base + 'auditoria.html', html)

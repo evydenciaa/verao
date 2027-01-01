@@ -3,27 +3,27 @@ import Photo from './Photo.astro'
 import Icon from './Icon.astro'
 import { link, categories } from '../../../../packages/schemas/catalog.ts'
 import type { Place } from '../../../../packages/schemas/catalog.ts'
-const { d, wide = false, eager = false } = Astro.props as { d: Place; wide?: boolean; eager?: boolean }
-const cat = categories[d.category]
+import { cardSizes } from '../../../../packages/media/card.ts'
+const { d, wide = false } = Astro.props as { d?: Place; wide?: boolean }
 ---
 
 <article
   class:list={['card', { wide }]}
-  data-city={d.city}
-  data-brand={d.brand}
-  data-type={d.category}
-  data-id={d.id}
-  data-tags={d.tags.join('|')}
+  data-city={d?.city}
+  data-brand={d?.brand}
+  data-type={d?.category}
+  data-id={d?.id}
+  data-tags={d?.tags.join('|')}
 >
-  <a href={link(d)}>
+  <a href={d && link(d)}>
     <figure>
       <Photo
-        p={d.photos[0]}
-        eager={eager}
-        defer={!eager}
-        sizes={wide ? '(max-width:650px) 90vw, 390px' : '(max-width:650px) 62vw, 285px'}
+        p={d?.photos[0]}
+        shape={wide ? 'card' : undefined}
+        defer
+        sizes={wide ? cardSizes : '(max-width:650px) 62vw, 285px'}
       />
-      {(d.video || d.clip) && (
+      {(!d || d.video || d.clip) && (
         <span class="play">
           <Icon name="play" size="14" />
           Vídeo
@@ -31,13 +31,13 @@ const cat = categories[d.category]
       )}
     </figure>
     <div class="meta">
-      <Icon name={cat[2]} size="16" />
-      {d.city}
+      {d && <Icon name={categories[d.category][2]} size="16" />}
+      {d?.city}
     </div>
-    <h3>{d.name}</h3>
-    <p>{d.title}</p>
+    <h3>{d?.name}</h3>
+    <p>{d?.title}</p>
   </a>
-  <button class="round fav" data-save={d.id} aria-label={'Salvar ' + d.name} aria-pressed="false">
+  <button class="round fav" data-save={d?.id} aria-label={d && 'Salvar ' + d.name} aria-pressed="false">
     <Icon name="heart" />
   </button>
 </article>

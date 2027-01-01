@@ -1,10 +1,18 @@
 import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import leafletCSS from 'leaflet/dist/leaflet.css?inline'
 import coords from '../../../content/categories/map.json'
+import type { Item } from './search'
 
-type Entry = { city: string; xy: L.LatLng; places: HTMLElement[] }
+type Entry = { city: string; xy: L.LatLng; places: Item[] }
 export function createMap(select: (city: string) => void) {
   const get = (id: string) => document.getElementById(id)!
+  // O módulo, o CSS e as requisições de blocos de mapa só entram após a escolha do mapa.
+  if (!document.getElementById('leaflet-css')) {
+    const sheet = document.createElement('style')
+    sheet.id = 'leaflet-css'
+    sheet.textContent = leafletCSS
+    document.head.prepend(sheet)
+  }
   const map = L.map('map', {
     scrollWheelZoom: false,
     zoomControl: false,
@@ -38,7 +46,7 @@ export function createMap(select: (city: string) => void) {
     results = get('map-cards')
   let entries: Entry[] = [],
     selected = '',
-    cards: HTMLElement[] = []
+    cards: Item[] = []
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   function markers() {
     layer.clearLayers()
@@ -113,21 +121,21 @@ export function createMap(select: (city: string) => void) {
     results.replaceChildren()
     for (const place of places) {
       const a = document.createElement('a')
-      a.href = place.querySelector('a')!.href
-      const img = place.querySelector<HTMLImageElement>('figure img')
-      if (img) {
+      a.href = '/' + place.id + '/'
+      a.dataset.id = place.id
+      if (place.photo) {
         const pic = new Image(76, 76)
-        pic.style.objectPosition = img.style.objectPosition
+        pic.style.objectPosition = place.focus || 'center'
         pic.loading = 'lazy'
-        pic.src = img.src.replace(/-\d+\.webp$/, '-240.webp')
+        pic.src = place.photo
         pic.alt = ''
         a.append(pic)
       }
       const text = document.createElement('div'),
         title = document.createElement('b'),
         city = document.createElement('small')
-      title.textContent = place.querySelector('h3')!.textContent
-      city.textContent = place.dataset.city + ' · ' + place.dataset.tags!.split('|')[0]
+      title.textContent = place.name
+      city.textContent = place.city + ' · ' + place.tags[0]
       text.append(title, city)
       a.append(text)
       results.append(a)
@@ -142,14 +150,14 @@ export function createMap(select: (city: string) => void) {
   get('fit-map').onclick = () => choose('')
   map.on('zoomend', markers)
   new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(get('map'))
-  return (list: HTMLElement[]) => {
+  return (list: Item[]) => {
     map.invalidateSize()
     cards = list
     entries = Object.entries(coords)
       .map(([city, xy]) => ({
         city,
         xy: L.latLng(xy[0], xy[1]),
-        places: list.filter((c) => c.dataset.city === city),
+        places: list.filter((c) => c.city === city),
       }))
       .filter((e) => e.places.length)
       .sort((a, b) => a.city.localeCompare(b.city, 'pt-BR'))

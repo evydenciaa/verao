@@ -52,7 +52,7 @@ try {
   await page.tap('#option-0')
   await page.waitForURL('**/explorar/?cidade=**')
   assert.equal(
-    await page.locator('#results article:visible').count(),
+    Number(await page.getAttribute('#results', 'data-total')),
     edition().filter((d) => d.city === 'Florianópolis').length,
   )
   await page.fill('#q', 'o que fazer com chuva')
@@ -198,7 +198,7 @@ try {
   )
   await page.tap('button[aria-label="Remover filtro Natureza"]')
   assert.equal(
-    await page.locator('#results article:visible').count(),
+    Number(await page.getAttribute('#results', 'data-total')),
     edition().filter((d) => d.city === 'Pomerode').length,
   )
   await page.tap('#clear')

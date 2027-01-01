@@ -5,24 +5,34 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 
 import { readFileSync, mkdirSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { priorityRoutes } from './mobile-routes.mjs'
 const { url, server } = await serve('dist')
 const dest = '.review/quality'
 mkdirSync(dest, { recursive: true })
 const { spawn } = await import('node:child_process')
 const revision = digest('dist').id
+const commit =
+  process.env.GIT_COMMIT ||
+  (() => {
+    try {
+      return execFileSync('git', ['rev-parse', 'HEAD'], {
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim()
+    } catch {
+      return null
+    }
+  })()
 const results = []
 try {
   const b = await chromium.launch(browserOptions())
   for (const slug of [
-    '',
-    'explorar/',
-    'roteiros/',
+    ...priorityRoutes,
     'vila-encantada/',
     'oceanic-aquarium/',
-    'agua-show-park/',
     'guias/',
     'sobre/',
-    'parques-aquaticos/',
     'recanto-do-sol/',
     'multiparque/',
     'recanto-da-natureza/',
@@ -40,12 +50,12 @@ try {
       problem: v.nodes[0].failureSummary,
     }))
     console.log(slug, violations)
-    results.push({ slug, revision, violations, scores: [], samples: [] })
+    results.push({ slug, revision, commit, browser: b.version(), violations, scores: [], samples: [] })
     await c.close()
   }
   await b.close()
   if (!process.argv.includes('--axe'))
-    for (const test of results.slice(0, 3)) {
+    for (const test of results.filter((r) => priorityRoutes.includes(r.slug))) {
       for (let n = 0; n < 3; n++) {
         const file = dest + '/' + (test.slug.replaceAll('/', '-') || 'inicio') + n + '.json'
         await new Promise((ok, no) => {
@@ -77,10 +87,21 @@ try {
           proc.on('exit', (code) => (code ? no(Error('Lighthouse ' + code)) : ok()))
         })
         const r = JSON.parse(readFileSync(file))
+        if (r.runtimeError) throw new Error(r.runtimeError.message)
+        test.environment = {
+          version: r.lighthouseVersion,
+          browser: r.environment.hostUserAgent,
+          screen: r.configSettings.screenEmulation,
+          cache: 'vazio',
+          method: r.configSettings.throttlingMethod,
+          throttling: r.configSettings.throttling,
+        }
         test.samples.push({
+          measuredAt: r.fetchTime,
           lcp: r.audits['largest-contentful-paint'].numericValue,
           cls: r.audits['cumulative-layout-shift'].numericValue,
           bytes: r.audits['total-byte-weight'].numericValue,
+          tbt: r.audits['total-blocking-time'].numericValue,
         })
         test.scores.push(Math.round(r.categories.performance.score * 100))
         put(dest + '/result.json', results)

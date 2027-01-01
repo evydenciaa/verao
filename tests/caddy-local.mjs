@@ -4,7 +4,8 @@ import { resolve } from 'node:path'
 import { spawn, execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { setTimeout as wait } from 'node:timers/promises'
-import { sha } from '../packages/cli/io.ts'
+import { chromium } from 'playwright'
+import { sha, put, browserOptions } from '../packages/cli/io.ts'
 import { digest } from '../packages/cli/audit.ts'
 const exe = process.env.CADDY_BIN || 'caddy'
 for (const name of ['Caddyfile', 'edge.caddy'])
@@ -50,6 +51,50 @@ try {
     if (name.startsWith('fotos/')) assert.match(r.headers.get('cache-control'), /immutable/)
   }
   assert.equal((await fetch(base + '/crm.json')).status, 404)
+  const browser = await chromium.launch(browserOptions())
+  try {
+    const samples = []
+    for (const path of ['/', '/explorar/', '/roteiros/', '/parques-aquaticos/', '/agua-show-park/']) {
+      const page = await browser.newPage({
+        viewport: { width: 390, height: 844 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+      })
+      for (const visit of ['cold', 'warm']) {
+        await page.goto(base + path)
+        await page.evaluate(() => document.fonts.ready)
+        await page.waitForTimeout(400)
+        const sample = await page.evaluate(() => {
+          const assets = performance.getEntriesByType('resource')
+          const bytes = assets.reduce(
+            (sum, item) => sum + item.transferSize,
+            performance.getEntriesByType('navigation')[0].transferSize,
+          )
+          const main = document.querySelector('main img')
+          const lead = main?.currentSrc
+          return {
+            bytes,
+            lead: lead && new URL(lead).pathname,
+            leadRequests: assets.filter((r) => r.name === lead).length,
+            photos: assets
+              .filter((r) => r.name.includes('/fotos/'))
+              .map((r) => [new URL(r.name).pathname, r.transferSize]),
+            imageWidth: main?.naturalWidth,
+            width: main?.clientWidth,
+          }
+        })
+        assert(sample.leadRequests <= 1, path + ' foto duplicada')
+        samples.push({ path, visit, ...sample })
+        await page.goto('about:blank')
+      }
+      await page.close()
+    }
+    put('.review/quality/cache.json', samples)
+    console.log(samples.map((s) => [s.path, s.visit, s.bytes]))
+  } finally {
+    await browser.close()
+  }
   console.log(
     'Caddy local validou ' +
       files.length +

@@ -28,29 +28,27 @@ import Channel from '../components/Channel.astro'
 import '../style.css'
 import '../summer.css'
 import '../mobile.css'
-import '../explore.css'
-import '../destination.css'
+import exploreStyles from '../explore.css?inline'
+import profileStyles from '../destination.css?inline'
+import { categoryUrl as catURL, listingPaths, PAGE_SIZE, pageUrl } from '../pagination.ts'
 export function getStaticPaths() {
   const all = edition()
   return [
     undefined,
-    'explorar',
+    ...listingPaths(all).map((url) => url.slice(1, -1)),
     'salvos',
     'roteiros',
     'sobre',
     'guias',
-    'parques-aquaticos',
-    ...Object.keys(categories)
-      .filter((x) => x !== 'parques-aquaticos')
-      .map((c) => 'categorias/' + c),
     ...all.map((d) => d.id),
     ...all.map((d) => 'destinos/' + d.id),
   ].map((path) => ({ params: { path } }))
 }
 const all = edition().map(forWeb),
-  path = Astro.params.path || '',
+  [path, number] = (Astro.params.path || '').split('/pagina/'),
+  page = Number(number || 1),
   part = path.split('/').pop()!,
-  d = all.find((x) => x.id === part)
+  d = all.find((x) => x.id === part && (path === part || path === 'destinos/' + part))
 const home = !path,
   saved = path === 'salvos',
   guide = path === 'guias',
@@ -82,10 +80,10 @@ const title =
               : explore
                 ? 'Explorar'
                 : 'O guia da família no verão de Santa Catarina'
-const catURL = (k: string) =>
-  k === 'parques-aquaticos' ? '/parques-aquaticos/' : '/categorias/' + k + '/'
 const hero = coverForHome(all),
   group = catKey ? all.filter((x) => x.category === catKey) : all
+const base = '/' + path + '/'
+const initial = saved ? group : group.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE)
 const firstRoute = path === 'roteiros' ? routes(all)[0] : undefined
 const firstPhoto = (
   home
@@ -305,7 +303,7 @@ const collections: [string, string, Place[]][] = [
     )}
     <link rel="preload" href="/fonts/titulos.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
-    <title>{title} · Verão SC</title>
+    <title>{title}{page > 1 ? ' · Página ' + page : ''} · Verão SC</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     <meta property="og:locale" content="pt_BR" />
@@ -327,6 +325,8 @@ const collections: [string, string, Place[]][] = [
     <meta name="twitter:image:alt" content={card.alt} />
   </head>
   <body data-screen={saved ? 'saved' : listing ? 'list' : d ? 'place' : 'home'}>
+    {listing && <style is:inline set:html={exploreStyles} />}
+    {d && <style is:inline set:html={profileStyles} />}
     <a href="#principal" class="skip">
       Ir para o conteúdo
     </a>
@@ -457,7 +457,7 @@ const collections: [string, string, Place[]][] = [
                   </a>
                 </div>
                 <div class="rail">
-                  {order.map((item) => (
+                  {order.slice(0, 6).map((item) => (
                     <Card d={item} />
                   ))}
                 </div>
@@ -656,7 +656,7 @@ const collections: [string, string, Place[]][] = [
             </details>
           )}
           <div class="row count">
-            <b aria-live="polite" id="count"></b>
+            <b aria-live="polite" id="count">{!saved && group.length + (group.length === 1 ? ' destino' : ' destinos')}</b>
             {explore ? (
               <button id="clear" hidden>
                 Limpar filtros <Icon name="x" size={15} />
@@ -672,11 +672,24 @@ const collections: [string, string, Place[]][] = [
               </>
             )}
           </div>
-          <div class="grid" id="results">
-            {group.map((x, i) => (
-              <Card d={x} wide eager={i === 0} />
-            ))}
+          {!saved && page > 1 && <a class="previous-page" rel="prev" href={pageUrl(base,page-1)}>← Página anterior</a>}
+          <div class="grid" id="results" data-page={page} data-total={group.length} data-size={PAGE_SIZE} data-base={base}>
+            {initial.map((x) => <Card d={x} wide />)}
           </div>
+          {!saved && (
+            <>
+              <div class="continuation">
+                <span id="progress" role="status" aria-atomic="true"></span>
+                <a id="show-more" class="btn" rel="next" href={page * PAGE_SIZE < group.length ? pageUrl(base, page + 1) : undefined}
+                   hidden={page * PAGE_SIZE >= group.length} aria-controls="results">Mostrar mais</a>
+              </div>
+              <template id="card-template"><Card wide /></template>
+              {Object.entries(categories).map(([key, [, , icon]]) => (
+                <template id={'card-' + key}><Icon name={icon} size="16" /></template>
+              ))}
+              <noscript><style is:inline>.browse-search,.switch-view,.shortcuts.rail,.card .fav {display:none}</style></noscript>
+            </>
+          )}
           <div class="empty" hidden>
             <Icon name={saved ? 'heart' : 'search'} size={36} />
             <h2>{saved ? 'Seu roteiro começa aqui' : 'Nenhum passeio encontrado'}</h2>

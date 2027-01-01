@@ -16,9 +16,10 @@ import { assets } from './assets.ts'
 import { pdf } from '../../apps/magazine/build.ts'
 import { variants, issuePath } from '../schemas/issues.ts'
 import { allIssues } from '../../apps/magazine/variants.ts'
+import { listingPaths } from '../../apps/web/src/pagination.ts'
 import { audit } from './audit.ts'
 import { serve } from './server.ts'
-import { rev, snapshot, approve, deploy, originStatus } from '../publishing/release.ts'
+import { rev, snapshot, approve, deploy, originStatus, capabilities } from '../publishing/release.ts'
 const [op = 'doctor', ...args] = process.argv.slice(2)
 const flag = (k: string) => args.includes(k)
 const get = (k: string) => args[args.indexOf(k) + 1]
@@ -35,11 +36,10 @@ async function buildWeb() {
   await allIssues()
   const links = [
     '/',
-    '/explorar/',
+    ...listingPaths(catalog()),
     '/roteiros/',
     '/guias/',
     '/sobre/',
-    '/parques-aquaticos/',
     ...catalog().map(link),
   ]
   put(
@@ -204,9 +204,10 @@ async function run() {
     console.log(server.url + ' · ' + r.id)
     return json(r.folder + '/audit.json')
   }
-  if (op === 'origin') return { active: originStatus() }
+  if (op === 'origin') return flag('--details') ? capabilities() : { active: originStatus() }
   if (op === 'approve') return approve(id, args[1])
-  if (op === 'publish' || op === 'rollback') return deploy(id, op === 'rollback')
+  if (op === 'publish' || op === 'rollback')
+    return deploy(id, op === 'rollback', flag('--dry-run'), flag('--whole-files'))
   throw Error('Comando desconhecido. Consulte o README.')
 }
 run()

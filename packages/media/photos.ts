@@ -2,7 +2,7 @@ import sharp from 'sharp'
 import { loadBuffer } from 'cheerio'
 import { routes } from '../schemas/routes.ts'
 import { coverForHome, forWeb } from './web-covers.ts'
-import { focus, leadPath, widths, type Shape } from './responsive.ts'
+import { focus, leadPath, leadWidths, widths, type Shape } from './responsive.ts'
 import { existsSync, readFileSync, mkdirSync } from 'node:fs'
 import { put, vault, sha } from '../cli/io.ts'
 import { edition, media, type Photo } from '../schemas/catalog.ts'
@@ -73,31 +73,37 @@ export async function photos() {
     used.add(file.split('/').pop()!)
     return dir + file
   }
-  async function lead(photo: Photo | undefined, shape: Shape, size = 672) {
+  async function lead(photo: Photo | undefined, shape: Shape) {
     if (!photo) return
-    const dest = keep(leadPath(photo, shape, size))
-    if (existsSync(dest)) return
+    const missing = leadWidths(shape)
+      .map((size) => ({ size, dest: keep(leadPath(photo, shape, size)) }))
+      .filter(({dest}) => !existsSync(dest))
+    if (!missing.length) return
     const img = sharp(await source(photo))
       .rotate()
       .toColourspace('srgb')
     const { width, height } = (await img.metadata()).autoOrient
-    const ratio = shape === 'profile' ? 1.07 : shape === 'square' ? 1 : 1.82
+    const ratio = { profile: 1.07, square: 1, landscape: 1.82, card: 1.56 }[shape]
     const w = Math.min(width, Math.round(height * ratio)),
       h = Math.min(height, Math.round(width / ratio))
     const [x, y] = focus(photo)
-    await img
+    const cropped = img
       .extract({
         left: Math.round(((width - w) * x) / 100),
         top: Math.round(((height - h) * y) / 100),
         width: w,
         height: h,
       })
-      .resize({ width: size, withoutEnlargement: true })
-      .webp({ quality: shape === 'profile' ? 79 : 72, effort: 5 })
-      .toFile(dest)
+    await Promise.all(missing.map(({size, dest}) =>
+      cropped.clone().resize({ width: size, withoutEnlargement: true })
+        .webp({ quality: shape === 'profile' ? 79 : 72, effort: 5 })
+        .toFile(dest)))
   }
   await lead(coverForHome(list)?.photos[0], 'square')
-  for (const d of list) await Promise.all([480, 840].map((w) => lead(d.photos[0], 'profile', w)))
+  for (const d of list) {
+    await lead(d.photos[0], 'profile')
+    await lead(d.photos[0], 'card')
+  }
   for (const r of routes(list))
     await lead((r.places.find((x) => x.id === r.hero) || r.places[0]).photos[0], 'landscape')
   for (const d of list)

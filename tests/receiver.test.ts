@@ -33,7 +33,8 @@ root=pathlib.Path(sys.argv[1])
 release=root/'releases'
 release.mkdir(exist_ok=True)
 run=module['run']
-run.__globals__.update(ROOT=root,RELEASES=release,CURRENT=root/'current')
+run.__globals__.update(ROOT=root,RELEASES=release,CURRENT=root/'current',
+ capacity=lambda:dict(freeBytes=32<<30,reserveBytes=2<<30,freeInodes=1_000_000))
 print(run(sys.argv[2],sys.stdin.buffer))
 `,
         base,

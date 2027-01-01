@@ -52,7 +52,7 @@ try {
     }))
     if (first.widths.length) record('Falha de imagem ' + first.widths)
     measured.push({ path, ...first })
-    for (const width of [390, 320, 430]) {
+    for (const width of [390, 320, 360, 430]) {
       await p.setViewportSize({ width, height: 844 })
       if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1))
         record('Largura ' + width)

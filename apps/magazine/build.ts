@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { chromium, type Browser } from 'playwright'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, existsSync, copyFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -7,7 +7,15 @@ import { icons } from 'lucide'
 import sharp from 'sharp'
 import { put, sha, json, browserOptions } from '../../packages/cli/io.ts'
 import { ed, type Place, link, type Photo, categories, gps } from '../../packages/schemas/catalog.ts'
-import { source } from '../../packages/media/photos.ts'
+import {
+  fonts,
+  printImage,
+  printKey,
+  reusable,
+  type Engine,
+  type PrintPhoto,
+  type PrintManifest,
+} from './cache.ts'
 const icon = (k: keyof typeof icons) =>
   '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" width="17" height="17">' +
   icons[k]
@@ -55,11 +63,10 @@ const columns = [
 import { routes } from '../../packages/schemas/routes.ts'
 import { issue, issuePath } from '../../packages/schemas/issues.ts'
 export { pdfSlug } from '../../packages/schemas/issues.ts'
-export async function pdf(kind: string, featured?: string, shared?: import('playwright').Browser) {
+export function printPlan(kind: string, featured?: string, original: Place[] = issue(kind, featured)) {
   if (!['parques', 'geral'].includes(kind)) throw Error('Escolha geral ou parques.')
   const park = kind === 'parques',
     special = park ? json('content/editions/perfis.json', {}) : {}
-  const original = issue(kind, featured)
   const cover = featured
     ? original[0]
     : original.find((d) => d.id === (park ? 'multiparque' : 'agua-show-park')) || original[0]
@@ -78,113 +85,18 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       const s = special[d.id]
       return s ? { ...d, title: s.title, story: s.story, tip: s.tip, note: s.note } : d
     }),
-    conf = ed(kind),
-    out = resolve('.cache/web/guias', issuePath(kind, featured)),
-    folder = resolve('.cache/books/', kind)
-  mkdirSync(folder, { recursive: true })
-  const runId = featured ? 'perfil-' + featured : 'index'
-  const meta = folder + '/' + runId + '.manifest.json'
-  mkdirSync(resolve(out, '..'), { recursive: true })
+    conf = ed(kind)
   const css = readFileSync('apps/magazine/edition.css', 'utf8')
-  const printData = data.map(
-    ({
-      id,
-      category,
-      name,
-      city,
-      address,
-      story,
-      tip,
-      note,
-      title,
-      photos,
-      details,
-      quick,
-      tags,
-      video,
-      clip,
-      coordinates,
-    }) => ({
-      id,
-      coordinates,
-      category,
-      name,
-      city,
-      address,
-      story,
-      tip,
-      note,
-      title,
-      photos,
-      // Só estes dois tópicos participam do miolo. Os demais são exclusivos do site.
-      details: details && details.length >= 4 && photos.length >= 5 ? details.slice(0, 2) : [],
-      quick,
-      tags,
-      video,
-      clip,
-    }),
-  )
-  const engine = !featured && process.env.PRINT_ENGINE === 'vivliostyle' ? 'vivliostyle' : 'chromium'
-  const signature = sha(
-    JSON.stringify([
-      featured,
-      printData,
-      art,
-      readFileSync('apps/magazine/covers.ts', 'utf8'),
-      readFileSync('packages/schemas/routes.ts', 'utf8'),
-      conf,
-      engine,
-      css,
-      readFileSync('apps/magazine/build.ts', 'utf8'),
-      readFileSync('apps/magazine/art.ts', 'utf8'),
-      readFileSync('packages/schemas/catalog.ts', 'utf8'),
-      ...['jakarta', 'serif', 'display', 'italic'].map((n) =>
-        sha(readFileSync('.cache/web/fonts/' + n + '.woff2')),
-      ),
-      readFileSync('packages/media/direction.ts', 'utf8'),
-      logo,
-    ]),
-  )
-  if (
-    json(meta, {}).signature === signature &&
-    existsSync(out + '.pdf') &&
-    existsSync(out + '.webp') &&
-    sha(readFileSync(out + '.webp')) === json(meta).preview &&
-    sha(readFileSync(out + '.pdf')) === json(meta).digest
-  )
-    return json(meta)
-  for (const font of ['jakarta', 'serif', 'display', 'italic']) {
-    const filename = font + '.woff2'
-    const original = '.cache/web/fonts/' + filename
-    const target = folder + '/' + filename
-    if (!existsSync(target) || !readFileSync(original).equals(readFileSync(target)))
-      copyFileSync(original, target)
-  }
+  const images = new Map<string, PrintPhoto>()
   const heroes = new Set(
     data.map((d) => (d.photos[0] === coverPhoto && d.photos[3] ? d.photos[3] : d.photos[0])),
   )
-  const fileName = (p: Photo) =>
-    p.hash + (p === coverPhoto ? '-srgb3.jpg' : heroes.has(p) ? '-inner8.jpg' : '-detail8.jpg')
-  async function printImage(p: Photo) {
-    const f = folder + '/' + fileName(p)
-    if (!existsSync(f))
-      await sharp(await source(p))
-        .rotate()
-        .toColourspace('srgb')
-        .resize({
-          width: p === coverPhoto ? 1920 : heroes.has(p) ? 830 : 524,
-          height: p === coverPhoto ? 1920 : heroes.has(p) ? 930 : 594,
-          fit: 'inside',
-          withoutEnlargement: true,
-        })
-        .jpeg({
-          quality: p === coverPhoto ? 89 : heroes.has(p) ? 78 : 72,
-          mozjpeg: true,
-          chromaSubsampling: p === coverPhoto ? '4:4:4' : '4:2:0',
-        })
-        .toFile(f)
+  const fileName = (photo: Photo) => {
+    const role = photo === coverPhoto ? 'cover' : heroes.has(photo) ? 'inner' : 'detail'
+    const name = photo.hash + { cover: '-srgb3.jpg', inner: '-inner8.jpg', detail: '-detail8.jpg' }[role]
+    images.set(name, { photo, role })
+    return name
   }
-  for (const d of data) for (const p of d.photos.slice(0, 3)) await printImage(p)
   const image = (p?: Photo, cls = '') =>
     p
       ? `<img alt="${escape(p.alt)}" class="${cls}" style="object-position:${p.hash.startsWith('027e99') ? '50% 65%' : p.hash.startsWith('16f497') ? '50% 0%' : position(p)}" src="${fileName(p)}"/>`
@@ -209,7 +121,6 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     '</b><span class="eyebrow">' +
     s +
     '</span></div>'
-  if (coverPhoto) await printImage(coverPhoto)
   const title =
     (park ? 'Parques aquáticos' : 'Verão em família') + (featured ? ' · ' + escape(cover.name) : '')
   const coverName = escape(trim(cover))
@@ -431,7 +342,6 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
   for (const [i, d] of data.entries()) {
     const place = escape(trim(d)),
       main = d.photos[0] === coverPhoto && d.photos[3] ? d.photos[3] : d.photos[0]
-    if (main) await printImage(main)
     const first = d.story
     const quick = d.quick
       ?.map(
@@ -514,7 +424,6 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     if (d.details && d.details.length >= 4 && d.photos.length >= 5) {
       const [first, second] = d.details
       const photos = d.photos.slice(4, 6)
-      for (const photo of photos) await printImage(photo)
       const more =
         second.video || second.clip
           ? '<a class="button light" href="' +
@@ -587,12 +496,67 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
     '">' +
     pages.join('') +
     '</body></html>'
-  if (/R\$|\b\d{1,2}h\d*\b|\b\d{1,2}:\d\d\b/i.test(html.replace(/<[^>]*>/g, '')))
+  if (/R\$|\b\d{1,2}h\d*\b|\b\d{1,2}:\d\d\b/i.test(html.replace(/<[^>]*>/g, ' ')))
     throw Error('Valor ou horário no PDF')
+  return { html, images }
+}
+
+export async function pdf(
+  kind: string,
+  featured?: string,
+  shared?: Browser,
+  batch = { issue, prepared: new Map<string, Promise<void>>() },
+): Promise<PrintManifest> {
+  if (!shared) {
+    const browser = await chromium.launch(browserOptions())
+    try {
+      return await pdf(kind, featured, browser, batch)
+    } finally {
+      await browser.close()
+    }
+  }
+  const { prepared } = batch
+  const { html, images } = printPlan(kind, featured, batch.issue(kind, featured))
+  const folder = resolve('.cache/books/', kind)
+  const out = resolve('.cache/web/guias', issuePath(kind, featured))
+  const runId = featured ? 'perfil-' + featured : 'index'
+  const meta = folder + '/' + runId + '.manifest.json'
+  const engine = !featured && process.env.PRINT_ENGINE === 'vivliostyle' ? 'vivliostyle' : 'chromium'
+  const signature = printKey(html, engine, shared.version(), render.toString())
+  const previous = reusable(meta, out, signature, kind)
+  if (previous) return previous
+
+  mkdirSync(folder, { recursive: true })
+  mkdirSync(resolve(out, '..'), { recursive: true })
+  for (const font of fonts) {
+    const filename = font + '.woff2'
+    const original = '.cache/web/fonts/' + filename
+    const target = folder + '/' + filename
+    if (!existsSync(target) || !readFileSync(original).equals(readFileSync(target)))
+      copyFileSync(original, target)
+  }
+  for (const [name, image] of images) {
+    const dest = folder + '/' + name
+    if (!prepared.has(dest)) prepared.set(dest, printImage(dest, image))
+    await prepared.get(dest)
+  }
   const file = folder + '/' + runId + '.html'
   put(file, html)
-  let pageCount = pages.length
-  const browser = shared || (await chromium.launch(browserOptions()))
+  const pageCount = await render(shared, engine, file, out, featured || kind)
+  const bytes = readFileSync(out + '.pdf')
+  const manifest = {
+    signature,
+    kind,
+    pages: pageCount,
+    preview: sha(readFileSync(out + '.webp')),
+    digest: sha(bytes),
+    bytes: bytes.length,
+  }
+  put(meta, manifest)
+  return manifest
+}
+
+async function render(browser: Browser, engine: Engine, file: string, out: string, label: string) {
   const page = await browser.newPage({ viewport: { width: 360, height: 640 }, deviceScaleFactor: 2 })
   try {
     await page.goto(pathToFileURL(file).href)
@@ -601,7 +565,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       await Promise.all(Array.from(document.images, (img) => img.decode()))
     })
     const coverErrors = await page.evaluate(fitCover)
-    if (coverErrors.length) throw Error('Revisar ' + (featured || kind) + ' ' + coverErrors.join(', '))
+    if (coverErrors.length) throw Error('Revisar ' + label + ' ' + coverErrors.join(', '))
     const conflicts = await page.evaluate(() => {
       const bad: string[] = []
       for (const heading of document.querySelectorAll<HTMLElement>('h1,h2,h3')) {
@@ -756,7 +720,7 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
       .resize({ width: 360 })
       .webp({ quality: 80 })
       .toFile(out + '.webp')
-    pageCount = await page.locator('.page').count()
+    const pageCount = await page.locator('.page').count()
     put(file, await page.content())
     if (engine === 'vivliostyle') {
       const executable =
@@ -778,18 +742,8 @@ export async function pdf(kind: string, featured?: string, shared?: import('play
         tagged: true,
         outline: true,
       })
+    return pageCount
   } finally {
     await page.close()
-    if (!shared) await browser.close()
   }
-  const manifest = {
-    signature,
-    kind,
-    pages: pageCount,
-    preview: sha(readFileSync(out + '.webp')),
-    digest: sha(readFileSync(out + '.pdf')),
-    bytes: readFileSync(out + '.pdf').length,
-  }
-  put(meta, manifest)
-  return manifest
 }

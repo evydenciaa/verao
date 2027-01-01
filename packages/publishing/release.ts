@@ -13,16 +13,52 @@ export function rev(id?: string) {
   if (!/^[a-f0-9]{16}$/.test(key)) throw Error('Revisão desconhecida')
   return { id: key, folder: resolve(base, key), files: resolve(base, key, 'site') }
 }
-// Mesmos limites de recebimento de infra/receive.py. Uma edição por perfil
-// pode ocupar o espaço restante mesmo quando cada revista cabe sozinha.
-export function transferSize(sizes: number[]) {
-  if (sizes.length > 10000) throw Error('Mais de 10.000 arquivos na edição')
-  if (sizes.some((size) => size < 1 || size > 100_000_000))
-    throw Error('Arquivo vazio ou acima de 100 MB na edição')
-  const total = sizes.reduce((sum, size) => sum + size, 0)
-  if (total > 1024 ** 3)
-    throw Error('A edição ultrapassa o limite de 1 GiB da VPS em ' + (total - 1024 ** 3) + ' bytes')
-  return total
+import {
+  transferSize,
+  describe,
+  encode,
+  validateEstimate,
+  batches,
+  streamBatch,
+  differences,
+  type Transfer,
+  type Capabilities,
+  type Estimate,
+} from './transport.ts'
+import { publicCheck } from './public-proof.ts'
+import { issuePath, variants } from '../schemas/issues.ts'
+export { transferSize }
+export function capabilities(): Capabilities {
+  const state = JSON.parse(remote('capabilities'))
+  if (
+    state.protocol !== 2 ||
+    !Array.isArray(state.history) ||
+    !/^([a-f0-9]{16}|none)$/.test(state.current)
+  )
+    throw Error('A origem precisa do receptor v2. Nenhuma troca foi feita.')
+  return state
+}
+function inventory() {
+  const places = catalog()
+  return {
+    source: sha(JSON.stringify(places)),
+    media: places.flatMap((d) =>
+      d.photos
+        .filter((p) => ['web', 'pdf', 'both'].includes(p.rights))
+        .map((p) => [d.id, p.hash, p.rights, p.source]),
+    ),
+  }
+}
+export function checkChannels(saved: string[][], current: string[][]) {
+  const active = new Map(
+    current.map(([id, hash, rights, source]) => [JSON.stringify([id, hash, source]), rights]),
+  )
+  if (!saved.length) throw Error('Falta o inventário de mídia')
+  for (const [id, hash, channel, source] of saved) {
+    const rights = active.get(JSON.stringify([id, hash, source]))
+    if (!rights || (channel !== rights && rights !== 'both'))
+      throw Error('Canal de mídia sem autorização atual em ' + id)
+  }
 }
 export async function snapshot() {
   if (process.env.VERAO_RELEASE === '1') transferSize(tree('dist').map((file) => statSync(file).size))
@@ -42,9 +78,11 @@ export async function snapshot() {
   const removed = (previous.files || [])
     .filter(([k]: string[]) => !hash.files.some(([s]) => s === k))
     .map(([k]: string[]) => k)
+  const info = inventory()
+  put(r.folder + '/channels.json', { id: r.id, ...info })
   put(r.folder + '/manifest.json', {
     ...hash,
-    source: sha(JSON.stringify(catalog())),
+    source: info.source,
     report,
     changes,
     removed,
@@ -67,13 +105,31 @@ export function checkRelease(id: string, rollback = false) {
   )
     throw Error('Esta revisão não é publicável. Gere uma prova pública, confira direitos e integridade.')
   transferSize(tree(r.files).map((file) => statSync(file).size))
-  const pub = catalog().flatMap((x) => x.photos)
-  for (const f of tree(r.files).filter((x) => x.includes('fotos'))) {
-    const b = f.split(/[\\/]/).pop()!
-    if (!pub.some((p) => ['web', 'both'].includes(p.rights) && b.startsWith(p.hash.slice(0, 18))))
-      throw Error('Mídia fora da seleção')
+  const active = inventory()
+  const saved = json(r.folder + '/channels.json')
+  if (
+    !saved ||
+    saved.id !== id ||
+    saved.source !== m.source ||
+    sha(JSON.stringify(m.files)).slice(0, 16) !== id
+  )
+    throw Error('Inventário privado da revisão ausente ou inconsistente')
+  checkChannels(saved.media, active.media)
+  for (const [name] of m.files)
+    if (
+      name.startsWith('fotos/') &&
+      !saved.media.some(
+        ([, hash, rights]: string[]) =>
+          ['web', 'both'].includes(rights) && name.startsWith('fotos/' + hash.slice(0, 18)),
+      )
+    )
+      throw Error('Foto fora da seleção ' + name)
+  if (!rollback) {
+    if (m.source !== active.source) throw Error('Catálogo mudou')
+    for (const v of variants())
+      if (!existsSync(resolve(r.files, 'guias', issuePath(v.kind, v.id) + '.pdf')))
+        throw Error('Revista de ' + v.id + ' ausente')
   }
-  if (!rollback && m.source !== sha(JSON.stringify(catalog()))) throw Error('Catálogo mudou')
   return r
 }
 export function approve(id: string, confirm: string) {
@@ -98,7 +154,9 @@ function connection() {
     '-o',
     'BatchMode=yes',
     '-o',
-    'ConnectTimeout=12',
+    'ConnectTimeout=40',
+    '-o',
+    'ConnectionAttempts=2',
     '-o',
     'ServerAliveInterval=30',
     '-o',
@@ -106,8 +164,17 @@ function connection() {
     host,
   ]
 }
-function remote(command: string) {
-  return execFileSync('ssh', [...connection(), command], { encoding: 'utf8', timeout: 120000 }).trim()
+function remote(command: string, input: Buffer = Buffer.alloc(0)) {
+  return execFileSync('ssh', [...connection(), command], {
+    encoding: 'utf8',
+    input,
+    maxBuffer: 64 * 1024 ** 2,
+    windowsHide: true,
+    timeout: 30 * 60_000,
+  }).trim()
+}
+function expect(command: string, id: string) {
+  if (remote(command) !== id) throw Error('Revisão inesperada da origem')
 }
 export function originStatus() {
   return remote('status')
@@ -122,13 +189,16 @@ export async function* pack(folder: string) {
   }
   yield Buffer.from('END\n')
 }
-async function upload(r: ReturnType<typeof rev>) {
-  const p = spawn('ssh', [...connection(), 'put ' + r.id], {
+async function upload(
+  r: ReturnType<typeof rev>,
+  t: Transfer,
+  parts: string[],
+  count: (n: number) => void,
+) {
+  const p = spawn('ssh', [...connection(), 'send ' + r.id], {
     stdio: ['pipe', 'pipe', 'inherit'],
     windowsHide: true,
-    // Uma revisão de 1 GiB pode levar mais de 15 minutos em uma conexão de 10 Mbit/s.
-    // As sondagens SSH acima interrompem uma conexão que deixou de responder.
-    timeout: 45 * 60_000,
+    timeout: 30 * 60_000,
   })
   let out = ''
   p.stdout.on('data', (chunk) => (out += chunk))
@@ -137,54 +207,179 @@ async function upload(r: ReturnType<typeof rev>) {
     p.on('close', (code) =>
       code === 0 && out.trim() === r.id
         ? ok()
-        : no(Error('A origem não confirmou a transferência da revisão')),
+        : no(Error('A origem não confirmou a transferência do lote')),
     )
   })
-  await Promise.all([sent, pipeline(pack(r.files), p.stdin)])
-}
-export async function deploy(id: string, rollback = false) {
-  const r = checkRelease(id, rollback)
-  if (rollback && !existsSync(r.folder + '/deployment.json'))
-    throw Error('A revisão não possui histórico de publicação')
-  if (json(r.folder + '/approval.json', {}).id !== id) throw Error('Aprovação da edição ausente')
-  // Durante uma troca de DNS, permite verificar pela borda já conferida, mantendo TLS e o nome do site.
-  const edge = process.env.VERAO_EDGE_IP
-  if (edge && !isIPv4(edge)) throw Error('IPv4 de verificação inválido')
-  const last = remote('status')
-  if (!/^(none|[a-f0-9]{16})$/.test(last)) throw Error('Resposta inválida da origem')
-  if (last === id) throw Error('Esta revisão já está no ar')
-  if (rollback) remote('verify ' + id)
-  else {
-    // Uma transferência suspensa pode ser retomada sem reescrever uma versão já validada.
-    if (json(r.folder + '/uploaded.json', {}).id === id) remote('verify ' + id)
-    else {
-      await upload(r)
-      put(r.folder + '/uploaded.json', { id, at: new Date().toISOString() })
-    }
-  }
-  remote('activate ' + id + ' ' + last)
   try {
-    for (const p of ['index.html', 'guias/verao-sc.pdf', 'guias/parques-aquaticos.pdf']) {
-      const bytes = execFileSync(
-        'curl',
-        [
-          '-fsS',
-          '--retry',
-          '2',
-          ...(edge ? ['--resolve', 'veraosc.com.br:443:' + edge] : []),
-          '--max-time',
-          '45',
-          'https://veraosc.com.br/' + (p === 'index.html' ? '' : p) + '?rev=' + id,
-        ],
-        { maxBuffer: 20000000 },
-      )
-      if (sha(bytes) !== sha(readFileSync(resolve(r.files, p))))
-        throw Error('Arquivo publicado difere da prova')
-    }
+    await Promise.all([sent, pipeline(streamBatch(r.files, t, parts, count), p.stdin)])
   } catch (e) {
-    remote('activate ' + last + ' ' + id)
+    p.kill()
     throw e
   }
-  put(r.folder + '/deployment.json', { id, previous: last, rollback, at: new Date().toISOString() })
-  return { id, previous: last }
+}
+function manifestFor(id: string): string[][] {
+  if (id === 'none') return []
+  const m = json(rev(id).folder + '/manifest.json')
+  if (!m || sha(JSON.stringify(m.files)).slice(0, 16) !== id) return []
+  return m.files
+}
+export async function deploy(id: string, rollback = false, dryRun = false, wholeFiles = false) {
+  const start = Date.now()
+  const r = checkRelease(id, rollback)
+  if (rollback && json(r.folder + '/deployment.json', {}).id !== id)
+    throw Error('Revisão sem histórico de publicação')
+  if (!dryRun && json(r.folder + '/approval.json', {}).id !== id)
+    throw Error('Aprovação da edição ausente')
+  const edge = process.env.VERAO_EDGE_IP
+  if (edge && !isIPv4(edge)) throw Error('IPv4 de verificação inválido')
+  const files = manifestFor(id)
+  let cap: Capabilities
+  try {
+    cap = capabilities()
+  } catch (e) {
+    if (!dryRun) throw Error('Origem v2 indisponível. Não foi possível confirmar a base.', { cause: e })
+    const t = describe(r.files, files, !wholeFiles)
+    return {
+      local: true,
+      id,
+      bytes: t.bytes,
+      files: t.files.length,
+      blocked: 'Sem confirmação da versão na VPS. Estimativa incremental indisponível.',
+    }
+  }
+  if (cap.pending && cap.pending.id !== id)
+    throw Error('Conclua a validação pendente da revisão ' + cap.pending.id)
+  if (cap.gear !== 1 && !wholeFiles)
+    throw Error('O receptor não suporta Gear v1. Simule novamente com --dry-run --whole-files.')
+  const last = cap.pending?.base ?? cap.current
+  if (rollback && !cap.history.includes(id))
+    throw Error('Esta revisão não está entre as recuperações da VPS')
+  const previous = manifestFor(last)
+  const t = describe(r.files, files, !wholeFiles && cap.current !== id)
+  const body = encode(t, cap)
+  const key = id + ' ' + last
+  const delta = previous.length ? differences(t, previous) : undefined
+  const ask = (action: string) => {
+    const p = JSON.parse(remote(action + ' ' + key, body)) as Estimate
+    validateEstimate(t, p, id, last)
+    if (p.fingerprint !== sha(JSON.stringify(files))) throw Error('Origem não reconheceu o manifesto')
+    return p
+  }
+  const { missing, ...planned } = ask(dryRun ? 'estimate' : 'plan')
+  const summary = {
+    ...planned,
+    wouldRemove: planned.active && !cap.pending ? [] : planned.wouldRemove,
+    mode: t.blocks ? 'gear-v1' : 'files',
+    blocks: t.blocks,
+    manifestBytes: body.length,
+    uniqueFileBytes: delta?.uniqueFileBytes,
+    missingItems: missing.length,
+    headroomBytes: planned.freeBytes - planned.reserveBytes - planned.requiredBytes,
+  }
+  if (dryRun || (planned.active && !cap.pending)) return { ...summary, dryRun }
+  if (!planned.fits) throw Error('Sem espaço para a montagem da revisão')
+  if (rollback && !planned.assembled) throw Error('Recuperação ausente na VPS')
+  let retries = 0,
+    sentBytes = 0,
+    controlBytes = body.length,
+    confirmedBatches = 0
+  const times: Record<string, number> = {}
+  const progress = (phase: string) => {
+    times[phase] = Date.now() - start
+    put(r.folder + '/progress.json', {
+      id,
+      previous: last,
+      phase,
+      sentBytes,
+      retries,
+      confirmedBatches,
+      controlBytes,
+      times,
+      summary,
+    })
+    console.error(
+      phase + ' · ' + sentBytes + ' bytes de conteúdo · ' + Math.round(times[phase] / 1000) + ' s',
+    )
+  }
+  progress('planejado')
+  if (!planned.assembled) {
+    let list = missing
+    while (true) {
+      try {
+        for (const group of batches(t, list, cap)) {
+          await upload(r, t, group, (n) => (sentBytes += n))
+          controlBytes += 4 + group.reduce((s, h) => s + String(t.sources.get(h)!.size).length + 66, 0)
+          confirmedBatches++
+          progress('lote')
+        }
+        progress('enviado')
+        expect('assemble ' + key, id)
+        break
+      } catch (err) {
+        if (++retries > 2) throw err
+        cap = capabilities()
+        if (cap.current !== last && cap.current !== id)
+          throw Error('A versão ativa mudou. Refaça a simulação.')
+        const again = ask('plan')
+        controlBytes += body.length
+        if (again.assembled) break
+        list = again.missing
+        progress('retomando')
+      }
+    }
+  }
+  progress('montado')
+  checkRelease(id, rollback)
+  if (!planned.active) {
+    try {
+      expect('activate ' + key, id)
+    } catch (error) {
+      const now = capabilities()
+      if (now.current !== id || now.pending?.id !== id || now.pending.base !== last) throw error
+    }
+  }
+  progress('ativado')
+  let proof
+  try {
+    proof = await publicCheck(id, t.files, previous)
+  } catch (err) {
+    const now = capabilities()
+    if (now.current === id && now.pending?.id === id && now.pending.base === last) {
+      if (last !== 'none') checkRelease(last, true)
+      expect('activate ' + last + ' ' + id, last)
+      progress('revertido')
+    }
+    throw err
+  }
+  progress('validado')
+  try {
+    expect('confirm ' + key, id)
+  } catch (error) {
+    const now = capabilities()
+    if (now.current !== id) throw error
+    if (now.pending?.id === id && now.pending.base === last) expect('confirm ' + key, id)
+    else if (now.pending || now.history[0] !== id) throw error
+  }
+  const final = capabilities()
+  if (final.pending || final.current !== id || final.history[0] !== id)
+    throw Error('Não foi possível confirmar a revisão ativa')
+  progress('confirmado')
+  const result = {
+    id,
+    previous: last,
+    rollback,
+    at: new Date().toISOString(),
+    summary,
+    sentBytes,
+    retries,
+    confirmedBatches,
+    controlBytes,
+    times,
+    proof,
+    history: final.history,
+    cleanup: final.cleanup,
+    freeAfter: final.freeBytes,
+  }
+  put(r.folder + '/deployment.json', result)
+  return result
 }

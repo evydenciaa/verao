@@ -1,5 +1,6 @@
 export interface Item {
   id: string
+  brand: string
   name: string
   city: string
   category: string
@@ -8,6 +9,11 @@ export interface Item {
   alias: string
   keywords: string
   photo?: string
+  title?: string
+  video?: boolean
+  crop?: string
+  focus?: string
+  alt?: string
 }
 export const norm = (s: string) =>
   s
@@ -54,6 +60,7 @@ const skip = new Set([
   'minha',
   'meu',
 ])
+export const compactWords = (text: string) => [...new Set(norm(text).split(' '))].join(' ')
 function near(a: string, b: string) {
   if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false
   if (a.length > b.length) [a, b] = [b, a]
@@ -74,14 +81,19 @@ export function ranker(items: Item[]) {
       norm(item.alias),
       city,
       norm(item.label + ' ' + item.tags.join(' ')),
-      norm(item.keywords),
+      item.keywords,
     ]
     return { item, name, city, fields: fields.map((s) => s.split(' ')) }
   })
+  let previous: string | undefined,
+    matches: Item[] = []
   return function rank(input: string) {
     const query = norm(input.slice(0, 120))
+    if (previous === query) return matches
+    previous = query
+    if (!query) return (matches = items)
     const words = query.split(' ').filter((w) => w && !skip.has(w))
-    return index
+    matches = index
       .map(({ item, name, city, fields }) => {
         let score =
           name === query
@@ -117,10 +129,16 @@ export function ranker(items: Item[]) {
       .filter((x) => x.score >= 0)
       .sort((a, b) => b.score - a.score)
       .map((x) => x.item)
+    return matches
   }
 }
 type Option = { label: string; detail: string; link: string; photo?: string; symbol?: string }
-export function autocomplete(form: HTMLFormElement, items: Item[], rank: ReturnType<typeof ranker>) {
+export function autocomplete(
+  form: HTMLFormElement,
+  items: Item[],
+  rank: ReturnType<typeof ranker>,
+  allowed: (id: string) => boolean,
+) {
   const input = form.querySelector('input')!,
     list = document.querySelector<HTMLElement>('#choices')!
   const live = document.querySelector<HTMLElement>('#suggest-status')!
@@ -144,8 +162,6 @@ export function autocomplete(form: HTMLFormElement, items: Item[], rank: ReturnT
     input.setAttribute('aria-expanded', 'false')
     live.textContent = ''
   }
-  const shown = (id: string) =>
-    !document.querySelector<HTMLElement>('#results article[data-id="' + id + '"]')?.hidden
   const viewport = window.visualViewport
   function fit() {
     if (!viewport || list.hidden) return
@@ -156,7 +172,7 @@ export function autocomplete(form: HTMLFormElement, items: Item[], rank: ReturnT
   viewport?.addEventListener('scroll', fit)
   function refresh() {
     const query = norm(input.value)
-    const results = rank(query).filter((d) => shown(d.id))
+    const results = rank(input.value).filter((d) => allowed(d.id))
     const extras: Option[] = []
     if (query) {
       if (form.id === 'quick' && query.length >= 3) {
@@ -191,7 +207,10 @@ export function autocomplete(form: HTMLFormElement, items: Item[], rank: ReturnT
         extras.push({
           label: name,
           detail: 'Cidade · ' + count + (count === 1 ? ' destino' : ' destinos'),
-          link: (form.id === 'finder' ? location.pathname : '/explorar/') + '?' + params,
+          link:
+            (form.id === 'finder' ? location.pathname.replace(/pagina\/\d+\/$/, '') : '/explorar/') +
+            '?' +
+            params,
           symbol: 'pin',
         })
       }
@@ -208,7 +227,7 @@ export function autocomplete(form: HTMLFormElement, items: Item[], rank: ReturnT
       : items.filter(
           (d) =>
             ['agua-show-park', 'vila-encantada', 'unipraias', 'oceanic-aquarium'].includes(d.id) &&
-            shown(d.id),
+            allowed(d.id),
         )
     options = [
       ...extras.slice(0, 3),
