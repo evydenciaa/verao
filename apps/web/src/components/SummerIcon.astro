@@ -1,0 +1,34 @@
+---
+const { id } = Astro.props
+const shapes: Record<string, string> = {
+  tudo: '<rect x="5" y="5" width="10" height="10" rx="3" fill="white"/><rect x="5" y="21" width="10" height="10" rx="3" fill="#69e4df"/><rect x="21" y="21" width="10" height="10" rx="3" fill="white"/><circle cx="26" cy="10" r="5" fill="#ff9167"/>',
+  'parques-aquaticos':
+    '<circle cx="24" cy="11" r="6" fill="#ffcf26"/><path d="M4 20V7a3 3 0 0 1 6 0v14m-6-5h6M4 11h6M2 29q4-4 8 0t8 0 8 0 8 0M2 23q4-4 8 0t8 0 8 0 8 0" /><path d="M20 19q-5 4-10 0v-6q3 0 5 3t5 3Z" fill="#fff"/>',
+  fazendas:
+    '<path d="M5 16v15h26V16L18 6Z" fill="#ff9d69"/><path fill="#fff" d="m2 16 6-10 10-3 10 3 6 10-3 2-6-9-7-2-7 2-6 9Z"/><path d="M12 31V19h12v12m-12-12 12 12m0-12L12 31M16 13h4M2 31h32"/>',
+  hospedagem:
+    '<path d="M4 31V11h11v20m0-26h14v26H15Z" fill="white"/><path d="M19 31v-7h6v7" fill="#ffcf35"/><path d="M2 31h31M8 16h3m-3 5h3m-3 5h3m8-16h1m4 0h1m-6 5h1m4 0h1m-6 5h1m4 0h1"/>',
+  tematicos:
+    '<circle cx="18" cy="16" r="12.5" fill="white"/><path d="M18 4v12M7 10l22 12M7 22l22-12M12 32l6-16 6 16m-15 0h18"/><g fill="#ffbd32"><circle cx="18" cy="4" r="3"/><circle cx="7" cy="10" r="3"/><circle cx="29" cy="10" r="3"/><circle cx="7" cy="22" r="3"/><circle cx="29" cy="22" r="3"/></g><circle cx="18" cy="16" r="4" fill="#29d6d1"/>',
+  gastronomia:
+    '<path fill="#ffd344" d="M6 11Q18 1 31 13L9 32Z"/><path d="M5 12Q18 2 30 15l3-4Q18-3 2 8Z" fill="#ff9567"/><g fill="#ff7852"><circle cx="13" cy="15" r="2.2"/><circle cx="21" cy="14" r="2.3"/><circle cx="14" cy="22" r="2"/></g>',
+  natureza:
+    '<path d="M18 33V13" /><path d="M18 15C14 2 32 1 33 6L18 15C35 7 34 23 33 23ZM18 15C23 1 4 2 3 6L18 15C4 7 1 21 3 24Z" fill="#58e2ac"/><path d="M5 33q13-9 26 0Z" fill="#ffdb35"/>',
+  coberto:
+    '<path d="M3 15Q14 2 16 2q11 6 17 13L22 24Z" fill="#ffce32"/><path d="M4 18v13h27V18" fill="white"/><path d="M2 15h32q-4 9-8 1-4 8-8 0-4 8-8 0-4 8-8-1Z" fill="#ff9f6c"/><path d="M13 31v-5a5 5 0 0 1 10 0v5M12 15l6-13 6 13"/>',
+}
+---
+
+<svg
+  viewBox="0 0 36 36"
+  aria-hidden="true"
+  stroke="currentColor"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  stroke-width="1.9"
+  fill="none"
+  width="34"
+  height="34"
+>
+  <Fragment set:html={shapes[id] || shapes.tudo} />
+</svg>

@@ -1,0 +1,95 @@
+---
+import Icon from './Icon.astro'
+import { categories, media, type Place } from '../../../../packages/schemas/catalog.ts'
+import type { Item } from '../search.ts'
+import { routes } from '../../../../packages/schemas/routes.ts'
+const { list, home = false } = Astro.props as { list: Place[]; home?: boolean }
+const aliases: Record<string, string> = {
+  'oceanic-aquarium': 'aquário peixes pinguim vida marinha tubarão',
+  'vila-encantada': 'dino dinossauro dinossauros fóssil escavação',
+  'zoo-pomerode': 'zoológico bioparque animais tucano',
+  unipraias: 'teleférico bondinho laranjeiras praia',
+  fazzenda: 'fazenda hotel fazenda all inclusive',
+  'aguas-de-palmas': 'palmas praia hotel piscina coberta',
+  'fluss-haus': 'flusshaus café colonial restaurante comida alemã',
+  'tamar-florianopolis': 'tartaruga tartarugas marinhas',
+  'herois-da-pizza-bc': 'jantar pizzaria restaurante rodízio',
+  'casarao-do-vale': 'hotel fazenda fazendinha day use diária hospedagem',
+  'agua-show-park': 'aguashow ingleses',
+  multiparque: 'multipark multi parque estaleirinho',
+  'recanto-da-natureza': 'canudos tobo louco',
+  'recanto-do-sol': 'rio farias churrasco',
+  'beto-carrero-world': 'betocarrero beto carreiro montanha russa',
+}
+const data: Item[] = list.map((d) => ({
+  id: d.id,
+  name: d.name,
+  city: d.city,
+  category: d.category,
+  label: categories[d.category][0],
+  tags: d.tags,
+  alias: [
+    aliases[d.id],
+    d.city === 'Florianópolis' ? 'floripa' : '',
+    d.city === 'Balneário Camboriú' ? 'bc balneario camboriu' : '',
+    d.brand === 'wow' ? 'wow trampolim cama elástica' : '',
+    d.tags.includes('Coberto') ? 'indoor chuva chover chuvoso coberto coberta' : '',
+    d.tags.includes('Hospedagem') ? 'dormir pernoite hospedagem' : '',
+    d.category === 'parques-aquaticos' ? 'parque aquático toboágua água piscina' : '',
+    d.tags.includes('Crianças') ? 'criança crianças filhos família' : '',
+    d.category === 'tematicos' ? 'parque temático' : '',
+    routes([d])[0]?.name,
+  ]
+    .filter(Boolean)
+    .join(' '),
+  keywords: [...d.attractions, d.title, d.address, d.story]
+    .join(' ')
+    .replace(/piscinas? de (?:bolinhas|espuma)/gi, 'bolinhas ou espuma'),
+  photo: d.photos[0] ? media(d.photos[0], 240) : undefined,
+}))
+---
+
+<form
+  class="search"
+  id={home ? 'quick' : 'finder'}
+  role="search"
+  action="/explorar/"
+  data-index={JSON.stringify(data)}
+>
+  <Icon name="search" size={23} />
+  <input
+    id="q"
+    type="search"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-haspopup="listbox"
+    aria-controls="choices"
+    aria-expanded="false"
+    aria-label={home ? 'Buscar cidade ou passeio' : 'Filtrar destinos'}
+    autocomplete="off"
+    autocapitalize="none"
+    spellcheck="false"
+    enterkeyhint="search"
+    name="q"
+    maxlength="120"
+    placeholder={home ? 'Cidade, parque ou atração' : 'Buscar entre os passeios'}
+  />
+  <button aria-label={home ? 'Pesquisar' : 'Aplicar busca'}>
+    <Icon name="arrow-right" />
+  </button>
+  <ul id="choices" aria-label="Sugestões de passeios" role="listbox" hidden></ul>
+  <span id="suggest-status" class="sr-only" role="status"></span>
+  {Object.entries({
+    category: 'layout-grid',
+    rain: 'cloud-rain',
+    pin: 'map-pin',
+    water: 'waves',
+    hotel: 'bed-double',
+  }).map(([key, icon]) => (
+    <template id={'s-' + key}>
+      <span>
+        <Icon name={icon} />
+      </span>
+    </template>
+  ))}
+</form>

@@ -1,4 +1,5 @@
 import { copyFileSync, mkdirSync, readdirSync, unlinkSync, existsSync } from 'node:fs'
+import { buildSocial } from '../media/social.ts'
 import { photos } from '../media/photos.ts'
 import { edition, media } from '../schemas/catalog.ts'
 export async function assets() {
@@ -31,4 +32,5 @@ export async function assets() {
   if (existsSync(dir + 'fotos'))
     for (const f of readdirSync(dir + 'fotos')) if (!used.has(f)) unlinkSync(dir + 'fotos/' + f)
   await photos()
+  await buildSocial()
 }

@@ -1,0 +1,113 @@
+type Controller = { destroy(): void }
+interface YouTube {
+  Player: new (
+    frame: HTMLIFrameElement,
+    config: {
+      events: {
+        onReady: () => void
+        onStateChange: (e: { data: number }) => void
+        onError: (e: { data: number }) => void
+        onAutoplayBlocked: () => void
+      }
+    },
+  ) => Controller
+}
+declare global {
+  interface Window {
+    YT?: YouTube
+    onYouTubeIframeAPIReady?: () => void
+  }
+}
+let pending: Promise<YouTube> | undefined
+function youtube() {
+  if (window.YT?.Player) return Promise.resolve(window.YT)
+  return (pending ??= new Promise<YouTube>((resolve, reject) => {
+    const s = document.createElement('script')
+    s.src = 'https://www.youtube.com/iframe_api'
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT!)
+    s.onerror = () => {
+      pending = undefined
+      s.remove()
+      reject(new Error('API indisponível'))
+    }
+    document.head.append(s)
+  }))
+}
+export function setupVideo(
+  dialog: HTMLDialogElement,
+  trigger: HTMLElement,
+  open: (d: HTMLDialogElement) => void,
+) {
+  const box = dialog.querySelector<HTMLElement>('#frame')!
+  const status = dialog.querySelector<HTMLElement>('#film-status')!
+  const retry = dialog.querySelector<HTMLButtonElement>('#retry')!
+  let controller: Controller | undefined, timeout: number
+  function stop() {
+    clearTimeout(timeout)
+    controller?.destroy()
+    controller = undefined
+    box.replaceChildren()
+  }
+  function play() {
+    stop()
+    retry.hidden = true
+    status.textContent = 'Abrindo o vídeo…'
+    const frame = document.createElement('iframe')
+    frame.title = 'Vídeo de ' + document.querySelector('h1')!.textContent
+    frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; web-share'
+    frame.allowFullscreen = true
+    frame.referrerPolicy = 'strict-origin-when-cross-origin'
+    const params = new URLSearchParams({
+      autoplay: '1',
+      playsinline: '1',
+      fs: '1',
+      controls: '1',
+      rel: '0',
+      enablejsapi: '1',
+      origin: location.origin,
+    })
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + trigger.dataset.video + '?' + params
+    function update(message: string, again = false) {
+      if (!frame.isConnected || !dialog.open) return
+      clearTimeout(timeout)
+      status.textContent = message
+      retry.hidden = !again
+    }
+    box.append(frame)
+    timeout = window.setTimeout(
+      () => update('Se o vídeo não abrir, tente novamente ou use o link do YouTube.', true),
+      13000,
+    )
+    // A reprodução continua pelo iframe mesmo quando o navegador bloqueia a API.
+    youtube()
+      .then((api) => {
+        if (!frame.isConnected || !dialog.open) return
+        controller = new api.Player(frame, {
+          events: {
+            onReady: () => update(''),
+            onStateChange: (e) => {
+              if (e.data === 1) update('')
+            },
+            onAutoplayBlocked: () => update('Toque no botão de reprodução do vídeo para começar.'),
+            onError: (e) =>
+              update(
+                [101, 150].includes(e.data)
+                  ? 'O canal permite assistir somente pelo YouTube.'
+                  : e.data === 100
+                    ? 'Este vídeo não está disponível no YouTube.'
+                    : 'O vídeo não abriu neste navegador. Tente de novo ou abra o YouTube.',
+                true,
+              ),
+          },
+        })
+      })
+      .catch(() => update('Se necessário, toque no botão de reprodução do vídeo.', true))
+  }
+  trigger.onclick = () => {
+    open(dialog)
+    play()
+  }
+  retry.onclick = play
+  dialog.addEventListener('close', stop)
+  window.addEventListener('pagehide', stop)
+}

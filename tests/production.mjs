@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { isIPv4 } from 'node:net'
 import { readFileSync } from 'node:fs'
+import { load } from 'cheerio'
 import { chromium } from 'playwright'
 import { sha, browserOptions } from '../packages/cli/io.ts'
 import { rev, originStatus } from '../packages/publishing/release.ts'
@@ -52,6 +53,19 @@ for (const path of [
   if (path.endsWith('.pdf')) assert.match(header, /content-type: application\/pdf/i)
   console.log(route, 'OK')
 }
+for (const path of ['/favicon.ico', '/apple-touch-icon.png', '/favicon.svg']) {
+  assert.equal(sha(curl(path)), sha(readFileSync(files + path)), path)
+  assert.match(curl(path, true).toString(), /content-type: image\//i)
+}
+for (const path of ['/', '/agua-show-park/', '/destinos/agua-show-park/']) {
+  const html = load(curl(path).toString())
+  const image = new URL(html('meta[property="og:image"]').attr('content'))
+  assert.equal(image.origin, root)
+  assert.match(image.pathname, path === '/' ? /^\/social\/inicio-/ : /^\/social\/agua-show-park-/)
+  assert.match(curl(image.pathname, true).toString(), /content-type: image\/jpeg/i)
+  assert.equal(sha(curl(image.pathname)), sha(readFileSync(files + image.pathname)))
+  console.log(path, image.href, 'OK')
+}
 const b = await chromium.launch({
   ...browserOptions(),
   args: ip ? ['--host-resolver-rules=MAP ' + host + ' ' + ip] : [],
@@ -62,6 +76,10 @@ try {
   const errors = []
   page.on('pageerror', (err) => errors.push(err.message))
   await page.goto(root)
+  await page.fill('#q', 'aguashow')
+  await page.tap('#option-0')
+  await page.waitForURL(root + '/agua-show-park/')
+  assert.equal(await page.locator('#frame iframe').count(), 0)
   await page.tap('.bar a[href="/roteiros/"]')
   await page.tap('a[href="#vale"]')
   await page.tap('#vale a[href="/vila-encantada/"]')

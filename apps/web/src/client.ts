@@ -1,3 +1,5 @@
+import { autocomplete, ranker, norm, type Item } from './search'
+import { setupVideo } from './video'
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 const many = (s: string) => Array.from(document.querySelectorAll<HTMLElement>(s))
 const toast = $('#toast')
@@ -162,19 +164,7 @@ window.onpopstate = () => {
 }
 many('[data-close]').forEach((b) => (b.onclick = () => b.closest('dialog')?.close()))
 const player = $<HTMLDialogElement>('#player')
-if (player) {
-  $('[data-video]').onclick = () => {
-    const id = $('[data-video]').dataset.video!
-    const frame = document.createElement('iframe')
-    frame.title = 'Vídeo do destino no YouTube'
-    frame.allow = 'fullscreen; picture-in-picture'
-    frame.referrerPolicy = 'strict-origin-when-cross-origin'
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0'
-    $('#frame').replaceChildren(frame)
-    openDialog(player)
-  }
-  player.addEventListener('close', () => $('#frame').replaceChildren())
-}
+if (player) setupVideo(player, $('[data-video]'), openDialog)
 // As miniaturas permanecem visíveis mesmo sem JavaScript. A foto cheia só é solicitada perto da tela.
 if ('IntersectionObserver' in window) {
   const photos = new IntersectionObserver(
@@ -258,7 +248,8 @@ if (gal) {
     img.src = p.src
     img.alt = p.alt
     $('#viewer').replaceChildren(img)
-    $('#credit').innerText = index + 1 + ' / ' + pics.length + ' · ' + p.alt + ' — ' + $('h1').innerText
+    $('#credit').innerText =
+      index + 1 + ' / ' + pics.length + ' · ' + p.alt + ' — ' + (p.dataset.credit || $('h1').innerText)
   }
   many('[data-show]').forEach(
     (b) =>
@@ -290,18 +281,15 @@ if (gal) {
       slide(index - Math.sign(dx))
   }
 }
+const form = document.querySelector<HTMLFormElement>('form.search')
+const items: Item[] = JSON.parse(form?.dataset.index || '[]')
+const rank = ranker(items)
 const filters = $<HTMLDialogElement>('#filters')
 if (filters) {
   const city = $<HTMLSelectElement>('#city'),
     q = $<HTMLInputElement>('#q'),
     params = new URLSearchParams(location.search)
   const checks = Array.from(filters.querySelectorAll<HTMLInputElement>('input'))
-  const norm = (s: string) =>
-    s
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .trim()
   const restore = () => {
     q.value = params.get('q') || ''
     city.value =
@@ -316,15 +304,17 @@ if (filters) {
       checks.filter((c) => c.name === name && c.checked).map((c) => c.value)
     const types = chosen('categoria'),
       tags = chosen('perfil')
-    const visible = cards.filter(
-      (c) =>
-        (!city.value || c.dataset.city === city.value) &&
-        (!types.length || types.includes(c.dataset.type!)) &&
-        (!tags.length || tags.some((t) => c.dataset.tags!.split('|').includes(t))) &&
-        norm(q.value)
-          .split(/\s+/)
-          .every((word) => norm(c.dataset.q!).includes(word)),
-    )
+    const scored = new Map(rank(q.value).map((item, i) => [item.id, i]))
+    const visible = cards
+      .filter(
+        (c) =>
+          (!city.value || c.dataset.city === city.value) &&
+          (!types.length || types.includes(c.dataset.type!)) &&
+          (!tags.length || tags.some((t) => c.dataset.tags!.split('|').includes(t))) &&
+          scored.has(c.dataset.id!),
+      )
+      .sort((a, b) => scored.get(a.dataset.id!)! - scored.get(b.dataset.id!)!)
+    $('#apply').toggleAttribute('disabled', !visible.length)
     $('#apply').innerText =
       'Ver ' + visible.length + (visible.length === 1 ? ' resultado' : ' resultados')
     if (!apply) return
@@ -358,12 +348,15 @@ if (filters) {
     const url = location.pathname + (params.size ? '?' + params.toString() : '')
     history.replaceState(history.state, '', url)
     cards.forEach((c) => (c.hidden = !visible.includes(c)))
+    const grid = $('#results')
+    for (const c of visible) grid.append(c)
     resultCount(visible.length)
     if (!maparea.hidden) draw?.(visible)
   }
   restore()
   filter(true)
   $('#finder').onsubmit = (e) => {
+    if (e.defaultPrevented) return
     e.preventDefault()
     filter(true)
   }
@@ -373,6 +366,12 @@ if (filters) {
     restore()
     filter(false)
     openDialog(filters)
+  }
+  filters.addEventListener('close', restore)
+  $('#reset-filters').onclick = () => {
+    city.value = ''
+    checks.forEach((c) => (c.checked = false))
+    filter(false)
   }
   $('#apply').onclick = () => {
     filter(true)
@@ -396,4 +395,5 @@ if (filters) {
       }
   }
 }
+if (form) autocomplete(form, items, rank)
 export {}

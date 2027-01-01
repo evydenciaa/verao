@@ -3,7 +3,6 @@ import { readFileSync, statSync, existsSync } from 'node:fs'
 import {
   edition,
   link,
-  media,
   categories,
   seals,
   gps,
@@ -13,6 +12,10 @@ import {
   type Place,
 } from '../../../../packages/schemas/catalog.ts'
 import { issuePath } from '../../../../packages/schemas/issues.ts'
+import SummerIcon from '../components/SummerIcon.astro'
+import Search from '../components/Search.astro'
+import { forWeb, coverForHome } from '../../../../packages/media/web-covers.ts'
+import type { SocialImage } from '../../../../packages/media/social.ts'
 import Card from '../components/Card.astro'
 import Icon from '../components/Icon.astro'
 import Photo from '../components/Photo.astro'
@@ -23,6 +26,7 @@ import About from '../components/About.astro'
 import Channel from '../components/Channel.astro'
 import '../style.css'
 import '../summer.css'
+import '../mobile.css'
 export function getStaticPaths() {
   const all = edition()
   return [
@@ -40,7 +44,7 @@ export function getStaticPaths() {
     ...all.map((d) => 'destinos/' + d.id),
   ].map((path) => ({ params: { path } }))
 }
-const all = edition(),
+const all = edition().map(forWeb),
   path = Astro.params.path || '',
   part = path.split('/').pop()!,
   d = all.find((x) => x.id === part)
@@ -77,8 +81,7 @@ const title =
                 : 'O guia da família no verão de Santa Catarina'
 const catURL = (k: string) =>
   k === 'parques-aquaticos' ? '/parques-aquaticos/' : '/categorias/' + k + '/'
-const hero = all.find((x) => x.id === 'agua-show-park') || all[0],
-  mainPic = d?.photos[0] || (!d ? hero.photos[2] || hero.photos[0] : undefined),
+const hero = coverForHome(all),
   group = catKey ? all.filter((x) => x.category === catKey) : all
 const cities = [...new Set(group.map((x) => x.city))].sort((a, b) => a.localeCompare(b, 'pt-BR'))
 const profiles = [...new Set(group.flatMap((x) => x.tags))]
@@ -122,6 +125,28 @@ const more = d
       .slice(0, 4)
   : []
 const canonical = new URL(d ? link(d) : Astro.url.pathname, Astro.site)
+const socialTitle = d
+  ? d.name + ' em ' + d.city + ' · Verão SC'
+  : home
+    ? 'Verão SC · Guia de férias em família em Santa Catarina'
+    : title + ' · Verão SC'
+const socialPath = process.cwd() + '/.cache/social.json'
+const cards: Record<string, SocialImage> = existsSync(socialPath)
+  ? JSON.parse(readFileSync(socialPath, 'utf8'))
+  : {}
+const card = (d && cards[d.id]) || cards.inicio || { path: '/icon-512.png', alt: 'Verão SC' }
+const cardURL = new URL(card.path, Astro.site)
+const profileIcons: Record<string, string> = {
+  Crianças: 'baby',
+  Adrenalina: 'zap',
+  Descanso: 'umbrella',
+  Economia: 'wallet',
+  Natureza: 'trees',
+  Hospedagem: 'bed-double',
+  Cultura: 'landmark',
+  Espetáculos: 'drama',
+  Coberto: 'cloud-rain',
+}
 const desc =
   d?.story ||
   'Descubra Santa Catarina em família. Escolha o passeio, salve a rota e baixe os guias de verão para levar no celular.'
@@ -196,17 +221,34 @@ const collections: [string, string, Place[]][] = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="/sol.svg" />
+    <meta name="theme-color" content="#e5faff" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-96.png" sizes="96x96" type="image/png" />
+    <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta name="apple-mobile-web-app-title" content="Verão SC" />
     <link rel="preload" href="/fonts/titulos.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title} · Verão SC</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={title + ' · Verão SC'} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Verão SC" />
+    <meta property="og:type" content={d ? 'article' : 'website'} />
+    <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    {mainPic && <meta property="og:image" content={new URL(media(mainPic), Astro.site)} />}
+    <meta property="og:image" content={cardURL} />
+    <meta property="og:image:secure_url" content={cardURL} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={card.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={cardURL} />
+    <meta name="twitter:image:alt" content={card.alt} />
   </head>
   <body data-screen={saved ? 'saved' : listing ? 'list' : d ? 'place' : 'home'}>
     <a href="#principal" class="skip">
@@ -239,26 +281,15 @@ const collections: [string, string, Place[]][] = [
           <h1 class="welcome">
             Onde vamos <em>hoje?</em>
           </h1>
-          <form class="search" action="/explorar/">
-            <Icon name="search" />
-            <input
-              name="q"
-              aria-label="Buscar cidade ou passeio"
-              placeholder="Passeio ou cidade"
-              type="search"
-            />
-            <button aria-label="Pesquisar">
-              <Icon name="arrow-right" />
-            </button>
-          </form>
+          <Search list={all} home />
           <nav class="categories rail" aria-label="Categorias">
             <a href="/explorar/">
-              <Icon name="layout-grid" size={26} />
+              <SummerIcon id="tudo" />
               Tudo
             </a>
-            {Object.entries(categories).map(([k, [label, short, ic]]) => (
+            {Object.entries(categories).map(([k, [label, short]]) => (
               <a href={catURL(k)} aria-label={label}>
-                <Icon name={ic} size={26} />
+                <SummerIcon id={k} />
                 {short}
               </a>
             ))}
@@ -269,7 +300,7 @@ const collections: [string, string, Place[]][] = [
                 {showcase.map((item, i) => (
                   <a class="hero" href={link(item)}>
                     <Photo
-                      p={i === 0 ? mainPic : portrait(item)}
+                      p={item.photos[0]}
                       eager={i === 0}
                       defer={i > 0}
                       sizes="(max-width:790px) 96vw, 800px"
@@ -386,19 +417,7 @@ const collections: [string, string, Place[]][] = [
           )}
           {!saved && (
             <>
-              <form class="search" action="/explorar/" id="finder">
-                <Icon name="search" />
-                <input
-                  type="search"
-                  name="q"
-                  id="q"
-                  placeholder="Cidade, passeio ou atração"
-                  aria-label="Filtrar destinos"
-                />
-                <button aria-label="Aplicar busca">
-                  <Icon name="arrow-right" />
-                </button>
-              </form>
+              <Search list={group} />
               <div class="tools">
                 <button data-panel>
                   <Icon name="sliders-horizontal" size={19} />
@@ -412,42 +431,51 @@ const collections: [string, string, Place[]][] = [
               </div>
               <div class="rail applied" id="applied" role="group" aria-label="Filtros ativos"></div>
               <dialog id="filters" aria-labelledby="f-title">
-                <div class="row">
+                <div class="row sheet-head">
                   <h2 id="f-title">Filtrar passeios</h2>
                   <button class="round" data-close aria-label="Cancelar">
                     <Icon name="x" />
                   </button>
                 </div>
-                <label for="city">Município</label>
-                <select id="city">
-                  <option value="">Todas as cidades</option>
-                  {cities.map((c) => (
-                    <option>{c}</option>
-                  ))}
-                </select>
-                {!catKey && (
+                <div class="sheet-content">
+                  <label for="city">
+                    <Icon name="map-pin" size={19} /> Onde você quer ir?
+                  </label>
+                  <select id="city">
+                    <option value="">Todas as cidades</option>
+                    {cities.map((c) => (
+                      <option>{c}</option>
+                    ))}
+                  </select>
+                  {!catKey && (
+                    <fieldset>
+                      <legend>Tipo de passeio</legend>
+                      {Object.entries(categories).map(([k, [v, , ic]]) => (
+                        <label>
+                          <input type="checkbox" name="categoria" value={k} />
+                          <Icon name={ic} size={19} />
+                          <span>{v}</span>
+                        </label>
+                      ))}
+                    </fieldset>
+                  )}
                   <fieldset>
-                    <legend>Categorias</legend>
-                    {Object.entries(categories).map(([k, [v]]) => (
+                    <legend>O que combina com a turma?</legend>
+                    {profiles.map((v) => (
                       <label>
-                        <input type="checkbox" name="categoria" value={k} />
-                        {v}
+                        <input type="checkbox" name="perfil" value={v} />
+                        <Icon name={profileIcons[v] || 'sparkles'} size={19} />
+                        <span>{v}</span>
                       </label>
                     ))}
                   </fieldset>
-                )}
-                <fieldset>
-                  <legend>Perfil do passeio</legend>
-                  {profiles.map((v) => (
-                    <label>
-                      <input type="checkbox" name="perfil" value={v} />
-                      {v}
-                    </label>
-                  ))}
-                </fieldset>
-                <button class="btn" id="apply">
-                  Ver resultados
-                </button>
+                </div>
+                <div class="sheet-footer">
+                  <button id="reset-filters">Limpar</button>
+                  <button class="btn" id="apply">
+                    Ver resultados
+                  </button>
+                </div>
               </dialog>
               <section id="maparea" hidden>
                 <div id="map"></div>
@@ -618,7 +646,7 @@ const collections: [string, string, Place[]][] = [
                           <span>
                             <Icon name="play" size={32} />
                           </span>
-                          <b>Assistir no YouTube</b>
+                          <b>Assistir aqui</b>
                         </button>
                       )}
                     </>
@@ -937,13 +965,26 @@ const collections: [string, string, Place[]][] = [
               <button class="round" data-close aria-label="Fechar">
                 <Icon name="x" />
               </button>
+              <div class="film-title">
+                <small>Verão SC · Vídeo</small>
+                <h2>{d.name}</h2>
+              </div>
               <div id="frame"></div>
-              <p>
-                {d.caption} · {d.videoAuthor || 'Vídeo externo'}
-              </p>
-              <a href={'https://www.youtube.com/watch?v=' + d.video} target="_blank" rel="noopener">
-                Assistir no YouTube ↗
-              </a>
+              <div class="film-info">
+                <p>
+                  {d.caption} · {d.videoAuthor || 'Vídeo externo'}
+                </p>
+                <p id="film-status" role="status"></p>
+                <div>
+                  <button id="retry" hidden>
+                    <Icon name="refresh-cw" size={18} />
+                    Tentar de novo
+                  </button>
+                  <a href={'https://www.youtube.com/watch?v=' + d.video} target="_blank" rel="noopener">
+                    <Icon name="external-link" size={18} /> Abrir no YouTube
+                  </a>
+                </div>
+              </div>
             </dialog>
           )}
         </article>

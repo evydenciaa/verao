@@ -1,3 +1,4 @@
+import sharp from 'sharp'
 import { chromium } from 'playwright'
 import { load } from 'cheerio'
 import { existsSync, readFileSync, readdirSync, mkdirSync } from 'node:fs'
@@ -73,10 +74,37 @@ export async function inspectPdf(folder: string, kind: string, featured?: string
 export async function audit(folder: string, report: string) {
   const pages = tree(folder).filter((f) => f.endsWith('.html')),
     errors: string[] = []
+  const previews = new Set<string>()
+  const profileByPath = new Map(edition().map((d) => [link(d), d.id]))
   for (const f of pages) {
     const html = readFileSync(f, 'utf8'),
       $ = load(html)
     assert(!/\.verao-sc|crm\.json|file:\/\/|localhost:\d|127\.0\.0\.1/.test(html), f)
+    const meta = (key: string) => $('meta[property="og:' + key + '"]').attr('content') || ''
+    const canonical = new URL(meta('url'))
+    assert.equal(canonical.origin, 'https://veraosc.com.br')
+    assert.equal(canonical.href, $('link[rel="canonical"]').attr('href'))
+    assert(meta('title') && meta('description') && meta('image:alt'), f)
+    assert.equal($('link[rel="icon"][href="/favicon.svg"]').length, 1)
+    const image = new URL(meta('image'))
+    assert.equal(image.origin, canonical.origin)
+    assert.equal(image.href, $('meta[name="twitter:image"]').attr('content'))
+    assert.equal(meta('image:type'), 'image/jpeg')
+    assert.equal(meta('image:width'), '1200')
+    assert.equal(meta('image:height'), '630')
+    assert.match(image.pathname, /^\/social\/[a-z0-9-]+-[a-f0-9]{12}\.jpg$/)
+    assert(
+      image.pathname.startsWith('/social/' + (profileByPath.get(canonical.pathname) || 'inicio') + '-'),
+      f,
+    )
+    assert(Buffer.byteLength(html.split('</head>')[0]) < 300000, f)
+    if (!previews.has(image.pathname)) {
+      const bytes = readFileSync(join(folder, image.pathname))
+      assert(bytes.length < 600000 && image.pathname.endsWith('-' + sha(bytes).slice(0, 12) + '.jpg'), f)
+      const { format, width, height } = await sharp(bytes).metadata()
+      assert.deepEqual([format, width, height], ['jpeg', 1200, 630])
+      previews.add(image.pathname)
+    }
     for (const button of $('a[href^="https://wa.me/"]')) {
       const address = new URL($(button).attr('href')!)
       const msg = address.searchParams.get('text')
@@ -91,6 +119,7 @@ export async function audit(folder: string, report: string) {
     }
   }
   assert.equal(errors.length, 0, errors.join(', '))
+  assert.equal(previews.size, profileByPath.size + 1)
   const pdfs = [await inspectPdf(folder, 'geral'), await inspectPdf(folder, 'parques')]
   const personalizadas = []
   for (const { kind, id } of variants())
@@ -288,6 +317,7 @@ export async function audit(folder: string, report: string) {
   const result = {
     revision: digest(folder).id,
     pages: pages.length,
+    socialImages: previews.size,
     js,
     pdfs,
     personalized: personalizadas.length,
