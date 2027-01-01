@@ -297,3 +297,37 @@ test('migração preserva pastas desconhecidas e só coleta após confirmação 
   assert.deepEqual(inspect().history, [old[1].id, e.id, base])
   assert.equal(ok('verify ' + e.id), e.id)
 })
+
+test(
+  'quatro ativações consecutivas deixam três árvores completas e a quinta falha sem coleta',
+  options,
+  (t) => {
+    const { ok, inspect, root } = harness(t)
+    const versions: string[] = []
+    for (let i = 0; i < 5; i++) {
+      const old = versions[0] ?? 'none'
+      const e = edition('publicação ' + i, Buffer.from('miolo em comum'), {
+        'fotos/sol.webp': Buffer.from('foto'),
+      })
+      const key = e.id + ' ' + old
+      const plan = inspect('plan ' + key, e.body)
+      if (i) assert.equal(plan.transferBytes, Buffer.byteLength('publicação ' + i))
+      ok('send ' + e.id, e.batch(plan.missing))
+      ok('assemble ' + key)
+      ok('activate ' + key)
+      if (i === 4) {
+        assert.equal(inspect().pending.id, e.id)
+        ok('activate ' + old + ' ' + e.id)
+        assert.equal(ok('status'), old)
+        assert.deepEqual(inspect().history, versions)
+      } else {
+        ok('confirm ' + key)
+        versions.unshift(e.id)
+        versions.splice(3)
+        assert.deepEqual(inspect().history, versions)
+        assert.equal(readdirSync(join(root, 'releases')).length, versions.length)
+      }
+      for (const id of versions) assert.equal(ok('verify ' + id), id)
+    }
+  },
+)

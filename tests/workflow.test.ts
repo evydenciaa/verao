@@ -1,13 +1,17 @@
 import test from 'node:test'
-import { mkdtempSync, cpSync } from 'node:fs'
+import { mkdtempSync, cpSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { pathToFileURL } from 'node:url'
 
 // Um repositório de teste separado mantém qualquer alteração longe do catálogo e do histórico reais.
-test('entrada, revisão, contatos e importação de uma unidade em diretório isolado', () => {
+test('entrada, revisão, contatos e importação de uma unidade em diretório isolado', (t) => {
   const folder = mkdtempSync(resolve(tmpdir(), 'verao-teste-'))
+  t.after(() => {
+    rmSync(folder, { recursive: true, force: true })
+    rmSync(folder + '-dados', { recursive: true, force: true })
+  })
   const cli = pathToFileURL(resolve('packages/cli')).href
   const publisher = pathToFileURL(resolve('packages/publishing/release.ts')).href
   cpSync('content', resolve(folder, 'content'), { recursive: true })
